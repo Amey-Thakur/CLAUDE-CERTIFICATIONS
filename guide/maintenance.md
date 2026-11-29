@@ -53,7 +53,7 @@ Most of what this repository ships is generated from a source somewhere else in 
 | `python .github/scripts/build_question_bank.py` | the practice and mock markdown in each exam folder | `question-bank.json` |
 | `python .github/scripts/build_tracker.py` | `CERTS` | `.github/assets/tracker.json` |
 | `python .github/scripts/build_flashcards.py` | `CERTS` and [glossary.md](glossary.md) | `flashcards.tsv`, `guide/flashcards.md`, `.github/assets/flashcards.json` |
-| `python .github/scripts/build_images.py --render` | `CERTS`, which it defines | the roadmap, the four cheat sheets, the social preview, both flashcard faces |
+| `python .github/scripts/build_images.py --render` | `CERTS`, which it defines | the roadmap, the five cheat sheets, the social preview, both flashcard faces |
 | `python .github/scripts/build_extra_images.py --render` | shared helpers from `build_images.py` | the six supporting cards |
 | `python .github/scripts/build_companion.py --render` | every image above, plus the glossary and the certificates gallery | `claude-certifications-companion.pdf` |
 | `python .github/scripts/update_resources.py` | the official source URLs | the mirrored PDFs |

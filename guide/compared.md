@@ -55,8 +55,8 @@ move; these do not.
 ## What the Claude program does better
 
 **The blueprint is unusually specific.** Every domain carries a published
-percentage weight. Three of the four papers publish weights down to a tenth of a
-percent. Most certification blueprints list domains without saying how much each
+percentage weight. Developer Foundations goes further and publishes its weights
+down to a tenth of a percent. Most certification blueprints list domains without saying how much each
 is worth, which leaves candidates to guess where to spend their time. See
 [the weights](learning-paths.md).
 

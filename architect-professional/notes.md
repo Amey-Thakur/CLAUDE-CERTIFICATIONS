@@ -1,6 +1,6 @@
 # Study notes: Architect – Professional
 
-My working notes from preparing for this exam. It is the broadest of the four: less about any single API mechanic, more about defensible end-to-end design. Nothing here comes from the live exam, which is covered by a non-disclosure agreement; everything traces to the [exam guide](exam-guide.pdf).
+My working notes from preparing for this exam. It is the broadest of the five: less about any single API mechanic, more about defensible end-to-end design. Nothing here comes from the live exam, which is covered by a non-disclosure agreement; everything traces to the [exam guide](exam-guide.pdf).
 
 ## The pattern ladder
 

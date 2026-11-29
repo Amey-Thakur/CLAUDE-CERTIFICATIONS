@@ -41,7 +41,7 @@ Each certification has its own folder containing the study guide, the official e
 | --- | :---: | :---: | :---: | --- | --- | --- | --- | --- | --- |
 | Associate – Foundations | CCAO-F | 60 | $99 | [Guide](associate-foundations/README.md) | [PDF](associate-foundations/exam-guide.pdf) | [Notes](associate-foundations/notes.md) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
 | Developer – Foundations | CCDV-F | 53 | $125 | [Guide](developer-foundations/README.md) | [PDF](developer-foundations/exam-guide.pdf) | [Notes](developer-foundations/notes.md) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
-| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [PDF](developer-professional/exam-guide.pdf) | [Notes](developer-professional/notes.md) | [Questions](developer-professional/practice-questions.md) | not yet written | [Sheet](developer-professional/cheat-sheet.md) |
+| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [PDF](developer-professional/exam-guide.pdf) | [Notes](developer-professional/notes.md) | [Questions](developer-professional/practice-questions.md) | [1](developer-professional/mock-exam-1.md) · [2](developer-professional/mock-exam-2.md) · [3](developer-professional/mock-exam-3.md) | [Sheet](developer-professional/cheat-sheet.md) |
 | Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [PDF](architect-foundations/exam-guide.pdf) | [Notes](architect-foundations/notes.md) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
 | Architect – Professional | CCAR-P | 63 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf) | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
 
@@ -89,7 +89,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - Your exam's own **study guide** and **notes**, linked in the table above
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
-- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 345 original questions
+- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
 
 Clone the repository and open Claude Code inside it, and the built-in
 [exam coach skill](.claude/skills/exam-coach/SKILL.md) quizzes you straight from the blueprints.

@@ -40,7 +40,7 @@ This reads as the most recent material in the program and the least likely to be
 
 ## What this repository does not have yet
 
-There is no question bank for CCDV-P. The practice set in [practice-questions.md](practice-questions.md) is a first ten; the three timed mock exams that the other four certifications carry have not been written. Until they exist, [the browser practice engine](../guide/quiz.md) and `mock_exam.py` cover the other four papers only.
+CCDV-P has 70 questions in the bank: 25 in [practice-questions.md](practice-questions.md) and 45 across three timed mock exams. [The browser practice engine](../guide/quiz.md) and `mock_exam.py` cover this paper like the other four.
 
 ---
 

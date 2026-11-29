@@ -1,0 +1,153 @@
+# Mock exam 3: Developer – Professional
+
+The third timed practice exam, with no questions shared with [mock exam 1](mock-exam-1.md) or [mock exam 2](mock-exam-2.md). Domains are hidden and the answers sit at the end. Original questions written against the public [blueprint](README.md#skills-measured); not items from the live exam, which is covered by a non-disclosure agreement.
+
+**How to take it.** 15 questions, 30 minutes, closed book. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+
+---
+
+## Questions
+
+**1.** A supervisor delegates to three workers, each of which may call tools. One worker returns a result built on a tool error it did not surface. What design property would have prevented this?
+
+- A. More workers
+- B. A worker contract that distinguishes a completed result from a degraded one, so the supervisor can tell them apart
+- C. A larger supervisor model
+- D. Sequential execution
+
+**2.** Your team wants to adopt coding agents across twenty repositories. What belongs in the organization-wide configuration?
+
+- A. A single shared API key for convenience
+- B. Managed settings and policies, an MCP allowlist, telemetry, and a quality bar for shared prompts and Skills
+- C. A rule that agents may only run locally
+- D. A weekly report of agent usage
+
+**3.** A customer reports that the assistant invented a policy clause. The retrieved document does not contain it. What is the first corrective control?
+
+- A. Lower the temperature
+- B. Require citation to retrieved spans and declare uncertainty when support is absent, then evaluate groundedness
+- C. Retrieve more documents
+- D. Use a larger model
+
+**4.** You are asked to cut latency by 30% without a quality drop. Where do you start?
+
+- A. Switch to the smallest available model
+- B. Measure the latency profile, separate time-to-first-token from total, and attack whichever dominates
+- C. Remove streaming
+- D. Increase concurrency
+
+**5.** A nightly agent runs unattended against a goal and occasionally takes an action nobody expected. What should be added before it runs again?
+
+- A. A longer prompt explaining expectations
+- B. Checkpointing, escalation and notification design, with a bounded set of permitted actions
+- C. A larger model
+- D. A daily summary email
+
+**6.** Your cache hit rate dropped from 85% to 12% after a release. Spend rose accordingly. What most likely changed?
+
+- A. Traffic doubled
+- B. Something variable moved into the cached prefix, so the prefix is no longer stable
+- C. The provider disabled caching
+- D. The model version changed
+
+**7.** An evaluation judge and your reviewers agree 60% of the time. What should you do with the judge?
+
+- A. Use it anyway, since 60% is better than nothing
+- B. Treat its scores as unreliable until the rubric is revised and agreement measured again
+- C. Replace the reviewers
+- D. Average the judge and reviewer scores
+
+**8.** A production agent begins refusing a task it previously performed. Nothing in your code changed. What is the disciplined first step?
+
+- A. Rewrite the prompt until it stops refusing
+- B. Characterize the refusal, check whether a model version changed, and capture the case as a regression test
+- C. Switch providers
+- D. Route the task to a human permanently
+
+**9.** You must support failover across two platforms with different feature support. What does this force into your design?
+
+- A. Identical prompts on both
+- B. Explicit handling of feature parity, so a capability missing on the fallback degrades predictably rather than failing
+- C. A single platform only
+- D. Doubling the rate limit on both
+
+**10.** Which observation would most clearly indicate context growth rather than a traffic increase?
+
+- A. Total spend rising
+- B. Input tokens per request rising while request count is flat
+- C. Output tokens per request falling
+- D. Latency rising at p50
+
+**11.** An agent's tool returns 50,000 tokens of raw JSON on most calls. What is the better design?
+
+- A. Increase the context window
+- B. Have the tool return only what the agent needs, summarizing or filtering at the tool boundary
+- C. Split the call into two
+- D. Compress the JSON
+
+**12.** Your SLO is defined as 99% of requests under two seconds. Quality complaints rise while the SLO stays green. What does this tell you?
+
+- A. The SLO threshold is too loose
+- B. The SLO measures latency only, and no indicator covers output quality
+- C. The measurement window is too short
+- D. Users are mistaken
+
+**13.** A prompt-injection red-team exercise should be designed to test what, primarily?
+
+- A. Whether the model can be made to say something rude
+- B. Whether untrusted content can cause the agent to use a capability against the operator's intent
+- C. How fast the model responds under attack
+- D. Whether the system prompt leaks
+
+**14.** You want to decide whether a running workflow should become agentic. What evidence settles it?
+
+- A. The team's preference
+- B. Production data on where the fixed path fails, what those failures cost, and whether the variation is genuinely unbounded
+- C. The number of steps in the workflow
+- D. Whether the model supports tool use
+
+**15.** Two agents in a fleet each open a pull request touching the same configuration file. Both pass CI independently. What is missing?
+
+- A. Branch protection
+- B. Fleet-level awareness: conflict detection across in-flight work, and a merge sequencing policy
+- C. A second reviewer
+- D. A longer CI timeout
+
+---
+
+## Answer key
+
+| # | Answer | Domain | Why |
+| :---: | --- | --- | --- |
+| 1 | B | Advanced Agent Architecture and Orchestration | Inter-agent failure is a named topic. A contract that marks degraded results lets the supervisor act on them instead of summarizing over them |
+| 2 | B | Agent Fleet Operations for Software Delivery | Organization-wide adoption needs managed settings, MCP allowlists, telemetry and a sharing quality bar. A shared key is the opposite of agent identity |
+| 3 | B | Production Integration, Reliability, and Knowledge Grounding | Grounding practice is citation, uncertainty declaration, and measured groundedness. Temperature and volume do not make an answer supported |
+| 4 | B | Cost and Latency Optimization at Scale | Latency engineering starts from the profile and the distinction between first token and total. Picking a smaller model first trades quality blindly |
+| 5 | B | Agent Fleet Operations for Software Delivery | Unattended operation needs checkpointing, escalation, notification and bounded permissions. A longer prompt is not a boundary |
+| 6 | B | Cost and Latency Optimization at Scale | Cache hits depend on a stable prefix. A variable moved early in the prompt invalidates every subsequent hit |
+| 7 | B | Evaluation Engineering and Quality Assurance | Inter-rater agreement is how judge quality is measured. At 60% the judge is not calibrated, and its scores cannot gate anything |
+| 8 | B | Advanced Debugging and Incident Response | A refusal is a failure class; a behavior change with no code change points at a version boundary, and the case belongs in the regression suite |
+| 9 | B | Production Integration, Reliability, and Knowledge Grounding | Cross-platform fallbacks must respect per-platform feature parity, or failover silently changes behavior |
+| 10 | B | Observability and Production Monitoring | Input tokens per request rising on flat volume isolates context growth from traffic. Total spend alone cannot separate the two |
+| 11 | B | Advanced Agent Architecture and Orchestration | Keeping bulk out of the window is a context-policy technique applied at the tool boundary, not solved by a bigger window |
+| 12 | B | Observability and Production Monitoring | An SLO covering only latency leaves quality unmeasured. The indicator set is incomplete, not the threshold |
+| 13 | B | Runtime Guardrails and Production Security | The risk from a tool-using agent is capability misuse driven by untrusted content, which is what a red-team exercise should target |
+| 14 | B | Advanced Agent Architecture and Orchestration | The blueprint frames this as a decision from production cost, reliability and quality data, not from step count or preference |
+| 15 | B | Agent Fleet Operations for Software Delivery | Independently green CI is exactly the fleet failure mode: correctness in isolation, conflict in aggregate |
+
+---
+
+## Interpreting your score
+
+| Raw score | Reading |
+| --- | --- |
+| 13 to 15 | Comfortable across all eight domains. Review misses and book the exam |
+| 10 to 12 | Close. Note which domains the misses cluster in; this paper spreads across all eight deliberately |
+| 7 to 9 | More study needed. If the misses are scattered rather than clustered, read the blueprint objectives in full before more practice |
+| 6 or fewer | Start from the blueprint and the official exam guide, and read the Developer – Foundations guide first since its scope is assumed |
+
+This scale is a study aid, not a predictor. The real exam reports a scaled score from 100 to 1,000 with 720 to pass, over 70 items of which 60 are scored.
+
+---
+
+Facts last verified against the official sources on 2026-11-29. [Study guide](README.md) · [Notes](notes.md) · [Mock exam 1](mock-exam-1.md) · [Mock exam 2](mock-exam-2.md) · [Repository index](../README.md)

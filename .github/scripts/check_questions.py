@@ -79,8 +79,10 @@ def answer_key(path):
 
 def main():
     problems, checked = [], 0
+    build_output = ("site-src/", "_site/")
     files = sorted(p for p in ROOT.rglob("*.md")
-                   if re.search(r"(practice-questions|mock-exam-\d)\.md$", p.name))
+                   if re.search(r"(practice-questions|mock-exam-\d)\.md$", p.name)
+                   and not any(d in p.relative_to(ROOT).as_posix() for d in build_output))
 
     for path in files:
         rel = path.relative_to(ROOT).as_posix()

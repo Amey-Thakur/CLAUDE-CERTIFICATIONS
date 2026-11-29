@@ -65,7 +65,7 @@ So I collected all of it in one open repository:
 - Every official exam guide and policy, mirrored with sources and dates
 - The blueprint for each exam with real domain weights, so you study what is actually tested
 - A one-page cheat sheet per exam for the day before
-- 345 original practice questions, three mock exams for four of the five certifications, and a shuffled timed engine
+- 390 original practice questions, three mock exams for every certification, and a shuffled timed engine
 - Registration, proctoring setup, and the exam-day checklist
 
 Free, no sign-up, and no exam content: everything is built from published material.
@@ -89,7 +89,7 @@ Posts with an image travel further than posts without one. Every card below is f
 | Image | Best for | File |
 | --- | --- | --- |
 | Certification roadmap | A general audience, or someone who has never heard of these exams | [Open](../.github/assets/roadmap.png) |
-| Which certification is yours | Someone deciding between the four | [Open](../.github/assets/card-choose-certification.png) |
+| Which certification is yours | Someone deciding between the five | [Open](../.github/assets/card-choose-certification.png) |
 | The six published scenarios | An Architect Foundations candidate | [Open](../.github/assets/card-architect-scenarios.png) |
 | Scoring and second chances | Anyone asking what 720 means, or what a retake costs | [Open](../.github/assets/card-scoring.png) |
 | A three-week study plan | Someone with a date booked and no plan | [Open](../.github/assets/card-study-plan.png) |

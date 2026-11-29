@@ -34,6 +34,8 @@ EXAMS = [
      "CCAO-F", 60, 99),
     ("developer-foundations/index.html", "Claude Certified Developer, Foundations",
      "CCDV-F", 53, 125),
+    ("developer-professional/index.html", "Claude Certified Developer, Professional",
+     "CCDV-P", 70, 175),
     ("architect-foundations/index.html", "Claude Certified Architect, Foundations",
      "CCAR-F", 60, 125),
     ("architect-professional/index.html", "Claude Certified Architect, Professional",
@@ -92,7 +94,9 @@ def credential(path, name, code, items, fee):
         "recognizedBy": ANTHROPIC,
         "validFor": "P12M",
         "competencyRequired": COMPETENCIES.get(code, []),
-        "inLanguage": "en",
+        # Every exam guide is published in English and Japanese since
+        # November 2026, and the exam itself can be sat in either.
+        "inLanguage": ["en", "ja"],
     }
 
 FAQ_RE = re.compile(r"<p><strong>(.*?)</strong>(.*?)</p>", re.S)
@@ -116,7 +120,7 @@ for _slug in ("associate-foundations", "developer-foundations",
 def question_dataset():
     """The question bank as a Dataset, so it is discoverable as data.
 
-    345 original questions with answers, rationales and domain tags is the
+    390 original questions with answers, rationales and domain tags is the
     largest single asset here, and as a bare JSON file in a repository nothing
     was describing it to a search engine.
     """
@@ -125,7 +129,7 @@ def question_dataset():
         "@id": f"{BASE}/#question-bank",
         "name": "Claude certification practice question bank",
         "description": (
-            f"{len(QUESTIONS)} original multiple-choice practice questions for the four "
+            f"{len(QUESTIONS)} original multiple-choice practice questions for the five "
             # Developer - Professional has no question bank yet; the count
             # and the exams it covers stay in step with question-bank.json.
             "Anthropic Claude certification exams, each with its answer, a written "
@@ -135,7 +139,7 @@ def question_dataset():
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": True, "inLanguage": "en",
         "keywords": ["Claude certification", "Anthropic", "practice questions",
-                     "CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P", "exam preparation"],
+                     "CCAO-F", "CCDV-F", "CCDV-P", "CCAR-F", "CCAR-P", "exam preparation"],
         "distribution": {
             "@type": "DataDownload",
             "encodingFormat": "application/json",

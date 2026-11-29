@@ -10,7 +10,7 @@
   },
   "developer-professional": {
    "title": "Claude Certified Developer - Professional",
-   "count": 25
+   "count": 70
   },
   "architect-foundations": {
    "title": "Claude Certified Architect - Foundations",
@@ -2796,6 +2796,681 @@
    },
    "answer": "A",
    "rationale": "A fallback is only as good as its evaluated parity: cross-region and cross-platform differences in model availability and feature support change behavior unless they were tested. Distance (B) affects latency, a smaller limit (C) affects throughput, and slow failover (D) affects availability, none of them quality."
+  },
+  {
+   "id": "developer-professional-mock1-1",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "A production integration retries every failed Claude call three times with jitter. During a regional incident, p99 latency rises to 40 seconds and the queue backs up, although the error rate is only 4%. What is the most likely cause?",
+   "options": {
+    "A": "The retries are too few",
+    "B": "Retries are being spent on failures that cannot succeed, multiplying latency for every affected request",
+    "C": "Jitter is making retries unpredictable",
+    "D": "The model is slower during incidents"
+   },
+   "answer": "B",
+   "rationale": "Retrying failures that cannot succeed multiplies latency and load. Classify the failure first: a refusal or a context stop will never succeed on retry"
+  },
+  {
+   "id": "developer-professional-mock1-2",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "Your agent holds 60 tools. Selection accuracy falls as the catalog grows, and prompt cost rises with it. Which change addresses both?",
+   "options": {
+    "A": "Shorten every tool description",
+    "B": "Load only the tools relevant to the current task, keeping the rest out of the context window",
+    "C": "Increase the context window",
+    "D": "Rename the tools to be alphabetically ordered"
+   },
+   "answer": "B",
+   "rationale": "Keeping a large tool catalog out of the window is a named context technique; it cuts both the prompt cost and the selection problem"
+  },
+  {
+   "id": "developer-professional-mock1-3",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Observability and Production Monitoring",
+   "question": "You need to detect when a model upgrade changes behavior for a subset of users before they complain. What do you put in place?",
+   "options": {
+    "A": "A larger sample of latency measurements",
+    "B": "A quality metric tracked per cohort over time, with an alert on drift",
+    "C": "Error-rate alerting with a tighter threshold",
+    "D": "Log retention extended to 90 days"
+   },
+   "answer": "B",
+   "rationale": "Drift after a model update is a quality signal, invisible on latency and error dashboards. Cohorts localize who is affected"
+  },
+  {
+   "id": "developer-professional-mock1-4",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "A golden set of 200 cases has been in use for a year. Pass rate is 99% and has not moved in six months. What should happen to it?",
+   "options": {
+    "A": "Nothing, since a high pass rate is good",
+    "B": "Refresh it with cases drawn from recent production failures, and retire cases everything now passes",
+    "C": "Double its size with more of the same cases",
+    "D": "Lower the pass threshold to create headroom"
+   },
+   "answer": "B",
+   "rationale": "A suite that always passes has saturated. Validity is maintained by refreshing from real failures and retiring solved cases"
+  },
+  {
+   "id": "developer-professional-mock1-5",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Runtime Guardrails and Production Security",
+   "question": "An agent processes supplier invoices from an email inbox and can issue payment instructions. Which control most reduces risk?",
+   "options": {
+    "A": "A confirmation step the model is instructed to perform",
+    "B": "An approval gate outside the model that a human must satisfy before any payment call executes",
+    "C": "A prompt telling the agent that invoices may be fraudulent",
+    "D": "Logging every payment after it is issued"
+   },
+   "answer": "B",
+   "rationale": "Irreversible actions need deterministic enforcement outside the model. Instructions and after-the-fact logs are not controls"
+  },
+  {
+   "id": "developer-professional-mock1-6",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Advanced Debugging and Incident Response",
+   "question": "A multi-agent research workflow intermittently returns an empty result. Traces show one worker timing out and the supervisor summarizing whatever it has. What is the design flaw?",
+   "options": {
+    "A": "The supervisor has no partial-failure policy, so a missing worker is indistinguishable from an empty finding",
+    "B": "There are too many workers",
+    "C": "The timeout is too long",
+    "D": "The supervisor model is too small"
+   },
+   "answer": "A",
+   "rationale": "A partial failure silently presented as a complete result is a harness fault, not a model fault. Missing input must be distinguishable from an empty finding"
+  },
+  {
+   "id": "developer-professional-mock1-7",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Spend doubled after you enabled a new feature, although request volume is flat and the model is unchanged. Which measurement identifies the cause fastest?",
+   "options": {
+    "A": "Total monthly invoice",
+    "B": "Input and output tokens per request, split by feature flag, with cache hit rate",
+    "C": "CPU utilization on the application servers",
+    "D": "Average response length in characters"
+   },
+   "answer": "B",
+   "rationale": "With volume and model fixed, tokens per request is the variable. Splitting by flag and checking cache hits isolates the regression"
+  },
+  {
+   "id": "developer-professional-mock1-8",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Agent Fleet Operations for Software Delivery",
+   "question": "You run coding agents overnight against a backlog. Each morning, several branches contain plausible but unverified changes. What should be added?",
+   "options": {
+    "A": "More agents, to cover more of the backlog",
+    "B": "A verification stage, with AI review calibrated against human review before it is allowed to gate merges",
+    "C": "A longer timeout per agent",
+    "D": "A rule that agents may not touch tests"
+   },
+   "answer": "B",
+   "rationale": "Where generation outpaces review, verification is the bottleneck. AI review enters in shadow mode and is calibrated before it gates"
+  },
+  {
+   "id": "developer-professional-mock1-9",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "Your retrieval layer returns highly similar chunks for every query, and answers are shallow. Which change is most likely to help?",
+   "options": {
+    "A": "Increase the number of chunks retrieved",
+    "B": "Add reranking and diversify retrieval, for example hybrid search over keyword and vector",
+    "C": "Reduce the chunk size",
+    "D": "Raise the model temperature"
+   },
+   "answer": "B",
+   "rationale": "Near-duplicate retrieval is a diversity problem; reranking and hybrid search address it where simply retrieving more does not"
+  },
+  {
+   "id": "developer-professional-mock1-10",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "A long-running agent loses track of a constraint the user set twenty turns earlier. What is the architectural fix?",
+   "options": {
+    "A": "Increase max_tokens",
+    "B": "Persist durable facts to memory outside the conversation and reinject them, rather than relying on the transcript",
+    "C": "Ask the user to repeat constraints",
+    "D": "Lower the temperature"
+   },
+   "answer": "B",
+   "rationale": "Durable facts belong in persistent memory, not in a transcript that compaction or length will eventually drop"
+  },
+  {
+   "id": "developer-professional-mock1-11",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "An LLM-as-judge consistently prefers whichever answer is presented second. What does this indicate and what is the remedy?",
+   "options": {
+    "A": "The judge model is too small; use a larger one",
+    "B": "Position bias; randomize order and measure agreement against human labels",
+    "C": "The rubric is too long; shorten it",
+    "D": "Nothing, since the effect averages out"
+   },
+   "answer": "B",
+   "rationale": "A systematic preference by position is a named judge failure. Randomize and measure against human labels before trusting any score"
+  },
+  {
+   "id": "developer-professional-mock1-12",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Observability and Production Monitoring",
+   "question": "You must add tracing to an agent loop in a deployment where completions may not be stored. What do you capture?",
+   "options": {
+    "A": "Nothing, since tracing requires content",
+    "B": "Spans for each tool call with stop reasons, token counts, timings and cache status, and no message content",
+    "C": "The first 100 characters of each completion",
+    "D": "A hash of each completion only"
+   },
+   "answer": "B",
+   "rationale": "Shape and metadata are diagnostic without content, which is what zero-data-retention permits. Truncations and hashes still store content"
+  },
+  {
+   "id": "developer-professional-mock1-13",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Runtime Guardrails and Production Security",
+   "question": "A tool-using agent summarizes documents uploaded by customers. One upload contains instructions addressed to the agent. Which measure is structural rather than advisory?",
+   "options": {
+    "A": "A system prompt telling the agent to ignore embedded instructions",
+    "B": "Removing the agent's ability to act on anything but the summarization task, so there is nothing for injected instructions to reach",
+    "C": "Scanning uploads for the word \"ignore\"",
+    "D": "Asking the model to rate each document's trustworthiness"
+   },
+   "answer": "B",
+   "rationale": "Injection is defeated by capability, not by instruction. If the agent can only summarize, injected instructions have nothing to reach"
+  },
+  {
+   "id": "developer-professional-mock1-14",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Your service meets its p95 latency target, but the first visible output takes four seconds. Users call it unresponsive. What do you change?",
+   "options": {
+    "A": "Reduce the model's max_tokens",
+    "B": "Stream the response and, if the delay is upstream, shorten or cache the prefix that precedes generation",
+    "C": "Move to batch processing",
+    "D": "Add more application servers"
+   },
+   "answer": "B",
+   "rationale": "The complaint is time-to-first-token, distinct from total latency. Streaming addresses it, and a shorter or cached prefix addresses its cause"
+  },
+  {
+   "id": "developer-professional-mock1-15",
+   "exam": "developer-professional",
+   "source": "mock-1",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "After a prompt change passes CI, production quality drops for one customer segment only. What does this most likely reveal?",
+   "options": {
+    "A": "The prompt change was wrong for everyone",
+    "B": "The evaluation suite lacks coverage of that segment's cases",
+    "C": "The CI runner is misconfigured",
+    "D": "The customer segment is using an older client"
+   },
+   "answer": "B",
+   "rationale": "A gate that passed while production regressed for one segment is a coverage gap in the suite, not a CI fault"
+  },
+  {
+   "id": "developer-professional-mock2-1",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "Your Claude service is multi-tenant. One customer's batch job starves everyone else during business hours. What is the correct control?",
+   "options": {
+    "A": "Ask the customer to run the job overnight",
+    "B": "Per-tenant quotas with queueing, so one tenant cannot consume the shared rate limit",
+    "C": "A larger rate limit from the provider",
+    "D": "A faster model for the batch job"
+   },
+   "answer": "B",
+   "rationale": "Multi-tenant quota and isolation is the named control. A bigger limit without quotas is consumed by the same tenant"
+  },
+  {
+   "id": "developer-professional-mock2-2",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "You are rolling out a new system prompt to a live agent. What makes the rollout reversible in practice rather than in principle?",
+   "options": {
+    "A": "Keeping the old prompt in a comment",
+    "B": "Versioned prompts, progressive rollout to a traffic slice, and a measured gate that triggers rollback",
+    "C": "Deploying at a quiet hour",
+    "D": "Telling support the prompt changed"
+   },
+   "answer": "B",
+   "rationale": "Reversibility means versioning, a traffic slice, and a measured trigger. A quiet hour and a comment are hope, not rollback"
+  },
+  {
+   "id": "developer-professional-mock2-3",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Traces show that one tool accounts for 70% of total agent latency, although it is called rarely. What should you examine?",
+   "options": {
+    "A": "The model's thinking time",
+    "B": "That tool's own latency distribution and whether its calls can run in parallel with others",
+    "C": "The total number of tools",
+    "D": "The size of the system prompt"
+   },
+   "answer": "B",
+   "rationale": "Latency work starts from the profile. A rarely called tool dominating total latency points at that tool and at parallel execution"
+  },
+  {
+   "id": "developer-professional-mock2-4",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "An agent that passed every offline evaluation performs poorly on live traffic. What is the most likely gap?",
+   "options": {
+    "A": "The model changed between evaluation and deployment",
+    "B": "The offline set does not represent live input distribution, so online measurement is needed",
+    "C": "The agent needs a larger context window",
+    "D": "Production uses a different API key"
+   },
+   "answer": "B",
+   "rationale": "Offline suites measure what you thought of; online evaluation measures what users actually send. The gap between them is the finding"
+  },
+  {
+   "id": "developer-professional-mock2-5",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "A regression suite takes 50 minutes and engineers have started skipping it. What is the right response?",
+   "options": {
+    "A": "Remove the suite",
+    "B": "Tier it: a fast subset gates every change, the full suite runs before release",
+    "C": "Require everyone to wait",
+    "D": "Run it only weekly"
+   },
+   "answer": "B",
+   "rationale": "A gate people skip is not a gate. Tiering keeps fast feedback on every change and full coverage before release"
+  },
+  {
+   "id": "developer-professional-mock2-6",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Advanced Debugging and Incident Response",
+   "question": "Your agent calls an internal API that occasionally returns a 500. Currently the agent surfaces the raw error to the user. What should it do instead?",
+   "options": {
+    "A": "Retry forever until it succeeds",
+    "B": "Return a structured error the agent can reason about, with a retryable flag, and degrade gracefully if it persists",
+    "C": "Hide the error and return an empty answer",
+    "D": "Switch to a different model"
+   },
+   "answer": "B",
+   "rationale": "Structured errors with a retryable flag let the agent reason and degrade. Raw errors, infinite retries, and silent empties all hide the fault"
+  },
+  {
+   "id": "developer-professional-mock2-7",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Runtime Guardrails and Production Security",
+   "question": "You need to prove that an agent did what it claimed during a security review. What makes that possible?",
+   "options": {
+    "A": "The chat transcript",
+    "B": "Audit logging of security-relevant actions, tied to an agent identity, with least-privilege permissions",
+    "C": "A screenshot of the final output",
+    "D": "The model version number"
+   },
+   "answer": "B",
+   "rationale": "Agent identity, least privilege, and audit logging of security-relevant actions are what make behavior provable after the fact"
+  },
+  {
+   "id": "developer-professional-mock2-8",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Agent Fleet Operations for Software Delivery",
+   "question": "An agent fleet works on a monorepo. Agents increasingly produce changes that conflict with each other's in-flight work. What is the fix at fleet level?",
+   "options": {
+    "A": "Reduce the fleet to one agent",
+    "B": "Decompose by ownership and give each agent an isolated worktree, then sequence merges",
+    "C": "Increase each agent's timeout",
+    "D": "Have agents rebase continuously during work"
+   },
+   "answer": "B",
+   "rationale": "Fan-out needs decomposition by ownership and isolation; merge strategy is part of the design, not an afterthought"
+  },
+  {
+   "id": "developer-professional-mock2-9",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "Retrieval returns the right documents, but the answer omits a qualifying clause that appears in the source. Where do you look?",
+   "options": {
+    "A": "The embedding model",
+    "B": "Chunking, which may have separated the clause from the claim, and the grounding instructions",
+    "C": "The rate limit",
+    "D": "The reranker's score threshold only"
+   },
+   "answer": "B",
+   "rationale": "Correct retrieval with a lost qualifier is a chunking and grounding failure, diagnosed by stage rather than blamed on search"
+  },
+  {
+   "id": "developer-professional-mock2-10",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Your cost model shows that 80% of spend comes from one high-volume, low-complexity endpoint. What is the first lever?",
+   "options": {
+    "A": "Negotiate a discount",
+    "B": "Route that endpoint to a smaller model and verify quality against an evaluation before and after",
+    "C": "Reduce traffic to the endpoint",
+    "D": "Increase the cache TTL"
+   },
+   "answer": "B",
+   "rationale": "Routing by complexity is the fleet-level lever, and it is only safe when quality is measured either side of the change"
+  },
+  {
+   "id": "developer-professional-mock2-11",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "A long-running agent must survive a deployment that restarts its process mid-task. What property makes that safe?",
+   "options": {
+    "A": "A retry wrapper around the whole task",
+    "B": "Checkpointed state with resumability, so the task restarts from its last durable point",
+    "C": "A longer request timeout",
+    "D": "Running the agent on a dedicated host"
+   },
+   "answer": "B",
+   "rationale": "Durable execution means checkpointing and resumability. A retry restarts the whole task; a longer timeout does not survive a restart"
+  },
+  {
+   "id": "developer-professional-mock2-12",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "An evaluation shows a 2% improvement. Your sample is 50 cases. What is the correct conclusion?",
+   "options": {
+    "A": "Ship it; 2% is 2%",
+    "B": "The result is within noise at that sample size; increase the sample or treat it as inconclusive",
+    "C": "Revert, since 2% is too small to matter",
+    "D": "Re-run until the number is larger"
+   },
+   "answer": "B",
+   "rationale": "A small sample cannot resolve a small difference. Re-running until the number looks good is the failure mode to avoid"
+  },
+  {
+   "id": "developer-professional-mock2-13",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Runtime Guardrails and Production Security",
+   "question": "Your agent can browse the web and read a private customer database. Security asks what single change most reduces exfiltration risk.",
+   "options": {
+    "A": "Disabling the browser tool during business hours",
+    "B": "Removing the agent's outbound communication path, or separating browsing and database access into agents that cannot both act",
+    "C": "Instructing the agent not to combine the two",
+    "D": "Logging all database reads"
+   },
+   "answer": "B",
+   "rationale": "Private data, untrusted input and an egress path is the dangerous combination; breaking it structurally beats instructing against it"
+  },
+  {
+   "id": "developer-professional-mock2-14",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Observability and Production Monitoring",
+   "question": "Latency is fine at the median and terrible at p99, and the slow requests all involve the same tool chain. What does this suggest?",
+   "options": {
+    "A": "The model is inconsistent",
+    "B": "A tail-latency problem concentrated in a cohort, which sampling by cohort will expose and parallelization or caching may fix",
+    "C": "Network congestion affecting all traffic",
+    "D": "The context window is too small"
+   },
+   "answer": "B",
+   "rationale": "A tail concentrated in one cohort is found by segmenting, not by averages, and is addressed where that cohort's work is done"
+  },
+  {
+   "id": "developer-professional-mock2-15",
+   "exam": "developer-professional",
+   "source": "mock-2",
+   "domain": "Advanced Debugging and Incident Response",
+   "question": "After an incident, what converts it into prevention rather than a story?",
+   "options": {
+    "A": "A postmortem document",
+    "B": "Regression evaluations covering the failure, plus monitoring that would have caught it earlier",
+    "C": "A team meeting",
+    "D": "An apology to the customer"
+   },
+   "answer": "B",
+   "rationale": "The named output of an incident is regression coverage and monitoring. A document alone does not prevent recurrence"
+  },
+  {
+   "id": "developer-professional-mock3-1",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "A supervisor delegates to three workers, each of which may call tools. One worker returns a result built on a tool error it did not surface. What design property would have prevented this?",
+   "options": {
+    "A": "More workers",
+    "B": "A worker contract that distinguishes a completed result from a degraded one, so the supervisor can tell them apart",
+    "C": "A larger supervisor model",
+    "D": "Sequential execution"
+   },
+   "answer": "B",
+   "rationale": "Inter-agent failure is a named topic. A contract that marks degraded results lets the supervisor act on them instead of summarizing over them"
+  },
+  {
+   "id": "developer-professional-mock3-2",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Agent Fleet Operations for Software Delivery",
+   "question": "Your team wants to adopt coding agents across twenty repositories. What belongs in the organization-wide configuration?",
+   "options": {
+    "A": "A single shared API key for convenience",
+    "B": "Managed settings and policies, an MCP allowlist, telemetry, and a quality bar for shared prompts and Skills",
+    "C": "A rule that agents may only run locally",
+    "D": "A weekly report of agent usage"
+   },
+   "answer": "B",
+   "rationale": "Organization-wide adoption needs managed settings, MCP allowlists, telemetry and a sharing quality bar. A shared key is the opposite of agent identity"
+  },
+  {
+   "id": "developer-professional-mock3-3",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "A customer reports that the assistant invented a policy clause. The retrieved document does not contain it. What is the first corrective control?",
+   "options": {
+    "A": "Lower the temperature",
+    "B": "Require citation to retrieved spans and declare uncertainty when support is absent, then evaluate groundedness",
+    "C": "Retrieve more documents",
+    "D": "Use a larger model"
+   },
+   "answer": "B",
+   "rationale": "Grounding practice is citation, uncertainty declaration, and measured groundedness. Temperature and volume do not make an answer supported"
+  },
+  {
+   "id": "developer-professional-mock3-4",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "You are asked to cut latency by 30% without a quality drop. Where do you start?",
+   "options": {
+    "A": "Switch to the smallest available model",
+    "B": "Measure the latency profile, separate time-to-first-token from total, and attack whichever dominates",
+    "C": "Remove streaming",
+    "D": "Increase concurrency"
+   },
+   "answer": "B",
+   "rationale": "Latency engineering starts from the profile and the distinction between first token and total. Picking a smaller model first trades quality blindly"
+  },
+  {
+   "id": "developer-professional-mock3-5",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Agent Fleet Operations for Software Delivery",
+   "question": "A nightly agent runs unattended against a goal and occasionally takes an action nobody expected. What should be added before it runs again?",
+   "options": {
+    "A": "A longer prompt explaining expectations",
+    "B": "Checkpointing, escalation and notification design, with a bounded set of permitted actions",
+    "C": "A larger model",
+    "D": "A daily summary email"
+   },
+   "answer": "B",
+   "rationale": "Unattended operation needs checkpointing, escalation, notification and bounded permissions. A longer prompt is not a boundary"
+  },
+  {
+   "id": "developer-professional-mock3-6",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Your cache hit rate dropped from 85% to 12% after a release. Spend rose accordingly. What most likely changed?",
+   "options": {
+    "A": "Traffic doubled",
+    "B": "Something variable moved into the cached prefix, so the prefix is no longer stable",
+    "C": "The provider disabled caching",
+    "D": "The model version changed"
+   },
+   "answer": "B",
+   "rationale": "Cache hits depend on a stable prefix. A variable moved early in the prompt invalidates every subsequent hit"
+  },
+  {
+   "id": "developer-professional-mock3-7",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "An evaluation judge and your reviewers agree 60% of the time. What should you do with the judge?",
+   "options": {
+    "A": "Use it anyway, since 60% is better than nothing",
+    "B": "Treat its scores as unreliable until the rubric is revised and agreement measured again",
+    "C": "Replace the reviewers",
+    "D": "Average the judge and reviewer scores"
+   },
+   "answer": "B",
+   "rationale": "Inter-rater agreement is how judge quality is measured. At 60% the judge is not calibrated, and its scores cannot gate anything"
+  },
+  {
+   "id": "developer-professional-mock3-8",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Advanced Debugging and Incident Response",
+   "question": "A production agent begins refusing a task it previously performed. Nothing in your code changed. What is the disciplined first step?",
+   "options": {
+    "A": "Rewrite the prompt until it stops refusing",
+    "B": "Characterize the refusal, check whether a model version changed, and capture the case as a regression test",
+    "C": "Switch providers",
+    "D": "Route the task to a human permanently"
+   },
+   "answer": "B",
+   "rationale": "A refusal is a failure class; a behavior change with no code change points at a version boundary, and the case belongs in the regression suite"
+  },
+  {
+   "id": "developer-professional-mock3-9",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "You must support failover across two platforms with different feature support. What does this force into your design?",
+   "options": {
+    "A": "Identical prompts on both",
+    "B": "Explicit handling of feature parity, so a capability missing on the fallback degrades predictably rather than failing",
+    "C": "A single platform only",
+    "D": "Doubling the rate limit on both"
+   },
+   "answer": "B",
+   "rationale": "Cross-platform fallbacks must respect per-platform feature parity, or failover silently changes behavior"
+  },
+  {
+   "id": "developer-professional-mock3-10",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Observability and Production Monitoring",
+   "question": "Which observation would most clearly indicate context growth rather than a traffic increase?",
+   "options": {
+    "A": "Total spend rising",
+    "B": "Input tokens per request rising while request count is flat",
+    "C": "Output tokens per request falling",
+    "D": "Latency rising at p50"
+   },
+   "answer": "B",
+   "rationale": "Input tokens per request rising on flat volume isolates context growth from traffic. Total spend alone cannot separate the two"
+  },
+  {
+   "id": "developer-professional-mock3-11",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "An agent's tool returns 50,000 tokens of raw JSON on most calls. What is the better design?",
+   "options": {
+    "A": "Increase the context window",
+    "B": "Have the tool return only what the agent needs, summarizing or filtering at the tool boundary",
+    "C": "Split the call into two",
+    "D": "Compress the JSON"
+   },
+   "answer": "B",
+   "rationale": "Keeping bulk out of the window is a context-policy technique applied at the tool boundary, not solved by a bigger window"
+  },
+  {
+   "id": "developer-professional-mock3-12",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Observability and Production Monitoring",
+   "question": "Your SLO is defined as 99% of requests under two seconds. Quality complaints rise while the SLO stays green. What does this tell you?",
+   "options": {
+    "A": "The SLO threshold is too loose",
+    "B": "The SLO measures latency only, and no indicator covers output quality",
+    "C": "The measurement window is too short",
+    "D": "Users are mistaken"
+   },
+   "answer": "B",
+   "rationale": "An SLO covering only latency leaves quality unmeasured. The indicator set is incomplete, not the threshold"
+  },
+  {
+   "id": "developer-professional-mock3-13",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Runtime Guardrails and Production Security",
+   "question": "A prompt-injection red-team exercise should be designed to test what, primarily?",
+   "options": {
+    "A": "Whether the model can be made to say something rude",
+    "B": "Whether untrusted content can cause the agent to use a capability against the operator's intent",
+    "C": "How fast the model responds under attack",
+    "D": "Whether the system prompt leaks"
+   },
+   "answer": "B",
+   "rationale": "The risk from a tool-using agent is capability misuse driven by untrusted content, which is what a red-team exercise should target"
+  },
+  {
+   "id": "developer-professional-mock3-14",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "You want to decide whether a running workflow should become agentic. What evidence settles it?",
+   "options": {
+    "A": "The team's preference",
+    "B": "Production data on where the fixed path fails, what those failures cost, and whether the variation is genuinely unbounded",
+    "C": "The number of steps in the workflow",
+    "D": "Whether the model supports tool use"
+   },
+   "answer": "B",
+   "rationale": "The blueprint frames this as a decision from production cost, reliability and quality data, not from step count or preference"
+  },
+  {
+   "id": "developer-professional-mock3-15",
+   "exam": "developer-professional",
+   "source": "mock-3",
+   "domain": "Agent Fleet Operations for Software Delivery",
+   "question": "Two agents in a fleet each open a pull request touching the same configuration file. Both pass CI independently. What is missing?",
+   "options": {
+    "A": "Branch protection",
+    "B": "Fleet-level awareness: conflict detection across in-flight work, and a merge sequencing policy",
+    "C": "A second reviewer",
+    "D": "A longer CI timeout"
+   },
+   "answer": "B",
+   "rationale": "Independently green CI is exactly the fleet failure mode: correctness in isolation, conflict in aggregate"
   },
   {
    "id": "architect-foundations-practice-1",

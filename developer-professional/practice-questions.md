@@ -2,7 +2,7 @@
 
 Twenty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Production Integration and Advanced Agent Architecture appear most. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
-The other four certifications carry eighty questions each, across a practice set and three timed mock exams. This paper has the practice set; its mock exams have not been written yet.
+Three timed mock exams accompany these: [mock exam 1](mock-exam-1.md), [2](mock-exam-2.md) and [3](mock-exam-3.md), fifteen questions each with domains hidden.
 
 **1. Production Integration, Reliability, and Knowledge Grounding.** A service calling Claude starts returning errors under peak load. Your client retries every failure with exponential backoff. Error volume rises rather than falling, and a sample of the failures shows a mix of 429s and completions that stopped early with a refusal. What is the first correction?
 

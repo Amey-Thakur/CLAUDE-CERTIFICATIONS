@@ -143,6 +143,7 @@ BLOB="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main"
 find site-src -name '*.md' -exec sed -i \
   -e "s|(../.github/CONTRIBUTING.md#discussions)|(${BLOB}/.github/CONTRIBUTING.md#discussions)|g" \
   -e "s|(../README.md)|(../index.md)|g" \
+  -e "s|(../README.md#|(../index.md#|g" \
   -e "s|(../.github/assets/|(../assets/|g" \
   -e "s|(../flashcards.tsv)|(../assets/flashcards.tsv)|g" \
   -e 's|href="\([^"]*\)\.md"|href="\1.html"|g' \

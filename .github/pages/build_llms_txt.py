@@ -24,6 +24,7 @@ REPO = "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS"
 EXAMS = [
     ("associate-foundations", "Claude Certified Associate, Foundations", "CCAO-F", "60 questions, $99"),
     ("developer-foundations", "Claude Certified Developer, Foundations", "CCDV-F", "53 questions, $125"),
+    ("developer-professional", "Claude Certified Developer, Professional", "CCDV-P", "70 questions, 60 scored, $175"),
     ("architect-foundations", "Claude Certified Architect, Foundations", "CCAR-F", "60 questions, $125"),
     ("architect-professional", "Claude Certified Architect, Professional", "CCAR-P", "63 questions, $175"),
 ]
@@ -37,7 +38,7 @@ GUIDE = [
     ("course-notes", "Per-course notes: what each is worth and the order to take them in"),
     ("resources", "Official documentation, engineering articles, and code"),
     ("videos", "Anthropic's official videos, arranged by exam"),
-    ("quiz", "A shuffled, timed practice engine drawn from 345 original questions"),
+    ("quiz", "A shuffled, timed practice engine drawn from 390 original questions"),
     ("practice", "How to practice, and what practice material exists"),
     ("flashcards", "126 flashcards, free for Anki, Quizlet, or RemNote"),
     ("tracker", "A progress tracker weighted by each domain's share of the exam"),
@@ -76,6 +77,15 @@ def main() -> int:
     n_cards = len((ROOT / "flashcards.tsv").read_text(encoding="utf-8").strip().splitlines())
     bank = json.loads((ROOT / "question-bank.json").read_text(encoding="utf-8"))
     n_questions = len(bank["questions"] if isinstance(bank, dict) else bank)
+    # Stating an average was fine while every paper held eighty. It is not
+    # fine now: 345 over five exams reads 69, and no exam has 69.
+    counts = {}
+    for q in (bank["questions"] if isinstance(bank, dict) else bank):
+        counts[q["exam"]] = counts.get(q["exam"], 0) + 1
+    tally = sorted(counts.values(), reverse=True)
+    per_exam = (f"{tally[0]} for each of {tally.count(tally[0])} certifications "
+                f"and {tally[-1]} for the newest"
+                if len(set(tally)) > 1 else f"{tally[0]} per exam")
 
     # Per-exam breakdown, so the summary cannot drift from the bank.
     per_exam = collections.defaultdict(collections.Counter)
@@ -123,7 +133,7 @@ def main() -> int:
         "## Data and downloads",
         "",
         f"- [Question bank]({REPO}/raw/main/question-bank.json): {n_questions} practice questions as JSON, "
-        f"{n_questions // len(EXAMS)} per exam, with answers, rationales, and domain tags.",
+        f"{per_exam}, with answers, rationales, and domain tags.",
         f"- [Flashcards]({REPO}/raw/main/flashcards.tsv): {n_cards} cards, tab separated, "
         "importable into Anki, Quizlet, or RemNote.",
         f"- [Printable companion]({REPO}/raw/main/claude-certifications-companion.pdf): "
@@ -187,6 +197,10 @@ FULL_PAGES = [
     ("Developer Foundations, CCDV-F", "developer-foundations/README.md"),
     ("Developer Foundations study notes", "developer-foundations/notes.md"),
     ("Developer Foundations cheat sheet", "developer-foundations/cheat-sheet.md"),
+    ("Developer Professional, CCDV-P", "developer-professional/README.md"),
+    ("Developer Professional study notes", "developer-professional/notes.md"),
+    ("Developer Professional cheat sheet", "developer-professional/cheat-sheet.md"),
+    ("Developer Professional practice questions", "developer-professional/practice-questions.md"),
     ("Architect Foundations, CCAR-F", "architect-foundations/README.md"),
     ("Architect Foundations study notes", "architect-foundations/notes.md"),
     ("Architect Foundations cheat sheet", "architect-foundations/cheat-sheet.md"),

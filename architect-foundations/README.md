@@ -2,7 +2,7 @@
 
 The Claude Certified Architect – Foundations certification validates that practitioners can make informed decisions about tradeoffs when implementing real-world solutions with Claude. It tests foundational knowledge across Claude Code, the Claude Agent SDK, the Claude API, and Model Context Protocol, the core technologies used to build production-grade applications with Claude.
 
-This exam differs from the other three: every question is framed by one of six published production scenarios, and the exam guide is by far the most detailed of the four, with full task statements, preparation exercises, and an appendix of in-scope technologies. The [exam guide](exam-guide.pdf) (version 1.0, effective July 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This exam differs from the other four: every question is framed by one of six published production scenarios, and the exam guide is by far the most detailed of the five, with full task statements, preparation exercises, and an appendix of in-scope technologies. The [exam guide](exam-guide.pdf) (version 1.0, effective July 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 ## Exam facts
 
@@ -72,7 +72,7 @@ Task statements per domain, condensed from section 6 of the guide:
 [![The six published Architect Foundations exam scenarios and what each one tests](../.github/assets/card-architect-scenarios.png)](../.github/assets/card-architect-scenarios.png "View the six scenarios at full size")
 
 > [!TIP]
-> This is the largest preparation advantage available on any of the four exams: the scenarios are published in advance, and four of these six frame every question you will see. Rehearse each one until its likely questions are predictable.
+> This is the largest preparation advantage available on any of the five exams: the scenarios are published in advance, and four of these six frame every question you will see. Rehearse each one until its likely questions are predictable.
 
 Four of these six published scenarios appear on each exam sitting, selected at random. Knowing them in advance is an unusual and significant preparation advantage.
 
@@ -111,7 +111,7 @@ Registration: [Claude Certified Architect – Foundations Certification](https:/
 
 Everything above restates official material. The advice below is this repository's recommendation.
 
-1. Read the exam guide in full. At 39 pages it is the longest of the four and the only one containing scenario descriptions, per-task knowledge lists, preparation exercises, and a technology appendix. Treat it as the syllabus, because it is one.
+1. Read the exam guide in full. At 39 pages it is the longest of the five and the only one containing scenario descriptions, per-task knowledge lists, preparation exercises, and a technology appendix. Treat it as the syllabus, because it is one.
 2. Study the six scenarios until you can predict what each one will ask about. Each names its primary domains, so you can rehearse the intersection: for example, scenario 1 combines agent orchestration, MCP tool design, and escalation patterns.
 3. Do the guide's own preparation exercises in section 8: build an Agent SDK agent with a complete loop, configure Claude Code for a real project including .claude/rules/ and an MCP server, design MCP tools with structured errors, and build a schema-validated extraction pipeline with a validation-retry loop.
 4. Work through the appendix list and confirm you can explain and use every named item. Items as specific as the isError flag, fork_session, and --json-schema are called out because they are testable.
