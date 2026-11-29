@@ -26,6 +26,12 @@ from build_images import (SHADE, footer_at, record_build,   # noqa: E402
 
 HEAD_NOTE = "A community study resource. Not affiliated with or endorsed by Anthropic."
 
+# The flashcard artwork states the size of the deck. Typed by hand it said 126
+# while the deck held 181, and the wrong figure was rendered into a PNG that
+# the README and the website both publish. Read it from the deck instead.
+DECK_SIZE = len([ln for ln in (ASSETS.parent.parent / "flashcards.tsv")
+                 .read_text(encoding="utf-8").splitlines() if ln.strip()])
+
 
 def frame(width, height, kicker, title, subtitle, accent=CORAL):
     return [
@@ -383,7 +389,7 @@ def flashcard_face(back):
                 f'<text x="{x0}" y="{Y + 188}" font-size="30" font-weight="600" fill="{INK}">heaviest domain and its weight?</text>',
                 f'<text x="{x0}" y="{Y + 252}" font-size="16" fill="{MUTED}">Tap the card to reveal the answer.</text>',
                 f'<text x="{x0}" y="{Y + 320}" font-size="13" fill="{FAINT}">blueprint  ·  developer-foundations</text>',
-                f'<text x="{x0}" y="{Y + 386}" font-size="14" fill="{MUTED}">One of 126 cards, free for Anki, Quizlet, or RemNote</text>']
+                f'<text x="{x0}" y="{Y + 386}" font-size="14" fill="{MUTED}">One of {DECK_SIZE} cards, free for Anki, Quizlet, or RemNote</text>']
     out.append(footer_at(x0, x1, Y + CH - 116, note))
     out.append("</svg>")
     return chr(10).join(out)
@@ -517,6 +523,7 @@ def main() -> int:
 
     if "--render" in sys.argv:
         record_build("cards", [__file__, Path(__file__).with_name("build_images.py"),
+                               ASSETS.parent.parent / "flashcards.tsv",
                                ASSETS / "avatar.jpg", *(ASSETS / "logos").glob("*.svg")])
     return 0
 

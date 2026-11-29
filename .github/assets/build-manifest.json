@@ -5,8 +5,9 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "6ea0f430e1d16710",
-    ".github/scripts/build_images.py": "2df0039888568b48"
+    ".github/scripts/build_extra_images.py": "719c2b249d95168e",
+    ".github/scripts/build_images.py": "2df0039888568b48",
+    "flashcards.tsv": "aa992f615efef397"
   },
   "companion": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
@@ -22,7 +23,7 @@
     ".github/assets/cheat-sheet-developer-foundations.png": "5922dc1b5acd43d6",
     ".github/assets/cheat-sheet-developer-professional.png": "eede4fd4b989a994",
     ".github/assets/flashcard-back.png": "b212f5fdb4f58018",
-    ".github/assets/flashcard-front.png": "31305dedd97bead8",
+    ".github/assets/flashcard-front.png": "bedfd66fa23e94c6",
     ".github/assets/roadmap.png": "2d612dd6b71aa35f",
     ".github/scripts/build_companion.py": "f1332ca882149c25",
     ".github/scripts/build_images.py": "2df0039888568b48",

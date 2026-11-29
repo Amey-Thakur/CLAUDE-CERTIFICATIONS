@@ -28,7 +28,7 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 ## Pricing and discounts
 
-**What do exams cost?** In USD before discounts: Associate 99, Developer Foundations 125, Architect Foundations 125, Architect Professional 175. Payment is by credit card at registration.
+**What do exams cost?** In USD before discounts: Associate 99, Developer Foundations 125, Developer Professional 175, Architect Foundations 125, Architect Professional 175. Payment is by credit card at registration.
 
 **What discounts exist?** Registered-tier partners pay full price. Select, Preferred, and Global Premier partners get 50% off automatically at checkout. Through December 31, 2026, Global Premier partners get 100% off; the standard 50% applies afterward.
 

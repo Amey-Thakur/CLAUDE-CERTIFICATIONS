@@ -40,7 +40,7 @@ GUIDE = [
     ("videos", "Anthropic's official videos, arranged by exam"),
     ("quiz", "A shuffled, timed practice engine drawn from 390 original questions"),
     ("practice", "How to practice, and what practice material exists"),
-    ("flashcards", "126 flashcards, free for Anki, Quizlet, or RemNote"),
+    ("flashcards", "181 flashcards, free for Anki, Quizlet, or RemNote"),
     ("tracker", "A progress tracker weighted by each domain's share of the exam"),
     ("registration", "Registering, scheduling, and preparing your machine for OnVUE"),
     ("policies", "Scoring, retakes, validity, renewal, and appeals"),
