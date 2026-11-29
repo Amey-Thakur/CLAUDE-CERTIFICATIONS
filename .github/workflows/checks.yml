@@ -47,6 +47,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # The runner ships a Node, but which one is not promised. The exam
+      # simulator's tests are the only thing here that needs it, and a guard
+      # that depends on an unpinned runtime is a guard that will one day fail
+      # for a reason nobody can reproduce.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Compile every script
         run: python -m compileall -q .github/scripts .github/pages
       - name: Lint for unused names and undefined references
@@ -121,6 +128,12 @@ jobs:
       # assert the deadline did not move.
       - name: The exam simulator's clock survives a reload
         run: node .github/scripts/test_exam_simulator.js
+
+      # The downloadable cards travel without the page around them, so each
+      # one has to carry its own disclaimer. This renders both against a
+      # canvas stub and reads back what was painted.
+      - name: The report cards render and carry their disclaimer
+        run: node .github/scripts/test_exam_cards.js
 
       # The companion's pages are a fixed size and clip what does not fit, so a
       # page that has outgrown itself looks finished with its last lines gone.
