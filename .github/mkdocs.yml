@@ -111,11 +111,13 @@ nav:
       - Official videos: guide/videos.md
       - Progress tracker: guide/tracker.md
       - Practice engine: guide/quiz.md
+      - Exam simulator: guide/exam-simulator.md
       - Prompts for Claude: guide/prompts.md
       - Practice with Claude: guide/practice.md
       - Registration and scheduling: guide/registration.md
       - Certification policies: guide/policies.md
       - Frequently asked questions: guide/faq.md
+      - Questions people actually ask: guide/questions.md
       - Things that get mixed up: guide/confusions.md
       - Glossary: guide/glossary.md
       - Program changes: guide/program-changes.md

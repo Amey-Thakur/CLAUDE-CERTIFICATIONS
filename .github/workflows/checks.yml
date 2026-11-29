@@ -115,6 +115,13 @@ jobs:
       # mock_exam.py and the site quiz at run time, not to the source file.
       - name: Questions are ordered, lettered, and correctly keyed
         run: python .github/scripts/check_questions.py
+      # The simulator's one real promise is that its clock cannot be reset.
+      # That is a property of its storage rather than of its pixels, so it is
+      # tested headlessly: start a sitting, reload into the same storage, and
+      # assert the deadline did not move.
+      - name: The exam simulator's clock survives a reload
+        run: node .github/scripts/test_exam_simulator.js
+
       # The companion's pages are a fixed size and clip what does not fit, so a
       # page that has outgrown itself looks finished with its last lines gone.
       # This measures every page in a browser instead of trusting the render.

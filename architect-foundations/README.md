@@ -4,6 +4,8 @@ The Claude Certified Architect – Foundations certification validates that prac
 
 This exam differs from the other four: every question is framed by one of six published production scenarios, and the exam guide is by far the most detailed of the five, with full task statements, preparation exercises, and an appendix of in-scope technologies. The [exam guide](exam-guide.pdf) (version 1.0, effective July 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
+To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=architect-foundations) runs all 60 items of CCAR-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
+
 ## Exam facts
 
 | Item | Detail |

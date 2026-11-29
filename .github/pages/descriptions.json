@@ -54,5 +54,7 @@
   "developer-professional/cheat-sheet.md": "One-page Claude Certified Developer Professional cheat sheet: exam facts, domain weights, the rules that decide questions, and exam-day traps.",
   "developer-professional/mock-exam-1.md": "Free timed mock exam 1 for the Claude Certified Developer Professional certification: 15 original questions with an answer key, domain breakdown, and readiness scoring.",
   "developer-professional/mock-exam-2.md": "Free timed mock exam 2 for the Claude Certified Developer Professional certification: 15 original questions with an answer key, domain breakdown, and readiness scoring.",
-  "developer-professional/mock-exam-3.md": "Free timed mock exam 3 for the Claude Certified Developer Professional certification: 15 original questions with an answer key, domain breakdown, and readiness scoring."
+  "developer-professional/mock-exam-3.md": "Free timed mock exam 3 for the Claude Certified Developer Professional certification: 15 original questions with an answer key, domain breakdown, and readiness scoring.",
+  "guide/exam-simulator.md": "Free full-length Claude certification practice exam simulator: the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain.",
+  "guide/questions.md": "Straight answers to the questions people actually ask about the Anthropic Claude certifications: how hard they are, how long to study, which one to take first, whether they are worth it, and what happens if you fail."
 }

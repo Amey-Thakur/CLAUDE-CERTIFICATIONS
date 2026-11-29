@@ -100,6 +100,9 @@ def credential(path, name, code, items, fee):
     }
 
 FAQ_RE = re.compile(r"<p><strong>(.*?)</strong>(.*?)</p>", re.S)
+# A question standing alone in its own paragraph, answered by the next one.
+FAQ_BLOCK_RE = re.compile(
+    r"<p><strong>([^<]*\?)</strong></p>\s*<p>(.*?)</p>", re.S)
 TAG_RE = re.compile(r"<[^>]+>")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -246,16 +249,27 @@ def structured_data(relative, url, title, description, text):
             "isPartOf": {"@id": f"{BASE}/#website"},
         })
 
-    # The FAQ page carries question-and-answer pairs search engines can surface.
-    if relative == "guide/faq.html":
-        pairs = []
-        for q, a in FAQ_RE.findall(text):
-            question, answer = text_of(q, 160), text_of(a)
-            if question and answer and len(answer) > 30:
+    # Pages of question-and-answer pairs search engines can surface directly.
+    # Both FAQ pages qualify: one answers the policy questions, the other the
+    # ones people actually search for.
+    if relative in ("guide/faq.html", "guide/questions.html"):
+        pairs, seen = [], set()
+        for pattern in (FAQ_RE, FAQ_BLOCK_RE):
+            for q, a in pattern.findall(text):
+                question, answer = text_of(q, 160), text_of(a)
+                if not question or not answer or len(answer) <= 30:
+                    continue
+                # A question only earns a rich result if it is a question.
+                if not question.rstrip().endswith("?"):
+                    continue
+                key = question.lower()
+                if key in seen:
+                    continue
+                seen.add(key)
                 pairs.append({"@type": "Question", "name": question,
                               "acceptedAnswer": {"@type": "Answer", "text": answer}})
         if pairs:
-            nodes.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": pairs[:25]})
+            nodes.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": pairs[:30]})
 
     # Pages of practice questions and mock exams are quizzes, and their
     # individual questions are the part worth surfacing.

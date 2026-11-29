@@ -844,3 +844,371 @@
     margin: 16mm;
   }
 }
+
+
+/* The exam simulator. It borrows the practice engine's palette so the two
+   read as one tool, and adds what a full sitting needs: a countdown that
+   warns, an item navigator, and a score report in the shape of the real one. */
+.exam__card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  padding: 1.4rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.exam__card--sitting {
+  background: var(--md-default-bg-color);
+}
+
+.exam__title { margin: 0 0 0.7rem; font-size: 1.15rem; }
+.exam__sub { margin: 1.8rem 0 0.7rem; font-size: 0.92rem; }
+
+.exam__lead {
+  margin: 0 0 1.1rem;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--md-default-fg-color--light);
+}
+
+.exam__note {
+  margin: 1rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--md-default-fg-color--light);
+}
+
+.exam__label {
+  display: block;
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+.exam__select {
+  width: 100%;
+  max-width: 34rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+}
+
+.exam__facts {
+  margin: 1.1rem 0 0.4rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+}
+
+.exam__fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.exam__fact:last-child { border-bottom: 0; }
+.exam__fact-k { color: var(--md-default-fg-color--light); }
+.exam__fact-v { font-weight: 700; text-align: right; }
+
+.exam__checks { margin: 0.5rem 0 0.4rem; }
+
+.exam__check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.55rem 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+.exam__check input { margin-top: 0.22rem; flex: none; }
+
+.exam__button {
+  margin: 1.2rem 0.5rem 0 0;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--md-primary-fg-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.exam__button--primary { background: var(--md-primary-fg-color); color: #ffffff; }
+.exam__button:hover:not(:disabled) {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: #ffffff;
+}
+.exam__button:disabled { opacity: 0.45; cursor: not-allowed; }
+.exam__button--flag.is-on { background: #c9a227; border-color: #c9a227; color: #ffffff; }
+
+.exam__topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+}
+.exam__count { font-weight: 700; color: var(--md-default-fg-color); }
+
+.exam__timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+.exam__timer.is-low { color: #c0392b; }
+
+.exam__progress {
+  height: 3px;
+  margin: 0.6rem 0 1.4rem;
+  background: var(--md-default-fg-color--lightest);
+  border-radius: 2px;
+}
+.exam__progress-fill {
+  height: 100%;
+  background: var(--md-primary-fg-color);
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
+
+.exam__question {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.exam__options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.exam__option {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+.exam__option:hover { border-color: var(--md-primary-fg-color); }
+.exam__option.is-selected {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color);
+  color: #ffffff;
+}
+
+.exam__nav { display: flex; flex-wrap: wrap; gap: 0.1rem; }
+
+.exam__key { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 0.9rem; font-size: 0.7rem; }
+.exam__key-item { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--md-default-fg-color--light); }
+.exam__dot { width: 0.6rem; height: 0.6rem; border-radius: 2px; display: inline-block; }
+.exam__dot.is-done { background: var(--md-primary-fg-color); }
+.exam__dot.is-todo { background: var(--md-default-fg-color--lightest); border: 1px solid var(--md-default-fg-color--lighter); }
+.exam__dot.is-flag { background: #c9a227; }
+
+.exam__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.exam__cell {
+  padding: 0.45rem 0;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 3px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.exam__cell.is-done {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: #ffffff;
+}
+.exam__cell.is-flag { box-shadow: inset 0 -3px 0 #c9a227; }
+.exam__cell:hover { border-color: var(--md-accent-fg-color); }
+
+.exam__result {
+  padding: 1.2rem;
+  border-radius: 5px;
+  text-align: center;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+.exam__result.is-pass { border-color: #4f7d8c; }
+.exam__result.is-fail { border-color: #c15f3c; }
+.exam__verdict {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+.exam__scaled {
+  margin: 0.2rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: var(--md-default-fg-color);
+}
+.exam__scaled-note { margin: 0; font-size: 0.7rem; color: var(--md-default-fg-color--light); }
+
+.exam__table { width: 100%; margin: 0.6rem 0 0; border-collapse: collapse; font-size: 0.74rem; }
+.exam__table th, .exam__table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-align: left;
+  vertical-align: middle;
+}
+.exam__table th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--md-default-fg-color--light); }
+
+.exam__meter {
+  display: inline-block;
+  width: 6rem;
+  height: 6px;
+  margin-right: 0.5rem;
+  background: var(--md-default-fg-color--lightest);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.exam__meter-fill { height: 100%; background: var(--md-primary-fg-color); border-radius: 3px; }
+.exam__meter-fill.is-weak { background: #c15f3c; }
+.exam__meter-n { font-variant-numeric: tabular-nums; }
+
+.exam__review {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--md-default-fg-color--lighter);
+  border-radius: 0 4px 4px 0;
+  background: var(--md-code-bg-color);
+}
+.exam__review.is-right { border-left-color: #4f7d8c; }
+.exam__review.is-wrong { border-left-color: #c15f3c; }
+.exam__review-q { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; line-height: 1.6; }
+.exam__review-o { margin: 0.15rem 0; font-size: 0.74rem; line-height: 1.6; color: var(--md-default-fg-color--light); }
+.exam__review-o.is-answer { color: var(--md-default-fg-color); font-weight: 700; }
+.exam__review-r { margin: 0.55rem 0 0; font-size: 0.74rem; line-height: 1.65; }
+.exam__review-d {
+  margin: 0.4rem 0 0;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-default-fg-color--light);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .exam__topbar { flex-wrap: wrap; }
+  .exam__scaled { font-size: 2.2rem; }
+  .exam__meter { width: 3.5rem; }
+}
+
+/* Lockdown. While a sitting is live the page stops behaving like a document:
+   no selection, no drag, and a panel that hides the paper the moment full
+   screen is lost. The clock behind it keeps running, which is the point. */
+body.exam-locked {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+body.exam-locked .exam__question,
+body.exam-locked .exam__option { -webkit-user-drag: none; }
+
+.exam__gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(20, 19, 17, 0.96);
+}
+
+.exam__gate-box {
+  max-width: 30rem;
+  padding: 1.6rem;
+  border: 1px solid #c15f3c;
+  border-radius: 6px;
+  background: var(--md-default-bg-color);
+  text-align: center;
+}
+
+.exam__gate-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #c15f3c;
+}
+
+.exam__gate-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--md-default-fg-color--light);
+}
+
+.exam__timer.is-out { animation: exam-pulse 1s steps(2, start) infinite; }
+@keyframes exam-pulse { to { opacity: 0.35; } }
+
+.exam__flagnote {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c9a227;
+}
+
+.exam__hint {
+  margin: 1rem 0 0;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.exam__list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--md-default-fg-color--light);
+}
+.exam__list li { margin: 0.3rem 0; }
+
+.exam__terms {
+  margin: 1rem 0 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+}
+
+.exam__term {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.exam__term:last-child { border-bottom: 0; }
+.exam__term-k {
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+.exam__term-v { margin: 0; font-size: 0.76rem; line-height: 1.7; }
+
+@media print {
+  /* A sitting is not a document to be printed out of. */
+  body.exam-locked .exam { display: none; }
+}

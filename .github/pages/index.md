@@ -6,7 +6,7 @@
 
 **One place to prepare for every Anthropic Claude certification.** Official exam guides, blueprints, policies, courses, and study notes, collected and organized so you can spend your time studying, not searching.
 
-[Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Practice engine](guide/quiz.md) · [Certificates](certificates/README.md) · [Repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
+[Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Practice engine](guide/quiz.md) · [Exam simulator](guide/exam-simulator.md) · [Certificates](certificates/README.md) · [Repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
 
 **[Download the companion (PDF)](assets/claude-certifications-companion.pdf)** · the whole guide in one printable file
 
@@ -82,6 +82,8 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
 - [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
+- [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
+- [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 
 ### 3. Book and sit
 

@@ -90,6 +90,8 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
 - [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
+- [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
+- [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 
 Clone the repository and open Claude Code inside it, and the built-in
 [exam coach skill](.claude/skills/exam-coach/SKILL.md) quizzes you straight from the blueprints.
@@ -275,7 +277,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 | Folder | Contents |
 | --- | --- |
 | [associate-foundations](associate-foundations/) · [developer-foundations](developer-foundations/) · [developer-professional](developer-professional/) · [architect-foundations](architect-foundations/) · [architect-professional](architect-professional/) | One folder per certification: study guide, official exam guide PDF, study notes, practice questions |
-| [guide](guide/) | Program-wide pages: learning paths, study strategy, official resources, practice, registration, policies, FAQ, and glossary, plus the official policy PDFs and their [provenance](guide/official-sources.md) |
+| [guide](guide/) | Program-wide pages: learning paths, study strategy, official resources, practice, the exam simulator, registration, policies, both FAQ pages, and glossary, plus the official policy PDFs and their [provenance](guide/official-sources.md) |
 | [certificates](certificates/) | The maintainer's 22 Claude Academy course certificates, with previews and verification links |
 | [.github](.github/) | Repository housekeeping: CI, templates, logo assets, and the [script](.github/scripts/update_resources.py) that keeps mirrored PDFs current |
 

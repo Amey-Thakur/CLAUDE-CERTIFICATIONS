@@ -105,6 +105,7 @@ attach() {
 }
 attach guide/tracker.md    ../javascripts/tracker.js
 attach guide/quiz.md       ../javascripts/quiz.js
+attach guide/exam-simulator.md ../javascripts/exam.js
 attach guide/flashcards.md ../javascripts/flashcards.js
 attach index.md            javascripts/home.js
 
