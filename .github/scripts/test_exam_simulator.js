@@ -31,7 +31,7 @@ function makeNode(tag) {
   return {
     tagName: tag, className: "", id: "", type: "", value: "", maxLength: 0,
     placeholder: "", disabled: false, checked: false, selected: false,
-    style: {}, children: [], _text: "", _h: {},
+    style: {}, dataset: {}, children: [], _text: "", _h: {},
     classList: { add() {}, remove() {}, toggle() {} },
     setAttribute() {},
     appendChild(c) { this.children.push(c); return c; },
@@ -39,7 +39,7 @@ function makeNode(tag) {
     removeEventListener() {},
     remove() {},
     scrollIntoView() {},
-    click() { if (this._h.click) this._h.click({ preventDefault() {} }); },
+    click() { if (this.disabled) return; if (this._h.click) this._h.click({ preventDefault() {} }); },
     dispatchEvent(e) { const fn = this._h[e && e.type]; if (fn) fn(e); },
     querySelectorAll() { return []; },
     querySelector() { return null; },
@@ -60,7 +60,9 @@ function collect(node, out = [], depth = 0) {
 
 const settle = async (n = 30) => { for (let i = 0; i < n; i++) await Promise.resolve(); };
 
+let PERF = 0;
 function run() {
+  const beats = [];
   const mount = makeNode("div");
   mount.id = "exam-app";
   const body = makeNode("body");
@@ -85,7 +87,8 @@ function run() {
     document, localStorage, console,
     navigator: {},
     location: { search: "" },
-    setInterval: () => 1,            // the clock is never ticked in the harness
+    performance: { now: () => PERF },
+    setInterval: (fn) => { beats.push(fn); return beats.length; },
     clearInterval() {},
     setTimeout: () => 0,             // never run: avoids re-entrant renders
     fetch: () => Promise.resolve({ json: () => Promise.resolve(BANK) }),
@@ -101,8 +104,11 @@ function run() {
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(SRC, ctx);
-  return { mount, nodes: () => collect(mount) };
+  return { mount, nodes: () => collect(mount), beat: () => beats.forEach(f => f()) };
 }
+
+const tickAll = nodes => nodes.filter(n => n.type === "checkbox" && !n.checked)
+  .forEach(b => { b.checked = true; if (b._h.change) b._h.change({}); });
 
 const named = (nodes, text) => nodes.find(n => n.tagName === "button" && n._text === text);
 
@@ -134,6 +140,7 @@ const check = (name, cond, detail) => {
   check("the agreement phase is persisted", agreed.phase === "agreement");
   check("the exam clock has not started during the agreement", agreed.startedAt === null);
 
+  tickAll(a.nodes());          // the briefing acknowledgement gates the accept
   accept.click();
   await settle();
   const sitting = JSON.parse(store["claude-cert-exam-v2"]);

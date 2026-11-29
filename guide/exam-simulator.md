@@ -38,6 +38,44 @@ The simulator follows the shape of a real appointment rather than a quiz.
 | **Scoring** | A scaled score on the 100 to 1,000 range with the 720 line, and percent correct for every domain, which is what the real report gives you |
 | **Pacing** | The per-item pace is shown before you start: about two minutes on Associate, under two on Developer Professional |
 
+| **One tab** | A sitting runs in one window. Opening a second tab closes the first behind a panel and records it, so two papers cannot run side by side |
+| **The system clock** | The deadline is checked against a monotonic clock as well as the wall clock, and the shorter of the two wins. Winding the computer's clock back does not buy a minute, and the attempt is recorded |
+| **Walking away** | Five minutes with no key and no click is recorded as an idle period |
+| **Developer panels** | A panel docked beside the paper in full screen is recorded |
+| **The camera, if you turn it on** | Optional and off by default. When on, the paper freezes if nobody is in front of the lens for fifteen seconds, and the absence is recorded |
+
+## The briefing you cannot skip
+
+Between the agreement and the paper, the simulator puts your own exam in front of you and makes you acknowledge it. Not conduct rules, which the agreement covers, but the nine things people find out at the worst possible moment:
+
+- the pace in seconds an item, and which item number is the halfway marker at sixty minutes
+- how many items count, and that you are not told which
+- that there is no penalty for guessing and an unanswered item scores zero
+- that the real paper mixes single-answer and multiple-response items, each stating how many to select
+- that flagging costs nothing
+- that you can change any answer until you submit, and the keyboard shortcuts for moving
+- **what happens if the network drops or the browser dies**, here and on the real exam
+- how to report an item that looks wrong, which is separate from an appeal and never counts against you
+- what the score report gives you, and which part of it to read first
+
+It is read inside the agreement's five minutes, so it costs nothing from your testing time.
+
+## If something goes wrong mid-exam
+
+**In this simulator.** The sitting lives in your browser. Close the tab, lose power, crash the browser: reopen the page and it resumes with every answer intact. The clock is not kept waiting, because that is what the real exam does to you.
+
+**On the real exam.** An online session usually survives a reconnection and the proctor can restore it. If it cannot be restored, Pearson VUE handles the incident, not Anthropic. Run [Pearson's system test](https://system-test.onvue.com/system_test?customer=pearson_vue&clientcode=ANTHROPIC&locale=en_US) on the machine and network you will actually use, and read [registration and scheduling](registration.md) before the day.
+
+## The camera check
+
+Off unless you turn it on, and your browser will ask before anything starts.
+
+When it is on, one frame at a time is drawn to a canvas inside this page, measured, and thrown away. **Nothing is recorded, nothing is stored, and nothing is sent anywhere**, by this page or by anyone else. There is no server to send it to.
+
+It checks that a person is there, not who they are. Where your browser provides a face detector it uses it. Where it does not, all it can tell is that the lens is not covered, not dark, and not pointed at a still empty room. That is presence, not identity, and it would not survive a determined attempt to fool it.
+
+If nobody is in view for fifteen seconds the paper freezes behind a panel, the absence is recorded, and the clock keeps running. Sit back in view and the paper returns.
+
 ## What cannot be enforced, and is not pretended
 
 **There is no proctor.** No camera, no microphone, and nothing transmitted anywhere. This page cannot see your desk, your phone, your notes or a second machine. Every count it keeps is kept in your own browser and printed back to you.

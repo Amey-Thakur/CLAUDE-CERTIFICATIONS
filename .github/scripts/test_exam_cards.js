@@ -25,12 +25,12 @@ function makeNode(tag) {
   const n = {
     tagName: tag, className: "", id: "", type: "", value: "", maxLength: 0,
     placeholder: "", disabled: false, checked: false, selected: false, href: "",
-    download: "", width: 0, height: 0, style: {}, children: [], _text: "", _h: {},
+    download: "", width: 0, height: 0, style: {}, dataset: {}, children: [], _text: "", _h: {},
     classList: { add() {}, remove() {}, toggle() {} },
     setAttribute() {}, appendChild(c) { this.children.push(c); return c; },
     addEventListener(ev, fn) { this._h[ev] = fn; }, removeEventListener() {},
     remove() {}, scrollIntoView() {},
-    click() { if (this._h.click) this._h.click({ preventDefault() {} }); },
+    click() { if (this.disabled) return; if (this._h.click) this._h.click({ preventDefault() {} }); },
     dispatchEvent() {}, querySelectorAll() { return []; }, querySelector() { return null; },
     getContext: () => ctx2d(),
     toBlob(cb) { cb({ size: 1 }); },
@@ -60,6 +60,7 @@ const document = {
 const ctx = {
   document, console, navigator: {}, location: { search: "?exam=developer-professional" },
   localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } },
+  performance: { now: () => 0 },
   setInterval: () => 1, clearInterval() {}, setTimeout: () => 0,
   fetch: () => Promise.resolve({ json: () => Promise.resolve(BANK) }),
   Promise, Math, JSON, Object, Array, String, Number, Error, Date,
@@ -69,6 +70,9 @@ ctx.window = { addEventListener() {}, removeEventListener() {}, confirm: () => t
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(SRC, ctx);
+
+const tickAll = nodes => nodes.filter(n => n.type === "checkbox" && !n.checked)
+  .forEach(b => { b.checked = true; if (b._h.change) b._h.change({}); });
 
 const named = t => collect(mount).find(n => n.tagName === "button" && n._text === t);
 let fails = 0;
@@ -83,6 +87,7 @@ const check = (name, cond, d) => { console.log(`  ${cond ? "ok  " : "FAIL"}  ${n
         collect(mount).some(n => n._text === "CCDV-P"));
   named("Check in").click();
   await settle();
+  tickAll(collect(mount));
   named("I accept. Start the exam").click();
   await settle();
   // Answer the first item, then finish via review.

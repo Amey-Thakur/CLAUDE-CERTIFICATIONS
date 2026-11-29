@@ -64,10 +64,178 @@
     paste: "tried to paste",
     context: "opened the context menu",
     print: "tried to print or save the page",
-    shortcut: "used a blocked keyboard shortcut"
+    shortcut: "used a blocked keyboard shortcut",
+    secondtab: "opened the exam in a second tab",
+    clock: "the system clock moved during the sitting",
+    idle: "left the paper untouched for five minutes",
+    devtools: "a developer panel appeared beside the paper",
+    restored: "returned to a page the browser had frozen",
+    camera: "nobody was in front of the camera",
+    cameralost: "the camera stopped during the sitting"
   };
 
   var BANK = null, S = null, ticker = null, locked = false;
+
+  /* One sitting, one tab. Each tab claims the sitting with an id and a
+     heartbeat; a tab that sees a fresher claim from another id knows it is
+     the second one and shuts itself behind an overlay. */
+  var OWNER_KEY = "claude-cert-exam-owner";
+  var TAB_ID = String(Math.floor(Math.random() * 1e9)) + "-" + String(Date.now() % 1e7);
+  var BEAT_MS = 2000, STALE_MS = 7000, IDLE_MS = 300000, CLOCK_SLIP_MS = 5000;
+  var beater = null, evicted = false, lastTouch = 0, idleFlagged = false;
+
+  var perf = (typeof performance !== "undefined" && performance && performance.now)
+    ? performance : null;
+
+  /* Camera presence. Everything here is local: one frame at a time onto a
+     canvas, measured, discarded. Nothing is stored and nothing is sent. */
+  var CAM_SAMPLE_MS = 2000, CAM_GRACE_MS = 15000;
+  var cam = null;   /* { stream, video, canvas, ctx, detector, timer, lastSeen, prev, absent } */
+
+  function cameraSupported() {
+    return !!(typeof navigator !== "undefined" && navigator.mediaDevices &&
+              navigator.mediaDevices.getUserMedia);
+  }
+
+  function startCamera() {
+    if (!cameraSupported()) return Promise.resolve(false);
+    return navigator.mediaDevices.getUserMedia({
+      video: { width: 320, height: 240, facingMode: "user" }, audio: false
+    }).then(function (stream) {
+      var video = document.createElement("video");
+      video.autoplay = true; video.muted = true; video.playsInline = true;
+      video.srcObject = stream;
+      var canvas = document.createElement("canvas");
+      canvas.width = 160; canvas.height = 120;
+      var detector = null;
+      if (typeof window.FaceDetector === "function") {
+        try { detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }); }
+        catch (err) { detector = null; }
+      }
+      cam = {
+        stream: stream, video: video, canvas: canvas,
+        ctx: canvas.getContext("2d"), detector: detector,
+        lastSeen: Date.now(), prev: null, absent: false
+      };
+      stream.getVideoTracks().forEach(function (t) {
+        t.addEventListener("ended", function () {
+          if (S && !S.submitted) { note("cameralost"); stopCamera(); paintGate(); }
+        });
+      });
+      cam.timer = setInterval(sampleCamera, CAM_SAMPLE_MS);
+      return true;
+    }).catch(function () { return false; });
+  }
+
+  function stopCamera() {
+    if (!cam) return;
+    if (cam.timer) clearInterval(cam.timer);
+    try { cam.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (err) { /* gone */ }
+    cam = null;
+  }
+
+  /* Presence without a face detector: a frame that is almost black, almost
+     uniform, or identical to the one before it is a lens that is covered or
+     pointed at nothing. It is a blunt instrument and the page says so. */
+  function framePresence(data) {
+    var n = data.length / 4, sum = 0, i;
+    var gray = new Array(n);
+    for (i = 0; i < n; i++) {
+      var g = (data[i * 4] * 299 + data[i * 4 + 1] * 587 + data[i * 4 + 2] * 114) / 1000;
+      gray[i] = g; sum += g;
+    }
+    var mean = sum / n, varsum = 0, diff = 0;
+    for (i = 0; i < n; i++) varsum += (gray[i] - mean) * (gray[i] - mean);
+    var sd = Math.sqrt(varsum / n);
+    if (cam.prev) {
+      for (i = 0; i < n; i += 4) diff += Math.abs(gray[i] - cam.prev[i]);
+      diff = diff / (n / 4);
+    } else { diff = 99; }
+    cam.prev = gray;
+    /* Dark or flat means covered. No change at all over seconds means a
+       photograph or an empty room. */
+    return mean > 18 && sd > 12 && diff > 0.35;
+  }
+
+  function sampleCamera() {
+    if (!cam || !S || S.submitted) return;
+    var v = cam.video;
+    if (!v.videoWidth) return;
+    try { cam.ctx.drawImage(v, 0, 0, cam.canvas.width, cam.canvas.height); }
+    catch (err) { return; }
+
+    function settle(present) {
+      if (present) {
+        cam.lastSeen = Date.now();
+        if (cam.absent) { cam.absent = false; paintGate(); }
+        return;
+      }
+      if (Date.now() - cam.lastSeen > CAM_GRACE_MS && !cam.absent) {
+        cam.absent = true;
+        note("camera");
+        paintGate();
+      }
+    }
+
+    if (cam.detector) {
+      cam.detector.detect(cam.canvas)
+        .then(function (faces) { settle(faces && faces.length > 0); })
+        .catch(function () {
+          cam.detector = null;   /* fall back for the rest of the sitting */
+        });
+      return;
+    }
+    var img;
+    try { img = cam.ctx.getImageData(0, 0, cam.canvas.width, cam.canvas.height); }
+    catch (err) { return; }
+    settle(framePresence(img.data));
+  }
+
+  function claimTab() {
+    try {
+      localStorage.setItem(OWNER_KEY, JSON.stringify({ id: TAB_ID, beat: Date.now() }));
+    } catch (err) { /* storage refused; single-tab cannot be enforced */ }
+  }
+  function readOwner() {
+    try { return JSON.parse(localStorage.getItem(OWNER_KEY) || "null"); }
+    catch (err) { return null; }
+  }
+  function heartbeat() {
+    if (!S || S.submitted) return;
+    var owner = readOwner();
+    if (owner && owner.id !== TAB_ID && Date.now() - owner.beat < STALE_MS) {
+      if (!evicted) { evicted = true; note("secondtab"); paintGate(); }
+      return;                       /* the other tab owns it; stop beating */
+    }
+    if (evicted) { evicted = false; paintGate(); }
+    claimTab();
+
+    /* The wall clock against a monotonic one. If the computer's clock moves
+       and the elapsed real time does not, the deadline is being tampered
+       with, and the shorter of the two budgets is the one that counts. */
+    if (perf && S.perfStart !== undefined && S.perfBudget !== undefined) {
+      var wallLeft = S.endsAt - Date.now();
+      var perfLeft = S.perfBudget - (perf.now() - S.perfStart);
+      if (wallLeft - perfLeft > CLOCK_SLIP_MS) {
+        note("clock");
+        S.endsAt = Date.now() + Math.max(0, perfLeft);   /* give nothing back */
+        save();
+      }
+    }
+
+    if (S.phase === "sitting" && lastTouch && Date.now() - lastTouch > IDLE_MS) {
+      if (!idleFlagged) { idleFlagged = true; note("idle"); }
+    }
+  }
+  function touch() { lastTouch = Date.now(); idleFlagged = false; }
+
+  /* Anchor the monotonic budget to whatever the wall clock says is left.
+     Called when a sitting starts and again whenever one resumes. */
+  function anchorClock() {
+    if (!perf || !S) return;
+    S.perfStart = perf.now();
+    S.perfBudget = Math.max(0, S.endsAt - Date.now());
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -167,7 +335,9 @@
     if (S && !S.submitted) { e.preventDefault(); e.returnValue = ""; return ""; }
   }
   function onKey(e) {
+    touch();
     var k = (e.key || "").toLowerCase();
+    if (k === "contextmenu") { e.preventDefault(); note("context"); return; }
     var mod = e.ctrlKey || e.metaKey;
     var blocked =
       (mod && ["c", "x", "v", "p", "s", "f", "u", "a"].indexOf(k) !== -1) ||
@@ -182,6 +352,21 @@
       if (k === "arrowright" && S.index < S.items.length - 1) { S.index++; save(); renderItem(); }
       if (k === "arrowleft" && S.index > 0) { S.index--; save(); renderItem(); }
     }
+  }
+  function onResize() {
+    /* Only meaningful in full screen, where the browser's own chrome should
+       take almost nothing. A large gap there is usually a docked panel. */
+    if (!S || S.submitted || !document.fullscreenElement) return;
+    var dw = (window.outerWidth || 0) - (window.innerWidth || 0);
+    var dh = (window.outerHeight || 0) - (window.innerHeight || 0);
+    if (dw > 220 || dh > 220) {
+      if (!S._devtools) { S._devtools = true; note("devtools"); }
+    } else { S._devtools = false; }
+  }
+  function onPageShow(e) {
+    /* Restored from the back-forward cache: the page was away and is now
+       back, with a clock that did not care. */
+    if (e && e.persisted && S && !S.submitted) { note("restored"); anchorClock(); }
   }
   function onFullscreenChange() {
     if (!S || S.submitted || !locked) return;
@@ -202,10 +387,19 @@
     document.addEventListener("fullscreenchange", onFullscreenChange);
     window.addEventListener("beforeprint", onBeforePrint);
     window.addEventListener("beforeunload", onLeave);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("pageshow", onPageShow);
+    document.addEventListener("pointerdown", touch, true);
+    document.addEventListener("dragstart", onContext);
     document.body.classList.add("exam-locked");
+    touch();
+    claimTab();
+    if (beater) clearInterval(beater);
+    beater = setInterval(heartbeat, BEAT_MS);
   }
   function unlock() {
     locked = false;
+    stopCamera();
     window.removeEventListener("blur", onBlur);
     document.removeEventListener("visibilitychange", onHide);
     document.removeEventListener("copy", onCopy);
@@ -217,6 +411,15 @@
     window.removeEventListener("beforeprint", onBeforePrint);
     window.removeEventListener("beforeunload", onLeave);
     document.body.classList.remove("exam-locked");
+    window.removeEventListener("resize", onResize);
+    window.removeEventListener("pageshow", onPageShow);
+    document.removeEventListener("pointerdown", touch, true);
+    document.removeEventListener("dragstart", onContext);
+    if (beater) { clearInterval(beater); beater = null; }
+    try {
+      var owner = readOwner();
+      if (owner && owner.id === TAB_ID) localStorage.removeItem(OWNER_KEY);
+    } catch (err) { /* nothing to do */ }
     if (document.fullscreenElement && document.exitFullscreen) {
       try { document.exitFullscreen(); } catch (err) { /* nothing to do */ }
     }
@@ -233,20 +436,42 @@
      behind a panel and lets the clock run, which is the honest penalty. */
   function paintGate() {
     var gate = document.getElementById("exam-gate");
-    var need = locked && !document.fullscreenElement && S && !S.submitted;
+    var outOfFull = locked && !document.fullscreenElement && S && !S.submitted;
+    var noFace = !!(cam && cam.absent && S && !S.submitted);
+    var need = evicted || outOfFull || noFace;
     if (!need) { if (gate) gate.remove(); return; }
-    if (gate) return;
+    if (gate) {
+      var want = evicted ? "tab" : (outOfFull ? "full" : "face");
+      if (gate.dataset && gate.dataset.kind === want) return;
+      gate.remove();
+    }
     gate = el("div", "exam__gate");
     gate.id = "exam-gate";
+    var kind = evicted ? "tab" : (outOfFull ? "full" : "face");
+    if (gate.dataset) gate.dataset.kind = kind;
     var box = el("div", "exam__gate-box");
-    box.appendChild(el("p", "exam__gate-title", "Full screen is required"));
-    box.appendChild(el("p", "exam__gate-text",
-      "The paper is hidden because the window left full screen. This has been " +
-      "recorded and appears on your score report. The clock has not stopped."));
-    var back = el("button", "exam__button exam__button--primary", "Return to the exam");
-    back.type = "button";
-    back.addEventListener("click", function () { goFullscreen().then(paintGate); });
-    box.appendChild(back);
+    if (kind === "face") {
+      box.appendChild(el("p", "exam__gate-title", "Nobody is in front of the camera"));
+      box.appendChild(el("p", "exam__gate-text",
+        "The paper is hidden because the camera stopped seeing anyone at the desk. " +
+        "This has been recorded and appears on your score report. The clock has not " +
+        "stopped. Sit back in view and the paper returns within a few seconds."));
+    } else if (evicted) {
+      box.appendChild(el("p", "exam__gate-title", "This exam is open in another tab"));
+      box.appendChild(el("p", "exam__gate-text",
+        "A sitting runs in one window. Another tab is holding this one, so this " +
+        "copy is closed to stop two papers running at once. It has been recorded. " +
+        "Close the other tab and this one will take over within a few seconds."));
+    } else {
+      box.appendChild(el("p", "exam__gate-title", "Full screen is required"));
+      box.appendChild(el("p", "exam__gate-text",
+        "The paper is hidden because the window left full screen. This has been " +
+        "recorded and appears on your score report. The clock has not stopped."));
+      var back = el("button", "exam__button exam__button--primary", "Return to the exam");
+      back.type = "button";
+      back.addEventListener("click", function () { goFullscreen().then(paintGate); });
+      box.appendChild(back);
+    }
     var quit = el("button", "exam__button", "Abandon this sitting");
     quit.type = "button";
     quit.addEventListener("click", function () {
@@ -291,6 +516,7 @@
       if (!S) { clearSaved(); renderSetup(); return; }
       note("reload");
       lock();
+      anchorClock();
       goFullscreen().then(function () {
         S.phase = "sitting"; save();
         renderItem();
@@ -431,6 +657,25 @@
     });
     card.appendChild(list);
 
+    var wantCam = el("input");
+    if (cameraSupported()) {
+      card.appendChild(el("h3", "exam__sub", "Camera check, optional"));
+      var camRow = el("label", "exam__check");
+      wantCam.type = "checkbox";
+      camRow.appendChild(wantCam);
+      camRow.appendChild(el("span", null,
+        "Use my camera to check somebody is still at the desk. The paper freezes " +
+        "if nobody is in view for fifteen seconds."));
+      card.appendChild(camRow);
+      card.appendChild(el("p", "exam__note",
+        "Off by default, and your browser will ask before anything turns on. One " +
+        "frame at a time is measured in this page and thrown away: nothing is " +
+        "recorded, stored, or sent anywhere, by this page or by anybody else. " +
+        "It checks that a person is there, not who they are. Where your browser " +
+        "offers a face detector it uses it, and otherwise it can only tell that " +
+        "the lens is not covered, dark, or pointed at a still empty room."));
+    }
+
     var go = el("button", "exam__button exam__button--primary", "Check in");
     go.type = "button";
     go.disabled = true;
@@ -442,7 +687,8 @@
     go.addEventListener("click", function () {
       var who = nameBox.value.trim().slice(0, 60);
       try { localStorage.setItem(NAME_KEY, who); } catch (err) { /* ignore */ }
-      startAgreement(EXAMS[pick.value] ? pick.value : usable[0], who);
+      var useCam = cameraSupported() && wantCam.checked;
+      startAgreement(EXAMS[pick.value] ? pick.value : usable[0], who, useCam);
     });
     card.appendChild(go);
 
@@ -453,7 +699,7 @@
   /* The real appointment spends time here before the exam clock starts, which
      is why seat time exceeds testing time. Modeled rather than skipped. */
 
-  function startAgreement(slug, who) {
+  function startAgreement(slug, who, useCam) {
     var e = EXAMS[slug];
     var pool = BANK.questions.filter(function (q) { return q.exam === slug; });
     var picked = shuffle(pool.slice()).slice(0, e.items);
@@ -483,7 +729,14 @@
     };
     save();
     lock();
-    goFullscreen().then(renderAgreement);
+    var ready = useCam ? startCamera() : Promise.resolve(false);
+    ready.then(function (on) {
+      S.camera = !!on;
+      if (useCam && !on) {
+        window.alert("The camera could not be started, so the sitting runs without it.");
+      }
+      return goFullscreen();
+    }).then(renderAgreement);
   }
 
   function renderAgreement() {
@@ -518,8 +771,74 @@
     });
     card.appendChild(terms);
 
+    /* The part that is about this paper rather than about conduct. */
+    var pace = Math.round(S.exam.minutes * 60 / S.exam.items);
+    var half = Math.ceil(S.exam.items / 2);
+    card.appendChild(el("h3", "exam__sub", "Your paper, before you open it"));
+    var brief = el("div", "exam__terms");
+    [
+      ["Length and pace",
+       S.exam.items + " items in " + S.exam.minutes + " minutes is " + pace +
+       " seconds each. The halfway marker is item " + half + " at " +
+       Math.round(S.exam.minutes / 2) + " minutes. If you are behind there, " +
+       "start answering faster rather than hoping to catch up at the end."],
+      ["Scored and unscored",
+       S.exam.scored < S.exam.items
+         ? S.exam.items + " items appear and " + S.exam.scored + " of them count. " +
+           "You are not told which, so treat every item as if it counts, because " +
+           "for all you can tell it does."
+         : "Every one of the " + S.exam.items + " items counts toward your score."],
+      ["Guessing",
+       "There is no penalty for a wrong answer over a blank one, and an " +
+       "unanswered item scores zero. Never leave one empty. If you are stuck, " +
+       "eliminate what you can, choose, flag it, and move."],
+      ["Multiple response",
+       "The real paper mixes single-answer and multiple-response items, and each " +
+       "one states how many options to select. An item asking for two that gets " +
+       "one is wrong, not half right. Every item in this simulator is " +
+       "single-answer, so that reading habit is not drilled here."],
+      ["Flag and review",
+       "Flagging costs nothing and changes nothing about the item. Use it freely. " +
+       "The review screen shows every item at once, which is the fastest way to " +
+       "find what you skipped with four minutes left."],
+      ["Moving around",
+       "You can go back to any item and change any answer until you submit. " +
+       "Keys A to D select an option and the arrow keys move between items."],
+      ["If the network drops, or the browser dies",
+       "This sitting is kept in your browser, so reopening the page resumes it " +
+       "with your answers intact. The clock is not kept waiting: whatever time " +
+       "passed is gone, and that is deliberate, because it is what the real exam " +
+       "does to you. On the real exam, an online session usually survives a " +
+       "reconnection and the proctor can restore it; if it cannot be restored, " +
+       "Pearson VUE handles the incident and you contact them, not Anthropic."],
+      ["If an item looks wrong",
+       "On the real exam you can report a faulty item. It is a separate route " +
+       "from an appeal, it is open to everyone, and it never counts against you. " +
+       "Here, open an issue on the repository and the question gets fixed."],
+      ["When you submit",
+       "Nothing can be changed afterwards. You get a scaled score, a pass or " +
+       "fail against 720, and percent correct for every domain. The domain " +
+       "breakdown is the part worth reading first."]
+    ].forEach(function (t) {
+      var row = el("div", "exam__term");
+      row.appendChild(el("p", "exam__term-k", t[0]));
+      row.appendChild(el("p", "exam__term-v", t[1]));
+      brief.appendChild(row);
+    });
+    card.appendChild(brief);
+
+    var ack = el("label", "exam__check");
+    var ackBox = el("input");
+    ackBox.type = "checkbox";
+    ack.appendChild(ackBox);
+    ack.appendChild(el("span", null,
+      "I have read the agreement and the briefing above."));
+    card.appendChild(ack);
+
     var nav = el("div", "exam__nav");
     var accept = el("button", "exam__button exam__button--primary", "I accept. Start the exam");
+    accept.disabled = true;
+    ackBox.addEventListener("change", function () { accept.disabled = !ackBox.checked; });
     accept.type = "button";
     accept.addEventListener("click", beginSitting);
     nav.appendChild(accept);
@@ -548,11 +867,16 @@
     ticker = setInterval(paint, 1000);
   }
 
+  /* Reaching zero on the agreement starts the paper anyway, as the real
+     appointment does. The briefing is compulsory to pass by hand, not a way
+     to hold the clock. */
   function beginSitting() {
     stopClock();
     S.phase = "sitting";
     S.startedAt = Date.now();
     S.endsAt = Date.now() + S.exam.minutes * 60000;
+    anchorClock();
+    touch();
     save();
     renderItem();
   }
@@ -563,7 +887,15 @@
   function startClock(node) {
     stopClock();
     function paint() {
-      var left = Math.round((S.endsAt - Date.now()) / 1000);
+      /* The shorter of the wall budget and the monotonic one, so moving the
+         system clock forward cannot end the exam early and moving it back
+         cannot extend it. */
+      var wallLeft = S.endsAt - Date.now();
+      var left = wallLeft;
+      if (perf && S.perfStart !== undefined && S.perfBudget !== undefined) {
+        left = Math.min(wallLeft, S.perfBudget - (perf.now() - S.perfStart));
+      }
+      left = Math.round(left / 1000);
       node.textContent = clock(left);
       node.classList.toggle("is-low", left <= 300);
       node.classList.toggle("is-out", left <= 60);
@@ -1006,15 +1338,19 @@
        nothing on the sittings that went well. */
     card.appendChild(el("h3", "exam__sub", "Conditions during the sitting"));
     var total = incidentTotal();
+    var camLine = S.camera
+      ? " The camera check was on throughout."
+      : " The camera check was off, so nothing watched the desk.";
     if (!total) {
       card.appendChild(el("p", "exam__note",
         "Clean. Full screen was held throughout, the window never lost focus, and " +
-        "nothing was copied, pasted or printed. Closed book remains yours to vouch " +
-        "for: this page cannot see your desk."));
+        "nothing was copied, pasted or printed." + camLine +
+        " Closed book remains yours to vouch for."));
     } else {
       card.appendChild(el("p", "exam__note",
-        plural(total, "incident") + " recorded. If any of them was a lookup, this is " +
-        "not a closed-book score and the number above does not mean what it says."));
+        plural(total, "incident") + " recorded." + camLine +
+        " If any of them was a lookup, this is not a closed-book score and the " +
+        "number above does not mean what it says."));
       var ul = el("ul", "exam__list");
       Object.keys(S.incidents).forEach(function (k) {
         ul.appendChild(el("li", null, (INCIDENT_LABEL[k] || k) + ": " + S.incidents[k]));
