@@ -10,6 +10,10 @@ This is the other half of the [practice engine](quiz.md). That one is a drill, f
   <noscript>The simulator needs JavaScript. The written mock exams in each certification folder cover the same material on paper: <a href="../associate-foundations/mock-exam-1.md">Associate</a>, <a href="../developer-foundations/mock-exam-1.md">Developer Foundations</a>, <a href="../developer-professional/mock-exam-1.md">Developer Professional</a>, <a href="../architect-foundations/mock-exam-1.md">Architect Foundations</a>, <a href="../architect-professional/mock-exam-1.md">Architect Professional</a>.</noscript>
 </div>
 
+What you get at the end, as a downloadable card:
+
+![Sample score report from the Claude certification exam simulator: a scaled score of 742 against the 720 pass line, with percent correct for each of the eight Developer Professional domains, weakest first](../.github/assets/exam-simulator-report.png)
+
 ## The sequence
 
 The simulator follows the shape of a real appointment rather than a quiz.

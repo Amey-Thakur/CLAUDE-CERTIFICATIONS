@@ -62,6 +62,8 @@ flowchart TD
     Q{What do you do?}
     Q -->|Advise customers and run engagements| A[Associate - Foundations<br/>CCAO-F]
     Q -->|Build with the API, Claude Code, or MCP| D[Developer - Foundations<br/>CCDV-F]
+    D -. then .-> DP[Developer - Professional<br/>CCDV-P]
+    Q -->|Run Claude systems in production| DP
     Q -->|Design solutions end to end| RF[Architect - Foundations<br/>CCAR-F]
     RF -. then .-> RP[Architect - Professional<br/>CCAR-P]
 ```
@@ -71,7 +73,8 @@ flowchart TD
 | What you do | Start with |
 | --- | --- |
 | Advise customers and run engagements | [Associate, CCAO-F](associate-foundations/README.md) |
-| Build with the API, Claude Code, or MCP | [Developer, CCDV-F](developer-foundations/README.md) |
+| Build with the API, Claude Code, or MCP | [Developer Foundations, CCDV-F](developer-foundations/README.md) |
+| Run Claude systems in production and answer for them | [Developer Professional, CCDV-P](developer-professional/README.md), which assumes Foundations |
 | Design solutions end to end | [Architect Foundations, CCAR-F](architect-foundations/README.md), then [Architect Professional, CCAR-P](architect-professional/README.md) |
 
 Not sure which fits? Read [how the certifications connect](guide/learning-paths.md).
@@ -83,6 +86,9 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
 - [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
 - [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
+
+[![Sample score report from the Claude certification exam simulator: a scaled score of 742 against the 720 pass line, with percent correct for each of the eight Developer Professional domains, weakest first](assets/exam-simulator-report.png)](assets/exam-simulator-report.png "View the sample score report at full size")
+
 - [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 
 ### 3. Book and sit
@@ -93,10 +99,10 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 
 ## The maintainer's certificates
 
-Twenty-two Claude Academy course completion certificates behind this program, each with its issued PDF and Skilljar verification record. Twenty-six courses were also issued a digital completion badge on [Claude Academy](https://academy.claude.com), verifiable on Anthropic's own domain, and there are twenty-seven badges because one course issued twice. Every badge below links to its own verification page.
+Twenty-two Claude Academy course completion certificates behind this program, each with its issued PDF and Skilljar verification record. Twenty-seven courses were also issued a digital completion badge on [Claude Academy](https://academy.claude.com), verifiable on Anthropic's own domain, and there are twenty-eight badges because one course issued twice. Every badge below links to its own verification page.
 
 > [!NOTE]
-> **Two badges, one course.** AI Fluency for Creative Work was issued a completion badge on 22 August 2026 and again on 27 August 2026. Both verify on Anthropic's own domain, so both are shown: twenty-seven badges across twenty-six courses.
+> **Two badges, one course.** AI Fluency for Creative Work was issued a completion badge on 22 August 2026 and again on 27 August 2026. Both verify on Anthropic's own domain, so both are shown: twenty-eight badges across twenty-seven courses.
 
 <div align="center">
 
@@ -229,13 +235,21 @@ Twenty-two Claude Academy course completion certificates behind this program, ea
 <br><sub><b>Tool use with the Messages API</b><br><a href="https://academy.claude.com/verify/ac91804e4cdffd691da6e75dc697c659">Verify</a></sub>
 </td>
 </tr>
+<tr>
+<td align="center" width="33%">
+<a href="https://academy.claude.com/verify/747576d8c6f5bdd4733a0fa511f49fc7" title="Verify Introduction to evals on Claude Academy"><img src="certificates/badges/introduction-to-evals.png" width="100%" alt="Claude Academy completion badge for Introduction to evals, issued to Amey Thakur"></a>
+<br><sub><b>Introduction to evals</b><br><a href="https://academy.claude.com/verify/747576d8c6f5bdd4733a0fa511f49fc7">Verify</a></sub>
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
 </table>
 
 <!-- badges:end -->
 
 </div>
 
-**[All twenty-two certificates and twenty-seven badges, with their PDFs, Skilljar records and verification links](certificates/README.md)**
+**[All twenty-two certificates and twenty-eight badges, with their PDFs, Skilljar records and verification links](certificates/README.md)**
 
 A course completion certificate is not a certification credential. The courses are free and self-paced; the five certifications require a proctored Pearson exam and are issued separately as Credly badges.
 

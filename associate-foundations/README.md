@@ -18,7 +18,7 @@ To sit this paper at its real length, [the exam simulator](https://amey-thakur.g
 | Fee | 99 USD, before any [partner-tier discount](../guide/faq.md#pricing-and-discounts) |
 | Validity | 12 months from the date you earn it |
 | Prerequisites | None. No course is required |
-| Language | English |
+| Language | English and Japanese |
 
 Registration requires a partner company email address recognized in the Claude Partner Network. This certification does not count toward Claude Partner Network tier eligibility; the Developer and Architect exams do.
 

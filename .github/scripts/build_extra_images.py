@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_images import (SHADE, footer_at, record_build,   # noqa: E402
+from build_images import (SHADE, avatar, footer_at, record_build,   # noqa: E402
     ASSETS, BODY, CARD, CLAUDE, CORAL, FAINT, FONT, INK, MUTED, OLIVE, PAPER, PLUM, RULE, TEAL,
     claude_symbol, esc, footer, render,
 )
@@ -501,6 +501,161 @@ def registration_card():
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------------------
+# A sample of the exam simulator's score report.
+#
+# The simulator draws this on a canvas in the browser, which cannot be
+# committed, so the same design is drawn here for the README and the website.
+# The two are one design in two renderings: change the card in
+# .github/pages/js/exam.js and this has to follow.
+#
+# The figures are illustrative. They are a plausible sitting, not a record of
+# one, and the card says "sample" on its face so it can never be mistaken for
+# a result or for a credential.
+# ---------------------------------------------------------------------------
+
+SAMPLE_NAME = "Amey Thakur"
+
+# Developer Foundations, because 53 scored items is the only length on which
+# the number below lands exactly. Asked counts follow the published weights;
+# correct counts are chosen to total 50, which is what makes the scaled score
+# come out where it does.
+SAMPLE_EXAM = "Claude Certified Developer, Foundations  (CCDV-F)"
+SAMPLE_SITTING = "53 items  ·  120 minutes  ·  full length, timed"
+SAMPLE_DOMAINS = [
+    ("Applications and Integration", 17, 18),
+    ("Model Selection and Optimization", 9, 9),
+    ("Agents and Workflows", 7, 8),
+    ("Prompt and Context Engineering", 6, 6),
+    ("Tools and MCPs", 4, 5),
+    ("Security and Safety", 4, 4),
+    ("Claude Code", 2, 2),
+    ("Eval, Testing and Debugging", 1, 1),
+]
+
+# 1949 is the year Claude Shannon published "Communication Theory of Secrecy
+# Systems". The model's name is widely read as a nod to him, which Anthropic
+# has never confirmed, so the repository says that rather than asserting it.
+# The score is not decoration: it is what 50 of 53 actually scales to.
+SAMPLE_RIGHT = sum(got for _, got, _ in SAMPLE_DOMAINS)
+SAMPLE_ASKED = sum(asked for _, _, asked in SAMPLE_DOMAINS)
+SAMPLE_SCALED = round(100 + 900 * SAMPLE_RIGHT / SAMPLE_ASKED)
+assert SAMPLE_ASKED == 53, f"the sample must be a full paper, got {SAMPLE_ASKED}"
+assert SAMPLE_SCALED == 949, f"the sample score must be 949, got {SAMPLE_SCALED}"
+
+
+def score_report_card():
+    """The score report the simulator produces, as a sample."""
+    W = 1280
+    rows = len(SAMPLE_DOMAINS)
+    top = 196
+    labels_h = 4 * 34          # candidate, examination, sitting, result
+    block_h = 128              # the verdict panel
+    # Every offset below is derived, so adding a row cannot push the last
+    # line of text under the footer the way a hand-set height once did.
+    ry_start = top + labels_h + 14 + block_h + 52
+    content_bottom = ry_start + rows * 46 + 54 + 26
+    H = content_bottom + 150
+
+    scaled, passed = SAMPLE_SCALED, SAMPLE_SCALED >= 720
+    verdict_ink = TEAL if passed else CORAL
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}"'
+        f' height="{H}" font-family="{FONT}" role="img"'
+        f' aria-label="Sample score report from the Claude certification exam simulator:'
+        f' {SAMPLE_RIGHT} of {SAMPLE_ASKED} scored items correct on Developer Foundations,'
+        f' a scaled score of {scaled} against the 720 pass line, with correct over asked'
+        f' and percent correct for each of {rows} domains">',
+        f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
+        f'<rect width="{W}" height="8" fill="{CORAL}"/>',
+        claude_symbol(70, 58, 0.46),
+        f'<text x="126" y="76" font-size="12" font-weight="700" fill="{CORAL}"'
+        f' letter-spacing="1.2">CLAUDE CERTIFICATIONS  ·  SAMPLE SCORE REPORT</text>',
+        f'<text x="126" y="110" font-size="32" font-weight="600" fill="{INK}">'
+        f'What the exam simulator gives you</text>',
+        f'<line x1="70" y1="150" x2="{W - 70}" y2="150" stroke="{RULE}"/>',
+    ]
+
+    # Who and what.
+    labels = [("Candidate", SAMPLE_NAME),
+              ("Examination", SAMPLE_EXAM),
+              ("Sitting", SAMPLE_SITTING),
+              ("Result", f"{SAMPLE_RIGHT} of {SAMPLE_ASKED} scored items correct")]
+    y = top
+    for key, value in labels:
+        out.append(f'<text x="70" y="{y}" font-size="15" fill="{MUTED}">{esc(key)}</text>')
+        out.append(f'<text x="250" y="{y}" font-size="16" font-weight="600" fill="{INK}">{esc(value)}</text>')
+        y += 34
+
+    # The verdict block.
+    by = y + 14
+    out += [
+        f'<rect x="70" y="{by}" width="{W - 140}" height="128" rx="8" fill="{CARD}"'
+        f' stroke="{verdict_ink}" stroke-width="2"/>',
+        f'<text x="{W / 2:.0f}" y="{by + 40}" font-size="13" font-weight="700"'
+        f' fill="{MUTED}" letter-spacing="1.4" text-anchor="middle">'
+        f'{"PASS" if passed else "DID NOT PASS"}</text>',
+        f'<text x="{W / 2:.0f}" y="{by + 96}" font-size="54" font-weight="600" fill="{INK}"'
+        f' text-anchor="middle">{scaled}</text>',
+        f'<text x="{W / 2:.0f}" y="{by + 118}" font-size="13" fill="{MUTED}"'
+        f' text-anchor="middle">scaled score, 100 to 1,000, passing at 720</text>',
+    ]
+
+    # Percent correct by domain, weakest first, as the simulator sorts it.
+    ry = ry_start
+    out.append(f'<text x="70" y="{ry}" font-size="18" font-weight="600" fill="{INK}">'
+               f'Percent correct by domain</text>')
+    # Correct over asked is printed beside the percentage so the arithmetic is
+    # checkable: the column sums to the result above it.
+    bar_x, bar_w = 790, 280
+    ordered = sorted(SAMPLE_DOMAINS, key=lambda d: d[1] / d[2])
+    for name, got, asked in ordered:
+        pct = round(100 * got / asked)
+        ry += 46
+        ink = CORAL if pct < 70 else TEAL
+        out += [
+            f'<text x="70" y="{ry}" font-size="15" fill="{BODY}">{esc(name)}</text>',
+            f'<text x="{bar_x - 26}" y="{ry}" font-size="14" fill="{MUTED}"'
+            f' text-anchor="end">{got} / {asked}</text>',
+            f'<rect x="{bar_x}" y="{ry - 11}" width="{bar_w}" height="10" rx="5" fill="{RULE}"/>',
+            f'<rect x="{bar_x}" y="{ry - 11}" width="{max(8, round(bar_w * pct / 100))}"'
+            f' height="10" rx="5" fill="{ink}"/>',
+            f'<text x="{W - 70}" y="{ry}" font-size="15" font-weight="600" fill="{INK}"'
+            f' text-anchor="end">{pct}%</text>',
+        ]
+
+    weakest = ordered[0][0]
+    ry += 54
+    out.append(f'<text x="70" y="{ry}" font-size="14" fill="{MUTED}">'
+               f'Weakest domain: {esc(weakest)}. '
+               f'A weak heavy domain costs more than a strong light one gains.</text>')
+    ry += 26
+    out.append(f'<text x="70" y="{ry}" font-size="14" fill="{MUTED}">'
+               f'Conditions: full screen held throughout, no incidents recorded.</text>')
+
+    # footer_at() carries the Anthropic wordmark, which is a source credit on
+    # a card of their published figures. Beside a score it would read as an
+    # endorsement of the score, so this card builds its own footer without it.
+    if ry + 12 > H - 116:
+        raise SystemExit(
+            f"  LAYOUT: the sample report's last line ends at {ry}, "
+            f"under the footer rule at {H - 116}")
+    out += [
+        f'<line x1="70" y1="{H - 116}" x2="{W - 70}" y2="{H - 116}" stroke="{RULE}"/>',
+        avatar(70, H - 96, 40),
+        f'<text x="124" y="{H - 76}" font-size="15" font-weight="600" fill="{BODY}">Amey Thakur</text>',
+        f'<text x="124" y="{H - 58}" font-size="13.5" fill="{MUTED}">'
+        f'amey-thakur.github.io/CLAUDE-CERTIFICATIONS</text>',
+        f'<text x="{W - 70}" y="{H - 76}" font-size="13" fill="{MUTED}" text-anchor="end">'
+        f'A sample of the simulator’s output.</text>',
+        f'<text x="{W - 70}" y="{H - 58}" font-size="13" fill="{FAINT}" text-anchor="end">'
+        f'Not a result, not a credential, not affiliated with Anthropic.</text>',
+    ]
+    out.append("</svg>")
+    return chr(10).join(out)
+
+
 def main() -> int:
     images = {
         "card-choose-certification.svg": choose_card(),
@@ -513,6 +668,7 @@ def main() -> int:
         "card-study-plan.svg": study_plan_card(),
         "flashcard-front.svg": flashcard_front(),
         "flashcard-back.svg": flashcard_back(),
+        "exam-simulator-report.svg": score_report_card(),
     }
     for name, svg in images.items():
         path = ASSETS / name

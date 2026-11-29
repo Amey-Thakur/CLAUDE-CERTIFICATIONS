@@ -70,6 +70,12 @@ CONFIRMED_ON_THE_SITE = [
     # did not change, only the name used for the provider.
     ("Pearson delivery",
      "Scheduling, exam delivery, and results stay with Pearson"),
+    # Added 29 November 2026. Japanese arrived across the program in
+    # November and four of the five exam pages went on saying English
+    # alone for weeks, because nothing here was watching the sentence
+    # that says otherwise.
+    ("exam languages",
+     "The exam is available in English and Japanese only"),
     ("Credly badging",
      "On June 30, 2026, certification moved to Pearson for exam delivery and "
      "to Credly for digital badging"),
@@ -243,6 +249,26 @@ def main():
         print(f"\n  {len(problems)} disagreement(s) with the official guides.")
         return 1
 
+    # The exam language is published on the FAQ page rather than in any
+    # guide, so no figure check reaches it. These rows are checked here
+    # instead, because the November correction was written up and never
+    # applied to four of the five pages it described.
+    disagree = []
+    for slug in TRACKS:
+        page = (ROOT / slug / "README.md").read_text(encoding="utf-8")
+        row = re.search(r"^\| Language \| ([^|]+?) \|", page, re.M)
+        if not row:
+            disagree.append(f"{slug}: no Language row")
+        elif row.group(1).strip() != "English and Japanese":
+            disagree.append(f"{slug}: says {row.group(1).strip()!r}")
+    if disagree:
+        print("")
+        print("  The exam is in English and Japanese only. These pages disagree:")
+        for d in disagree:
+            print(f"    {d}")
+        problems.extend(disagree)
+    else:
+        print(f"  all {len(TRACKS)} exam pages agree on English and Japanese.")
     print(f"  {checked} published figures checked, all present and matching.")
     print("\n  Not in the mirrored PDFs. Read off Anthropic's certification "
           "policy and FAQ pages on 29 November 2026, and quoted in this file:")

@@ -9,14 +9,14 @@
 
 # Course completion certificates
 
-**Twenty-seven of the twenty-eight things Claude Academy publishes behind the certification program, completed by [Amey Thakur](https://github.com/Amey-Thakur).** Twenty-six courses and the tutorial; Introduction to evals was published in November 2026 and has no completion record here yet. Twenty-six of the twenty-seven issued a completion badge, twenty-seven badges in all because one course issued two, and twenty-two also issued a certificate. AI Fluency for pK-12 Train the Trainer issues neither, which is why the galleries are shorter than the catalog.
+**All twenty-eight things Claude Academy publishes behind the certification program, completed by [Amey Thakur](https://github.com/Amey-Thakur).** Twenty-seven courses and the tutorial. Twenty-seven of the twenty-eight issued a completion badge, twenty-eight badges in all because one course issued two, and twenty-two also issued a certificate. AI Fluency for pK-12 Train the Trainer issues neither, which is why the galleries are shorter than the catalog.
 
 Every certificate links to its issued PDF and its Skilljar verification record, which carries the completion date shown.
 
 </div>
 
 > [!NOTE]
-> **Two badges, one course.** AI Fluency for Creative Work was issued a completion badge on 22 August 2026 and again on 27 August 2026. Both verify on Anthropic's own domain, so both are shown: twenty-seven badges across twenty-six courses.
+> **Two badges, one course.** AI Fluency for Creative Work was issued a completion badge on 22 August 2026 and again on 27 August 2026. Both verify on Anthropic's own domain, so both are shown: twenty-eight badges across twenty-seven courses.
 
 Course completion certificates are distinct from the certification credentials themselves, which are issued as Credly badges after a proctored exam. Source copies live in the maintainer's [ACHIEVEMENTS repository](https://github.com/Amey-Thakur/ACHIEVEMENTS#anthropic-courses); course descriptions and enrollment links are in [Anthropic courses](../guide/courses.md).
 
@@ -315,6 +315,14 @@ verification page.
 <a href="https://academy.claude.com/verify/ac91804e4cdffd691da6e75dc697c659" title="Verify Tool use with the Messages API on Claude Academy"><img src="badges/tool-use-with-the-messages-api.png" width="100%" alt="Claude Academy completion badge for Tool use with the Messages API, issued to Amey Thakur"></a>
 <br><sub><b>Tool use with the Messages API</b><br><a href="https://academy.claude.com/verify/ac91804e4cdffd691da6e75dc697c659">Verify</a> · <code>ac91804e4cdf…</code></sub>
 </td>
+</tr>
+<tr>
+<td align="center" width="33%">
+<a href="https://academy.claude.com/verify/747576d8c6f5bdd4733a0fa511f49fc7" title="Verify Introduction to evals on Claude Academy"><img src="badges/introduction-to-evals.png" width="100%" alt="Claude Academy completion badge for Introduction to evals, issued to Amey Thakur"></a>
+<br><sub><b>Introduction to evals</b><br><a href="https://academy.claude.com/verify/747576d8c6f5bdd4733a0fa511f49fc7">Verify</a> · <code>747576d8c6f5…</code></sub>
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
 </tr>
 </table>
 
