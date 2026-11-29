@@ -37,9 +37,9 @@ GUIDE = [
     ("course-notes", "Per-course notes: what each is worth and the order to take them in"),
     ("resources", "Official documentation, engineering articles, and code"),
     ("videos", "Anthropic's official videos, arranged by exam"),
-    ("quiz", "A shuffled, timed practice engine drawn from 320 original questions"),
+    ("quiz", "A shuffled, timed practice engine drawn from 345 original questions"),
     ("practice", "How to practice, and what practice material exists"),
-    ("flashcards", "110 flashcards, free for Anki, Quizlet, or RemNote"),
+    ("flashcards", "126 flashcards, free for Anki, Quizlet, or RemNote"),
     ("tracker", "A progress tracker weighted by each domain's share of the exam"),
     ("registration", "Registering, scheduling, and preparing your machine for OnVUE"),
     ("policies", "Scoring, retakes, validity, renewal, and appeals"),
@@ -85,7 +85,7 @@ def main() -> int:
     lines = [
         "# Claude Certifications",
         "",
-        "> A study guide for all four Anthropic Claude certification exams: the official exam guides, "
+        "> A study guide for all five Anthropic Claude certification exams: the official exam guides, "
         "the blueprint and domain weights for each paper, one-page cheat sheets, "
         f"{n_questions} original practice questions, {n_cards} flashcards, and a printable companion. "
         "Free, open source, and built only from published material.",
@@ -129,7 +129,7 @@ def main() -> int:
         f"- [Printable companion]({REPO}/raw/main/claude-certifications-companion.pdf): "
         f"the whole guide as a {companion_pages()}-page A4 PDF.",
         f"- [Study archive]({REPO}/raw/main/Claude%20Certifications%20Study%20Guide.pdf): "
-        "the four study guides, mock exams, cheat sheets and program guide "
+        "the five study guides, mock exams, cheat sheets and program guide "
         "gathered into one PDF.",
         f"- [Certificates]({BASE}/certificates/index.html): the maintainer's 22 course certificates "
         "with verification links and completion dates.",

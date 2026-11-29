@@ -1,6 +1,6 @@
 # Program guide
 
-Everything about the certification program that is not specific to a single exam. The four certifications each have their own folder at the repository root with a study guide, the official exam guide PDF, study notes, and practice questions.
+Everything about the certification program that is not specific to a single exam. The five certifications each have their own folder at the repository root with a study guide, the official exam guide PDF, study notes, and practice questions.
 
 The whole journey, end to end:
 
@@ -45,4 +45,4 @@ Official PDFs in this folder: the [Anthropic Certification Exam Policy](anthropi
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

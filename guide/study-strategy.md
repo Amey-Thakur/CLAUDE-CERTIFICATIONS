@@ -7,7 +7,7 @@ Everything on this page is recommendation, written from having worked through th
 1. **Pick the right exam for your role**, not the most impressive one. The [role table](learning-paths.md#how-the-certifications-connect) settles this quickly. Certifications expire after 12 months, so certify against the work you actually do.
 2. **Read the exam guide twice.** Once end to end before anything else, once again after studying. Every guide states that the blueprint is the authoritative scope: if a topic is not in the blueprint, it is not on the exam.
 3. **Turn the blueprint into a checklist.** Copy the domain objectives into a document and mark each one red, yellow, or green for your current confidence. Study red items first, weighted by the domain percentages. The weights differ sharply between exams; the [Developer blueprint](../developer-foundations/README.md#skills-measured) even publishes per-skill weights, which makes time allocation mechanical.
-4. **Do the work, not just the reading.** All four guides say the same thing in their preparation sections: build something real. The exams test judgment in scenarios, and judgment comes from having hit the tradeoffs yourself.
+4. **Do the work, not just the reading.** All five guides say the same thing in their preparation sections: build something real. The exams test judgment in scenarios, and judgment comes from having hit the tradeoffs yourself.
 5. **Use the sample questions as calibration, not practice.** There is no practice exam. Each guide has three or more official samples with rationales. The rationales matter more than the questions: they show what the exam considers a wrong answer and why. To drill beyond the samples without touching the NDA, generate your own questions from the blueprint using [Practice with Claude](practice.md).
 6. **Book the exam once your checklist is mostly green.** An open purchase has no scheduling deadline, and rescheduling is free until an hour before an online exam, so booking early costs nothing and sets a deadline.
 
@@ -69,4 +69,4 @@ The [progress tracker](tracker.md) keeps this checklist for you in the browser, 
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

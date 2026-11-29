@@ -10,7 +10,7 @@ The program's terms, defined once. Official definitions live in the exam guides 
 | MQC | Minimally qualified candidate: the profile of the weakest examinee who should still pass, which the passing standard is calibrated to |
 | Criterion-referenced | Scored against a fixed standard rather than against other candidates. There is no curve |
 | Scaled score | The reported score on a 100 to 1,000 range, equated so results are comparable across exam forms of slightly different difficulty |
-| Cut score | The passing threshold: 720 scaled, for all four exams |
+| Cut score | The passing threshold: 720 scaled, for all five exams |
 | Item | An exam question. Multiple-choice items have one best answer; multiple-response items state how many responses to select |
 | Scenario-based exam | The Architect Foundations format: 4 scenarios drawn from a published bank of 6, each framing a set of items |
 | Exam form | A specific assembled version of an exam; forms vary slightly, which scaled scoring corrects for |
@@ -31,4 +31,4 @@ The program's terms, defined once. Official definitions live in the exam guides 
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

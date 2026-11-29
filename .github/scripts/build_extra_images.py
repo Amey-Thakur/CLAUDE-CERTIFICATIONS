@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_images import (SHADE, footer_at, record_build,   # noqa: E402
-    ASSETS, BODY, CARD, CORAL, FAINT, FONT, INK, MUTED, OLIVE, PAPER, PLUM, RULE, TEAL,
+    ASSETS, BODY, CARD, CLAUDE, CORAL, FAINT, FONT, INK, MUTED, OLIVE, PAPER, PLUM, RULE, TEAL,
     claude_symbol, esc, footer, render,
 )
 
@@ -43,7 +43,7 @@ def frame(width, height, kicker, title, subtitle, accent=CORAL):
 
 def choose_card():
     """Which certification fits which person, with the deciding question first."""
-    W, H = 1280, 968
+    W, H = 1280, 1126
     out = frame(W, H, "START HERE", "Which certification is yours?",
                 "Pick the exam that matches the work you already do. There are no prerequisites, and each credential lasts 12 months.")
 
@@ -59,6 +59,12 @@ def choose_card():
          ["API mechanics: messages, streaming, batches, caching",
           "Agents, tools, MCP servers, and structured output",
           "Security, cost control, and evaluation"],
+         "Counts toward partner tier"),
+        (CLAUDE, "You run Claude systems in production",
+         "Developer  ·  Professional", "CCDV-P  ·  70 items  ·  $175",
+         ["Reliability, grounding, and observability at scale",
+          "Evaluation engineering and runtime guardrails",
+          "Fleets of coding agents doing engineering work"],
          "Counts toward partner tier"),
         (TEAL, "You design Claude solutions end to end",
          "Architect  ·  Foundations", "CCAR-F  ·  60 items  ·  $125",
@@ -377,7 +383,7 @@ def flashcard_face(back):
                 f'<text x="{x0}" y="{Y + 188}" font-size="30" font-weight="600" fill="{INK}">heaviest domain and its weight?</text>',
                 f'<text x="{x0}" y="{Y + 252}" font-size="16" fill="{MUTED}">Tap the card to reveal the answer.</text>',
                 f'<text x="{x0}" y="{Y + 320}" font-size="13" fill="{FAINT}">blueprint  ·  developer-foundations</text>',
-                f'<text x="{x0}" y="{Y + 386}" font-size="14" fill="{MUTED}">One of 110 cards, free for Anki, Quizlet, or RemNote</text>']
+                f'<text x="{x0}" y="{Y + 386}" font-size="14" fill="{MUTED}">One of 126 cards, free for Anki, Quizlet, or RemNote</text>']
     out.append(footer_at(x0, x1, Y + CH - 116, note))
     out.append("</svg>")
     return chr(10).join(out)

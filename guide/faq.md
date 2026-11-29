@@ -4,7 +4,7 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 ## Program
 
-**What is the program?** Four certifications across three roles that validate real working skill with Claude: Claude Certified Associate – Foundations, Claude Certified Developer – Foundations, Claude Certified Architect – Foundations, and Claude Certified Architect – Professional. Certifications signal an invested Claude practice to customers, and all except the Associate count toward the organization's Claude Partner Network tier eligibility.
+**What is the program?** Five certifications across three roles that validate real working skill with Claude: Claude Certified Associate – Foundations, Claude Certified Developer – Foundations, Claude Certified Developer – Professional, Claude Certified Architect – Foundations, and Claude Certified Architect – Professional. Certifications signal an invested Claude practice to customers, and all except the Associate count toward the organization's Claude Partner Network tier eligibility.
 
 **Architect Foundations versus Professional?** Separate certifications with separate exams. Foundations proves an architect can build with Claude; Professional proves they can design and govern solutions at enterprise scale. Neither requires the other, and Foundations does not convert into Professional.
 
@@ -42,7 +42,7 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 **When do I get my result?** On screen immediately after the exam, with a printed report at test centers. Passing candidates receive a Credly email to claim the badge, usually within minutes for online exams.
 
-**How is it scored?** Scaled score from 100 to 1,000, passing at 720 for all four exams. Scaled scoring equates results across exam forms of slightly different difficulty. Score reports include percent-correct per domain; the domain breakdown is informational and only the total scaled score determines the result.
+**How is it scored?** Scaled score from 100 to 1,000, passing at 720 for all five exams. Scaled scoring equates results across exam forms of slightly different difficulty. Score reports include percent-correct per domain; the domain breakdown is informational and only the total scaled score determines the result.
 
 ## Retakes and recertification
 
@@ -83,4 +83,4 @@ Delivery moved to Pearson VUE and badging to Credly on June 30, 2026. If you reg
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

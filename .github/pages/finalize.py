@@ -50,6 +50,14 @@ COMPETENCIES = {
     "CCDV-F": ["Agents and Workflows", "Applications and Integration", "Claude Code",
                "Eval, Testing, and Debugging", "Model Selection and Optimization",
                "Prompt and Context Engineering", "Security and Safety", "Tools and MCPs"],
+    "CCDV-P": ["Advanced Agent Architecture and Orchestration",
+               "Production Integration, Reliability, and Knowledge Grounding",
+               "Observability and Production Monitoring",
+               "Advanced Debugging and Incident Response",
+               "Evaluation Engineering and Quality Assurance",
+               "Cost and Latency Optimization at Scale",
+               "Runtime Guardrails and Production Security",
+               "Agent Fleet Operations for Software Delivery"],
     "CCAR-F": ["Agentic Architecture & Orchestration", "Tool Design & MCP Integration",
                "Claude Code Configuration & Workflows",
                "Prompt Engineering & Structured Output", "Context Management & Reliability"],
@@ -108,7 +116,7 @@ for _slug in ("associate-foundations", "developer-foundations",
 def question_dataset():
     """The question bank as a Dataset, so it is discoverable as data.
 
-    320 original questions with answers, rationales and domain tags is the
+    345 original questions with answers, rationales and domain tags is the
     largest single asset here, and as a bare JSON file in a repository nothing
     was describing it to a search engine.
     """
@@ -118,6 +126,8 @@ def question_dataset():
         "name": "Claude certification practice question bank",
         "description": (
             f"{len(QUESTIONS)} original multiple-choice practice questions for the four "
+            # Developer - Professional has no question bank yet; the count
+            # and the exams it covers stay in step with question-bank.json.
             "Anthropic Claude certification exams, each with its answer, a written "
             "rationale, the exam it belongs to, and the blueprint domain it tests. "
             "Written from the published exam guides; no exam content is reproduced."),

@@ -31,4 +31,4 @@ Suggested threads if you are unsure where to post: the pinned welcome thread for
 
 ## Scope
 
-In scope: the four Claude certifications, their official documents, the Academy courses that prepare for them, and the registration and policy machinery around them. Out of scope: general Claude usage tutorials, API guides unrelated to certification, and third-party courseware promotion. Braindumps and any material that violates the exam NDA are rejected outright.
+In scope: the five Claude certifications, their official documents, the Academy courses that prepare for them, and the registration and policy machinery around them. Out of scope: general Claude usage tutorials, API guides unrelated to certification, and third-party courseware promotion. Braindumps and any material that violates the exam NDA are rejected outright.

@@ -5,7 +5,7 @@ description: Quiz and coach the user for the Anthropic Claude certification exam
 
 # Claude certification exam coach
 
-Coach the user toward passing one of the four Claude certification exams. Ground everything in this repository; never invent facts about the exams.
+Coach the user toward passing one of the five Claude certification exams. Ground everything in this repository; never invent facts about the exams.
 
 ## Setup
 

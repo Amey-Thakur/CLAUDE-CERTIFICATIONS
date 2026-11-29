@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 EXAMS = {
     "associate-foundations": "Claude Certified Associate - Foundations",
     "developer-foundations": "Claude Certified Developer - Foundations",
+    "developer-professional": "Claude Certified Developer - Professional",
     "architect-foundations": "Claude Certified Architect - Foundations",
     "architect-professional": "Claude Certified Architect - Professional",
 }

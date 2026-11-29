@@ -1,6 +1,6 @@
 # Flashcards
 
-Every fact, weight, rule, and term in this repository as a deck of 110 cards. Turn them here, or take the file and study them anywhere.
+Every fact, weight, rule, and term in this repository as a deck of 181 cards. Turn them here, or take the file and study them anywhere.
 
 <div id="deck" class="quiz">
   <noscript>The interactive deck needs JavaScript. Every card is written out further down this page.</noscript>
@@ -33,18 +33,42 @@ The full deck below, for reading, printing, or checking one fact quickly. It is 
 | Associate – Foundations: how many items | 60 items |
 | Associate – Foundations: list fee before partner discount | $99 |
 | Associate – Foundations: who is it for | Consultants, sellers, and delivery leads |
+| Associate – Foundations: time limit and pass mark | 120 minutes, passing at 720 on a scale of 100 to 1,000 |
+| Associate – Foundations: how long the credential lasts | 12 months, renewable free by an open-book assessment on Partner Academy |
+| Associate – Foundations: does it count toward partner tier | Does not count toward partner tier |
+| Associate – Foundations: what to prepare with | Claude 101, Claude Platform 101, AI Fluency: Framework, AI Capabilities and Limits, Introduction to Cowork |
 | Developer – Foundations: exam code | CCDV-F |
 | Developer – Foundations: how many items | 53 items |
 | Developer – Foundations: list fee before partner discount | $125 |
 | Developer – Foundations: who is it for | Engineers building on the Claude platform |
+| Developer – Foundations: time limit and pass mark | 120 minutes, passing at 720 on a scale of 100 to 1,000 |
+| Developer – Foundations: how long the credential lasts | 12 months, renewable free by an open-book assessment on Partner Academy |
+| Developer – Foundations: does it count toward partner tier | Counts toward partner tier |
+| Developer – Foundations: what to prepare with | Building with the Claude API, Introduction to MCP, Claude Code in Action, Introduction to agent skills, Introduction to subagents |
+| Developer – Professional: exam code | CCDV-P |
+| Developer – Professional: how many items | 70 items, 60 scored |
+| Developer – Professional: list fee before partner discount | $175 |
+| Developer – Professional: who is it for | Engineers who own Claude systems in production |
+| Developer – Professional: time limit and pass mark | 120 minutes, passing at 720 on a scale of 100 to 1,000 |
+| Developer – Professional: how long the credential lasts | 12 months, renewable free by an open-book assessment on Partner Academy |
+| Developer – Professional: does it count toward partner tier | Counts toward partner tier |
+| Developer – Professional: what to prepare with | Developer - Foundations scope, Tool use with the Messages API, Introduction to evals, A system you have operated live, OWASP Top 10 for LLM Applications |
 | Architect – Foundations: exam code | CCAR-F |
 | Architect – Foundations: how many items | 60 items |
 | Architect – Foundations: list fee before partner discount | $125 |
 | Architect – Foundations: who is it for | Architects building production systems |
+| Architect – Foundations: time limit and pass mark | 120 minutes, passing at 720 on a scale of 100 to 1,000 |
+| Architect – Foundations: how long the credential lasts | 12 months, renewable free by an open-book assessment on Partner Academy |
+| Architect – Foundations: does it count toward partner tier | Counts toward partner tier |
+| Architect – Foundations: what to prepare with | Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent skills and subagents, The six published scenarios |
 | Architect – Professional: exam code | CCAR-P |
 | Architect – Professional: how many items | 63 items |
 | Architect – Professional: list fee before partner discount | $175 |
 | Architect – Professional: who is it for | Architects governing systems at scale |
+| Architect – Professional: time limit and pass mark | 120 minutes, passing at 720 on a scale of 100 to 1,000 |
+| Architect – Professional: how long the credential lasts | 12 months, renewable free by an open-book assessment on Partner Academy |
+| Architect – Professional: does it count toward partner tier | No prerequisite. Foundations does not upgrade |
+| Architect – Professional: what to prepare with | MCP: Advanced Topics, Claude with Amazon Bedrock, Claude on Google Cloud, An end-to-end system you built, Anthropic engineering articles |
 | Passing score on every Claude certification exam | 720 on a scaled range of 100 to 1,000 |
 | Time limit on every Claude certification exam | 120 minutes, with about 135 minutes of total seat time |
 | Who delivers the exams | Pearson VUE, online proctored through OnVUE or at a test center |
@@ -61,15 +85,53 @@ The full deck below, for reading, printing, or checking one fact quickly. It is 
 | Associate – Foundations: heaviest domain and its weight | Output evaluation at 21% |
 | Associate – Foundations: lightest domain and its weight | Troubleshooting at 10% |
 | Associate – Foundations: domains in weight order | Output evaluation 21% → Workflow integration 16% → Governance and risk 15% → Prompting 14% → Product and model choice 12% → Configuration 12% → Troubleshooting 10% |
+| Associate – Foundations: weight of Output evaluation | 21% |
+| Associate – Foundations: weight of Workflow integration | 16% |
+| Associate – Foundations: weight of Governance and risk | 15% |
+| Associate – Foundations: weight of Prompting | 14% |
+| Associate – Foundations: weight of Product and model choice | 12% |
+| Associate – Foundations: weight of Configuration | 12% |
+| Associate – Foundations: weight of Troubleshooting | 10% |
 | Developer – Foundations: heaviest domain and its weight | Applications and integration at 33.1% |
 | Developer – Foundations: lightest domain and its weight | Eval, testing, and debugging at 2.6% |
 | Developer – Foundations: domains in weight order | Applications and integration 33.1% → Model selection and optimization 16.8% → Agents and workflows 14.7% → Prompt and context engineering 11.0% → Tools and MCPs 10.6% → Security and safety 8.1% → Claude Code 3.1% → Eval, testing, and debugging 2.6% |
+| Developer – Foundations: weight of Applications and integration | 33.1% |
+| Developer – Foundations: weight of Model selection and optimization | 16.8% |
+| Developer – Foundations: weight of Agents and workflows | 14.7% |
+| Developer – Foundations: weight of Prompt and context engineering | 11.0% |
+| Developer – Foundations: weight of Tools and MCPs | 10.6% |
+| Developer – Foundations: weight of Security and safety | 8.1% |
+| Developer – Foundations: weight of Claude Code | 3.1% |
+| Developer – Foundations: weight of Eval, testing, and debugging | 2.6% |
+| Developer – Professional: heaviest domain and its weight | Integration and grounding at 20% |
+| Developer – Professional: lightest domain and its weight | Cost and latency at 8% |
+| Developer – Professional: domains in weight order | Integration and grounding 20% → Agent architecture 17% → Observability 12% → Evaluation engineering 12% → Guardrails and security 11% → Debugging and incidents 10% → Agent fleet operations 10% → Cost and latency 8% |
+| Developer – Professional: weight of Integration and grounding | 20% |
+| Developer – Professional: weight of Agent architecture | 17% |
+| Developer – Professional: weight of Observability | 12% |
+| Developer – Professional: weight of Evaluation engineering | 12% |
+| Developer – Professional: weight of Guardrails and security | 11% |
+| Developer – Professional: weight of Debugging and incidents | 10% |
+| Developer – Professional: weight of Agent fleet operations | 10% |
+| Developer – Professional: weight of Cost and latency | 8% |
 | Architect – Foundations: heaviest domain and its weight | Agentic architecture at 27% |
 | Architect – Foundations: lightest domain and its weight | Context and reliability at 15% |
 | Architect – Foundations: domains in weight order | Agentic architecture 27% → Claude Code workflows 20% → Prompting, structured output 20% → Tool design and MCP 18% → Context and reliability 15% |
+| Architect – Foundations: weight of Agentic architecture | 27% |
+| Architect – Foundations: weight of Claude Code workflows | 20% |
+| Architect – Foundations: weight of Prompting, structured output | 20% |
+| Architect – Foundations: weight of Tool design and MCP | 18% |
+| Architect – Foundations: weight of Context and reliability | 15% |
 | Architect – Professional: heaviest domain and its weight | Integration at 19% |
 | Architect – Professional: lightest domain and its weight | Developer enablement at 7% |
 | Architect – Professional: domains in weight order | Integration 19% → Solution design 17% → Evaluation and testing 16% → Governance and risk 14% → Stakeholders, lifecycle 14% → Models and prompting 13% → Developer enablement 7% |
+| Architect – Professional: weight of Integration | 19% |
+| Architect – Professional: weight of Solution design | 17% |
+| Architect – Professional: weight of Evaluation and testing | 16% |
+| Architect – Professional: weight of Governance and risk | 14% |
+| Architect – Professional: weight of Stakeholders, lifecycle | 14% |
+| Architect – Professional: weight of Models and prompting | 13% |
+| Architect – Professional: weight of Developer enablement | 7% |
 
 ## The rules that decide questions
 
@@ -93,6 +155,15 @@ The full deck below, for reading, printing, or checking one fact quickly. It is 
 | Developer – Foundations: finish the rule: Pin model versions; ... | Pin model versions; upgrades become evaluated changes. |
 | Developer – Foundations: finish the rule: Injection is defeated structurally, ... | Injection is defeated structurally, never by asking politely. |
 | Developer – Foundations: finish the rule: A tool the agent does not ... | A tool the agent does not hold cannot be misused. |
+| Developer – Professional: finish the rule: Tell a rate limit, ... | Tell a rate limit, a refusal and a context stop apart before retrying. |
+| Developer – Professional: finish the rule: Name the binding constraint: ... | Name the binding constraint: rate limits, throughput, or batch economics. |
+| Developer – Professional: finish the rule: A refusal is a failure class, ... | A refusal is a failure class, not an edge case. |
+| Developer – Professional: finish the rule: Instrument the loop, not just the call: ... | Instrument the loop, not just the call: traces, tokens, cache, drift. |
+| Developer – Professional: finish the rule: Judge the judge against human labels ... | Judge the judge against human labels before trusting its verdict. |
+| Developer – Professional: finish the rule: Route and cache by measured cost, ... | Route and cache by measured cost, and separate first token from total. |
+| Developer – Professional: finish the rule: Private data, ... | Private data, untrusted input and egress together is the dangerous trio. |
+| Developer – Professional: finish the rule: Irreversible actions get deterministic gates, ... | Irreversible actions get deterministic gates, never a polite instruction. |
+| Developer – Professional: finish the rule: Shadow AI review and calibrate it before it ... | Shadow AI review and calibrate it before it is allowed to block a merge. |
 | Architect – Foundations: finish the rule: Agent loops need engineered termination, ... | Agent loops need engineered termination, not a token budget. |
 | Architect – Foundations: finish the rule: Escalate on policy gaps ... | Escalate on policy gaps and lack of progress. |
 | Architect – Foundations: finish the rule: Structured errors: ... | Structured errors: a category and a retryable flag. |
@@ -141,7 +212,7 @@ The full deck below, for reading, printing, or checking one fact quickly. It is 
 | Glossary: MQC | Minimally qualified candidate: the profile of the weakest examinee who should still pass, which the passing standard is calibrated to |
 | Glossary: Criterion-referenced | Scored against a fixed standard rather than against other candidates. There is no curve |
 | Glossary: Scaled score | The reported score on a 100 to 1,000 range, equated so results are comparable across exam forms of slightly different difficulty |
-| Glossary: Cut score | The passing threshold: 720 scaled, for all four exams |
+| Glossary: Cut score | The passing threshold: 720 scaled, for all five exams |
 | Glossary: Item | An exam question. Multiple-choice items have one best answer; multiple-response items state how many responses to select |
 | Glossary: Scenario-based exam | The Architect Foundations format: 4 scenarios drawn from a published bank of 6, each framing a set of items |
 | Glossary: Exam form | A specific assembled version of an exam; forms vary slightly, which scaled scoring corrects for |

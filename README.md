@@ -18,7 +18,7 @@ collected and organized so you can spend your time studying, not searching.
 [![Release](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=Release&color=c15f3c)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
 [![Curated by](https://img.shields.io/badge/Curated%20by-Amey%20Thakur-0969DA)](https://github.com/Amey-Thakur)
 
-<a href=".github/assets/roadmap.png" title="View the certification roadmap at full size"><img src=".github/assets/roadmap.png" alt="Claude certification roadmap: all four certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each" width="100%"></a>
+<a href=".github/assets/roadmap.png" title="View the certification roadmap at full size"><img src=".github/assets/roadmap.png" alt="Claude certification roadmap: all five certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each" width="100%"></a>
 
 </div>
 
@@ -41,6 +41,7 @@ Each certification has its own folder containing the study guide, the official e
 | --- | :---: | :---: | :---: | --- | --- | --- | --- | --- | --- |
 | Associate – Foundations | CCAO-F | 60 | $99 | [Guide](associate-foundations/README.md) | [PDF](associate-foundations/exam-guide.pdf) | [Notes](associate-foundations/notes.md) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
 | Developer – Foundations | CCDV-F | 53 | $125 | [Guide](developer-foundations/README.md) | [PDF](developer-foundations/exam-guide.pdf) | [Notes](developer-foundations/notes.md) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
+| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [PDF](developer-professional/exam-guide.pdf) | [Notes](developer-professional/notes.md) | [Questions](developer-professional/practice-questions.md) | not yet written | [Sheet](developer-professional/cheat-sheet.md) |
 | Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [PDF](architect-foundations/exam-guide.pdf) | [Notes](architect-foundations/notes.md) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
 | Architect – Professional | CCAR-P | 63 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf) | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
 
@@ -56,7 +57,7 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 > [!IMPORTANT]
 > **The study material in one document: [Claude Certifications Study Guide](Claude%20Certifications%20Study%20Guide.pdf)**
 >
-> An independent study archive for the four certifications: the four study guides, the mock exams, the cheat sheets and the program guide gathered into a single file. It is a different document from the printable companion above, which flows this guide into five parts for printing; the archive is the study material itself, collected.
+> An independent study archive for the five certifications: the five study guides, the mock exams, the cheat sheets and the program guide gathered into a single file. It is a different document from the printable companion above, which flows this guide into five parts for printing; the archive is the study material itself, collected.
 >
 > [![Read it here](https://img.shields.io/badge/Read-in%20the%20browser-0969DA?style=flat&logo=readthedocs&logoColor=white)](Claude%20Certifications%20Study%20Guide.pdf) [![Download the PDF](https://img.shields.io/badge/Download-the%20PDF-D97757?style=flat&logo=anthropic&logoColor=white)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/Claude%20Certifications%20Study%20Guide.pdf)
 
@@ -88,7 +89,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - Your exam's own **study guide** and **notes**, linked in the table above
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
-- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 320 original questions
+- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 345 original questions
 
 Clone the repository and open Claude Code inside it, and the built-in
 [exam coach skill](.claude/skills/exam-coach/SKILL.md) quizzes you straight from the blueprints.
@@ -103,7 +104,7 @@ Clone the repository and open Claude Code inside it, and the built-in
 
 ## Flashcards
 
-Every fact, domain weight, rule, and glossary term in this repository, as a deck of 110 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
+Every fact, domain weight, rule, and glossary term in this repository, as a deck of 126 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
 
 <a href=".github/assets/flashcard-front.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-front.png" alt="A flashcard asking which domain carries the most weight on the Developer Foundations exam" width="49%"></a> <a href=".github/assets/flashcard-back.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-back.png" alt="The same flashcard turned over, showing applications and integration at 33 percent of the paper" width="49%"></a>
 
@@ -265,7 +266,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 | [AI Fluency](certificates/README.md#ai-fluency) | 10 | 12 | The framework, and its versions for builders, educators, students, nonprofits and small businesses |
 
 > [!NOTE]
-> **A course certificate is not a certification credential, and this section claims only the first.** The 22 courses above are free, self-paced, and open to anyone on the public [Claude Academy](https://academy.claude.com/). The four certifications are separate: each requires a proctored Pearson VUE exam, a passing score of 720 of 1,000, and Claude Partner Network membership to register, and each is issued as a Credly badge that is valid for 12 months. The two are verified on different systems and should never be presented as the same thing.
+> **A course certificate is not a certification credential, and this section claims only the first.** The 22 courses above are free, self-paced, and open to anyone on the public [Claude Academy](https://academy.claude.com/). The five certifications are separate: each requires a proctored Pearson exam, a passing score of 720 of 1,000, and Claude Partner Network membership to register, and each is issued as a Credly badge that is valid for 12 months. The two are verified on different systems and should never be presented as the same thing.
 
 ---
 
@@ -273,7 +274,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 
 | Folder | Contents |
 | --- | --- |
-| [associate-foundations](associate-foundations/) · [developer-foundations](developer-foundations/) · [architect-foundations](architect-foundations/) · [architect-professional](architect-professional/) | One folder per certification: study guide, official exam guide PDF, study notes, practice questions |
+| [associate-foundations](associate-foundations/) · [developer-foundations](developer-foundations/) · [developer-professional](developer-professional/) · [architect-foundations](architect-foundations/) · [architect-professional](architect-professional/) | One folder per certification: study guide, official exam guide PDF, study notes, practice questions |
 | [guide](guide/) | Program-wide pages: learning paths, study strategy, official resources, practice, registration, policies, FAQ, and glossary, plus the official policy PDFs and their [provenance](guide/official-sources.md) |
 | [certificates](certificates/) | The maintainer's 22 Claude Academy course certificates, with previews and verification links |
 | [.github](.github/) | Repository housekeeping: CI, templates, logo assets, and the [script](.github/scripts/update_resources.py) that keeps mirrored PDFs current |
@@ -308,6 +309,6 @@ Contributions that keep facts current are welcome; see [CONTRIBUTING.md](.github
 Repository text is <a href="LICENSE">MIT licensed</a>; mirrored documents and logo artwork keep their own provenance
 (<a href="guide/official-sources.md">sources</a>, <a href=".github/assets/logos/README.md">logos</a>).</sub>
 
-<sub>Facts last verified against the official sources on 2026-11-17.</sub>
+<sub>Facts last verified against the official sources on 2026-11-29.</sub>
 
 </div>

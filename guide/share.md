@@ -65,7 +65,7 @@ So I collected all of it in one open repository:
 - Every official exam guide and policy, mirrored with sources and dates
 - The blueprint for each exam with real domain weights, so you study what is actually tested
 - A one-page cheat sheet per exam for the day before
-- 320 original practice questions, three mock exams per certification, and a shuffled timed engine
+- 345 original practice questions, three mock exams for four of the five certifications, and a shuffled timed engine
 - Registration, proctoring setup, and the exam-day checklist
 
 Free, no sign-up, and no exam content: everything is built from published material.
@@ -76,7 +76,7 @@ https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/
 **For a study group or team channel.**
 
 ```text
-If anyone is preparing for a Claude certification, this covers all four exams end to end:
+If anyone is preparing for a Claude certification, this covers all five exams end to end:
 blueprints, cheat sheets, practice questions, and the registration and proctoring details.
 There is a printable companion too if you prefer one file.
 https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS
@@ -105,7 +105,7 @@ Posts with an image travel further than posts without one. Every card below is f
 
 The pair is completed by the [flashcard answer side](../.github/assets/flashcard-back.png).
 
-The whole guide as one printable file is the [companion PDF](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), and the 110-card deck is [flashcards.tsv](../flashcards.tsv) for Anki, Quizlet, or RemNote.
+The whole guide as one printable file is the [companion PDF](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), and the 181-card deck is [flashcards.tsv](../flashcards.tsv) for Anki, Quizlet, or RemNote.
 
 ## One thing to leave out
 

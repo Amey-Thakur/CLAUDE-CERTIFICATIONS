@@ -5,6 +5,17 @@ Associate – Foundations: heaviest domain and its weight	Output evaluation at 2
 Associate – Foundations: lightest domain and its weight	Troubleshooting at 10%	blueprint associate-foundations
 Associate – Foundations: domains in weight order	Output evaluation 21% → Workflow integration 16% → Governance and risk 15% → Prompting 14% → Product and model choice 12% → Configuration 12% → Troubleshooting 10%	blueprint associate-foundations
 Associate – Foundations: who is it for	Consultants, sellers, and delivery leads	facts associate-foundations
+Associate – Foundations: weight of Output evaluation	21%	blueprint associate-foundations
+Associate – Foundations: weight of Workflow integration	16%	blueprint associate-foundations
+Associate – Foundations: weight of Governance and risk	15%	blueprint associate-foundations
+Associate – Foundations: weight of Prompting	14%	blueprint associate-foundations
+Associate – Foundations: weight of Product and model choice	12%	blueprint associate-foundations
+Associate – Foundations: weight of Configuration	12%	blueprint associate-foundations
+Associate – Foundations: weight of Troubleshooting	10%	blueprint associate-foundations
+Associate – Foundations: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts associate-foundations
+Associate – Foundations: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts associate-foundations
+Associate – Foundations: does it count toward partner tier	Does not count toward partner tier	facts associate-foundations
+Associate – Foundations: what to prepare with	Claude 101, Claude Platform 101, AI Fluency: Framework, AI Capabilities and Limits, Introduction to Cowork	facts associate-foundations
 Developer – Foundations: exam code	CCDV-F	facts developer-foundations
 Developer – Foundations: how many items	53 items	facts developer-foundations
 Developer – Foundations: list fee before partner discount	$125	facts developer-foundations
@@ -12,6 +23,37 @@ Developer – Foundations: heaviest domain and its weight	Applications and integ
 Developer – Foundations: lightest domain and its weight	Eval, testing, and debugging at 2.6%	blueprint developer-foundations
 Developer – Foundations: domains in weight order	Applications and integration 33.1% → Model selection and optimization 16.8% → Agents and workflows 14.7% → Prompt and context engineering 11.0% → Tools and MCPs 10.6% → Security and safety 8.1% → Claude Code 3.1% → Eval, testing, and debugging 2.6%	blueprint developer-foundations
 Developer – Foundations: who is it for	Engineers building on the Claude platform	facts developer-foundations
+Developer – Foundations: weight of Applications and integration	33.1%	blueprint developer-foundations
+Developer – Foundations: weight of Model selection and optimization	16.8%	blueprint developer-foundations
+Developer – Foundations: weight of Agents and workflows	14.7%	blueprint developer-foundations
+Developer – Foundations: weight of Prompt and context engineering	11.0%	blueprint developer-foundations
+Developer – Foundations: weight of Tools and MCPs	10.6%	blueprint developer-foundations
+Developer – Foundations: weight of Security and safety	8.1%	blueprint developer-foundations
+Developer – Foundations: weight of Claude Code	3.1%	blueprint developer-foundations
+Developer – Foundations: weight of Eval, testing, and debugging	2.6%	blueprint developer-foundations
+Developer – Foundations: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts developer-foundations
+Developer – Foundations: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts developer-foundations
+Developer – Foundations: does it count toward partner tier	Counts toward partner tier	facts developer-foundations
+Developer – Foundations: what to prepare with	Building with the Claude API, Introduction to MCP, Claude Code in Action, Introduction to agent skills, Introduction to subagents	facts developer-foundations
+Developer – Professional: exam code	CCDV-P	facts developer-professional
+Developer – Professional: how many items	70 items, 60 scored	facts developer-professional
+Developer – Professional: list fee before partner discount	$175	facts developer-professional
+Developer – Professional: heaviest domain and its weight	Integration and grounding at 20%	blueprint developer-professional
+Developer – Professional: lightest domain and its weight	Cost and latency at 8%	blueprint developer-professional
+Developer – Professional: domains in weight order	Integration and grounding 20% → Agent architecture 17% → Observability 12% → Evaluation engineering 12% → Guardrails and security 11% → Debugging and incidents 10% → Agent fleet operations 10% → Cost and latency 8%	blueprint developer-professional
+Developer – Professional: who is it for	Engineers who own Claude systems in production	facts developer-professional
+Developer – Professional: weight of Integration and grounding	20%	blueprint developer-professional
+Developer – Professional: weight of Agent architecture	17%	blueprint developer-professional
+Developer – Professional: weight of Observability	12%	blueprint developer-professional
+Developer – Professional: weight of Evaluation engineering	12%	blueprint developer-professional
+Developer – Professional: weight of Guardrails and security	11%	blueprint developer-professional
+Developer – Professional: weight of Debugging and incidents	10%	blueprint developer-professional
+Developer – Professional: weight of Agent fleet operations	10%	blueprint developer-professional
+Developer – Professional: weight of Cost and latency	8%	blueprint developer-professional
+Developer – Professional: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts developer-professional
+Developer – Professional: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts developer-professional
+Developer – Professional: does it count toward partner tier	Counts toward partner tier	facts developer-professional
+Developer – Professional: what to prepare with	Developer - Foundations scope, Tool use with the Messages API, Introduction to evals, A system you have operated live, OWASP Top 10 for LLM Applications	facts developer-professional
 Architect – Foundations: exam code	CCAR-F	facts architect-foundations
 Architect – Foundations: how many items	60 items	facts architect-foundations
 Architect – Foundations: list fee before partner discount	$125	facts architect-foundations
@@ -19,6 +61,15 @@ Architect – Foundations: heaviest domain and its weight	Agentic architecture a
 Architect – Foundations: lightest domain and its weight	Context and reliability at 15%	blueprint architect-foundations
 Architect – Foundations: domains in weight order	Agentic architecture 27% → Claude Code workflows 20% → Prompting, structured output 20% → Tool design and MCP 18% → Context and reliability 15%	blueprint architect-foundations
 Architect – Foundations: who is it for	Architects building production systems	facts architect-foundations
+Architect – Foundations: weight of Agentic architecture	27%	blueprint architect-foundations
+Architect – Foundations: weight of Claude Code workflows	20%	blueprint architect-foundations
+Architect – Foundations: weight of Prompting, structured output	20%	blueprint architect-foundations
+Architect – Foundations: weight of Tool design and MCP	18%	blueprint architect-foundations
+Architect – Foundations: weight of Context and reliability	15%	blueprint architect-foundations
+Architect – Foundations: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts architect-foundations
+Architect – Foundations: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts architect-foundations
+Architect – Foundations: does it count toward partner tier	Counts toward partner tier	facts architect-foundations
+Architect – Foundations: what to prepare with	Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent skills and subagents, The six published scenarios	facts architect-foundations
 Architect – Professional: exam code	CCAR-P	facts architect-professional
 Architect – Professional: how many items	63 items	facts architect-professional
 Architect – Professional: list fee before partner discount	$175	facts architect-professional
@@ -26,6 +77,17 @@ Architect – Professional: heaviest domain and its weight	Integration at 19%	bl
 Architect – Professional: lightest domain and its weight	Developer enablement at 7%	blueprint architect-professional
 Architect – Professional: domains in weight order	Integration 19% → Solution design 17% → Evaluation and testing 16% → Governance and risk 14% → Stakeholders, lifecycle 14% → Models and prompting 13% → Developer enablement 7%	blueprint architect-professional
 Architect – Professional: who is it for	Architects governing systems at scale	facts architect-professional
+Architect – Professional: weight of Integration	19%	blueprint architect-professional
+Architect – Professional: weight of Solution design	17%	blueprint architect-professional
+Architect – Professional: weight of Evaluation and testing	16%	blueprint architect-professional
+Architect – Professional: weight of Governance and risk	14%	blueprint architect-professional
+Architect – Professional: weight of Stakeholders, lifecycle	14%	blueprint architect-professional
+Architect – Professional: weight of Models and prompting	13%	blueprint architect-professional
+Architect – Professional: weight of Developer enablement	7%	blueprint architect-professional
+Architect – Professional: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts architect-professional
+Architect – Professional: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts architect-professional
+Architect – Professional: does it count toward partner tier	No prerequisite. Foundations does not upgrade	facts architect-professional
+Architect – Professional: what to prepare with	MCP: Advanced Topics, Claude with Amazon Bedrock, Claude on Google Cloud, An end-to-end system you built, Anthropic engineering articles	facts architect-professional
 Associate – Foundations: Verify anything specific and consequential. Why?	Confidence is not evidence.	rules associate-foundations
 Associate – Foundations: Omission fails too. Why?	Read the source, not only the output.	rules associate-foundations
 Associate – Foundations: Anonymize, then analyze. Why?	Instructions are not a control.	rules associate-foundations
@@ -44,6 +106,15 @@ Developer – Foundations: finish the rule: Subagents exist to isolate context, 
 Developer – Foundations: finish the rule: Pin model versions; ...	Pin model versions; upgrades become evaluated changes.	rules developer-foundations
 Developer – Foundations: finish the rule: Injection is defeated structurally, ...	Injection is defeated structurally, never by asking politely.	rules developer-foundations
 Developer – Foundations: finish the rule: A tool the agent does not ...	A tool the agent does not hold cannot be misused.	rules developer-foundations
+Developer – Professional: finish the rule: Tell a rate limit, ...	Tell a rate limit, a refusal and a context stop apart before retrying.	rules developer-professional
+Developer – Professional: finish the rule: Name the binding constraint: ...	Name the binding constraint: rate limits, throughput, or batch economics.	rules developer-professional
+Developer – Professional: finish the rule: A refusal is a failure class, ...	A refusal is a failure class, not an edge case.	rules developer-professional
+Developer – Professional: finish the rule: Instrument the loop, not just the call: ...	Instrument the loop, not just the call: traces, tokens, cache, drift.	rules developer-professional
+Developer – Professional: finish the rule: Judge the judge against human labels ...	Judge the judge against human labels before trusting its verdict.	rules developer-professional
+Developer – Professional: finish the rule: Route and cache by measured cost, ...	Route and cache by measured cost, and separate first token from total.	rules developer-professional
+Developer – Professional: finish the rule: Private data, ...	Private data, untrusted input and egress together is the dangerous trio.	rules developer-professional
+Developer – Professional: finish the rule: Irreversible actions get deterministic gates, ...	Irreversible actions get deterministic gates, never a polite instruction.	rules developer-professional
+Developer – Professional: finish the rule: Shadow AI review and calibrate it before it ...	Shadow AI review and calibrate it before it is allowed to block a merge.	rules developer-professional
 Architect – Foundations: finish the rule: Agent loops need engineered termination, ...	Agent loops need engineered termination, not a token budget.	rules architect-foundations
 Architect – Foundations: finish the rule: Escalate on policy gaps ...	Escalate on policy gaps and lack of progress.	rules architect-foundations
 Architect – Foundations: finish the rule: Structured errors: ...	Structured errors: a category and a retryable flag.	rules architect-foundations
@@ -90,7 +161,7 @@ Glossary: Task statement	A numbered capability within a domain, used in the Arch
 Glossary: MQC	Minimally qualified candidate: the profile of the weakest examinee who should still pass, which the passing standard is calibrated to	glossary shared
 Glossary: Criterion-referenced	Scored against a fixed standard rather than against other candidates. There is no curve	glossary shared
 Glossary: Scaled score	The reported score on a 100 to 1,000 range, equated so results are comparable across exam forms of slightly different difficulty	glossary shared
-Glossary: Cut score	The passing threshold: 720 scaled, for all four exams	glossary shared
+Glossary: Cut score	The passing threshold: 720 scaled, for all five exams	glossary shared
 Glossary: Item	An exam question. Multiple-choice items have one best answer; multiple-response items state how many responses to select	glossary shared
 Glossary: Scenario-based exam	The Architect Foundations format: 4 scenarios drawn from a published bank of 6, each framing a set of items	glossary shared
 Glossary: Exam form	A specific assembled version of an exam; forms vary slightly, which scaled scoring corrects for	glossary shared

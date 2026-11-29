@@ -5,13 +5,13 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "085ea65eef42bbea",
-    ".github/scripts/build_images.py": "799aaa0ad2247047"
+    ".github/scripts/build_extra_images.py": "6ea0f430e1d16710",
+    ".github/scripts/build_images.py": "2df0039888568b48"
   },
   "companion": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
     ".github/assets/card-architect-scenarios.png": "0c5c00a74c91abc3",
-    ".github/assets/card-choose-certification.png": "64225914c5c1e48d",
+    ".github/assets/card-choose-certification.png": "dcb242ae0ee170a3",
     ".github/assets/card-courses.png": "20c2fe06a96d8328",
     ".github/assets/card-exam-day.png": "829bd852185cf042",
     ".github/assets/card-scoring.png": "09c0ae6b0e90d301",
@@ -20,12 +20,13 @@
     ".github/assets/cheat-sheet-architect-professional.png": "a8031499912a981e",
     ".github/assets/cheat-sheet-associate-foundations.png": "9cceaeea5935d5f3",
     ".github/assets/cheat-sheet-developer-foundations.png": "5922dc1b5acd43d6",
+    ".github/assets/cheat-sheet-developer-professional.png": "eede4fd4b989a994",
     ".github/assets/flashcard-back.png": "b212f5fdb4f58018",
-    ".github/assets/flashcard-front.png": "6a8cfcf951d7d75d",
-    ".github/assets/roadmap.png": "f1b64a5d6626c695",
-    ".github/scripts/build_companion.py": "684b4d79991453dc",
-    ".github/scripts/build_images.py": "799aaa0ad2247047",
-    "certificates/README.md": "d9999c08ee623795",
+    ".github/assets/flashcard-front.png": "31305dedd97bead8",
+    ".github/assets/roadmap.png": "2d612dd6b71aa35f",
+    ".github/scripts/build_companion.py": "717aa17861821561",
+    ".github/scripts/build_images.py": "2df0039888568b48",
+    "certificates/README.md": "d2b54c44eabf4812",
     "certificates/badges/ai-capabilities-and-limitations.png": "216a7278a9980590",
     "certificates/badges/ai-fluency-for-builders.png": "d462adba500d4692",
     "certificates/badges/ai-fluency-for-creative-work-22-august.png": "7c265fe9e3d83ce4",
@@ -53,7 +54,7 @@
     "certificates/badges/model-context-protocol-advanced-topics.png": "7ff1346dd557786a",
     "certificates/badges/teaching-ai-fluency.png": "818e654a245c88c5",
     "certificates/badges/tool-use-with-the-messages-api.png": "997505a5be4d9b9a",
-    "guide/glossary.md": "04a020859cad4826"
+    "guide/glossary.md": "8c868cd11481e78a"
   },
   "images": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
@@ -61,6 +62,6 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_images.py": "799aaa0ad2247047"
+    ".github/scripts/build_images.py": "2df0039888568b48"
   }
 }

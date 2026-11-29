@@ -8,7 +8,7 @@ The repository's value is that its facts match the official program. The volatil
 
 | Fact | Lives in | Official source |
 | --- | --- | --- |
-| Prices, discounts, question counts | README, all four certification pages, FAQ | [Certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications), exam guides |
+| Prices, discounts, question counts | README, all five certification pages, FAQ | [Certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications), exam guides |
 | Exam guide versions and blueprints | Certification pages, mirrored PDFs | Exam guide PDFs on the certifications page |
 | Policies: retakes, validity, renewal | guide/policies.md, guide/faq.md | [Policies page](https://anthropic-partners.skilljar.com/page/policies-certifications), policy PDFs |
 | Course catalog and prep paths | guide/learning-paths.md | [All courses](https://anthropic-partners.skilljar.com/page/all-courses), [prep courses](https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses) |

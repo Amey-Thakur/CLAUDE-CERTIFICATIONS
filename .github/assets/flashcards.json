@@ -57,6 +57,94 @@
    ]
   },
   {
+   "front": "Associate \u2013 Foundations: weight of Output evaluation",
+   "back": "21%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Workflow integration",
+   "back": "16%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Governance and risk",
+   "back": "15%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Prompting",
+   "back": "14%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Product and model choice",
+   "back": "12%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Configuration",
+   "back": "12%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Troubleshooting",
+   "back": "10%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: time limit and pass mark",
+   "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+   "tags": [
+    "facts",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: how long the credential lasts",
+   "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+   "tags": [
+    "facts",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: does it count toward partner tier",
+   "back": "Does not count toward partner tier",
+   "tags": [
+    "facts",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: what to prepare with",
+   "back": "Claude 101, Claude Platform 101, AI Fluency: Framework, AI Capabilities and Limits, Introduction to Cowork",
+   "tags": [
+    "facts",
+    "associate-foundations"
+   ]
+  },
+  {
    "front": "Developer \u2013 Foundations: exam code",
    "back": "CCDV-F",
    "tags": [
@@ -110,6 +198,254 @@
    "tags": [
     "facts",
     "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Applications and integration",
+   "back": "33.1%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Model selection and optimization",
+   "back": "16.8%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Agents and workflows",
+   "back": "14.7%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Prompt and context engineering",
+   "back": "11.0%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Tools and MCPs",
+   "back": "10.6%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Security and safety",
+   "back": "8.1%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Claude Code",
+   "back": "3.1%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Eval, testing, and debugging",
+   "back": "2.6%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: time limit and pass mark",
+   "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+   "tags": [
+    "facts",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: how long the credential lasts",
+   "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+   "tags": [
+    "facts",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: does it count toward partner tier",
+   "back": "Counts toward partner tier",
+   "tags": [
+    "facts",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: what to prepare with",
+   "back": "Building with the Claude API, Introduction to MCP, Claude Code in Action, Introduction to agent skills, Introduction to subagents",
+   "tags": [
+    "facts",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: exam code",
+   "back": "CCDV-P",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: how many items",
+   "back": "70 items, 60 scored",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: list fee before partner discount",
+   "back": "$175",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: heaviest domain and its weight",
+   "back": "Integration and grounding at 20%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: lightest domain and its weight",
+   "back": "Cost and latency at 8%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: domains in weight order",
+   "back": "Integration and grounding 20% \u2192 Agent architecture 17% \u2192 Observability 12% \u2192 Evaluation engineering 12% \u2192 Guardrails and security 11% \u2192 Debugging and incidents 10% \u2192 Agent fleet operations 10% \u2192 Cost and latency 8%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: who is it for",
+   "back": "Engineers who own Claude systems in production",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Integration and grounding",
+   "back": "20%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Agent architecture",
+   "back": "17%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Observability",
+   "back": "12%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Evaluation engineering",
+   "back": "12%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Guardrails and security",
+   "back": "11%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Debugging and incidents",
+   "back": "10%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Agent fleet operations",
+   "back": "10%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: weight of Cost and latency",
+   "back": "8%",
+   "tags": [
+    "blueprint",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: time limit and pass mark",
+   "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: how long the credential lasts",
+   "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: does it count toward partner tier",
+   "back": "Counts toward partner tier",
+   "tags": [
+    "facts",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: what to prepare with",
+   "back": "Developer - Foundations scope, Tool use with the Messages API, Introduction to evals, A system you have operated live, OWASP Top 10 for LLM Applications",
+   "tags": [
+    "facts",
+    "developer-professional"
    ]
   },
   {
@@ -169,6 +505,78 @@
    ]
   },
   {
+   "front": "Architect \u2013 Foundations: weight of Agentic architecture",
+   "back": "27%",
+   "tags": [
+    "blueprint",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: weight of Claude Code workflows",
+   "back": "20%",
+   "tags": [
+    "blueprint",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: weight of Prompting, structured output",
+   "back": "20%",
+   "tags": [
+    "blueprint",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: weight of Tool design and MCP",
+   "back": "18%",
+   "tags": [
+    "blueprint",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: weight of Context and reliability",
+   "back": "15%",
+   "tags": [
+    "blueprint",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: time limit and pass mark",
+   "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+   "tags": [
+    "facts",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: how long the credential lasts",
+   "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+   "tags": [
+    "facts",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: does it count toward partner tier",
+   "back": "Counts toward partner tier",
+   "tags": [
+    "facts",
+    "architect-foundations"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Foundations: what to prepare with",
+   "back": "Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent skills and subagents, The six published scenarios",
+   "tags": [
+    "facts",
+    "architect-foundations"
+   ]
+  },
+  {
    "front": "Architect \u2013 Professional: exam code",
    "back": "CCAR-P",
    "tags": [
@@ -219,6 +627,94 @@
   {
    "front": "Architect \u2013 Professional: who is it for",
    "back": "Architects governing systems at scale",
+   "tags": [
+    "facts",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Integration",
+   "back": "19%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Solution design",
+   "back": "17%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Evaluation and testing",
+   "back": "16%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Governance and risk",
+   "back": "14%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Stakeholders, lifecycle",
+   "back": "14%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Models and prompting",
+   "back": "13%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Developer enablement",
+   "back": "7%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: time limit and pass mark",
+   "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+   "tags": [
+    "facts",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: how long the credential lasts",
+   "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+   "tags": [
+    "facts",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: does it count toward partner tier",
+   "back": "No prerequisite. Foundations does not upgrade",
+   "tags": [
+    "facts",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: what to prepare with",
+   "back": "MCP: Advanced Topics, Claude with Amazon Bedrock, Claude on Google Cloud, An end-to-end system you built, Anthropic engineering articles",
    "tags": [
     "facts",
     "architect-professional"
@@ -366,6 +862,78 @@
    "tags": [
     "rules",
     "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Tell a rate limit, ...",
+   "back": "Tell a rate limit, a refusal and a context stop apart before retrying.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Name the binding constraint: ...",
+   "back": "Name the binding constraint: rate limits, throughput, or batch economics.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: A refusal is a failure class, ...",
+   "back": "A refusal is a failure class, not an edge case.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Instrument the loop, not just the call: ...",
+   "back": "Instrument the loop, not just the call: traces, tokens, cache, drift.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Judge the judge against human labels ...",
+   "back": "Judge the judge against human labels before trusting its verdict.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Route and cache by measured cost, ...",
+   "back": "Route and cache by measured cost, and separate first token from total.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Private data, ...",
+   "back": "Private data, untrusted input and egress together is the dangerous trio.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Irreversible actions get deterministic gates, ...",
+   "back": "Irreversible actions get deterministic gates, never a polite instruction.",
+   "tags": [
+    "rules",
+    "developer-professional"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Professional: finish the rule: Shadow AI review and calibrate it before it ...",
+   "back": "Shadow AI review and calibrate it before it is allowed to block a merge.",
+   "tags": [
+    "rules",
+    "developer-professional"
    ]
   },
   {
@@ -738,7 +1306,7 @@
   },
   {
    "front": "Glossary: Cut score",
-   "back": "The passing threshold: 720 scaled, for all four exams",
+   "back": "The passing threshold: 720 scaled, for all five exams",
    "tags": [
     "glossary",
     "shared"

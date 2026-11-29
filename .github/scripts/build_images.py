@@ -95,6 +95,30 @@ CERTS = [
         ],
     },
     {
+        "role": "DEVELOPER", "level": "Professional", "accent": CLAUDE, "slug": "developer-professional",
+        "code": "CCDV-P", "items": "70 items, 60 scored", "fee": "$175", "extra": "pass 720/1000",
+        "audience": "Engineers who own Claude systems in production",
+        "domains": [("Integration and grounding", 20), ("Agent architecture", 17),
+                    ("Observability", 12), ("Evaluation engineering", 12),
+                    ("Guardrails and security", 11), ("Debugging and incidents", 10),
+                    ("Agent fleet operations", 10), ("Cost and latency", 8)],
+        "prep": ["Developer - Foundations scope", "Tool use with the Messages API",
+                 "Introduction to evals", "A system you have operated live",
+                 "OWASP Top 10 for LLM Applications"],
+        "note": "Counts toward partner tier",
+        "rules": [
+            "Tell a rate limit, a refusal and a context stop apart before retrying.",
+            "Name the binding constraint: rate limits, throughput, or batch economics.",
+            "A refusal is a failure class, not an edge case.",
+            "Instrument the loop, not just the call: traces, tokens, cache, drift.",
+            "Judge the judge against human labels before trusting its verdict.",
+            "Route and cache by measured cost, and separate first token from total.",
+            "Private data, untrusted input and egress together is the dangerous trio.",
+            "Irreversible actions get deterministic gates, never a polite instruction.",
+            "Shadow AI review and calibrate it before it is allowed to block a merge.",
+        ],
+    },
+    {
         "role": "ARCHITECT", "level": "Foundations", "accent": TEAL, "slug": "architect-foundations",
         "code": "CCAR-F", "items": "60 items", "fee": "$125", "extra": "4 of 6 scenarios",
         "audience": "Architects building production systems",
@@ -193,7 +217,7 @@ def social_preview():
     W, H = 1280, 640
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
            f' font-family="{FONT}" role="img" aria-label="Claude Certifications: study guides, official documents,'
-           f' practice engine, and cheat sheets for all four Anthropic Claude certifications">',
+           f' practice engine, and cheat sheets for all five Anthropic Claude certifications">',
            f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
            f'<rect width="{W}" height="8" fill="{CORAL}"/>']
 
@@ -202,7 +226,8 @@ def social_preview():
     out.append(f'<text x="134" y="120" font-size="19" fill="{BODY}">Everything you need to pass, in one place.</text>')
 
     chip_y = 156
-    chips = [("Associate", CORAL), ("Developer", OLIVE), ("Architect Foundations", TEAL),
+    chips = [("Associate", CORAL), ("Developer Foundations", OLIVE),
+             ("Developer Professional", CLAUDE), ("Architect Foundations", TEAL),
              ("Architect Professional", PLUM)]
     x = 70
     for label, color in chips:
@@ -228,23 +253,23 @@ def social_preview():
         out.append(f'<text x="{cx + 26}" y="{cy}" font-size="17.5" font-weight="600" fill="{INK}">{esc(title)}</text>')
         out.append(f'<text x="{cx + 26}" y="{cy + 23}" font-size="15" fill="{MUTED}">{esc(sub)}</text>')
 
-    out.append(f'<text x="70" y="452" font-size="15.5" fill="{BODY}">Free, open source, and written by someone who sat the exams. No sign-up, no paywall, no braindumps.</text>')
+    out.append(f'<text x="70" y="452" font-size="15.5" fill="{BODY}">Free, open source, and built from the official exam guides. No sign-up, no paywall, no braindumps.</text>')
     out.append(footer(W, 492, "Facts drawn from the official Anthropic exam guides"))
     out.append("</svg>")
     return "\n".join(out)
 
 
 def roadmap():
-    W, H = 1400, 1046
+    W, H = 1720, 1046
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
-           f' font-family="{FONT}" role="img" aria-label="Claude certification roadmap: four certifications with'
+           f' font-family="{FONT}" role="img" aria-label="Claude certification roadmap: five certifications with'
            f' exam facts, domain weights, and the courses that prepare for each">',
            f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
            f'<rect width="{W}" height="8" fill="{CORAL}"/>']
 
     out.append(claude_symbol(70, 48, 0.46))
     out.append(f'<text x="126" y="82" font-size="34" font-weight="600" fill="{INK}">Claude Certification Roadmap</text>')
-    out.append(f'<text x="126" y="110" font-size="16" fill="{MUTED}">Four certifications, three roles. What each exam covers, what it costs, and what prepares you for it.</text>')
+    out.append(f'<text x="126" y="110" font-size="16" fill="{MUTED}">Five certifications, three roles. What each exam covers, what it costs, and what prepares you for it.</text>')
     out.append(f'<line x1="70" y1="146" x2="{W - 70}" y2="146" stroke="{RULE}"/>')
 
     col_w, gap, top = 300, 20, 178

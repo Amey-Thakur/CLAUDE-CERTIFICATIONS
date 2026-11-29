@@ -37,13 +37,14 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 TRACKS = {
     "associate-foundations": "CCAO-F",
     "developer-foundations": "CCDV-F",
+    "developer-professional": "CCDV-P",
     "architect-foundations": "CCAR-F",
     "architect-professional": "CCAR-P",
 }
 
 # Published on Partner Academy rather than in any mirrored PDF, so this script
 # cannot reach them. They are not unverified: each was read off Anthropic's own
-# certification policy and FAQ pages on 17 November 2026, and the sentence that carries
+# certification policy and FAQ pages on 29 November 2026, and the sentence that carries
 # it is quoted here so the next check knows what it is looking for.
 #
 # The two page names are data rather than a comment because check_refresh.py
@@ -68,7 +69,7 @@ CONFIRMED_ON_THE_SITE = [
     # "delivered through Pearson VUE" to "delivered through Pearson". The fact
     # did not change, only the name used for the provider.
     ("Pearson delivery",
-     "Exams are delivered through Pearson"),
+     "Scheduling, exam delivery, and results stay with Pearson"),
     ("Credly badging",
      "On June 30, 2026, certification moved to Pearson for exam delivery and "
      "to Credly for digital badging"),
@@ -100,11 +101,20 @@ def official(track):
     m = re.search(r"\b(CC[A-Z]{2}-[FP])\b", t)
     facts["code"] = m.group(1) if m else None
 
+    # The four original guides print the item count on its own line. The
+    # Developer - Professional guide, published November 2026, instead writes
+    # "70, of which 60 are scored and 10 are unscored items", so a bare isdigit
+    # check found nothing and the count read as None. The number recorded is
+    # the total presented, which is what a candidate sits.
     for i, ln in enumerate(lines):
         if ln == "Number of items":
             for nxt in lines[i + 1:i + 4]:
                 if nxt.isdigit():
                     facts["items"] = int(nxt)
+                    break
+                m = re.match(r"(\d+),\s*of which", nxt)
+                if m:
+                    facts["items"] = int(m.group(1))
                     break
             break
 
@@ -235,7 +245,7 @@ def main():
 
     print(f"  {checked} published figures checked, all present and matching.")
     print("\n  Not in the mirrored PDFs. Read off Anthropic's certification "
-          "policy and FAQ pages on 17 November 2026, and quoted in this file:")
+          "policy and FAQ pages on 29 November 2026, and quoted in this file:")
     for item, quote in CONFIRMED_ON_THE_SITE:
         print(f"    - {item}")
         print(f"        \"{quote}\"")

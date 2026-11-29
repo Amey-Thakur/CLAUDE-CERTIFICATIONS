@@ -1,5 +1,5 @@
 {
-  "index.md": "Free study guides, official exam guide PDFs, blueprints, costs, and preparation resources for all four Anthropic Claude certification exams.",
+  "index.md": "Free study guides, official exam guide PDFs, blueprints, costs, and preparation resources for all five Anthropic Claude certification exams.",
   "associate-foundations/README.md": "Claude Certified Associate Foundations exam guide: CCAO-F blueprint, domains and weights, cost, format, and how to prepare.",
   "associate-foundations/notes.md": "Study notes for the Claude Certified Associate Foundations exam, organized by blueprint domain with a recall list.",
   "developer-foundations/README.md": "Claude Certified Developer Foundations exam guide: CCDV-F blueprint with per-skill weights, cost, format, and how to prepare.",
@@ -9,7 +9,7 @@
   "architect-professional/README.md": "Claude Certified Architect Professional exam guide: CCAR-P blueprint, domains and weights, cost, format, and how to prepare.",
   "architect-professional/notes.md": "Study notes for the Claude Certified Architect Professional exam: architecture patterns, RAG, evaluation, governance, and stakeholder domains.",
   "guide/README.md": "The Claude certification program guide: learning paths, study strategy, official resources, registration, policies, and FAQ.",
-  "guide/learning-paths.md": "How the four Claude certifications connect, the prep courses for each exam, and the full Anthropic Academy course catalog.",
+  "guide/learning-paths.md": "How the five Claude certifications connect, the prep courses for each exam, and the full Anthropic Academy course catalog.",
   "guide/study-strategy.md": "A study method for Claude certification exams: blueprint checklists, per-exam emphasis, a three-week plan, and exam-day tactics.",
   "guide/resources.md": "Official Anthropic study resources for Claude certifications: documentation, courses, engineering articles, videos, and code.",
   "guide/practice.md": "Generate practice questions for Claude certification exams using Claude and the official blueprints, within the exam NDA.",
@@ -29,7 +29,7 @@
   "developer-foundations/mock-exam-1.md": "Timed 15-question mock exam for the Claude Certified Developer Foundations exam, with answer key, domain breakdown, and score interpretation.",
   "architect-foundations/mock-exam-1.md": "Timed 15-question mock exam for the Claude Certified Architect Foundations exam, with answer key, domain breakdown, and score interpretation.",
   "architect-professional/mock-exam-1.md": "Timed 15-question mock exam for the Claude Certified Architect Professional exam, with answer key, domain breakdown, and score interpretation.",
-  "guide/quiz.md": "Free shuffled, timed practice exam for the Claude certifications, drawn from 320 original questions with per-domain scoring.",
+  "guide/quiz.md": "Free shuffled, timed practice exam for the Claude certifications, drawn from 345 original questions with per-domain scoring.",
   "guide/course-notes.md": "Per-course notes on all 22 Anthropic Claude courses: what each is worth, what to watch for, and the order to take them.",
   "associate-foundations/cheat-sheet.md": "One-page Claude Certified Associate Foundations cheat sheet: exam facts, domain weights, the rules that decide questions, and exam-day traps.",
   "developer-foundations/cheat-sheet.md": "One-page Claude Certified Developer Foundations cheat sheet: exam facts, domain weights, the rules that decide questions, and exam-day traps.",
@@ -47,5 +47,9 @@
   "architect-foundations/mock-exam-3.md": "Free timed mock exam 3 for the Claude Certified Architect Foundations certification: 15 original questions with an answer key, domain breakdown, and readiness scoring.",
   "architect-professional/mock-exam-2.md": "Free timed mock exam 2 for the Claude Certified Architect Professional certification: 15 original questions with an answer key, domain breakdown, and readiness scoring.",
   "architect-professional/mock-exam-3.md": "Free timed mock exam 3 for the Claude Certified Architect Professional certification: 15 original questions with an answer key, domain breakdown, and readiness scoring.",
-  "guide/prompts.md": "Copyable prompts for preparing for the Anthropic Claude certifications with Claude: diagnostics, domain drills, study plans, and score report analysis."
+  "guide/prompts.md": "Copyable prompts for preparing for the Anthropic Claude certifications with Claude: diagnostics, domain drills, study plans, and score report analysis.",
+  "developer-professional/README.md": "Claude Certified Developer Professional exam guide: CCDV-P blueprint with the eight domain weights, cost, format, and how to prepare.",
+  "developer-professional/notes.md": "Study notes for the Claude Certified Developer Professional exam: reliability, observability, evaluation engineering, guardrails, and agent fleet operations.",
+  "developer-professional/practice-questions.md": "Ten original practice questions for the Claude Certified Developer Professional exam, with answers and rationales.",
+  "developer-professional/cheat-sheet.md": "One-page Claude Certified Developer Professional cheat sheet: exam facts, domain weights, the rules that decide questions, and exam-day traps."
 }

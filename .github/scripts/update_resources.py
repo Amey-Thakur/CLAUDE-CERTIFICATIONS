@@ -39,6 +39,14 @@ RESOURCES = {
         instructor="6nizmqk8tpzpfjvt6qmmav7rh",
         doc="1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf",
     ),
+    # Published November 2026 on a different host from the other four. The
+    # certifications page now links every guide from cc.sj-cdn.net while the
+    # S3 links above still serve, so only the new guide uses the new host;
+    # moving the rest would be churn until the old links stop answering.
+    "developer-professional/exam-guide.pdf": (
+        "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/"
+        "1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf"
+    ),
     "guide/anthropic-certification-exam-policy.pdf": S3.format(
         instructor="34hhd92iyp94a0gtbr15cy5jk",
         doc="1782870704%2FAnthropic+Certification+Exam+Policy.pdf",

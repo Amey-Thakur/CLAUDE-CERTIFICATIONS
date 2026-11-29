@@ -170,6 +170,7 @@ li { margin-bottom: 1.2mm; }
 """
 
 ACCENTS = {"associate-foundations": "#c15f3c", "developer-foundations": "#7d8c5c",
+           "developer-professional": "#d97757",
            "architect-foundations": "#4f7d8c", "architect-professional": "#8a5f8c"}
 
 
@@ -265,7 +266,7 @@ def cover(total_pages):
         <div class="cover-main">
         <img class="symbol" src="{symbol_uri}" alt="">
         <h1>Claude Certifications</h1>
-        <p class="lead" style="font-size:14pt;max-width:180mm">The complete field guide to the four Anthropic
+        <p class="lead" style="font-size:14pt;max-width:180mm">The complete field guide to the five Anthropic
         Claude certifications: what each exam measures, what it costs, how to prepare for it, and how to sit it.</p>
         <div class="chips">{chips}</div>
         </div>
@@ -837,13 +838,13 @@ def build_html():
     parts = []
 
     parts.append((1, "Choose your exam",
-                  "Four certifications across three roles, with no prerequisites in either direction. Pick the one "
+                  "Five certifications across three roles, with no prerequisites in either direction. Pick the one "
                   "that matches the work you already do.",
                   [image_page("Which certification is yours?",
                               "Pick the exam that matches the work you already do.",
                               "card-choose-certification.png", "Part 1: Choose your exam"),
                    image_page("The roadmap",
-                              "All four certifications: what each measures, what it costs, and what prepares you for it.",
+                              "All five certifications: what each measures, what it costs, and what prepares you for it.",
                               "roadmap.png", "Part 1: Choose your exam")]))
 
     exam_pages = []

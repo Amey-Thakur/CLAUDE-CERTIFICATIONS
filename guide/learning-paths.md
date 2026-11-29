@@ -4,9 +4,9 @@ The certification program is backed by free courses on [Anthropic Partner Academ
 
 ## How the certifications connect
 
-[![Which Claude certification is yours: the four exams with who each is for, what it costs, and what it measures](../.github/assets/card-choose-certification.png)](../.github/assets/card-choose-certification.png "View the comparison at full size")
+[![Which Claude certification is yours: the five exams with who each is for, what it costs, and what it measures](../.github/assets/card-choose-certification.png)](../.github/assets/card-choose-certification.png "View the comparison at full size")
 
-There are three roles and four certifications. Foundations is the entry level for each role; the Architect role adds a Professional level. There are no formal prerequisites anywhere: you can sit any exam directly, and Architect – Foundations does not upgrade into Architect – Professional.
+There are three roles and five certifications. Foundations is the entry level for each role; the Developer and Architect roles each add a Professional level. There are no formal prerequisites anywhere: you can sit any exam directly, and a Foundations pass does not upgrade into the Professional of the same role.
 
 ```mermaid
 flowchart TD
@@ -101,7 +101,7 @@ Two official pages disagree on that count, so the discrepancy is recorded rather
 
 Academy publishes role paths that lead to no certification, so a path in the navigation is not evidence of an exam. [Claude Forward Deployed Engineer](https://anthropic-partners.skilljar.com/path/claude-fde) is nine courses: AI Fluency for Builders, Claude Platform & Model Foundations, Claude Platform 101, Claude Code 101, Claude Code in Action, Introduction to Model Context Protocol, Introduction to agent skills, Delivery Methodology, and Driving enterprise adoption of Claude. Three of those, Claude Platform & Model Foundations, Delivery Methodology and Driving enterprise adoption of Claude, are partner-only and are not in the public catalog above.
 
-There is no Forward Deployed Engineer exam, so the four certifications across three certified roles described at the top of this page are unchanged by it.
+There is no Forward Deployed Engineer exam, so the five certifications across three certified roles described at the top of this page are unchanged by it.
 
 ## Suggested sequencing
 
@@ -114,4 +114,4 @@ This is the repository's recommendation, not an official rule:
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

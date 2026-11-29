@@ -28,6 +28,7 @@ MD = ROOT / "guide" / "flashcards.md"
 NAMES = {
     "associate-foundations": "Associate – Foundations",
     "developer-foundations": "Developer – Foundations",
+    "developer-professional": "Developer – Professional",
     "architect-foundations": "Architect – Foundations",
     "architect-professional": "Architect – Professional",
 }
@@ -47,6 +48,22 @@ def exam_cards():
         order = " → ".join(f"{n} {w}%" for n, w in cert["domains"])
         yield (f"{name}: domains in weight order", order, f"blueprint {tag}")
         yield (f"{name}: who is it for", cert["audience"], f"facts {tag}")
+
+        # One card per domain. Recalling the weight of a named domain is the
+        # recall the exam actually rewards, and asking only for the heaviest
+        # and lightest left the middle of every blueprint untested. This is
+        # also what takes each paper past twenty-five cards.
+        for domain, weight in cert["domains"]:
+            yield (f"{name}: weight of {domain}", f"{weight}%", f"blueprint {tag}")
+
+        yield (f"{name}: time limit and pass mark",
+               "120 minutes, passing at 720 on a scale of 100 to 1,000", f"facts {tag}")
+        yield (f"{name}: how long the credential lasts",
+               "12 months, renewable free by an open-book assessment on Partner Academy",
+               f"facts {tag}")
+        yield (f"{name}: does it count toward partner tier", cert["note"], f"facts {tag}")
+        yield (f"{name}: what to prepare with",
+               ", ".join(cert["prep"]), f"facts {tag}")
 
 
 def cloze(rule):

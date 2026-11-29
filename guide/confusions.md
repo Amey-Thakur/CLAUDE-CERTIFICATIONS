@@ -1,6 +1,6 @@
 # Things that get mixed up
 
-Every one of these four exams tests a distinction rather than a fact. You are
+Every one of these five exams tests a distinction rather than a fact. You are
 rarely asked what something is. You are asked which of two similar things fits
 the situation in front of you.
 
@@ -158,4 +158,4 @@ They share a number, which is exactly why they get muddled.
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

@@ -14,6 +14,56 @@ Every entry below is dated, says what changed, and says who it still affects.
 
 ## 2026
 
+### November: a fifth certification, Developer – Professional
+
+**Claude Certified Developer – Professional (CCDV-P)** was published, version 1.0
+effective November 2026. It is the operations counterpart to Developer –
+Foundations, whose scope it treats as assumed knowledge, and it sits at the same
+level as Architect – Professional on the running-systems side rather than the
+design side.
+
+| | |
+| --- | --- |
+| Code | CCDV-P |
+| Items | 70, of which 60 are scored and 10 unscored |
+| Time | 120 minutes |
+| Pass | 720 on 100 to 1,000 |
+| Fee | 175 USD |
+
+Eight domains: Production Integration, Reliability and Knowledge Grounding
+(20%), Advanced Agent Architecture and Orchestration (17%), Observability and
+Production Monitoring (12%), Evaluation Engineering and Quality Assurance (12%),
+Runtime Guardrails and Production Security (11%), Advanced Debugging and
+Incident Response (10%), Agent Fleet Operations for Software Delivery (10%), and
+Cost and Latency Optimization at Scale (8%).
+
+**Who this affects.** Anyone who held Developer – Foundations as the ceiling of
+the developer track. The program is now five certifications across three roles,
+and Developer has Foundations and Professional levels exactly as Architect
+already did. The repository's study guide is at
+[Developer – Professional](../developer-professional/README.md).
+
+Domain 8 has no counterpart in the other four papers: it covers running fleets
+of coding agents, including parallel worktrees, AI code review introduced in
+shadow mode before it gates merges, and organization-wide agent configuration.
+
+### November: exam guides republished, and a Japanese edition of each
+
+Every exam guide is now published in Japanese alongside English, and three of
+the four original papers have a second English guide marked **Updated Dec 7**:
+Associate – Foundations, Developer – Foundations, and Architect – Professional.
+Architect – Foundations has no updated guide at the time of writing.
+
+**Who this affects.** Anyone sitting one of those three on or after 7 December
+2026. The blueprints in this repository are checked against the guides that are
+current now; the updated guides are a separate change and are not yet reflected
+here. Read the guide linked from your own certification page before you sit.
+
+The guides also moved host, from `everpath-course-content.s3-accelerate.amazonaws.com`
+to `cc.sj-cdn.net`. The old links still answer, so the four mirrored here are
+unchanged; only the new Developer – Professional guide is fetched from the new
+host.
+
 ### November 12: payment and scheduling moved to Pearson
 
 At 8am PT on November 12, 2026, registration stopped finishing on Partner
@@ -248,4 +298,4 @@ with a link to the official source.
 
 ---
 
-Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-29. [Repository index](../README.md)

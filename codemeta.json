@@ -2,7 +2,7 @@
     "@context": "https://w3id.org/codemeta/3.0",
     "@type": "SoftwareSourceCode",
     "name": "Claude Certifications",
-    "description": "Study guide for all four Anthropic Claude certifications: Associate Foundations (CCAO-F), Developer Foundations (CCDV-F), Architect Foundations (CCAR-F) and Architect Professional (CCAR-P). Official exam guides, blueprints with domain weights, cheat sheets, 320 practice questions, three mock exams per exam, 110 flashcards, and a printable companion.",
+    "description": "Study guide for all five Anthropic Claude certifications: Associate Foundations (CCAO-F), Developer Foundations (CCDV-F), Developer Professional (CCDV-P), Architect Foundations (CCAR-F) and Architect Professional (CCAR-P). Official exam guides, blueprints with domain weights, cheat sheets, 345 practice questions, three mock exams per exam, 126 flashcards, and a printable companion.",
     "identifier": "CLAUDE-CERTIFICATIONS",
     "license": "https://spdx.org/licenses/MIT",
     "programmingLanguage": [
@@ -19,7 +19,7 @@
         }
     ],
     "dateCreated": "2026-07-27",
-    "dateReleased": "2026-11-16",
+    "dateReleased": "2026-11-29",
     "codeRepository": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS",
     "developmentStatus": "complete",
     "applicationCategory": "Education",
@@ -106,8 +106,8 @@
         "Claude Agent SDK"
     ],
     "url": "https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/",
-    "version": "1.11.0",
-    "dateModified": "2026-11-17",
+    "version": "1.12.0",
+    "dateModified": "2026-11-29",
     "issueTracker": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/issues",
     "operatingSystem": [
         "Windows",

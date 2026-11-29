@@ -31,7 +31,7 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 
 ## The whole program on one page
 
-[![Claude certification roadmap: all four certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each](assets/roadmap.png)](assets/roadmap.png "View the certification roadmap at full size")
+[![Claude certification roadmap: all five certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each](assets/roadmap.png)](assets/roadmap.png "View the certification roadmap at full size")
 
 ## The whole guide as one file
 
@@ -81,7 +81,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - Your exam's own **study guide** and **notes**, linked in the table above
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
-- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 320 original questions
+- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 345 original questions
 
 ### 3. Book and sit
 
@@ -235,7 +235,7 @@ Twenty-two Claude Academy course completion certificates behind this program, ea
 
 **[All twenty-two certificates and twenty-seven badges, with their PDFs, Skilljar records and verification links](certificates/README.md)**
 
-A course completion certificate is not a certification credential. The courses are free and self-paced; the four certifications require a proctored Pearson VUE exam and are issued separately as Credly badges.
+A course completion certificate is not a certification credential. The courses are free and self-paced; the five certifications require a proctored Pearson exam and are issued separately as Credly badges.
 
 ## Official links
 

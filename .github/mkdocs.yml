@@ -75,6 +75,11 @@ nav:
       - Mock exam 1: developer-foundations/mock-exam-1.md
       - Mock exam 2: developer-foundations/mock-exam-2.md
       - Mock exam 3: developer-foundations/mock-exam-3.md
+  - Developer - Professional:
+      - Study guide: developer-professional/README.md
+      - Cheat sheet: developer-professional/cheat-sheet.md
+      - Study notes: developer-professional/notes.md
+      - Practice questions: developer-professional/practice-questions.md
   - Architect - Foundations:
       - Study guide: architect-foundations/README.md
       - Cheat sheet: architect-foundations/cheat-sheet.md
