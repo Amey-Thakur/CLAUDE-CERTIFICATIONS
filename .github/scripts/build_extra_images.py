@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_images import (SHADE, avatar, footer_at, record_build,   # noqa: E402
+from build_images import (SHADE, footer_at, record_build,   # noqa: E402
     ASSETS, BODY, CARD, CLAUDE, CORAL, FAINT, FONT, INK, MUTED, OLIVE, PAPER, PLUM, RULE, TEAL,
     claude_symbol, esc, footer, render,
 )
@@ -634,24 +634,15 @@ def score_report_card():
     out.append(f'<text x="70" y="{ry}" font-size="14" fill="{MUTED}">'
                f'Conditions: full screen held throughout, no incidents recorded.</text>')
 
-    # footer_at() carries the Anthropic wordmark, which is a source credit on
-    # a card of their published figures. Beside a score it would read as an
-    # endorsement of the score, so this card builds its own footer without it.
-    if ry + 12 > H - 116:
-        raise SystemExit(
-            f"  LAYOUT: the sample report's last line ends at {ry}, "
-            f"under the footer rule at {H - 116}")
-    out += [
-        f'<line x1="70" y1="{H - 116}" x2="{W - 70}" y2="{H - 116}" stroke="{RULE}"/>',
-        avatar(70, H - 96, 40),
-        f'<text x="124" y="{H - 76}" font-size="15" font-weight="600" fill="{BODY}">Amey Thakur</text>',
-        f'<text x="124" y="{H - 58}" font-size="13.5" fill="{MUTED}">'
-        f'amey-thakur.github.io/CLAUDE-CERTIFICATIONS</text>',
-        f'<text x="{W - 70}" y="{H - 76}" font-size="13" fill="{MUTED}" text-anchor="end">'
-        f'A sample of the simulator’s output.</text>',
-        f'<text x="{W - 70}" y="{H - 58}" font-size="13" fill="{FAINT}" text-anchor="end">'
-        f'Not a result, not a credential, not affiliated with Anthropic.</text>',
-    ]
+    # The house footer, as every other card here carries it. The wordmark
+    # is a source credit: the exam name, the item count, the domain names
+    # and the 100 to 1,000 scale on this card are all read from Anthropic's
+    # published guide. The note beside it is what keeps a shareable image
+    # from reading as an endorsement of the score above it, which is why it
+    # says both things and must not be shortened to only the credit.
+    out.append(footer(W, H - 116,
+                      "A sample, not a result or a credential. "
+                      "Exam facts from the official Anthropic exam guides"))
     out.append("</svg>")
     return chr(10).join(out)
 
