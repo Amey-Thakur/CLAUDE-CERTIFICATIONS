@@ -110,7 +110,7 @@ const check = (name, cond, d) => { console.log(`  ${cond ? "ok  " : "FAIL"}  ${n
   social.click();
   const socialText = painted.join(" ");
   check("the share card renders text", painted.length > 5, `${painted.length} strings`);
-  check("it is labelled a practice result", /PRACTICE RESULT/.test(socialText));
+  check("it is labeled a practice result", /PRACTICE RESULT/.test(socialText));
   check("it carries the disclaimer too", /not a credential/i.test(socialText));
   check("it carries the repository", /amey-thakur\.github\.io/.test(socialText));
 
