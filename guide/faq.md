@@ -24,13 +24,13 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 **Technical requirements?** Run [Pearson's system test](https://system-test.onvue.com/system_test?customer=pearson_vue&clientcode=ANTHROPIC&locale=en_US) before exam day and clear the corporate-network requirements in [Registration and scheduling](registration.md#preparing-your-computer-for-an-online-proctored-exam).
 
-**Can I reschedule or cancel?** Free until 24 hours before the appointment, with a full refund for cancellation. Later than that, or a no-show, forfeits the fee.
+**Can I reschedule or cancel?** Free until one hour before an online proctored exam, or 48 hours before a test center exam, with a refund for cancellation. Later than that, or a no-show, forfeits the fee.
 
 ## Pricing and discounts
 
 **What do exams cost?** In USD before discounts: Associate 99, Developer Foundations 125, Architect Foundations 125, Architect Professional 175. Payment is by credit card at registration.
 
-**What discounts exist?** Registered-tier partners pay full price. Select, Preferred, and Global Premier partners get 50% off automatically at checkout. Through August 31, 2026, Global Premier partners get 100% off; the standard 50% applies afterward.
+**What discounts exist?** Registered-tier partners pay full price. Select, Preferred, and Global Premier partners get 50% off automatically at checkout. Through December 31, 2026, Global Premier partners get 100% off; the standard 50% applies afterward.
 
 **My discount is not showing.** Verify you are signed in with your company email. If the price is still wrong, your domain is probably not linked to the partner record; email [partner-support@anthropic.com](mailto:partner-support@anthropic.com) and allow 7 to 10 days before you register.
 
@@ -69,7 +69,7 @@ Delivery moved to Pearson VUE and badging to Credly on June 30, 2026. If you reg
 
 **How should I prepare?** Start with the exam guide for your certification; it lists the domains and task statements and is the authoritative scope. Then use the [prep courses](learning-paths.md#certification-prep-courses), which vary in coverage by certification.
 
-**Other languages?** Exam and prep content are English only, and translation tools are prohibited during proctoring.
+**Other languages?** Exam and prep content are available in English and Japanese. Browser translation tools are prohibited during proctoring, so a language you can read has to be one of those two. An appointment already booked in English can be moved to the Japanese version by cancelling it in the Pearson account and scheduling the Japanese one, subject to the same 48-hour rule as any other change.
 
 **Can my organization track certifications?** Partner Portal shows the organization's total certification count, updated weekly. A per-person breakdown is not currently available to partners.
 
@@ -83,4 +83,4 @@ Delivery moved to Pearson VUE and badging to Credly on June 30, 2026. If you reg
 
 ---
 
-Facts last verified against the official sources on 2026-10-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)

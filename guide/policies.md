@@ -8,12 +8,12 @@ Your certification belongs to you, not your employer. It stays with you if you c
 
 ## Scheduling, rescheduling, and cancellation
 
-- Register and pay on the certification's page; Pearson VUE emails scheduling instructions afterward.
-- Reschedule or cancel free of charge until 24 hours before the appointment; cancellation in that window is fully refunded.
-- Inside 24 hours, or on a no-show, the fee is forfeited.
+- Start on the certification's page in Partner Academy, then continue to Pearson, where you pay and book in the same pass.
+- Reschedule or cancel free of charge until one hour before an online proctored exam, or 48 hours before a test center exam; cancelling in that window is refunded.
+- Later than that, or on a no-show, the fee is forfeited.
 
 > [!WARNING]
-> Reschedule or cancel at least 24 hours before your appointment. Inside that window, and on a no-show, the full fee is forfeited.
+> Reschedule or cancel at least one hour before an online proctored exam, or 48 hours before a test center exam. Later than that, and on a no-show, the full fee is forfeited.
 
 [![How Claude certification scoring, retakes, and renewal work](../.github/assets/card-scoring.png)](../.github/assets/card-scoring.png "View the scoring summary at full size")
 
@@ -63,7 +63,7 @@ Exam content is confidential. Taking an exam commits you not to share, reproduce
 
 ## Appeals
 
-- You can appeal a certification decision within 14 days of being notified, or within 14 days of your exam date for a result concern. Appeals go to Pearson VUE support.
+- You can appeal a certification decision within 14 days of being notified, or within 14 days of your exam date for a result concern. Open a case with Pearson support and keep the case number; if Pearson's review does not settle it, email [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) quoting that number.
 - Appeals cover declined certifications, invalidated results, suspensions, revocations, program bars, and failed results you believe should have passed, including faulty questions or an exam that did not match the published guide.
 - A disputed question does not by itself change a pass or fail. If a faulty question is confirmed to have affected your result, the remedy is a free retake, not a changed score.
 - Technical problems during the exam and account issues go to support, not appeals.
@@ -109,7 +109,12 @@ where the two differ the PDF governs.
 
 ## Availability
 
-Exams are not available everywhere; Anthropic may exclude specific countries or regions.
+Exams are not available everywhere; Anthropic may exclude specific countries or regions. The certification FAQ names the current restrictions, and they are specific enough to matter before you pay:
+
+- A government-issued ID from Belarus, Cuba, North Korea, Russia, Syria, or a restricted region of Ukraine is not accepted for OnVUE online proctoring. Checking in online with one means being turned away, so those candidates must book a Pearson test center instead.
+- Exam delivery for residents of Iran is suspended, online and at test centers both, from 8 September 2026, following the suspension of General License G by the United States Treasury Department's Office of Foreign Assets Control.
+
+These are Pearson's delivery restrictions rather than the exam policy's, so they can change without the policy PDF changing. Check the [certification FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications) before booking if any of it might apply to you.
 
 ## The June 30, 2026 platform migration
 
@@ -123,4 +128,4 @@ Exam delivery moved to Pearson VUE and badging moved to Credly on June 30, 2026.
 
 ---
 
-Facts last verified against the official sources on 2026-10-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)

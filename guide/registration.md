@@ -1,13 +1,13 @@
 # Registration and scheduling
 
-Exams are purchased through Anthropic Partner Academy and delivered by Pearson VUE, either online proctored through OnVUE or at a Pearson test center. This page covers the full path from registration to exam day, including the computer and network preparation that most often causes problems.
+Exams start on Anthropic Partner Academy, are purchased and scheduled at Pearson, and are delivered either online proctored through OnVUE or at a Pearson test center. Payment moved to Pearson on 12 November 2026. This page covers the full path from registration to exam day, including the computer and network preparation that most often causes problems.
 
 Official references: the [exam registration guide](exam-registration-guide.pdf) (PDF with screenshots of every step) and the [computer and network setup page](https://anthropic-partners.skilljar.com/page/computer-and-network-setup).
 
 ```mermaid
 flowchart LR
-    A[Certification page on Partner Academy] --> B[Register and pay]
-    B --> C[Create Pearson VUE account]
+    A[Certification page on Partner Academy] --> B[Select Register]
+    B --> C[Pay at Pearson checkout]
     C --> D[Schedule: online or test center]
     D --> E[System test and machine prep]
     E --> F[Sit the exam]
@@ -27,25 +27,28 @@ If you see "You aren't signed in with a partner company employee email", check t
 You must be at least 18 years old to sit a Claude certification exam.
 
 > [!NOTE]
-> **A registration stays valid for five years.** Once you buy an exam there is no
-> deadline to schedule it, so an unused registration does not lapse at the end of
-> the year. Source: the official [certifications FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications).
+> **The five-year registration applies only to purchases made before the
+> cutover.** If you registered before 8am PT on 12 November 2026 and have not
+> booked, that registration stays valid for five years and you can schedule
+> whenever you like. Registering after the cutover means paying and scheduling
+> in the same pass at Pearson, so there is no unbooked registration to carry.
+> Source: the official [certifications FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications).
 
 ## Registering
 
 1. Open the page for your certification from the [certifications overview](https://anthropic-partners.skilljar.com/page/partner-certifications).
 2. Download and read the exam guide, the [terms and conditions](certification-terms-and-conditions.pdf), and the [exam policy](anthropic-certification-exam-policy.pdf). Registering constitutes acceptance of all three.
-3. Register and pay by credit card. Any partner-tier discount is applied automatically at checkout. If a discount you expect is missing, see the [FAQ on pricing](faq.md#pricing-and-discounts) before paying.
-4. Follow the confirmation email to create your Pearson VUE account and sign in.
+3. Select Register. Since 12 November 2026 this hands you to Pearson, where you pay and book in one pass; you no longer pay on Partner Academy. Any partner-tier discount is applied automatically at Pearson's checkout, and the price is locked when you schedule.
+4. Check the total before paying. If a discount you expect is missing, do not check out: sign out of Partner Academy, sign back in and start again, and see the [FAQ on pricing](faq.md#pricing-and-discounts). If you paid before the cutover, the total should read $0 and you should not pay twice.
 5. Schedule your session: pick a date, and choose online proctoring or a test center.
 
-The name on your Pearson registration must exactly match the name on the government-issued photo ID you will present. To correct a name, email [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) before scheduling.
+The name on your Pearson registration must exactly match the name on the government-issued photo ID you will present. You can correct it yourself in your exam profile before you schedule; the limits and timings are below.
 
 [![What to get right before you register: partner email domain, the name on your Pearson profile matching your photo ID, scheduling, and what a mismatch at check-in costs](../.github/assets/card-registration.png)](../.github/assets/card-registration.png "View the registration summary at full size")
 
 ## Rescheduling and cancelling
 
-You can reschedule or cancel up to 24 hours before the appointment. Inside 24 hours, or if you do not show up, the exam fee is forfeited.
+You can reschedule or cancel free of charge up to one hour before an online proctored exam, or up to 48 hours before a test center exam. Later than that, or if you do not show up, the exam fee is forfeited. Rescheduling keeps the price you paid, including any discount.
 
 ## Preparing your computer for an online proctored exam
 
@@ -94,7 +97,9 @@ The check that stops people at the door is not technical. It is the name on the 
 
 - **The name on your Pearson VUE profile must match your government-issued ID exactly.** You are asked to confirm this during registration, before you schedule.
 - **A mismatch at check-in means you do not test.** Pearson will refuse entry, and under their policy the fee is forfeited.
-- **Request a name correction more than 24 hours before the exam.** Inside that window there may not be time to apply it.
+- **You get one self-service name update a year.** The exam profile allows a single change per twelve months, so check it against the ID before confirming rather than after. Enter the name in Latin letters with its accents, exactly as the ID shows it, including a middle name if the ID carries one.
+- **How long the update takes to land depends on where you sit.** For an online proctored exam the profile syncs in near real time. For a test center it syncs once a day, so make the change at least 24 hours ahead or it may not be there at check-in.
+- **If the annual update is spent, support can still correct it, but not as a right.** Email [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) from the address the exam is registered under, with the subject line "Exam Profile Name Correction Request". These are judged case by case and approval is not guaranteed, so allow 24 to 48 hours.
 - **A correction requested after a refused entry does not undo the forfeit.** You pay again to reschedule, so fix the name the day you register rather than the day you sit.
 - **Bring a valid, unexpired government-issued ID**, whether you test online or at a test center. Pearson publishes the accepted forms.
 
@@ -143,4 +148,4 @@ flowchart TD
 
 ---
 
-Facts last verified against the official sources on 2026-10-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)

@@ -14,6 +14,102 @@ Every entry below is dated, says what changed, and says who it still affects.
 
 ## 2026
 
+### November 12: payment and scheduling moved to Pearson
+
+At 8am PT on November 12, 2026, registration stopped finishing on Partner
+Academy. You now start on the certification page there, select Register, and
+continue to Pearson, where you pay and book in the same pass. The partner
+discount is applied at Pearson's checkout and the price is locked when you
+schedule.
+
+**Who this affects.** Everyone registering from now on, and anyone holding an
+unbooked registration from before. Four things changed with it:
+
+- **The free reschedule window is no longer one number.** It is one hour before
+  an online proctored exam, and 48 hours before a test center exam. Later than
+  that, or a no-show, forfeits the fee. Rescheduling keeps the price you paid.
+- **An unbooked registration bought before the cutover still lasts five years.**
+  Registering after it means paying and scheduling together, so there is no
+  unbooked registration to carry.
+- **If you paid before November 12, you do not pay again.** Open the exam in
+  Partner Academy and go to your Pearson account from there; the checkout total
+  should read $0. If it does not, do not check out.
+- **Cancelling a Pearson-paid exam starts an automatic refund**, 7 to 10
+  business days. A purchase made through Partner Academy before the cutover is
+  refunded by Anthropic and can take a few days longer.
+
+Appeals changed shape too: open a case with Pearson support within 14 days and
+keep the case number, then escalate to
+[certifications-support@anthropic.com](mailto:certifications-support@anthropic.com)
+with that number if Pearson's review does not settle it.
+
+A voucher storefront for buying in bulk is described as in progress, with no
+date. It is recorded here as announced, not as available.
+
+### November: Introduction to evals, and a badge for tool use
+
+**Introduction to evals** was published on
+[Claude Academy](https://academy.claude.com/courses/introduction-to-evals),
+taking the catalog to twenty-eight. Four main lessons on building a graded eval
+over your own cases, so a model and a prompt are chosen from evidence rather
+than impression and keep being checked after release. It stays with prompts
+that run as a single call to the Messages API, does not cover evaluating agents
+or measuring latency, and names Claude Platform 101 as the prerequisite. The
+code is Python plus one GitHub Actions workflow. A graded quiz issues a badge.
+
+**Who this affects.** Developer and Architect candidates: evaluation is a named
+domain in both Architect blueprints, and this is the first course in the
+catalog devoted to it. It is not listed as prep for any exam, so the exam
+guides remain the authoritative scope.
+
+**Tool use with the Messages API** issued its completion badge
+on 1 November 2026, so that course moved from published to recorded here.
+
+Also on 3 November, **Introduction to subagents stopped appearing on any
+listing page** while remaining live at its own URL. That is a listing change,
+not a withdrawal, and the course is still documented here. It is the third
+course to do this, after Model Context Protocol: Advanced Topics and Teaching
+AI Fluency.
+
+### October: the catalog grew to twenty-seven courses
+
+**Tool use with the Messages API** was added, on
+[Claude Academy](https://academy.claude.com/courses/tool-use-with-the-messages-api)
+and on the Partner Academy platform product page. It is for people whose tool
+use already runs and breaks in specific ways: wrong tool choice, rejected
+calls, stalled responses, input tokens that grow with every tool result. Eight
+main lessons, one problem each, worked through a fictional consultancy, with no
+code written on the page. A graded quiz issues a completion badge, and
+Claude Platform 101 is named as the prerequisite.
+
+**Who this affects.** Developer – Foundations and Architect candidates, since
+tool use sits in the heavy domains of both. It is not listed as prep for any
+exam, so the exam guides remain the authoritative scope.
+
+Found by the daily catalog check, which reads the union of the Academy listing
+pages: the published count went to twenty-seven while this repository
+documented twenty-six.
+
+### October: the exams are published in Japanese
+
+The certification FAQ now states that "the exam and prep content are available in
+English and Japanese", and documents how to move an appointment already booked
+in English onto the Japanese version: cancel it in the Pearson account and
+schedule the Japanese one, under the same 48-hour rule as any other change.
+
+**Who this affects.** Anyone who reads Japanese more comfortably than English,
+and anyone who read this repository before this entry appeared. Three pages here
+said the exam was English only, which was true when it was written and is not
+true now. Browser translation tools are still prohibited during proctoring, so
+the readable languages are those two and no others.
+
+The same FAQ section also names the delivery restrictions, now recorded under
+[Availability](policies.md#availability): no OnVUE online proctoring on an ID
+from Belarus, Cuba, North Korea, Russia, Syria or a restricted region of
+Ukraine, and delivery to residents of Iran suspended from 8 September 2026 under
+the OFAC General License G suspension. These are Pearson's restrictions, so they
+move without the exam policy PDF moving.
+
 ### October: a fourth role path, and a Claude Code badge
 
 Partner Academy's navigation gained two entries that are not certifications.
@@ -78,13 +174,18 @@ Train the Trainer**, built with the American Federation of Teachers.
 certification, and the guides say so explicitly. It matters only if you are
 working through the catalog.
 
-### August 31: the Global Premier discount ends
+### August 31: the Global Premier discount was due to end, and did not
 
-Through August 31, 2026, Global Premier partners paid nothing. From September 1
-the standard 50% partner discount applies.
+Through August 31, 2026, Global Premier partners paid nothing, and the standard
+50% partner discount was to apply from September 1. It was extended instead:
+the FAQ now puts the 100% discount at **through December 31, 2026**, with the
+standard 50% afterward. Recorded here rather than deleted, because the original
+deadline was published and people planned around it.
 
-**Who this affects.** Global Premier partners who were planning to sit an exam
-in the autumn. Booking before the deadline was worth the full fee.
+**Who this affects.** Global Premier partners, who still pay nothing until the
+end of the year. The lesson for everyone else is that a published deadline in
+this program can move, so check the FAQ rather than a date written down here
+when the money matters.
 
 ### July: exam guides published at version 1.0
 
@@ -147,4 +248,4 @@ with a link to the official source.
 
 ---
 
-Facts last verified against the official sources on 2026-10-17. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-17. [Repository index](../README.md)

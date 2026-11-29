@@ -29,11 +29,20 @@ OUT_HTML = ASSETS / "companion.html"
 OUT_PDF = ROOT / "claude-certifications-companion.pdf"
 
 # The badge grid's width on the proof page, chosen against the measurement in
-# check_companion_layout.py rather than by eye. 214mm is the widest the grid
-# goes while the course listing under it still clears the footer, with a few
+# check_companion_layout.py rather than by eye. It is the widest the grid goes
+# while the course listing under it still clears the footer, with a few
 # millimetres spare for font differences between machines. The badges per row
 # divide the count; the width stays put.
-GRID_MM = 214
+#
+# 214mm held until the twenty-seventh badge, when the course listing gained a
+# line and page 31 ran past the bottom. The grid is three rows deep, so a
+# millimetre off the width buys about 0.23mm of height back.
+#
+# Size it against the Linux runner, not this machine. At 210mm the page cleared
+# locally and still ran 0.83mm over in CI, because the fonts there set slightly
+# taller: the margin that matters is the one in the workflow. 200mm leaves
+# roughly 1.5mm spare on Linux.
+GRID_MM = 200
 
 
 REPO_URL = f"https://{REPO}"
@@ -454,8 +463,9 @@ def hard_won_page(label):
          "Fourteen days before a second attempt, thirty before a third, ninety before a fourth, and four "
          "attempts maximum in a rolling twelve months. That waiting period, not the fee, is what hurts."),
         ("Book earlier than you feel ready",
-         "Rescheduling is free until twenty-four hours before. An early booking costs nothing and supplies the "
-         "deadline that makes the studying happen. Inside twenty-four hours the fee is gone."),
+         "Rescheduling is free until an hour before an online exam, or forty-eight hours before a test "
+         "center one. An early booking costs nothing and supplies the "
+         "deadline that makes the studying happen. Later than that, the fee is gone."),
         ("Most failed sittings are logistics",
          "Run the OnVUE system test on the machine and the network you will actually use, not a different one. "
          "A corporate network that blocks a single domain will end the exam after you have paid for it."),
@@ -688,7 +698,7 @@ def preparing():
             scenarios, and judgment comes from having hit the tradeoffs yourself.</li>
             <li><strong>Use the official sample questions as calibration.</strong> The rationales matter more than the
             answers: they show what the exam considers wrong, and why.</li>
-            <li><strong>Book once the checklist is mostly green.</strong> Rescheduling is free until 24 hours out, so
+            <li><strong>Book once the checklist is mostly green.</strong> Rescheduling is free until an hour before an online exam, so
             an early booking costs nothing and sets a deadline.</li>
           </ol>
         </div>
