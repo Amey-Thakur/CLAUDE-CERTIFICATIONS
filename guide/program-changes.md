@@ -174,6 +174,11 @@ Engineer certification, and a badge is not a certification, so the program is
 still four exams across three certified roles at unchanged prices. A role path
 appearing in the navigation is not evidence that an exam exists behind it.
 
+**Since corrected by events.** A fifth exam, Developer – Professional, was
+published in November 2026. The reasoning above held in October and the count
+in it did not survive the month, which is the risk every present-tense
+sentence in a dated entry runs.
+
 The two pages describing the badge disagree on its length: the path says eight
 courses and lists eight, the badge tile says ten.
 

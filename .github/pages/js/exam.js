@@ -1049,7 +1049,9 @@
    */
   var CARD_PAPER = "#faf9f5", CARD_INK = "#1f1e1b", CARD_BODY = "#3d3a35",
       CARD_MUTED = "#6b6862", CARD_RULE = "#e0ddd4", CARD_ACCENT = "#c15f3c",
-      CARD_PASS = "#4f7d8c";
+      CARD_PASS = "#7d8c5c";   /* the house olive: green reads as a pass, and
+                              coral above reads as a fail, which is what
+                              the printed sample in the README does too */
 
   function roundRect(c, x, y, w, h, r) {
     c.beginPath();

@@ -172,7 +172,7 @@ Course completion certificates are distinct from the certification credentials t
 
 Twenty-six courses were also issued a digital completion badge on
 [Claude Academy](https://academy.claude.com), Anthropic's learning platform, and
-there are twenty-seven badges because AI Fluency for Creative Work issued twice,
+there are twenty-eight badges because AI Fluency for Creative Work issued twice,
 on 22 and 27 August 2026. The rest: one on 18 March 2026, one on 27 March 2026,
 nineteen on 22 August 2026, one on 30 August 2026, one on 8 September 2026, one
 on 25 September 2026, and one on 1 November 2026. These verify separately from

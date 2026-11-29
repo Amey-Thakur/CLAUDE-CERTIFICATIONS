@@ -133,7 +133,7 @@ def official(track):
     m = re.search(r"\$\s?(\d+)\s*USD", t)
     facts["fee"] = int(m.group(1)) if m else None
 
-    # Two shapes appear across the four guides: "Domain 1: Name (14%)" and a
+    # Two shapes appear across the five guides: "Domain 1: Name (14%)" and a
     # table form carrying one decimal place.
     facts["weights"] = [float(x) for x in
                         re.findall(r"Domain \d+:[^(\n]{3,80}\((\d{1,2}(?:\.\d)?)%\)", t)]

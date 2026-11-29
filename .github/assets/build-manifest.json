@@ -5,7 +5,7 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "ae99746112ea5259",
+    ".github/scripts/build_extra_images.py": "fc96240b447b3832",
     ".github/scripts/build_images.py": "2df0039888568b48",
     "flashcards.tsv": "aa992f615efef397"
   },
@@ -27,7 +27,7 @@
     ".github/assets/roadmap.png": "2d612dd6b71aa35f",
     ".github/scripts/build_companion.py": "f1332ca882149c25",
     ".github/scripts/build_images.py": "2df0039888568b48",
-    "certificates/README.md": "fe74642be9c53598",
+    "certificates/README.md": "edd7a9cd0aa3b962",
     "certificates/badges/ai-capabilities-and-limitations.png": "216a7278a9980590",
     "certificates/badges/ai-fluency-for-builders.png": "d462adba500d4692",
     "certificates/badges/ai-fluency-for-creative-work-22-august.png": "7c265fe9e3d83ce4",

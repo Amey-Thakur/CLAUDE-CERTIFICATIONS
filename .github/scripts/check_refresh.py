@@ -25,7 +25,7 @@ so a failure means read the page, not edit the quote.
 
     python .github/scripts/check_refresh.py --links
 
-also checks that all 22 certificate and 26 badge verification links resolve.
+also checks that all 22 certificate and 28 badge verification links resolve.
 That overlaps the lychee run in `.github/workflows/links.yml`, which already
 follows every link in the repository on each push, so it is here for local use
 and is not part of CI.

@@ -545,20 +545,27 @@ assert SAMPLE_SCALED == 949, f"the sample score must be 949, got {SAMPLE_SCALED}
 
 
 def score_report_card():
-    """The score report the simulator produces, as a sample."""
+    """The score report the simulator produces, as a sample.
+
+    Green is a pass and red is a fail, both taken from the house palette so
+    the card belongs with the cheat sheets rather than looking like a form
+    from somewhere else. The verdict block is the largest thing on the page
+    because it is the thing a reader came for.
+    """
     W = 1280
     rows = len(SAMPLE_DOMAINS)
-    top = 196
-    labels_h = 4 * 34          # candidate, examination, sitting, result
-    block_h = 128              # the verdict panel
-    # Every offset below is derived, so adding a row cannot push the last
-    # line of text under the footer the way a hand-set height once did.
-    ry_start = top + labels_h + 14 + block_h + 52
-    content_bottom = ry_start + rows * 46 + 54 + 26
-    H = content_bottom + 150
+    top = 206
+    labels_h = 4 * 36          # candidate, examination, sitting, result
+    block_h = 232              # the verdict panel, which carries the weight
+    # Every offset is derived, so adding a row cannot push the last line of
+    # text under the footer the way a hand-set height once did.
+    ry_start = top + labels_h + 22 + block_h + 62
+    content_bottom = ry_start + rows * 48 + 58 + 28
+    H = content_bottom + 152
 
     scaled, passed = SAMPLE_SCALED, SAMPLE_SCALED >= 720
-    verdict_ink = TEAL if passed else CORAL
+    verdict_ink = OLIVE if passed else CORAL
+    verdict_word = "PASS" if passed else "DID NOT PASS"
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}"'
@@ -571,10 +578,10 @@ def score_report_card():
         f'<rect width="{W}" height="8" fill="{CORAL}"/>',
         claude_symbol(70, 58, 0.46),
         f'<text x="126" y="76" font-size="12" font-weight="700" fill="{CORAL}"'
-        f' letter-spacing="1.2">CLAUDE CERTIFICATIONS  ·  SAMPLE SCORE REPORT</text>',
-        f'<text x="126" y="110" font-size="32" font-weight="600" fill="{INK}">'
+        f' letter-spacing="1.2">CLAUDE CERTIFICATIONS  \u00b7  SAMPLE SCORE REPORT</text>',
+        f'<text x="126" y="112" font-size="34" font-weight="600" fill="{INK}">'
         f'What the exam simulator gives you</text>',
-        f'<line x1="70" y1="150" x2="{W - 70}" y2="150" stroke="{RULE}"/>',
+        f'<line x1="70" y1="156" x2="{W - 70}" y2="156" stroke="{RULE}"/>',
     ]
 
     # Who and what.
@@ -585,61 +592,98 @@ def score_report_card():
     y = top
     for key, value in labels:
         out.append(f'<text x="70" y="{y}" font-size="15" fill="{MUTED}">{esc(key)}</text>')
-        out.append(f'<text x="250" y="{y}" font-size="16" font-weight="600" fill="{INK}">{esc(value)}</text>')
-        y += 34
+        out.append(f'<text x="250" y="{y}" font-size="16.5" font-weight="600" fill="{INK}">'
+                   f'{esc(value)}</text>')
+        y += 36
 
-    # The verdict block.
-    by = y + 14
+    # The verdict. A tinted wash in the verdict color, a bar down the left
+    # edge, and the score large enough to read across a room.
+    by = y + 22
+    cx = W / 2
     out += [
-        f'<rect x="70" y="{by}" width="{W - 140}" height="128" rx="8" fill="{CARD}"'
-        f' stroke="{verdict_ink}" stroke-width="2"/>',
-        f'<text x="{W / 2:.0f}" y="{by + 40}" font-size="13" font-weight="700"'
-        f' fill="{MUTED}" letter-spacing="1.4" text-anchor="middle">'
-        f'{"PASS" if passed else "DID NOT PASS"}</text>',
-        f'<text x="{W / 2:.0f}" y="{by + 96}" font-size="54" font-weight="600" fill="{INK}"'
+        f'<rect x="70" y="{by}" width="{W - 140}" height="{block_h}" rx="10" fill="{CARD}"/>',
+        f'<rect x="70" y="{by}" width="{W - 140}" height="{block_h}" rx="10"'
+        f' fill="{verdict_ink}" opacity="0.05"/>',
+        f'<rect x="70" y="{by}" width="{W - 140}" height="{block_h}" rx="10" fill="none"'
+        f' stroke="{verdict_ink}" stroke-width="2" opacity="0.45"/>',
+        f'<rect x="70" y="{by}" width="6" height="{block_h}" fill="{verdict_ink}"/>',
+    ]
+
+    # The pill, sized to its own text so the word can change length.
+    pill_w = 34 + len(verdict_word) * 11.5
+    out += [
+        f'<rect x="{cx - pill_w / 2:.0f}" y="{by + 30}" width="{pill_w:.0f}" height="36"'
+        f' rx="18" fill="{verdict_ink}"/>',
+        f'<text x="{cx:.0f}" y="{by + 54}" font-size="15" font-weight="700" fill="#ffffff"'
+        f' letter-spacing="1.6" text-anchor="middle">{verdict_word}</text>',
+        f'<text x="{cx:.0f}" y="{by + 148}" font-size="88" font-weight="600" fill="{INK}"'
         f' text-anchor="middle">{scaled}</text>',
-        f'<text x="{W / 2:.0f}" y="{by + 118}" font-size="13" fill="{MUTED}"'
+        f'<text x="{cx:.0f}" y="{by + 174}" font-size="13.5" fill="{MUTED}"'
         f' text-anchor="middle">scaled score, 100 to 1,000, passing at 720</text>',
+    ]
+
+    # Where the score sits on the range, with the pass line marked. A number
+    # alone does not say whether it was close.
+    tx0, tx1 = 240, W - 240
+    ty = by + block_h - 32
+    span = tx1 - tx0
+    at = tx0 + span * (scaled - 100) / 900
+    pass_at = tx0 + span * (720 - 100) / 900
+    out += [
+        f'<rect x="{tx0}" y="{ty}" width="{span}" height="7" rx="3.5" fill="{RULE}"/>',
+        f'<rect x="{tx0}" y="{ty}" width="{at - tx0:.0f}" height="7" rx="3.5"'
+        f' fill="{verdict_ink}"/>',
+        f'<rect x="{pass_at:.0f}" y="{ty - 7}" width="2" height="21" fill="{INK}"/>',
+        f'<text x="{pass_at:.0f}" y="{ty + 30}" font-size="11.5" fill="{MUTED}"'
+        f' text-anchor="middle">720</text>',
+        f'<circle cx="{at:.0f}" cy="{ty + 3.5}" r="9" fill="{verdict_ink}"'
+        f' stroke="{PAPER}" stroke-width="3"/>',
+        f'<text x="{tx0}" y="{ty + 30}" font-size="11.5" fill="{FAINT}"'
+        f' text-anchor="middle">100</text>',
+        f'<text x="{tx1}" y="{ty + 30}" font-size="11.5" fill="{FAINT}"'
+        f' text-anchor="middle">1,000</text>',
     ]
 
     # Percent correct by domain, weakest first, as the simulator sorts it.
     ry = ry_start
-    out.append(f'<text x="70" y="{ry}" font-size="18" font-weight="600" fill="{INK}">'
+    out.append(f'<text x="70" y="{ry}" font-size="19" font-weight="600" fill="{INK}">'
                f'Percent correct by domain</text>')
-    # Correct over asked is printed beside the percentage so the arithmetic is
-    # checkable: the column sums to the result above it.
     bar_x, bar_w = 790, 280
     ordered = sorted(SAMPLE_DOMAINS, key=lambda d: d[1] / d[2])
     for name, got, asked in ordered:
         pct = round(100 * got / asked)
-        ry += 46
-        ink = CORAL if pct < 70 else TEAL
+        ry += 48
+        ink = CORAL if pct < 70 else OLIVE
         out += [
-            f'<text x="70" y="{ry}" font-size="15" fill="{BODY}">{esc(name)}</text>',
+            f'<text x="70" y="{ry}" font-size="15.5" fill="{BODY}">{esc(name)}</text>',
             f'<text x="{bar_x - 26}" y="{ry}" font-size="14" fill="{MUTED}"'
             f' text-anchor="end">{got} / {asked}</text>',
             f'<rect x="{bar_x}" y="{ry - 11}" width="{bar_w}" height="10" rx="5" fill="{RULE}"/>',
             f'<rect x="{bar_x}" y="{ry - 11}" width="{max(8, round(bar_w * pct / 100))}"'
             f' height="10" rx="5" fill="{ink}"/>',
-            f'<text x="{W - 70}" y="{ry}" font-size="15" font-weight="600" fill="{INK}"'
+            f'<text x="{W - 70}" y="{ry}" font-size="15.5" font-weight="600" fill="{INK}"'
             f' text-anchor="end">{pct}%</text>',
         ]
 
     weakest = ordered[0][0]
-    ry += 54
+    ry += 58
     out.append(f'<text x="70" y="{ry}" font-size="14" fill="{MUTED}">'
                f'Weakest domain: {esc(weakest)}. '
                f'A weak heavy domain costs more than a strong light one gains.</text>')
-    ry += 26
+    ry += 28
     out.append(f'<text x="70" y="{ry}" font-size="14" fill="{MUTED}">'
                f'Conditions: full screen held throughout, no incidents recorded.</text>')
 
-    # The house footer, as every other card here carries it. The wordmark
-    # is a source credit: the exam name, the item count, the domain names
-    # and the 100 to 1,000 scale on this card are all read from Anthropic's
+    # The house footer, as every other card here carries it. The wordmark is
+    # a source credit: the exam name, the item count, the domain names and
+    # the 100 to 1,000 scale on this card are all read from Anthropic's
     # published guide. The note beside it is what keeps a shareable image
     # from reading as an endorsement of the score above it, which is why it
     # says both things and must not be shortened to only the credit.
+    if ry + 12 > H - 116:
+        raise SystemExit(
+            f"  LAYOUT: the sample report's last line ends at {ry}, "
+            f"under the footer rule at {H - 116}")
     out.append(footer(W, H - 116,
                       "A sample, not a result or a credential. "
                       "Exam facts from the official Anthropic exam guides"))

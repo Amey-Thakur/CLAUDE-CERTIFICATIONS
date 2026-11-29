@@ -270,7 +270,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 
 <!-- badges:end -->
 
-**[All 22 certificates and 27 badges, with their PDFs, Skilljar records and verification links](certificates/README.md)**
+**[All 22 certificates and 28 badges, with their PDFs, Skilljar records and verification links](certificates/README.md)**
 
 </div>
 

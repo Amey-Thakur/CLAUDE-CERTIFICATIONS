@@ -1047,7 +1047,7 @@
   text-align: center;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
-.exam__result.is-pass { border-color: #4f7d8c; }
+.exam__result.is-pass { border-color: #7d8c5c; }
 .exam__result.is-fail { border-color: #c15f3c; }
 .exam__verdict {
   margin: 0;
@@ -1084,7 +1084,7 @@
   border-radius: 3px;
   vertical-align: middle;
 }
-.exam__meter-fill { height: 100%; background: var(--md-primary-fg-color); border-radius: 3px; }
+.exam__meter-fill { height: 100%; background: #7d8c5c; border-radius: 3px; }
 .exam__meter-fill.is-weak { background: #c15f3c; }
 .exam__meter-n { font-variant-numeric: tabular-nums; }
 
@@ -1095,7 +1095,7 @@
   border-radius: 0 4px 4px 0;
   background: var(--md-code-bg-color);
 }
-.exam__review.is-right { border-left-color: #4f7d8c; }
+.exam__review.is-right { border-left-color: #7d8c5c; }
 .exam__review.is-wrong { border-left-color: #c15f3c; }
 .exam__review-q { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; line-height: 1.6; }
 .exam__review-o { margin: 0.15rem 0; font-size: 0.74rem; line-height: 1.6; color: var(--md-default-fg-color--light); }
