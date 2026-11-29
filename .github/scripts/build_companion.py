@@ -1003,6 +1003,7 @@ def main() -> int:
             record_build("companion", [
                 __file__, Path(__file__).with_name("build_images.py"),
                 ROOT / "guide" / "glossary.md", ROOT / "certificates" / "README.md",
+                ROOT / "question-bank.json", ROOT / "flashcards.tsv",
                 *sorted(EMBEDDED),
             ])
         else:

@@ -24,7 +24,7 @@
     ".github/assets/flashcard-back.png": "b212f5fdb4f58018",
     ".github/assets/flashcard-front.png": "31305dedd97bead8",
     ".github/assets/roadmap.png": "2d612dd6b71aa35f",
-    ".github/scripts/build_companion.py": "717aa17861821561",
+    ".github/scripts/build_companion.py": "f1332ca882149c25",
     ".github/scripts/build_images.py": "2df0039888568b48",
     "certificates/README.md": "d2b54c44eabf4812",
     "certificates/badges/ai-capabilities-and-limitations.png": "216a7278a9980590",
@@ -54,7 +54,9 @@
     "certificates/badges/model-context-protocol-advanced-topics.png": "7ff1346dd557786a",
     "certificates/badges/teaching-ai-fluency.png": "818e654a245c88c5",
     "certificates/badges/tool-use-with-the-messages-api.png": "997505a5be4d9b9a",
-    "guide/glossary.md": "8c868cd11481e78a"
+    "flashcards.tsv": "aa992f615efef397",
+    "guide/glossary.md": "8c868cd11481e78a",
+    "question-bank.json": "8a21b8bb867ddfee"
   },
   "images": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
