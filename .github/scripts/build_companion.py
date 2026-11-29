@@ -610,7 +610,7 @@ def proof_page(label):
       gap:2mm;width:{GRID_MM}mm">{tiles}</div>
 
       <p style="margin:2.5mm 0 1.5mm;font-size:8.2pt;letter-spacing:0.06em;
-      text-transform:uppercase;color:#8a857c;font-weight:600">The {total} with a record</p>
+      text-transform:uppercase;color:#8a857c;font-weight:600">The {total} courses and tutorials behind them</p>
       <div style="display:grid;grid-template-columns:repeat({columns},1fr);
       column-gap:7mm">{listing}</div>
 
@@ -655,7 +655,9 @@ def cert_page(cert, label=None):
       <h1 style="font-size:26pt">Claude Certified {cert["role"].title()}</h1>
       <div class="kv">
         <div><div class="v">{cert["code"]}</div><div class="k">exam code</div></div>
-        <div><div class="v">{cert["items"].split()[0]}</div><div class="k">items</div></div>
+        <div><div class="v">{cert["items"].split()[0]}</div><div class="k">{
+            "items, " + cert["items"].split(",")[1].strip()
+            if "," in cert["items"] else "items"}</div></div>
         <div><div class="v">120</div><div class="k">minutes</div></div>
         <div><div class="v">720</div><div class="k">to pass</div></div>
         <div><div class="v">{cert["fee"]}</div><div class="k">list fee</div></div>
