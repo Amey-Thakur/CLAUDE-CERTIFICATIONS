@@ -55,6 +55,8 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 > Professional are unchanged. Both editions of all three revised guides are mirrored
 > here. See [program changes](guide/program-changes.md#december-7-three-exams-are-rewritten).
 
+<!-- -->
+
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
