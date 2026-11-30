@@ -88,10 +88,25 @@ def main():
         rel = path.relative_to(ROOT).as_posix()
         key = answer_key(path)
         for number, letters in questions_in(path):
-            if not letters:
-                continue
             checked += 1
             where = f"{rel} Q{number}"
+            if not letters:
+                # This used to `continue` before incrementing `checked`, which
+                # made the coverage comparison below circular: a question
+                # whose option lines do not parse is dropped here AND dropped
+                # by build_question_bank.py, which uses the same pattern, so
+                # both totals fell by one together and matched.
+                #
+                # Reformatting four option lines from "- A. x" to "- (A) x"
+                # took a question out of the bank, the site quiz, the
+                # simulator pool and mock_exam.py, and this check reported
+                # "every question is in order, fully lettered, and keyed to a
+                # real option" and exited 0.
+                problems.append(
+                    f"{where}: no option lines parsed. Options must read "
+                    f"'- A. text' with the letters in order; as written this "
+                    f"question is invisible to build_question_bank.py too")
+                continue
             if letters != sorted(letters):
                 problems.append(f"{where}: options run {','.join(letters)}, not in order")
             if len(set(letters)) != len(letters):

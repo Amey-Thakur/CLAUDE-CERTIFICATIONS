@@ -24,20 +24,27 @@ BADGES = ROOT / "certificates" / "badges"
 # count: when the twenty-seventh badge arrived, spelled(27) returned None and
 # every page that correctly said "twenty-seven badges" was reported as
 # disagreeing with the twenty-seven badges on disk.
-WORDS = {
-    "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
-    "twenty-one": 21, "twenty-two": 22, "twenty-three": 23,
-    "twenty-four": 24, "twenty-five": 25, "twenty-six": 26,
-    "twenty-seven": 27, "twenty-eight": 28, "twenty-nine": 29,
-    "thirty": 30, "thirty-one": 31, "thirty-two": 32,
-}
+_ONES = ("zero", "one", "two", "three", "four", "five", "six", "seven",
+         "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
+         "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
+_TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+         "eighty", "ninety")
 
 
 def spelled(n):
-    for word, value in WORDS.items():
-        if value == n:
-            return word
-    return None
+    """The English word for a count, generated rather than tabulated.
+
+    This was a hand-written table that stopped at thirty-two. A table like
+    that fails in the worst direction: once the count passes its last entry,
+    spelled() returns None and every page that states the number *correctly*
+    is reported as disagreeing. It had already happened once, at twenty-seven.
+    """
+    if not 0 <= n < 100:
+        return None
+    if n < 20:
+        return _ONES[n]
+    tens, ones = divmod(n, 10)
+    return _TENS[tens] + (f"-{_ONES[ones]}" if ones else "")
 
 
 def main():
@@ -72,21 +79,53 @@ def main():
     # they were the same number, read whichever came first. So the phrase
     # looked for is the count standing immediately before the word "badges".
     word = spelled(n)
-    COUNT = re.compile(r"(\*\*\d+\*\*|[A-Za-z]+(?:-[A-Za-z]+)?)\s+badges\b")
+    # A bold number, a plain number, or a spelled word, standing immediately
+    # before "badges". The plain-number case was missing, so a sentence like
+    # "All 22 certificates and 28 badges" was never examined at all.
+    COUNT = re.compile(r"(\*\*\d+\*\*|\d+|[A-Za-z]+(?:-[A-Za-z]+)?)\s+badges\b")
+    # A token only claims a count if it is a number. A blocklist of the
+    # other words ("the", "these", "Credly", "Academy") would need extending
+    # every time the prose gained a phrase, and the first thing it missed
+    # would be reported as a wrong count.
+    NUMBER_WORDS = {spelled(i) for i in range(100)} - {None}
     for rel in ("README.md", "certificates/README.md", ".github/pages/index.md",
                 ".github/pages/certificates-header.md"):
-        text = (ROOT / rel).read_text(encoding="utf-8")
-        found = [m.group(1).strip("*") for m in COUNT.finditer(text)]
+        path = ROOT / rel
+        if not path.is_file():
+            problems.append(f"{rel}: missing, so its badge count cannot be checked")
+            continue
+        text = path.read_text(encoding="utf-8")
+        found = []
+        for m in COUNT.finditer(text):
+            token = m.group(1).strip("*")
+            if not (token.isdigit() or token.lower() in NUMBER_WORDS):
+                continue
+            # One heading in these files counts the badges held by a single
+            # course rather than the gallery: "Two badges, one course", about
+            # AI Fluency for Creative Work being issued twice. That is a
+            # different and correct claim, so it is excluded by the exact
+            # phrase that follows it.
+            #
+            # The window has to be this tight. A loose "is 'one course'
+            # nearby" test also swallowed "twenty-eight badges in all because
+            # one course issued two", which is a total claim and the only one
+            # on that page, leaving the page unchecked.
+            if text[m.end():].startswith(", one course"):
+                continue
+            found.append(token)
         wanted = {str(n), word or str(n)}
         if not found:
             problems.append(f"{rel}: no sentence states how many badges there are")
             continue
-        agreeing = [f for f in found if f.lower() in wanted]
+        # Every stated count has to agree, not just one of them. This used to
+        # pass a page as soon as any single sentence was right, which is the
+        # one failure mode the check exists to catch.
+        disagreeing = [f for f in dict.fromkeys(found) if f.lower() not in wanted]
         shown = ", ".join(f"'{f}'" for f in dict.fromkeys(found))
         print(f"  {rel}: prose says {shown}"
-              f"{'' if agreeing else f' (expected {n} or {word})'}")
-        if not agreeing:
-            problems.append(f"{rel} says {shown}, but there are {n} badges")
+              f"{'' if not disagreeing else f' (expected {n} or {word})'}")
+        for f in disagreeing:
+            problems.append(f"{rel} says '{f}' badges, but there are {n}")
 
     for p in problems:
         print(f"  FAIL  {p}")

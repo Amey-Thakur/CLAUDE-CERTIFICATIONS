@@ -33,9 +33,17 @@ PROBE = """
   // A leaf is an element with no element children: the things that actually
   // paint. Comparing containers would report every parent as overlapping its
   // own child.
+  const painted = n => {
+    const r = n.getBoundingClientRect();
+    return r.width > 0.5 && r.height > 0.5;
+  };
   const leaves = el => [...el.querySelectorAll('*')].filter(
-    n => n.children.length === 0 && n.getBoundingClientRect().width > 0.5
-                                 && n.getBoundingClientRect().height > 0.5);
+    n => n.children.length === 0 && painted(n));
+  // Everything that occupies space, containers included. The overflow pass
+  // needs these: a <p> holding both an inline child and its own text is not
+  // a leaf, so its text was measured by nothing and could run off the page
+  // unreported. The companion has 54 elements of that shape.
+  const all = el => [...el.querySelectorAll('*')].filter(painted);
   return pages.map((page, i) => {
     const pr = page.getBoundingClientRect();
     const cs = getComputedStyle(page);
@@ -48,19 +56,24 @@ PROBE = """
     // content box, so they are measured separately and excluded here.
     const skip = n => n.closest('.foot, .rule-top, .page-foot') !== null;
     const items = leaves(page).filter(n => !skip(n));
+    const boxed = all(page).filter(n => !skip(n));
 
-    const over = [];
-    for (const n of items) {
+    // Overflow is measured over every painted element, then reduced to the
+    // innermost offenders: a parent's box encloses its children, so a single
+    // overflowing word would otherwise be reported once per ancestor.
+    const offenders = [];
+    for (const n of boxed) {
       const r = n.getBoundingClientRect();
       const dx = Math.max(0, box.left - r.left, r.right - box.right);
       const dy = Math.max(0, box.top - r.top, r.bottom - box.bottom);
-      if (dx > 1 || dy > 1) {
-        over.push({
-          tag: n.tagName, text: (n.textContent || n.alt || '').trim().slice(0, 60),
-          rightBy: +(dx / mm).toFixed(2), belowBy: +(dy / mm).toFixed(2),
-        });
-      }
+      if (dx > 1 || dy > 1) offenders.push({n, dx, dy});
     }
+    const over = offenders
+      .filter(o => !offenders.some(q => q !== o && o.n.contains(q.n)))
+      .map(o => ({
+        tag: o.n.tagName, text: (o.n.textContent || o.n.alt || '').trim().slice(0, 60),
+        rightBy: +(o.dx / mm).toFixed(2), belowBy: +(o.dy / mm).toFixed(2),
+      }));
 
     // Compare the boxes that are actually painted, not the bounding box. An
     // inline element running over several lines has a bounding box spanning
@@ -95,6 +108,7 @@ PROBE = """
     }
     return {
       n: i + 1, label: page.dataset.label || '', items: items.length,
+      boxed: boxed.length,
       over, hit: hit.slice(0, 6), hits: hit.length,
     };
   });
@@ -108,9 +122,15 @@ def main():
         return 1
     try:
         from playwright.sync_api import sync_playwright
-    except ImportError:
-        print("  playwright is not installed; skipping the layout check")
-        return 0
+    except ImportError as error:
+        # This used to return 0. The guard then reported success whenever it
+        # had not run, which is the opposite of what a guard should do on an
+        # error it cannot rule out.
+        print(f"  playwright could not be imported, so the layout of the "
+              f"companion was not checked: {error}")
+        print("  install it with: python -m pip install playwright && "
+              "python -m playwright install chromium")
+        return 1
 
     # Prefer the Chrome the rest of the build already uses, so the measurement
     # is taken in the browser that renders the PDF. On a runner that has none,
@@ -148,8 +168,17 @@ def main():
     if bad:
         print(f"\n  {bad} of {len(pages)} pages have a layout fault.")
         return 1
+    if not pages:
+        # "0 pages: nothing overflows" was the old success message. Nothing
+        # measured is not nothing wrong.
+        print("  no pages were measured. The probe selects 'section.page'; "
+              "either companion.html is empty or build_companion.py renamed "
+              "the page wrapper, and in both cases nothing was checked.")
+        return 1
     print(f"  {len(pages)} pages: nothing overflows the printable box, "
-          f"nothing overlaps.")
+          f"nothing overlaps. "
+          f"{sum(i['boxed'] for i in pages)} elements measured for overflow, "
+          f"{sum(i['items'] for i in pages)} for overlap.")
     return 0
 
 
