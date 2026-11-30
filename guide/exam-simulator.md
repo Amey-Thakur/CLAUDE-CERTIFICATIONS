@@ -32,7 +32,7 @@ The simulator follows the shape of a real appointment rather than a quiz.
 
 | | |
 | --- | --- |
-| **Length** | The real item count: 60 for Associate Foundations, 53 for Developer Foundations, 70 for Developer Professional, 60 for Architect Foundations, 63 for Architect Professional. Not a sample |
+| **Length** | The real item count for your exam date, not a sample. Through 6 December 2026: 60 for Associate Foundations, 53 for Developer Foundations, 70 for Developer Professional, 60 for Architect Foundations, 63 for Architect Professional. From 7 December, Associate Foundations, Developer Foundations and Architect Professional are each 70 items of which 60 are scored, and the simulator deals that paper automatically from the date. See [what changes](program-changes.md#december-7-three-exams-are-rewritten) |
 | **The clock** | An absolute deadline, not a stopwatch. Closing the tab, reloading the page, or walking away does not pause it and does not give a second back. Reopen the page and the sitting resumes with the time that actually passed already gone |
 | **No pause** | There is no pause control, because the real exam has none. The only exits are submitting and abandoning, and both are scored |
 | **Full screen** | Required. Leaving it hides the paper behind a panel until you return, records the incident, and lets the clock run while you are outside |

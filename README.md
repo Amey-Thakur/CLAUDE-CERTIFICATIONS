@@ -47,6 +47,14 @@ Each certification has its own folder containing the study guide, the official e
 
 Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
 
+> [!IMPORTANT]
+> **The Questions column is the paper as sat through 6 December 2026.** On 7 December,
+> Associate – Foundations, Developer – Foundations and Architect – Professional each
+> become 70 items of which 60 are scored, with rewritten blueprints and a
+> scenario-based multiple-choice format. Architect – Foundations and Developer –
+> Professional are unchanged. Both editions of all three revised guides are mirrored
+> here. See [program changes](guide/program-changes.md#december-7-three-exams-are-rewritten).
+
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
@@ -112,7 +120,7 @@ Clone the repository and open Claude Code inside it, and the built-in
 
 ## Flashcards
 
-Every fact, domain weight, rule, and glossary term in this repository, as a deck of 181 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
+Every fact, domain weight, rule, and glossary term in this repository, as a deck of 184 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
 
 <a href=".github/assets/flashcard-front.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-front.png" alt="A flashcard asking which domain carries the most weight on the Developer Foundations exam" width="49%"></a> <a href=".github/assets/flashcard-back.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-back.png" alt="The same flashcard turned over, showing applications and integration at 33 percent of the paper" width="49%"></a>
 

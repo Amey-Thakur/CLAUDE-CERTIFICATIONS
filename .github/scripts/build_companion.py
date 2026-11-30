@@ -247,8 +247,15 @@ def cover_stats(total_pages):
     # A badge names the course it belongs to when that is not its own slug.
     # One course issued two badges, and counting slugs made it two courses.
     courses = {b.get("course", b["slug"]) for b in badges}
+    # The catalog is what "courses" means on the cover. Counting the union of
+    # certificates and badges instead could only ever count courses that
+    # issued something, and read 27 against a catalog of 28: one AI Fluency
+    # course issues neither.
+    cataloged = len(set(re.findall(
+        r"academy\.claude\.com/courses/([a-z0-9-]+)",
+        (ROOT / "guide" / "courses.md").read_text(encoding="utf-8"))))
     return [(f"{questions}", "practice questions"), (f"{cards}", "flashcards"),
-            (f"{len(certificates | courses)}", "courses"),
+            (f"{max(cataloged, len(certificates | courses))}", "courses"),
             (f"{len(badges)}", "Academy badges"),
             (f"{total_pages}", "pages")]
 

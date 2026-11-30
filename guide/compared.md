@@ -43,7 +43,7 @@ move; these do not.
 | **Credential validity** | 12 months | Commonly 2 to 3 years. AWS states 3 years for its AI Practitioner ([source](https://aws.amazon.com/certification/recertification/)) |
 | **Renewal** | Free, open book, not proctored | Usually a paid exam, sometimes a free assessment |
 | **Delivery** | Pearson VUE, online or test center | Usually Pearson VUE or PSI |
-| **Format** | Multiple choice and multiple response, 120 minutes | Usually multiple choice, 90 to 180 minutes |
+| **Format** | Multiple choice and multiple response, 120 minutes; from 7 December 2026 three of the five papers are scenario-based multiple choice only | Usually multiple choice, 90 to 180 minutes |
 | **Practical component** | None | None at foundational level; some professional tracks include hands-on labs |
 | **Scope** | One vendor's models, products, and protocol | An entire cloud platform, of which AI is one part |
 | **Preparation material** | All courses free, blueprint published with domain weights | Usually free courses plus paid practice exams |

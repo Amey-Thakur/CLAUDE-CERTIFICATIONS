@@ -34,7 +34,7 @@ If your organization is not a partner, it can [apply](https://claude.com/partner
 
 Take the courses, which are free and open to you, and build something. Then if you join a partner organization later, you sit the exam already prepared rather than starting from zero.
 
-Everything in this repository works without a partner account: the [study guides](../README.md#the-certifications), the [390 practice questions](quiz.md), the [181 flashcards](flashcards.md), the [exam simulator](exam-simulator.md) and the [printable companion](../README.md). Only the proctored exam is gated.
+Everything in this repository works without a partner account: the [study guides](../README.md#the-certifications), the [390 practice questions](quiz.md), the [184 flashcards](flashcards.md), the [exam simulator](exam-simulator.md) and the [printable companion](../README.md). Only the proctored exam is gated.
 
 **Which Claude certification should I take first?**
 
@@ -116,7 +116,7 @@ This repository mirrors all five guides with the date each was last checked, and
 
 **How many questions, and how long?**
 
-120 minutes of testing for every exam, around 135 minutes of seat time once the agreement and the survey are counted. Item counts differ: 60 for Associate Foundations, 53 for Developer Foundations, 70 for Developer Professional of which 60 are scored, 60 for Architect Foundations, 63 for Architect Professional.
+120 minutes of testing for every exam, around 135 minutes of seat time once the agreement and the survey are counted. Item counts differ, and three of them change on 7 December 2026 (see [what changes](program-changes.md#december-7-three-exams-are-rewritten)). Through 6 December: 60 for Associate Foundations, 53 for Developer Foundations, 70 for Developer Professional of which 60 are scored, 60 for Architect Foundations, 63 for Architect Professional.
 
 Those counts mean the pace differs. Two minutes an item on Associate, closer to two and a half on Developer Foundations, under two on Developer Professional. Almost nobody works that out before the day, which is the argument for sitting the [simulator](exam-simulator.md) once at full length.
 
@@ -198,7 +198,7 @@ No. The official program lives on [Anthropic Partner Academy](https://anthropic-
 
 **What is in it?**
 
-Study guides and the mirrored official exam guide for all five certifications, the maintainer's study notes, a one-page cheat sheet each, 390 original practice questions with rationales, three timed mock exams per certification, 181 flashcards that import into Anki, a progress tracker, a full-length exam simulator, and a 36-page printable companion for working on paper.
+Study guides and the mirrored official exam guide for all five certifications, the maintainer's study notes, a one-page cheat sheet each, 390 original practice questions with rationales, three timed mock exams per certification, 184 flashcards that import into Anki, a progress tracker, a full-length exam simulator, and a 36-page printable companion for working on paper.
 
 It exists three ways: [a repository to read](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS), [a website to search](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/), and one file to print.
 

@@ -13,6 +13,7 @@ Standard library only.
 
 import collections
 import json
+import posixpath
 import re
 from pathlib import Path
 
@@ -292,11 +293,56 @@ def full_text(index_lines):
         body = re.sub(r"\n---\n\nFacts last verified[^\n]*\n?", "\n", body)
         # Relative links mean nothing out of context; make them absolute.
         base_dir = "/".join(rel.split("/")[:-1])
-        prefix = f"{BASE}/{base_dir}/" if base_dir else f"{BASE}/"
-        body = re.sub(r"\]\((?!https?://|#|mailto:)([^)]+)\)",
-                      lambda m: "](" + prefix + m.group(1).replace(".md", ".html") + ")",
-                      body)
-        parts += [f"## {title}", f"Source: {BASE}/{rel.replace('.md', '.html')}", "",
+
+        def absolute(target):
+            """Resolve one relative target to the URL the site really serves.
+
+            Applies the same three mappings assemble.sh does, because a link
+            that does not survive them is a 404 in a file written for machines
+            to follow:
+
+              a folder's README.md becomes index.html
+              .github/assets/* is copied to assets/*
+              nothing else under .github/ is published, so it points at the
+              repository on GitHub instead
+            """
+            anchor = ""
+            if "#" in target:
+                target, _, anchor = target.partition("#")
+                anchor = "#" + anchor
+            joined = posixpath.normpath(posixpath.join(base_dir, target or
+                                                       posixpath.basename(rel)))
+            if joined.startswith("./"):
+                joined = joined[2:]
+
+            if joined.startswith(".github/assets/"):
+                joined = "assets/" + joined[len(".github/assets/"):]
+            elif joined.startswith(".github/"):
+                # Not published by the site at all.
+                return f"{REPO}/blob/main/{joined}{anchor}"
+
+            if joined.endswith("README.md"):
+                joined = joined[:-len("README.md")] + "index.md"
+            if joined.endswith(".md"):
+                joined = joined[:-3] + ".html"
+            return f"{BASE}/{joined}{anchor}"
+
+        SKIP = ("https://", "http://", "#", "mailto:", "data:", "//")
+        body = re.sub(
+            r"\]\(([^)\s]+)\)",
+            lambda m: "](" + (m.group(1) if m.group(1).lower().startswith(SKIP)
+                              else absolute(m.group(1))) + ")",
+            body)
+        # Raw HTML attributes were never matched, so every href= and src=
+        # written as HTML in the source reached this file relative.
+        body = re.sub(
+            r'(\b(?:href|src)=")([^"]+)(")',
+            lambda m: m.group(1) + (m.group(2) if m.group(2).lower().startswith(SKIP)
+                                    else absolute(m.group(2))) + m.group(3),
+            body)
+        # The Source header took the same shortcut, so each exam folder's
+        # header pointed at <slug>/README.html too.
+        parts += [f"## {title}", f"Source: {absolute('')}", "",
                   body.strip(), "", "-" * 78, ""]
     return "\n".join(parts)
 

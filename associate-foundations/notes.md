@@ -2,6 +2,11 @@
 
 My working notes from preparing for this exam, organized by blueprint domain. They condense what matters; they do not replace the [exam guide](exam-guide.pdf), and nothing here comes from the live exam, which is covered by a non-disclosure agreement.
 
+> [!IMPORTANT]
+> **These notes describe the exam sat through 6 December 2026.** From 7
+> December 60 items becomes 70, of which 60 are scored, and the blueprint is rewritten: see [what changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) and the
+> revised blueprint on the [exam page](README.md#what-changes-on-7-december-2026).
+
 How to use these notes: read the [study guide](README.md) first for the facts and blueprint, then work through this page domain by domain, checking that every line reads as obvious to you. Anything that does not is a study target.
 
 ## Domain 2 first: output evaluation (21%)

@@ -391,7 +391,16 @@ def main() -> int:
         fixed = raw.replace(f"<loc>{BASE}/index.html</loc>", f"<loc>{BASE}/</loc>", 1)
         if fixed != raw:
             sitemap.write_text(fixed, encoding="utf-8")
-            print("sitemap: the home page entry now matches its canonical")
+            # MkDocs writes a gzipped copy alongside it, which a crawler may
+            # fetch instead. Rewriting only the plain file left the compressed
+            # one advertising .../index.html against the page's own canonical.
+            gz = SITE / "sitemap.xml.gz"
+            if gz.exists():
+                import gzip
+                with gzip.open(gz, "wt", encoding="utf-8") as fh:
+                    fh.write(fixed)
+            print("sitemap: the home page entry now matches its canonical, "
+                  "in sitemap.xml and sitemap.xml.gz")
 
     if not patched:
         raise SystemExit(

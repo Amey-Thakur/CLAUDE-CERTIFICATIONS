@@ -1081,6 +1081,30 @@
    ]
   },
   {
+   "front": "Which exams change on 7 December 2026",
+   "back": "Associate \u2013 Foundations, Developer \u2013 Foundations, and Architect \u2013 Professional. Architect \u2013 Foundations and Developer \u2013 Professional are unchanged",
+   "tags": [
+    "facts",
+    "shared"
+   ]
+  },
+  {
+   "front": "What those three exams become on 7 December 2026",
+   "back": "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints",
+   "tags": [
+    "facts",
+    "shared"
+   ]
+  },
+  {
+   "front": "What does not change on 7 December 2026",
+   "back": "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules",
+   "tags": [
+    "facts",
+    "shared"
+   ]
+  },
+  {
    "front": "Passing score on every Claude certification exam",
    "back": "720 on a scaled range of 100 to 1,000",
    "tags": [

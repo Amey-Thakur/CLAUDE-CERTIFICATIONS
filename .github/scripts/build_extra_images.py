@@ -208,7 +208,10 @@ def exam_day_card():
 
 def courses_card():
     """Which of the official courses serve which exam."""
-    W, H = 1280, 912
+    # Four rows were added to cover the whole catalog: the card was titled
+    # "Every course" while listing 22 of 28, missing the three newest and the
+    # seventh AI Fluency role. Height grew with them.
+    W, H = 1280, 950
     out = frame(W, H, "OFFICIAL CURRICULUM", "Every course, and the exam it serves",
                 "All of these are free on the public Claude Academy. No partner account is needed to learn the material; only the proctored exams require partner membership.", OLIVE)
 
@@ -222,6 +225,8 @@ def courses_card():
         ]),
         (OLIVE, "Developer and integration", [
             ("Building with the Claude API", "Developer · Architect"),
+            ("Tool use with the Messages API", "Developer"),
+            ("Introduction to evals", "Developer · Architect"),
             ("Introduction to Model Context Protocol", "Developer · Architect"),
             ("Model Context Protocol: Advanced Topics", "Architect Professional"),
             ("Introduction to agent skills", "Developer · Architect"),
@@ -230,13 +235,15 @@ def courses_card():
         (TEAL, "Deployment platforms", [
             ("Claude with Amazon Bedrock", "Architect"),
             ("Claude on Google Cloud", "Architect"),
+            ("Deploying Claude Enterprise with Confidence", "No exam"),
         ]),
         (PLUM, "AI Fluency", [
             ("AI Fluency: Framework & Foundations", "Associate"),
             ("AI Capabilities and Limitations", "Associate"),
             ("AI Fluency for Builders", "Associate"),
             ("Roles: educators, pK-12, students, nonprofits, business, creative", "Context"),
-            ("Teaching AI Fluency", "Instructors"),
+            ("Teaching AI Fluency, and pK-12 Train the Trainer", "Instructors"),
+            ("Building Effective Human Agent Teams", "No exam"),
         ]),
     ]
 

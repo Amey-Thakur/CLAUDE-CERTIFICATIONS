@@ -100,6 +100,13 @@ def rule_cards():
 
 def shared_cards():
     return [
+        # The deck carries no dates, for the reason given further down. These
+        # three are facts about the exams rather than a stamp on the deck:
+        # without them a candidate studying from the export has no way to know
+        # that three of the five papers change under them.
+        ("Which exams change on 7 December 2026", "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged", "facts shared"),
+        ("What those three exams become on 7 December 2026", "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints", "facts shared"),
+        ("What does not change on 7 December 2026", "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules", "facts shared"),
         ("Passing score on every Claude certification exam", "720 on a scaled range of 100 to 1,000", "facts shared"),
         ("Time limit on every Claude certification exam", "120 minutes, with about 135 minutes of total seat time", "facts shared"),
         ("How long is a Claude credential valid", "12 months from the date you earn it", "policy shared"),

@@ -170,7 +170,7 @@ Suggested order of work:
 
 Points worth noting before you schedule:
 
-- The two smallest domains, Claude Code (3.1%) and Eval, Testing, and Debugging (2.6%), together are under 6% of the exam. Budget study time accordingly, not by topic familiarity.
+- The two smallest domains, Claude Code (3.1%) and Eval, Testing, and Debugging (2.6%), together are under 6% of the exam. Budget study time accordingly, not by topic familiarity. **This reverses on 7 December 2026**: they become 8% and 10%, a combined 18%, and they are then the two domains you cannot skim. If you are sitting on or after that date, read [what changes](#what-changes-on-7-december-2026) before planning your time.
 - Sample rationales reward the Message Batches API for high-volume latency-tolerant work, isolation of untrusted content plus least-privilege guardrails against prompt injection, and MCP servers for reusable cross-application tools.
 - The exam is closed book, in English or Japanese, with no practice exam available.
 

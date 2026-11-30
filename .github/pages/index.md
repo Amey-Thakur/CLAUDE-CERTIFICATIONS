@@ -51,6 +51,14 @@ Thirty-six pages in five parts: choose your exam, know what it measures, prepare
 
 Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
 
+> [!IMPORTANT]
+> **The Questions column is the paper as sat through 6 December 2026.** On 7 December,
+> Associate – Foundations, Developer – Foundations and Architect – Professional each
+> become 70 items of which 60 are scored, with rewritten blueprints and a
+> scenario-based multiple-choice format. Architect – Foundations and Developer –
+> Professional are unchanged. Both editions of all three revised guides are mirrored
+> here. See [program changes](guide/program-changes.md#december-7-three-exams-are-rewritten).
+
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
