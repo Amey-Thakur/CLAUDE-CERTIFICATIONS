@@ -2,7 +2,7 @@
 
 The Claude Certified Associate – Foundations certification validates that an individual can apply Claude to complete business and productivity tasks with minimal guidance. It covers using built-in platform features to streamline workflows, identifying opportunities to improve processes, selecting approaches that balance quality, efficiency, and cost, and recognizing when to escalate technical work to a Claude Developer or Architect.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.0, effective July 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=associate-foundations) runs all 60 items of CCAO-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -70,6 +70,35 @@ Summary of what each domain tests. The full objective lists are in section 6 of 
 5. **Configuration and Knowledge Management.** Configuring Projects with instructions and knowledge sources, managing connectors such as Google Drive and Gmail, and maintaining system-level instructions.
 6. **Governance, Risk, and Responsible Use.** Identifying appropriate use cases, applying data sensitivity and privacy considerations, and following organizational AI policy.
 7. **Troubleshooting and Optimization.** Diagnosing underperforming prompts, adjusting based on feedback, and optimizing workflows.
+
+## What changes on 7 December 2026
+
+Everything above describes the exam as it is sat through **6 December 2026**. A revised edition takes effect on **7 December**, and Partner Academy publishes both guides with the instruction to prepare from the one matching your exam date. The revised guide is mirrored here as [exam-guide-2026-12-07.pdf](exam-guide-2026-12-07.pdf), version 1.1, effective 7 December 2026.
+
+| | Through 6 December | From 7 December |
+| --- | --- | --- |
+| Questions | 60, all scored | **70, of which 60 are scored and 10 unscored** |
+| Item format | Multiple-choice and multiple-response | **Scenario-based multiple-choice** |
+| Domains | 7 | **6** |
+
+Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $99 fee, no prerequisites, 12 months of validity.
+
+The blueprint is rewritten rather than reweighted. Every domain is renamed, and Troubleshooting and Optimization is removed.
+
+| # | Domain, from 7 December | Weight |
+| :---: | --- | :---: |
+| 1 | Task Definition and Prompting | 15% |
+| 2 | Output Evaluation and Quality Control | 20% |
+| 3 | Capability, Model, and Context Selection | 15% |
+| 4 | Workflow Design and Integration | 18% |
+| 5 | Configuration and Knowledge Management | 15% |
+| 6 | Responsible Use, Data Protection, and Governance | 17% |
+
+Output evaluation stays the heaviest domain, and prompting rises from 14% to 15% while losing its "Task Execution" half to the new workflow domain. The paper flattens: the current spread runs 10% to 21%, the revised one 15% to 20%, so there is less room to skip a domain.
+
+Two pieces of advice on this page stop applying on that date. The item count in every pacing calculation becomes 70, which is about 103 seconds an item rather than two minutes. And because the revised paper is multiple-choice only, guidance about items that ask for more than one response no longer applies here.
+
+The practice questions and mock exams in this repository were written against the current seven-domain blueprint. They remain valid preparation for the subject matter, and their domain tags will not match the revised guide. See [program changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) for the full comparison.
 
 ## Official documents
 

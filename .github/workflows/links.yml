@@ -44,3 +44,20 @@ jobs:
       # passed; the script exits 2 rather than 1 when a page cannot be reached
       # at all, which distinguishes an outage from a withdrawn fact.
       - run: python .github/scripts/check_refresh.py
+
+  mirrors:
+    name: Mirrored PDFs still match their sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # Every exam fact in this repository is verified against the mirrored
+      # PDFs, so a stale mirror makes every other check agree with the wrong
+      # document. Nothing re-fetched them until 29 November 2026, and the
+      # program had revised four guides twice by then.
+      #
+      # lychee above proves the source URLs answer; it cannot see that the
+      # bytes behind them changed. This compares them.
+      - run: python .github/scripts/update_resources.py --check

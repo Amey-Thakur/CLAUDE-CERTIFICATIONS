@@ -22,30 +22,46 @@ S3 = (
     "instructor%2F{instructor}%2Fpublic%2F{doc}"
 )
 
+# Every exam guide is served from cc.sj-cdn.net, which is where the
+# certifications page links them.
+#
+# The four original guides were mirrored from the S3 host until 29 November
+# 2026. Those S3 URLs still answer 200, and they still serve the superseded
+# version 1.0 of July 2026: they are frozen, not canonical. Pointing the
+# mirrors at them meant this script could report "unchanged" forever while
+# the program moved to version 1.1 twice, which is exactly what happened.
+# Nothing may be mirrored from that host again without checking the version
+# in the PDF against the certifications page.
+CDN = "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/{doc}"
+
 RESOURCES = {
-    "associate-foundations/exam-guide.pdf": S3.format(
-        instructor="6nizmqk8tpzpfjvt6qmmav7rh",
-        doc="1783542847%2FClaude+Certified+Associate+%E2%80%93+Foundations+Exam+Guide.pdf",
+    "associate-foundations/exam-guide.pdf": CDN.format(
+        doc="1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf",
     ),
-    "developer-foundations/exam-guide.pdf": S3.format(
-        instructor="6nizmqk8tpzpfjvt6qmmav7rh",
-        doc="1783542875%2FClaude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf",
+    "developer-foundations/exam-guide.pdf": CDN.format(
+        doc="1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
     ),
-    "architect-foundations/exam-guide.pdf": S3.format(
-        instructor="6nizmqk8tpzpfjvt6qmmav7rh",
-        doc="1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf",
+    "architect-foundations/exam-guide.pdf": CDN.format(
+        doc="1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
     ),
-    "architect-professional/exam-guide.pdf": S3.format(
-        instructor="6nizmqk8tpzpfjvt6qmmav7rh",
-        doc="1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf",
+    "architect-professional/exam-guide.pdf": CDN.format(
+        doc="1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf",
     ),
-    # Published November 2026 on a different host from the other four. The
-    # certifications page now links every guide from cc.sj-cdn.net while the
-    # S3 links above still serve, so only the new guide uses the new host;
-    # moving the rest would be churn until the old links stop answering.
-    "developer-professional/exam-guide.pdf": (
-        "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/"
-        "1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf"
+    "developer-professional/exam-guide.pdf": CDN.format(
+        doc="1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+    ),
+    # The revised guides for the three exams that change on 7 December 2026.
+    # The certifications page publishes these alongside the current ones and
+    # asks candidates to prepare with the guide matching their exam date, so
+    # both editions are mirrored here for as long as both are current.
+    "associate-foundations/exam-guide-2026-12-07.pdf": CDN.format(
+        doc="1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    ),
+    "developer-foundations/exam-guide-2026-12-07.pdf": CDN.format(
+        doc="1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    ),
+    "architect-professional/exam-guide-2026-12-07.pdf": CDN.format(
+        doc="1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
     ),
     "guide/anthropic-certification-exam-policy.pdf": S3.format(
         instructor="34hhd92iyp94a0gtbr15cy5jk",
@@ -89,10 +105,11 @@ def fetch(url: str) -> bytes:
 def main() -> int:
     check_only = "--check" in sys.argv
     failures = 0
+    drifted = 0
 
     for relative_path, url in RESOURCES.items():
         local = REPO_ROOT / relative_path
-        label = relative_path.split("/")[-1]
+        label = relative_path.replace("guide/", "")
 
         try:
             data = fetch(url)
@@ -106,12 +123,23 @@ def main() -> int:
             failures += 1
             continue
 
-        if check_only:
-            print(f"ok        {label}: reachable, {len(data)} bytes")
-            continue
-
         new_hash = hashlib.sha256(data).hexdigest()
         old_hash = hashlib.sha256(local.read_bytes()).hexdigest() if local.exists() else None
+
+        if check_only:
+            # --check used to print "reachable" and stop here, before the
+            # comparison below. That made it structurally incapable of
+            # reporting the one thing it exists to report, and it stayed
+            # quiet through two upstream revisions. It now compares.
+            if new_hash == old_hash:
+                print(f"ok        {label}: unchanged upstream, {len(data)} bytes")
+            else:
+                state = "DIFFERS" if old_hash else "MISSING"
+                print(f"{state}   {label}: upstream is {len(data)} bytes, "
+                      f"sha256 {new_hash[:12]}; local copy "
+                      f"{'is ' + old_hash[:12] if old_hash else 'does not exist'}")
+                drifted += 1
+            continue
 
         if new_hash == old_hash:
             print(f"unchanged {label}")
@@ -124,11 +152,16 @@ def main() -> int:
     if failures:
         print(f"\n{failures} document(s) failed. If a source URL moved, find the new link on")
         print("https://anthropic-partners.skilljar.com/page/partner-certifications and update RESOURCES.")
+    elif drifted:
+        print(f"\n{drifted} mirrored document(s) no longer match their source. Run this script")
+        print("without --check to refresh them, then re-read every figure they support:")
+        print("the exam facts tables, the cheat sheets, build_images.py CERTS, finalize.py")
+        print("EXAMS and pages/js/exam.js all restate numbers that come out of these PDFs.")
     elif not check_only:
         print("\nDone. If files changed: review them, update the dates in guide/official-sources.md,")
         print("check the affected docs pages, and note the change in the next release.")
 
-    return 1 if failures else 0
+    return 1 if (failures or drifted) else 0
 
 
 if __name__ == "__main__":

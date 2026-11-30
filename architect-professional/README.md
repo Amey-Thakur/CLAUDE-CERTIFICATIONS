@@ -2,7 +2,7 @@
 
 The Claude Certified Architect – Professional certification validates that an individual can design, build, and deliver production-grade AI solutions on the Claude platform: selecting models, architectures, and API patterns; applying prompt and context engineering; integrating Claude into enterprise systems; and incorporating evaluation, security, compliance, and governance into designs. Anthropic summarizes the distinction from Foundations this way: Foundations proves an architect can build with Claude, Professional proves they can design and govern Claude solutions at enterprise scale.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.0, effective July 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=architect-professional) runs all 63 items of CCAR-P against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -70,6 +70,35 @@ Summary of what each domain tests. The full objective lists are in section 6 of 
 5. **Governance, Safety & Risk Management.** Guardrails and safety controls, failure mode identification, human-in-the-loop validation, regulatory compliance including GDPR, HIPAA, and FedRAMP, and ethical considerations of bias, fairness, and transparency.
 6. **Stakeholder Communication & Lifecycle Management.** Structured discovery, communicating architectural decisions and tradeoffs, managing expectations and SLAs, documenting architectures, and supporting the lifecycle from discovery to iteration.
 7. **Developer Productivity & Operational Enablement.** Configuring Claude tooling for teams, improving developer workflows with AI-assisted tooling, and supporting debugging and operational issues.
+
+## What changes on 7 December 2026
+
+Everything above describes the exam as it is sat through **6 December 2026**. A revised edition takes effect on **7 December**, and Partner Academy publishes both guides with the instruction to prepare from the one matching your exam date. The revised guide is mirrored here as [exam-guide-2026-12-07.pdf](exam-guide-2026-12-07.pdf), version 1.1, effective 7 December 2026.
+
+| | Through 6 December | From 7 December |
+| --- | --- | --- |
+| Questions | 63, all scored | **70, of which 60 are scored and 10 unscored** |
+| Item format | Multiple-choice and multiple-response | **Scenario-based multiple-choice** |
+
+Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $175 fee, the prerequisite, 12 months of validity. The seven domains keep their identities and are renamed from `&` to `and`.
+
+| Domain | Through 6 December | From 7 December |
+| --- | :---: | :---: |
+| Integration | 19% | **21%** |
+| Solution Design and Architecture | 17% | **18%** |
+| Evaluation, Testing, and Optimization | 16% | **17%** |
+| Governance, Safety, and Risk Management | 14% | **16%** |
+| Claude Models, Prompting, and Context Engineering | 13% | 13% |
+| Developer Productivity and Operational Enablement | 7% | **8%** |
+| Stakeholder Communication and Lifecycle Management | 14% | **7%** |
+
+One change dominates: stakeholder communication and lifecycle management is halved, from 14% to 7%, and becomes the lightest domain on the paper. The seven points move to the four technical domains. The combination of governance and stakeholder communication, which this page describes as 28% of the exam and more than a quarter of the questions, becomes 23%.
+
+The top four domains now carry 72% between them, up from 66%, so the revised paper is more concentrated in design, integration and evaluation than the current one.
+
+Two pieces of advice on this page stop applying on that date. The pacing arithmetic becomes 70 items in 120 minutes rather than 63, about 103 seconds an item. And because the revised paper is multiple-choice only, guidance about items that ask for more than one response no longer applies here.
+
+The practice questions and mock exams in this repository were written against the current blueprint, and over-represent stakeholder communication relative to the revised paper. See [program changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) for the full comparison.
 
 ## Official documents
 

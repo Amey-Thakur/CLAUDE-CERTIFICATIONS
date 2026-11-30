@@ -153,16 +153,75 @@ def official(track):
 
 
 def docs_for(track):
-    """Every markdown page that states facts for this track."""
+    """Every markdown page that states facts for this track.
+
+    Only this track's own pages. The root README and the site's index page
+    used to be appended here as well, which quietly disabled most of this
+    script: both carry a row for every exam, so every figure any exam shares
+    with another -- 60, 120, 720, 125, 175 -- was found in the blob no matter
+    what this track's own pages said. Rewriting Developer Foundations' three
+    pages to charge $99 still passed, because $125 appears in the root table
+    for Architect Foundations.
+
+    Those two shared pages are checked by rows instead, in shared_tables().
+    """
     out = ""
     for name in ("README.md", "notes.md", "cheat-sheet.md"):
         p = ROOT / track / name
         if p.exists():
             out += p.read_text(encoding="utf-8")
-    for extra in (ROOT / "README.md", ROOT / ".github" / "pages" / "index.md"):
-        if extra.exists():
-            out += extra.read_text(encoding="utf-8")
     return out
+
+
+# The display name each exam is given in the two certification tables.
+DISPLAY = {
+    "associate-foundations": "Associate – Foundations",
+    "developer-foundations": "Developer – Foundations",
+    "developer-professional": "Developer – Professional",
+    "architect-foundations": "Architect – Foundations",
+    "architect-professional": "Architect – Professional",
+}
+
+SHARED_TABLES = ("README.md", ".github/pages/index.md")
+
+
+def shared_tables():
+    """Check the certification table on each page that lists all five exams.
+
+    These tables are the first thing a reader sees, and nothing checked them
+    row by row. The site's copy had carried four rows since the fifth exam
+    shipped: Developer Professional was absent from the published front page
+    while appearing in the flowchart ten lines below it.
+    """
+    problems = []
+    for relative in SHARED_TABLES:
+        path = ROOT / relative
+        if not path.exists():
+            problems.append(f"{relative}: missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        for track, code in TRACKS.items():
+            name = DISPLAY[track]
+            row = re.search(rf"^\|\s*{re.escape(name)}\s*\|([^\n]*)$", text, re.M)
+            if not row:
+                problems.append(
+                    f"{relative}: no table row for {name}; the table lists "
+                    f"{len(re.findall(r'^\| [A-Z][a-z]+ – ', text, re.M))} "
+                    f"of {len(TRACKS)} certifications")
+                continue
+            cells = [c.strip() for c in row.group(1).split("|")]
+            f = official(track)
+            if code not in cells[:2]:
+                problems.append(f"{relative}: {name} row does not carry {code}")
+            if str(f["items"]) not in cells[:3]:
+                problems.append(
+                    f"{relative}: {name} row does not carry {f['items']} "
+                    f"questions, which is what the guide publishes")
+            if not any(f"${f['fee']}" == c for c in cells[:4]):
+                problems.append(
+                    f"{relative}: {name} row does not carry ${f['fee']}, "
+                    f"which is what the guide publishes")
+    return problems
 
 
 def shown(value, blob):
@@ -242,6 +301,8 @@ def main():
                         f"{track}: guide lists domain '{p}', missing from the "
                         f"structured data")
 
+    problems.extend(shared_tables())
+
     print()
     for p in problems:
         print(f"  FAIL  {p}")
@@ -262,13 +323,17 @@ def main():
         elif row.group(1).strip() != "English and Japanese":
             disagree.append(f"{slug}: says {row.group(1).strip()!r}")
     if disagree:
+        # This block used to end with problems.extend(disagree) and then fall
+        # through to return 0, because the figure check above had already
+        # consumed `problems`. The guard printed the disagreement it was
+        # written to catch and passed the build anyway. It returns now.
         print("")
         print("  The exam is in English and Japanese only. These pages disagree:")
         for d in disagree:
             print(f"    {d}")
-        problems.extend(disagree)
-    else:
-        print(f"  all {len(TRACKS)} exam pages agree on English and Japanese.")
+        print(f"\n  {len(disagree)} page(s) state the wrong exam language.")
+        return 1
+    print(f"  all {len(TRACKS)} exam pages agree on English and Japanese.")
     print(f"  {checked} published figures checked, all present and matching.")
     print("\n  Not in the mirrored PDFs. Read off Anthropic's certification "
           "policy and FAQ pages on 29 November 2026, and quoted in this file:")

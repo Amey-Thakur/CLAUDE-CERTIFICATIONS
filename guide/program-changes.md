@@ -14,6 +14,93 @@ Every entry below is dated, says what changed, and says who it still affects.
 
 ## 2026
 
+### December 7: three exams are rewritten
+
+Anthropic revises **Associate – Foundations**, **Developer – Foundations** and
+**Architect – Professional** with effect from 7 December 2026. Partner Academy
+publishes both editions of each guide and asks candidates to prepare from the
+one matching their exam date: "Exams taken on or after December 7 will include
+updated content, so prepare with the guide that matches your exam date."
+
+Each revised guide is version 1.1, effective 7 December 2026, and its document
+control page records the change as "Revised objectives, descriptions, and
+sample items".
+
+**All three papers become 70 items, of which 60 are scored and 10 are
+unscored.** That is a change from 60, 53 and 63 respectively, and it brings
+them into line with Developer – Professional. The unscored items are not
+identified during the exam and do not affect the score.
+
+**The item format narrows to scenario-based multiple-choice.** The current
+guides for these three describe "multiple-choice and multiple-response items";
+the revised guides describe "scenario-based multiple-choice items". Advice
+about multiple-response items, including counting how many responses an item
+asks for, stops applying to these three papers on that date.
+
+**Every blueprint is rewritten.** Not reweighted at the margin: domains are
+renamed, merged and in one case removed.
+
+Associate – Foundations goes from seven domains to six. "Troubleshooting and
+Optimization" no longer exists as a domain.
+
+| Through 6 December | | From 7 December | |
+| --- | :---: | --- | :---: |
+| Output Evaluation and Validation | 21% | Output Evaluation and Quality Control | 20% |
+| Workflow Integration and Solution Design | 16% | Workflow Design and Integration | 18% |
+| Governance, Risk, and Responsible Use | 15% | Responsible Use, Data Protection, and Governance | 17% |
+| Prompting and Task Execution | 14% | Task Definition and Prompting | 15% |
+| Product and Model Selection | 12% | Capability, Model, and Context Selection | 15% |
+| Configuration and Knowledge Management | 12% | Configuration and Knowledge Management | 15% |
+| Troubleshooting and Optimization | 10% | *removed* | |
+
+Developer – Foundations keeps its eight domains and reweights all of them. The
+weights are now whole numbers; the per-skill breakdown to a tenth of a percent
+is gone, and with it the one place in the program that published weights at
+that precision. "Tools and MCPs" becomes "Tools and MCP".
+
+| Domain | Through 6 December | From 7 December |
+| --- | :---: | :---: |
+| Applications and Integration | 33.1% | 20% |
+| Agents and Workflows | 14.7% | 17% |
+| Prompt and Context Engineering | 11.0% | 15% |
+| Model Selection and Optimization | 16.8% | 12% |
+| Eval, Testing, and Debugging | 2.6% | 10% |
+| Tools and MCP | 10.6% | 10% |
+| Claude Code | 3.1% | 8% |
+| Security and Safety | 8.1% | 8% |
+
+This is the largest change of the three. Applications and integration stops
+being a third of the paper, and the two domains that were almost unweighted —
+evaluation at 2.6% and Claude Code at 3.1% — become 10% and 8%. A study plan
+built on the current weights spends its time in close to the wrong places.
+
+Architect – Professional keeps its seven domains, renames them from `&` to
+`and`, and halves one.
+
+| Domain | Through 6 December | From 7 December |
+| --- | :---: | :---: |
+| Integration | 19% | 21% |
+| Solution Design and Architecture | 17% | 18% |
+| Evaluation, Testing, and Optimization | 16% | 17% |
+| Governance, Safety, and Risk Management | 14% | 16% |
+| Claude Models, Prompting, and Context Engineering | 13% | 13% |
+| Developer Productivity and Operational Enablement | 7% | 8% |
+| Stakeholder Communication and Lifecycle Management | 14% | 7% |
+
+**What does not change.** 120 minutes, a scaled score of 720 on the 100 to
+1,000 range, the fees ($99, $125 and $175), twelve months of validity with
+free renewal, Pearson delivery, and the retake and attempt rules. Architect –
+Foundations and Developer – Professional are not revised at all; their current
+guides are the guides for every date.
+
+**Who this affects.** Anyone sitting one of those three exams on or after 7
+December 2026, and anyone studying for one now who will sit it then. Both
+editions of all three guides are mirrored in this repository, and every page
+that states a blueprint now states both. The practice questions and mock exams
+in this repository were written against the current blueprints and are being
+reviewed against the revised ones; where a question's domain tag no longer
+exists, that is said on the page rather than quietly re-tagged.
+
 ### November: a fifth certification, Developer – Professional
 
 **Claude Certified Developer – Professional (CCDV-P)** was published, version 1.0
@@ -49,20 +136,31 @@ shadow mode before it gates merges, and organization-wide agent configuration.
 
 ### November: exam guides republished, and a Japanese edition of each
 
-Every exam guide is now published in Japanese alongside English, and three of
-the four original papers have a second English guide marked **Updated Dec 7**:
-Associate – Foundations, Developer – Foundations, and Architect – Professional.
-Architect – Foundations has no updated guide at the time of writing.
+Every exam guide is now published in Japanese alongside English, and all four
+original papers were reissued at version 1.1 effective November 2026. Three of
+them also gained a second English guide marked **Updated Dec 7**: Associate –
+Foundations, Developer – Foundations, and Architect – Professional. Architect –
+Foundations has no revised edition.
 
-**Who this affects.** Anyone sitting one of those three on or after 7 December
-2026. The blueprints in this repository are checked against the guides that are
-current now; the updated guides are a separate change and are not yet reflected
-here. Read the guide linked from your own certification page before you sit.
+The November reissues changed front matter, registration, identification and
+support text. No blueprint, item count, fee or duration moved, which was
+confirmed by comparing the weights in each reissue against the edition this
+repository had mirrored. The substantive change is the 7 December revision
+recorded above.
 
 The guides also moved host, from `everpath-course-content.s3-accelerate.amazonaws.com`
-to `cc.sj-cdn.net`. The old links still answer, so the four mirrored here are
-unchanged; only the new Developer – Professional guide is fetched from the new
-host.
+to `cc.sj-cdn.net`.
+
+> [!NOTE]
+> This entry originally said the old links still answered, so the four guides
+> mirrored here were unchanged and needed no refetch. The first half was true
+> and the conclusion was wrong. Those S3 URLs answer to this day and serve
+> version 1.0 of July 2026: they are frozen, not canonical. Mirroring from
+> them is why this repository went on verifying its figures against a
+> superseded document through two upstream revisions, and why the refresh
+> script reported nothing had changed. All five guides are now mirrored from
+> `cc.sj-cdn.net`, the refresh script compares content rather than
+> reachability, and it runs weekly in CI. Corrected 29 November 2026.
 
 ### November 12: payment and scheduling moved to Pearson
 

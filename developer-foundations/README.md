@@ -2,7 +2,7 @@
 
 The Claude Certified Developer – Foundations certification validates that an individual can build, integrate, and ship production-grade applications, agents, and workflows on the Claude platform. It covers the Claude API and client SDKs, the Claude Agent SDK, Claude Code, prompt and context engineering, evaluation and debugging, model selection and cost management, security, and tool and MCP development.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.0, effective July 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=developer-foundations) runs all 53 items of CCDV-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -110,6 +110,41 @@ Unlike the other exams, this blueprint publishes a weight for every individual s
 - Tool implementation (4.4%): function calling, tool description writing, error handling, client-side versus server-side tools, approval patterns
 - MCP server development (2.1%): authoring, deployment, resources, tools, prompts, stdio and socket transports
 - Agentic customization (4.1%): tradeoffs among built-in tools, custom tools, Skills, and MCPs
+
+## What changes on 7 December 2026
+
+Everything above describes the exam as it is sat through **6 December 2026**. A revised edition takes effect on **7 December**, and Partner Academy publishes both guides with the instruction to prepare from the one matching your exam date. The revised guide is mirrored here as [exam-guide-2026-12-07.pdf](exam-guide-2026-12-07.pdf), version 1.1, effective 7 December 2026.
+
+This is the largest of the three December revisions.
+
+| | Through 6 December | From 7 December |
+| --- | --- | --- |
+| Questions | 53, all scored | **70, of which 60 are scored and 10 unscored** |
+| Item format | Multiple-choice and multiple-response | **Scenario-based multiple-choice** |
+| Weight precision | One decimal place, per skill | **Whole numbers, per domain** |
+
+Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $125 fee, no prerequisites, 12 months of validity. The eight domains keep their identities; one is renamed from Tools and MCPs to **Tools and MCP**.
+
+Every weight moves, and two move by a factor of three or more.
+
+| Domain | Through 6 December | From 7 December |
+| --- | :---: | :---: |
+| Applications and Integration | 33.1% | **20%** |
+| Agents and Workflows | 14.7% | **17%** |
+| Prompt and Context Engineering | 11.0% | **15%** |
+| Model Selection and Optimization | 16.8% | **12%** |
+| Eval, Testing, and Debugging | 2.6% | **10%** |
+| Tools and MCP | 10.6% | **10%** |
+| Claude Code | 3.1% | **8%** |
+| Security and Safety | 8.1% | **8%** |
+
+A study plan built on the current weights is close to wrong for the revised paper. Applications and integration stops being a third of the exam and becomes a fifth. Evaluation, testing and debugging goes from 2.6%, which is one or two items, to 10%, which is six or seven. Claude Code nearly triples. The two domains it was rational to skim become the two you cannot.
+
+This exam also loses the only per-skill weighting in the program. The current guide publishes a weight for every individual skill to a tenth of a percent, which is why this page could say that two skills alone were worth more than a whole domain. The revised guide publishes whole numbers at domain level only, like the other four.
+
+Two pieces of advice on this page stop applying on that date. The pacing arithmetic becomes 70 items in 120 minutes, about 103 seconds an item rather than the comfortable 136 seconds that 53 items allowed. And because the revised paper is multiple-choice only, guidance about items that ask for more than one response no longer applies here.
+
+The practice questions and mock exams in this repository were written against the current blueprint. They remain valid preparation for the subject matter, but their balance reflects the old weights: evaluation and Claude Code are under-represented relative to the revised paper. See [program changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) for the full comparison.
 
 ## Official documents
 
