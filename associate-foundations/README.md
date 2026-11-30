@@ -132,6 +132,7 @@ Points that commonly surprise candidates, all drawn from the official documents:
 ## Related certifications
 
 - [Claude Certified Developer – Foundations](../developer-foundations/README.md), for engineers who build with the API, Claude Code, and MCP
+- [Claude Certified Developer – Professional](../developer-professional/README.md), for engineers who run Claude systems in production
 - [Claude Certified Architect – Foundations](../architect-foundations/README.md), for practitioners who design solutions and weigh implementation tradeoffs
 - [Claude Certified Architect – Professional](../architect-professional/README.md), for architects who govern production systems at enterprise scale
 

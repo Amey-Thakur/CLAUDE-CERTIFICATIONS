@@ -98,7 +98,8 @@ Posts with an image travel further than posts without one. Every card below is f
 | What you may and may not share | A study group, or a forum thread heading the wrong way | [Open](../.github/assets/card-what-you-can-share.png) |
 | Every official course | Anyone who does not know the preparation courses are free | [Open](../.github/assets/card-courses.png) |
 | Associate cheat sheet | Associate Foundations, domain weights on one page | [Open](../.github/assets/cheat-sheet-associate-foundations.png) |
-| Developer cheat sheet | Developer Foundations, domain weights on one page | [Open](../.github/assets/cheat-sheet-developer-foundations.png) |
+| Developer Foundations cheat sheet | Developer Foundations, domain weights on one page | [Open](../.github/assets/cheat-sheet-developer-foundations.png) |
+| Developer Professional cheat sheet | Developer Professional, domain weights on one page | [Open](../.github/assets/cheat-sheet-developer-professional.png) |
 | Architect Foundations cheat sheet | Architect Foundations, domain weights on one page | [Open](../.github/assets/cheat-sheet-architect-foundations.png) |
 | Architect Professional cheat sheet | Architect Professional, domain weights on one page | [Open](../.github/assets/cheat-sheet-architect-professional.png) |
 | A flashcard, and its answer | Post as a pair. The question invites a reply before the answer lands | [Open](../.github/assets/flashcard-front.png) |

@@ -112,9 +112,13 @@ QUESTIONS = BANK.get("questions", [])
 
 # A page of questions maps to one quiz. The keys are the page, the values are
 # the (exam, source) pair that selects its questions out of the bank.
+# Derived from the bank rather than listed, because the list was written
+# when there were four exams and Developer - Professional's 70 questions
+# were silently left without quiz markup on four published pages.
 QUIZ_PAGES = {}
-for _slug in ("associate-foundations", "developer-foundations",
-              "architect-foundations", "architect-professional"):
+for _slug in sorted({q["exam"] for q in QUESTIONS}) or (
+        "associate-foundations", "developer-foundations", "developer-professional",
+        "architect-foundations", "architect-professional"):
     QUIZ_PAGES[f"{_slug}/practice-questions.html"] = (_slug, "practice")
     for _n in (1, 2, 3):
         QUIZ_PAGES[f"{_slug}/mock-exam-{_n}.html"] = (_slug, f"mock-{_n}")
@@ -133,8 +137,6 @@ def question_dataset():
         "name": "Claude certification practice question bank",
         "description": (
             f"{len(QUESTIONS)} original multiple-choice practice questions for the five "
-            # Developer - Professional has no question bank yet; the count
-            # and the exams it covers stay in step with question-bank.json.
             "Anthropic Claude certification exams, each with its answer, a written "
             "rationale, the exam it belongs to, and the blueprint domain it tests. "
             "Written from the published exam guides; no exam content is reproduced."),
@@ -196,7 +198,7 @@ def quiz(relative, url, title):
     return {
         "@type": "Quiz",
         "@id": f"{url}#quiz",
-        "name": title,
+        "name": page_name(title),
         "url": url,
         "about": {"@type": "Thing", "name": "Anthropic Claude certification"},
         "educationalLevel": "Professional" if exam.endswith("professional") else "Foundations",
@@ -210,9 +212,32 @@ def quiz(relative, url, title):
 
 
 def text_of(fragment, limit=320):
+    """Flatten a fragment to plain text, cut on a boundary rather than a count.
+
+    This used to `return clean[:limit]`, which published answers ending
+    "...scheduling the Japanes" and "...you are not at a part" into the FAQ
+    structured data, where the whole string is what a search result shows.
+    """
     clean = html.unescape(TAG_RE.sub("", fragment)).strip()
     clean = re.sub(r"\s+", " ", clean)
-    return clean[:limit]
+    if len(clean) <= limit:
+        return clean
+    # Prefer ending on a sentence; fall back to a word; never mid-word.
+    window = clean[:limit]
+    for end in (". ", "? ", "! "):
+        cut = window.rfind(end)
+        if cut > limit * 0.6:
+            return window[:cut + 1]
+    cut = window.rfind(" ")
+    return (window[:cut] if cut > 0 else window).rstrip(",;:") + "…"
+
+
+SITE_TITLE_TAIL = " - Claude Certifications"
+
+
+def page_name(title):
+    """The page's own name, without the suffix MkDocs appends to <title>."""
+    return title[:-len(SITE_TITLE_TAIL)] if title.endswith(SITE_TITLE_TAIL) else title
 
 
 def structured_data(relative, url, title, description, text):
@@ -289,11 +314,18 @@ def structured_data(relative, url, title, description, text):
     if len(parts) > 1:
         crumbs.append({"@type": "ListItem", "position": 2, "name": parts[0].replace("-", " ").title(),
                        "item": f"{BASE}/{parts[0]}/"})
-    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": title, "item": url})
+    # The home page is its own first crumb. Appending the page again gave it
+    # two positions pointing at one URL, which is not a trail.
+    if relative != "index.html":
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1,
+                       "name": page_name(title), "item": url})
     nodes.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
 
     return json.dumps({"@context": "https://schema.org", "@graph": nodes},
                       ensure_ascii=False, separators=(",", ":"))
+IMAGE_ALT = ("Claude Certifications: a study guide for all five Anthropic "
+             "Claude certification exams")
+
 DESC_RE = re.compile(r'<meta name="description" content="(.*?)"', re.S)
 
 
@@ -315,24 +347,56 @@ def main() -> int:
         relative = page.relative_to(SITE).as_posix()
         url = f"{BASE}/" if relative == "index.html" else f"{BASE}/{relative}"
 
+        # Every page but the home page is an article. og:type was
+        # "website" on all 63, including the 57 carrying TechArticle.
+        og_type = "website" if relative == "index.html" else "article"
+
         tags = (
-            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:type" content="{og_type}">\n'
             f'<meta property="og:site_name" content="Claude Certifications">\n'
+            f'<meta property="og:locale" content="en_US">\n'
             f'<meta property="og:title" content="{title}">\n'
             f'<meta property="og:description" content="{description}">\n'
             f'<meta property="og:image" content="{IMAGE}">\n'
+            f'<meta property="og:image:width" content="1280">\n'
+            f'<meta property="og:image:height" content="640">\n'
+            f'<meta property="og:image:alt" content="{IMAGE_ALT}">\n'
             f'<meta property="og:url" content="{url}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
             f'<meta name="twitter:title" content="{title}">\n'
             f'<meta name="twitter:description" content="{description}">\n'
             f'<meta name="twitter:image" content="{IMAGE}">\n'
+            f'<meta name="twitter:image:alt" content="{IMAGE_ALT}">\n'
         )
+        if relative == "404.html":
+            # Unlinked and out of the sitemap, but nothing said so to a
+            # crawler that found it, and it had no canonical of its own.
+            tags += '<meta name="robots" content="noindex, follow">\n'
         ld = structured_data(relative, url, html.unescape(title), html.unescape(description), text)
         tags += '<script type="application/ld+json">' + ld + '</script>' + chr(10)
 
-        page.write_text(text.replace("</head>", tags + "</head>", 1), encoding="utf-8")
+        body = text.replace("</head>", tags + "</head>", 1)
+        if relative == "index.html":
+            # MkDocs emits .../index.html here while og:url, the JSON-LD
+            # and every inbound link use the directory form. Two
+            # canonical identities for one page; settle on the shared one.
+            body = body.replace(f'<link rel="canonical" href="{BASE}/index.html">',
+                                f'<link rel="canonical" href="{BASE}/">', 1)
+        page.write_text(body, encoding="utf-8")
         patched += 1
 
+    sitemap = SITE / "sitemap.xml"
+    if sitemap.exists():
+        raw = sitemap.read_text(encoding="utf-8")
+        fixed = raw.replace(f"<loc>{BASE}/index.html</loc>", f"<loc>{BASE}/</loc>", 1)
+        if fixed != raw:
+            sitemap.write_text(fixed, encoding="utf-8")
+            print("sitemap: the home page entry now matches its canonical")
+
+    if not patched:
+        raise SystemExit(
+            "no page was patched. Either _site is empty or every page "
+            "already carries og: tags, and either way this did nothing.")
     print(f"social tags and structured data added to {patched} pages")
     return 0
 

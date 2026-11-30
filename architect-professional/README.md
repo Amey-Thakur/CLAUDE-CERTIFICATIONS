@@ -130,6 +130,7 @@ Points worth noting before you schedule:
 
 - [Claude Certified Architect – Foundations](../architect-foundations/README.md), the natural starting point for the architect track
 - [Claude Certified Developer – Foundations](../developer-foundations/README.md), for hands-on implementation depth
+- [Claude Certified Developer – Professional](../developer-professional/README.md), for the engineers who will operate what you design
 - [Claude Certified Associate – Foundations](../associate-foundations/README.md), for non-developers who apply Claude to business workflows
 
 ---

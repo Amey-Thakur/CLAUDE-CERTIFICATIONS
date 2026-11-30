@@ -4,7 +4,7 @@ Everything here is published by Anthropic or its official partners. Third-party 
 
 ## Courses
 
-All 26 official courses, with descriptions, enrollment links, and exam relevance, are cataloged in [Anthropic courses](courses.md). The platforms that host them:
+All 28 official courses, with descriptions, enrollment links, and exam relevance, are cataloged in [Anthropic courses](courses.md). The platforms that host them:
 
 | Resource | What it is |
 | --- | --- |
@@ -54,6 +54,7 @@ The [Academy courses](courses.md) are themselves video curricula; for structured
 
 - **Associate – Foundations:** the help center, Prompting 101, and the AI Fluency courses on the public academy.
 - **Developer – Foundations:** platform documentation, the cookbook, the MCP specification, and the API and MCP courses.
+- **Developer – Professional:** the engineering articles on agents and evaluation, the cookbook's evaluation and observability material, and Introduction to evals.
 - **Architect – Foundations:** Claude Code documentation and best practices, Building effective agents, Writing effective tools, and the reference MCP servers.
 - **Architect – Professional:** the engineering articles end to end, plus evaluation and RAG material from the cookbook.
 

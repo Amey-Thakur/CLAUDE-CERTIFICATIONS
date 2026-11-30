@@ -29,28 +29,35 @@ EXAMS = [
     ("architect-professional", "Claude Certified Architect, Professional", "CCAR-P", "63 questions, $175"),
 ]
 
+# Slug, the label to print, and the description. The label used to be
+# slug.replace("-", " ").capitalize(), which published link text reading
+# "Faq", "Compared" and "Program changes" in the one file written to be read
+# by machines. The counts that used to be typed in here are interpolated
+# instead, from the files that define them.
 GUIDE = [
-    ("is-it-worth-it", "An honest answer on whether to certify, including when not to"),
-    ("compared", "The Claude program against other AI and cloud certifications"),
-    ("learning-paths", "Which certification to take, and how they connect"),
-    ("study-strategy", "A three-week study plan that fits alongside a job"),
-    ("courses", "All 25 official Claude Academy courses and the exam each serves"),
-    ("course-notes", "Per-course notes: what each is worth and the order to take them in"),
-    ("resources", "Official documentation, engineering articles, and code"),
-    ("videos", "Anthropic's official videos, arranged by exam"),
-    ("quiz", "A shuffled, timed practice engine drawn from 390 original questions"),
-    ("exam-simulator", "A full-length timed exam simulator: the real item count, a 120-minute countdown, and a scaled score report by domain"),
-    ("practice", "How to practice, and what practice material exists"),
-    ("flashcards", "181 flashcards, free for Anki, Quizlet, or RemNote"),
-    ("tracker", "A progress tracker weighted by each domain's share of the exam"),
-    ("registration", "Registering, scheduling, and preparing your machine for OnVUE"),
-    ("policies", "Scoring, retakes, validity, renewal, and appeals"),
-    ("faq", "Frequently asked questions"),
-    ("questions", "Straight answers to the questions people search: difficulty, study time, cost, eligibility, retakes, and whether it is worth doing"),
-    ("glossary", "Every term the exams assume you know"),
-    ("program-changes", "A dated record of every change Anthropic has made to the program"),
-    ("official-sources", "Every mirrored document with its source URL and check date"),
-    ("share", "Links and copy for sharing this with someone preparing"),
+    ("is-it-worth-it", "Is it worth it", "An honest answer on whether to certify, including when not to"),
+    ("compared", "How it compares", "The Claude program against other AI and cloud certifications"),
+    ("learning-paths", "Choosing your exam", "Which certification to take, and how they connect"),
+    ("study-strategy", "Study strategy", "A three-week study plan that fits alongside a job"),
+    ("courses", "Courses", "All {courses} official Claude Academy courses and the exam each serves"),
+    ("course-notes", "Course notes", "Per-course notes: what each is worth and the order to take them in"),
+    ("resources", "Resources", "Official documentation, engineering articles, and code"),
+    ("videos", "Videos", "Anthropic's official videos, arranged by exam"),
+    ("prompts", "Study prompts", "Copyable prompts for studying each domain with Claude itself"),
+    ("quiz", "Practice quiz", "A shuffled, timed practice engine drawn from {questions} original questions"),
+    ("exam-simulator", "Exam simulator", "A full-length timed exam simulator: the real item count, a 120-minute countdown, and a scaled score report by domain"),
+    ("practice", "How to practice", "How to practice, and what practice material exists"),
+    ("flashcards", "Flashcards", "{cards} flashcards, free for Anki, Quizlet, or RemNote"),
+    ("tracker", "Progress tracker", "A progress tracker weighted by each domain's share of the exam"),
+    ("registration", "Registration", "Registering, scheduling, and preparing your machine for OnVUE"),
+    ("policies", "Policies", "Scoring, retakes, validity, renewal, and appeals"),
+    ("faq", "FAQ", "Frequently asked questions"),
+    ("questions", "Questions people ask", "Straight answers to the questions people search: difficulty, study time, cost, eligibility, retakes, and whether it is worth doing"),
+    ("confusions", "Things that get mixed up", "The mistakes candidates make about scoring, scope, and which exam is which"),
+    ("glossary", "Glossary", "Every term the exams assume you know"),
+    ("program-changes", "Program changes", "A dated record of every change Anthropic has made to the program"),
+    ("official-sources", "Official sources", "Every mirrored document with its source URL and check date"),
+    ("share", "Share this", "Links and copy for sharing this with someone preparing"),
 ]
 
 
@@ -63,13 +70,25 @@ def companion_pages():
     """
     pdf = ROOT / "claude-certifications-companion.pdf"
     if not pdf.exists():
-        return "33"
+        raise SystemExit("the companion PDF is missing; build it before the site")
     try:
         import pymupdf
         return str(pymupdf.open(pdf).page_count)
-    except Exception:  # noqa: BLE001
-        return str(pdf.read_bytes().count(b"/Type /Page") -
-                   pdf.read_bytes().count(b"/Type /Pages")) or "33"
+    except ImportError:
+        pass
+    # The byte-counting fallback is what CI actually uses: pages.yml does not
+    # install pymupdf. `or "33"` used to sit on the end of this expression,
+    # which could never fire because str() is never falsy, and which named a
+    # page count the document had already outgrown. A count of zero means the
+    # heuristic failed, and publishing "a 0-page A4 PDF" is worse than
+    # stopping.
+    raw = pdf.read_bytes()
+    pages = raw.count(b"/Type /Page") - raw.count(b"/Type /Pages")
+    if pages < 1:
+        raise SystemExit(
+            "could not count the companion's pages: pymupdf is absent and the "
+            "/Type /Page heuristic found none. Install pymupdf in this job.")
+    return str(pages)
 
 
 def main() -> int:
@@ -88,11 +107,29 @@ def main() -> int:
     per_exam = (f"{tally[0]} for each of {tally.count(tally[0])} certifications "
                 f"and {tally[-1]} for the newest"
                 if len(set(tally)) > 1 else f"{tally[0]} per exam")
+    # A second assignment used to follow, rebinding per_exam to a
+    # defaultdict(Counter) for a "breakdown so the summary cannot drift".
+    # The sentence above became dead code and the repr went out in the
+    # published file: machine readers were served
+    # "defaultdict(<class 'collections.Counter'>, {...})" as prose. The
+    # sentence is derived from the bank, so it cannot drift either.
 
-    # Per-exam breakdown, so the summary cannot drift from the bank.
-    per_exam = collections.defaultdict(collections.Counter)
-    for q in (bank["questions"] if isinstance(bank, dict) else bank):
-        per_exam[q.get("exam")][q.get("source", "practice")] += 1
+    # The course catalog is one table, and its row count is the only figure
+    # that cannot disagree with itself. Four different counts were published
+    # across this repository because each was typed by hand.
+    # Counted as unique enrollment URLs, which is how check_refresh.py counts
+    # them when it diffs this catalog against the live listing pages. Counting
+    # table rows instead gives 32, because each of the four sections has its
+    # own header row.
+    n_courses = len(set(re.findall(
+        r"academy\.claude\.com/courses/([a-z0-9-]+)",
+        (ROOT / "guide" / "courses.md").read_text(encoding="utf-8"))))
+    if n_courses != 28:
+        # Not a lock on 28: a reminder that six other places state this
+        # number in prose and none of them is derived.
+        print(f"  note: the catalog now holds {n_courses} courses. "
+              f"grep for '28 official' and update the prose.")
+    counts_for_text = {"courses": n_courses, "questions": n_questions, "cards": n_cards}
 
     lines = [
         "# Claude Certifications",
@@ -127,8 +164,9 @@ def main() -> int:
                      f"{total} questions in total, and a one-page cheat sheet.")
 
     lines += ["", "## Program guide", ""]
-    for slug, desc in GUIDE:
-        lines.append(f"- [{slug.replace('-', ' ').capitalize()}]({BASE}/guide/{slug}.html): {desc}")
+    for slug, label, desc in GUIDE:
+        lines.append(f"- [{label}]({BASE}/guide/{slug}.html): "
+                     f"{desc.format(**counts_for_text)}")
 
     lines += [
         "",
@@ -179,6 +217,12 @@ def main() -> int:
 # mock exams are deliberately excluded: an assistant that ingests them will
 # recite them, and a candidate who has already seen every answer has lost the
 # only honest signal a practice set gives.
+#
+# Developer Professional's practice questions were listed here regardless,
+# so llms-full.txt published all 25 of them with their answers and
+# rationales while the comment above said otherwise. One exam was treated
+# differently from the other four for no stated reason. The assertion below
+# makes the comment load-bearing.
 FULL_PAGES = [
     ("Program overview", "guide/README.md"),
     ("Is it worth it", "guide/is-it-worth-it.md"),
@@ -193,6 +237,14 @@ FULL_PAGES = [
     ("Courses", "guide/courses.md"),
     ("Course notes", "guide/course-notes.md"),
     ("Official sources", "guide/official-sources.md"),
+    ("Questions people ask", "guide/questions.md"),
+    ("Things that get mixed up", "guide/confusions.md"),
+    ("How to practice", "guide/practice.md"),
+    ("Resources", "guide/resources.md"),
+    ("Videos", "guide/videos.md"),
+    ("Study prompts", "guide/prompts.md"),
+    ("Exam simulator", "guide/exam-simulator.md"),
+    ("Certificates and badges", "certificates/README.md"),
     ("Associate Foundations, CCAO-F", "associate-foundations/README.md"),
     ("Associate Foundations study notes", "associate-foundations/notes.md"),
     ("Associate Foundations cheat sheet", "associate-foundations/cheat-sheet.md"),
@@ -202,7 +254,6 @@ FULL_PAGES = [
     ("Developer Professional, CCDV-P", "developer-professional/README.md"),
     ("Developer Professional study notes", "developer-professional/notes.md"),
     ("Developer Professional cheat sheet", "developer-professional/cheat-sheet.md"),
-    ("Developer Professional practice questions", "developer-professional/practice-questions.md"),
     ("Architect Foundations, CCAR-F", "architect-foundations/README.md"),
     ("Architect Foundations study notes", "architect-foundations/notes.md"),
     ("Architect Foundations cheat sheet", "architect-foundations/cheat-sheet.md"),
@@ -219,11 +270,20 @@ def full_text(index_lines):
     a Claude exam can answer from this without following twenty links, which is
     the difference between being cited and being crawled.
     """
+    # The policy above FULL_PAGES is enforced here rather than trusted. It was
+    # stated for months while one exam's answer key shipped anyway.
+    answer_keys = [r for _, r in FULL_PAGES
+                   if "practice-questions" in r or "mock-exam" in r]
+    if answer_keys:
+        raise SystemExit(
+            "FULL_PAGES carries an answer key, which llms-full.txt must not "
+            "publish: " + ", ".join(answer_keys))
+
     parts = ["\n".join(index_lines).rstrip(), "", "=" * 78, ""]
     for title, rel in FULL_PAGES:
         path = ROOT / rel
         if not path.exists():
-            continue
+            raise SystemExit(f"FULL_PAGES lists {rel}, which does not exist")
         body = path.read_text(encoding="utf-8")
         # Strip the footer, which repeats on every page and says nothing here.
         body = re.sub(r"\n---\n\nFacts last verified[^\n]*\n?", "\n", body)

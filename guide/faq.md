@@ -16,19 +16,19 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 ## Registration, scheduling, and format
 
-**How do I register?** From the certification's page on Partner Academy: pay there, then schedule on Pearson VUE, online proctored or at a test center. The full walkthrough is in [Registration and scheduling](registration.md).
+**How do I register?** From the certification's page on Partner Academy, select Register. Since 12 November 2026 that hands you to Pearson, where you pay and schedule in one pass, online proctored or at a test center. Any partner-tier discount is applied automatically at Pearson's checkout. The full walkthrough is in [Registration and scheduling](registration.md).
 
-**What is the format?** Multiple-choice and scenario-based multiple-response questions, 120 minutes of testing, roughly 135 minutes of seat time. Per-exam question counts: Associate 60, Developer 53, Architect Foundations 60, Architect Professional 63.
+**What is the format?** Multiple-choice and scenario-based multiple-response questions, 120 minutes of testing, roughly 135 minutes of seat time. Per-exam question counts: Associate – Foundations 60, Developer – Foundations 53, Developer – Professional 70 of which 60 are scored, Architect – Foundations 60, Architect – Professional 63. Three of those become 70 items on 7 December 2026; see [program changes](program-changes.md#december-7-three-exams-are-rewritten).
 
 **Is it open book?** No. Closed book, no notes or documentation, no AI assistants, and no browser translation tools.
 
 **Technical requirements?** Run [Pearson's system test](https://system-test.onvue.com/system_test?customer=pearson_vue&clientcode=ANTHROPIC&locale=en_US) before exam day and clear the corporate-network requirements in [Registration and scheduling](registration.md#preparing-your-computer-for-an-online-proctored-exam).
 
-**Can I reschedule or cancel?** Free until one hour before an online proctored exam, or 48 hours before a test center exam, with a refund for cancellation. Later than that, or a no-show, forfeits the fee.
+**Can I reschedule or cancel?** Free until one hour before an online proctored exam, or 48 hours before a test center exam, with an automatic refund of anything paid at Pearson's checkout. Later than that, or a no-show, forfeits the fee.
 
 ## Pricing and discounts
 
-**What do exams cost?** In USD before discounts: Associate 99, Developer Foundations 125, Developer Professional 175, Architect Foundations 125, Architect Professional 175. Payment is by credit card at registration.
+**What do exams cost?** In USD before discounts: Associate 99, Developer Foundations 125, Developer Professional 175, Architect Foundations 125, Architect Professional 175. Payment is by card at Pearson's checkout when you schedule, not on Partner Academy.
 
 **What discounts exist?** Registered-tier partners pay full price. Select, Preferred, and Global Premier partners get 50% off automatically at checkout. Through December 31, 2026, Global Premier partners get 100% off; the standard 50% applies afterward.
 
@@ -54,7 +54,7 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 **What do I receive?** The credential plus a Credly digital badge, shareable on LinkedIn and elsewhere.
 
-**Does it move with me?** Yes, the credential belongs to you. Add a personal email to your Credly profile to keep badge access across employers, and email [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) if your work email changes or you move to another partner firm.
+**Does it move with me?** Yes, the credential belongs to you. The FAQ's own answer is to add a personal email address to your Credly profile, so badge access survives a change of employer. No official page publishes a support route for transferring a certification record between partner firms, so this page no longer implies one exists.
 
 ## The Pearson migration
 
@@ -69,7 +69,7 @@ Delivery moved to Pearson VUE and badging to Credly on June 30, 2026. If you reg
 
 **How should I prepare?** Start with the exam guide for your certification; it lists the domains and task statements and is the authoritative scope. Then use the [prep courses](learning-paths.md#certification-prep-courses), which vary in coverage by certification.
 
-**Other languages?** Exam and prep content are available in English and Japanese. Browser translation tools are prohibited during proctoring, so a language you can read has to be one of those two. An appointment already booked in English can be moved to the Japanese version by cancelling it in the Pearson account and scheduling the Japanese one, subject to the same 48-hour rule as any other change.
+**Other languages?** Exam and prep content are available in English and Japanese. Browser translation tools are prohibited during proctoring, so a language you can read has to be one of those two. An appointment already booked in English can be moved to the Japanese version by cancelling it in the Pearson account and scheduling the Japanese one, subject to the same deadline as any other change: one hour before an online proctored exam, 48 hours before a test center exam.
 
 **Can my organization track certifications?** Partner Portal shows the organization's total certification count, updated weekly. A per-person breakdown is not currently available to partners.
 
@@ -79,7 +79,7 @@ Delivery moved to Pearson VUE and badging to Credly on June 30, 2026. If you reg
 
 **Appeals:** within 14 days of a decision or of the exam date for result concerns, submitted to Pearson. Reporting a faulty question is separate, open to everyone, and never counts against you.
 
-**Support routes:** Pearson VUE for exam delivery, [Credly support](https://support.credly.com) for badges, [partner-support@anthropic.com](mailto:partner-support@anthropic.com) for domain and crediting issues, [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) for name corrections and record transfers, [academy-support@anthropic.com](mailto:academy-support@anthropic.com) for the Academy platform.
+**Support routes:** Pearson VUE for exam delivery, [Credly support](https://support.credly.com) for badges, [partner-support@anthropic.com](mailto:partner-support@anthropic.com) for domain and crediting issues, [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) for name corrections, [academy-support@anthropic.com](mailto:academy-support@anthropic.com) for the Academy platform.
 
 ---
 

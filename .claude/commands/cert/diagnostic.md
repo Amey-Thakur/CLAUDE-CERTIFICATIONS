@@ -1,6 +1,6 @@
 ---
 description: Find your weak domains before you start studying, with a short blueprint-weighted assessment
-argument-hint: [associate | developer | architect-foundations | architect-professional]
+argument-hint: [associate | developer-foundations | developer-professional | architect-foundations | architect-professional]
 ---
 
 Run a diagnostic assessment for the certification named in `$ARGUMENTS`. If no certification was given, ask which of the five they are preparing for and stop until they answer.

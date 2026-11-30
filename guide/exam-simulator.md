@@ -12,7 +12,7 @@ This is the other half of the [practice engine](quiz.md). That one is a drill, f
 
 What you get at the end, as a downloadable card:
 
-![Sample score report from the Claude certification exam simulator: a scaled score of 742 against the 720 pass line, with percent correct for each of the eight Developer Professional domains, weakest first](../.github/assets/exam-simulator-report.png)
+![Sample score report from the Claude certification exam simulator: 50 of 53 scored items correct on Developer Foundations, a scaled score of 949 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first](../.github/assets/exam-simulator-report.png)
 
 ## The sequence
 

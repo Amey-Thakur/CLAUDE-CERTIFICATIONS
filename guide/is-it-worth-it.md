@@ -118,6 +118,7 @@ pay a fee.
 | --- | --- |
 | You advise customers, run engagements, or use Claude in daily work rather than building on it | [Associate, CCAO-F](../associate-foundations/README.md) |
 | You build with the API, Claude Code, or MCP | [Developer, CCDV-F](../developer-foundations/README.md) |
+| You already run Claude systems in production and own their reliability, cost, and incidents | [Developer Professional, CCDV-P](../developer-professional/README.md) |
 | You design solutions end to end, and you want the scenario-based paper | [Architect Foundations, CCAR-F](../architect-foundations/README.md) |
 | You do the above at a senior level and want the harder paper | [Architect Professional, CCAR-P](../architect-professional/README.md) |
 

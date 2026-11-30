@@ -4,7 +4,19 @@ There is no official practice exam, and the [exam NDA](policies.md#confidentiali
 
 The fastest way to test yourself is the [practice engine](quiz.md): a shuffled, timed, scored exam drawn from all 390 questions, in the browser or from a terminal. It reorders questions and options on every run, so nothing can be memorized by position.
 
-Start with the written sets. Each certification folder contains ten practice questions with answers and rationales shown inline ([Associate](../associate-foundations/practice-questions.md), [Developer](../developer-foundations/practice-questions.md), [Architect Foundations](../architect-foundations/practice-questions.md), [Architect Professional](../architect-professional/practice-questions.md)), plus a timed mock exam with domains hidden, an answer key at the end, and a score-interpretation table ([Associate](../associate-foundations/mock-exam-1.md), [Developer](../developer-foundations/mock-exam-1.md), [Architect Foundations](../architect-foundations/mock-exam-1.md), [Architect Professional](../architect-professional/mock-exam-1.md)). Take the practice set to learn, then the mock exam under timed conditions to measure.
+To sit a paper at its real length under real conditions, use the [exam simulator](exam-simulator.md): the item count your exam actually carries, a 120-minute deadline that does not pause, and a score report with percent correct by domain.
+
+Start with the written sets. Each certification folder contains thirty-five practice questions with answers and rationales shown inline, twenty-five for Developer – Professional, plus three timed mock exams of fifteen questions each with domains hidden, an answer key at the end, and a score-interpretation table.
+
+| Certification | Practice questions | Mock exams |
+| --- | :---: | --- |
+| Associate – Foundations | [35](../associate-foundations/practice-questions.md) | [1](../associate-foundations/mock-exam-1.md) · [2](../associate-foundations/mock-exam-2.md) · [3](../associate-foundations/mock-exam-3.md) |
+| Developer – Foundations | [35](../developer-foundations/practice-questions.md) | [1](../developer-foundations/mock-exam-1.md) · [2](../developer-foundations/mock-exam-2.md) · [3](../developer-foundations/mock-exam-3.md) |
+| Developer – Professional | [25](../developer-professional/practice-questions.md) | [1](../developer-professional/mock-exam-1.md) · [2](../developer-professional/mock-exam-2.md) · [3](../developer-professional/mock-exam-3.md) |
+| Architect – Foundations | [35](../architect-foundations/practice-questions.md) | [1](../architect-foundations/mock-exam-1.md) · [2](../architect-foundations/mock-exam-2.md) · [3](../architect-foundations/mock-exam-3.md) |
+| Architect – Professional | [35](../architect-professional/practice-questions.md) | [1](../architect-professional/mock-exam-1.md) · [2](../architect-professional/mock-exam-2.md) · [3](../architect-professional/mock-exam-3.md) |
+
+Take the practice set to learn, then the mock exams under timed conditions to measure, then the simulator at full length to rehearse.
 
 The fastest route: this repository ships the coach as a built-in [Claude skill](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/.claude/skills/exam-coach/SKILL.md). Clone the repository, open Claude Code inside it, and say "quiz me for the Developer exam". The skill reads the blueprints and exam guides in place and runs the whole coaching loop, including domain-weighted quizzes, drills, and a timed-style mock exam with a score-report-style breakdown. The prompts below do the same anywhere else Claude runs.
 

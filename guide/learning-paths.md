@@ -14,6 +14,7 @@ flowchart TD
     AP[Associate prep courses] --> A[Claude Certified Associate - Foundations]
     DP[Developer prep courses] --> D[Claude Certified Developer - Foundations]
     RP[Architect prep courses] --> RF[Claude Certified Architect - Foundations]
+    D -. recommended order, not required .-> DPP[Claude Certified Developer - Professional]
     RF -. recommended order, not required .-> RPP[Claude Certified Architect - Professional]
 ```
 
@@ -22,10 +23,86 @@ Which role fits:
 | Role | For | Certifications |
 | --- | --- | --- |
 | Associate | Consultants, sellers, and delivery leads who guide customers toward the right Claude use cases | [Associate – Foundations](../associate-foundations/README.md) |
-| Developer | Engineers who build with the Claude API, Claude Code, and MCP, from first integration to production agents | [Developer – Foundations](../developer-foundations/README.md) |
+| Developer | Engineers who build with the Claude API, Claude Code, and MCP, from first integration to production agents | [Developer – Foundations](../developer-foundations/README.md), [Developer – Professional](../developer-professional/README.md) |
 | Architect | Partners who design Claude solutions end to end: deployment platforms, agentic architectures, evaluation, cost, and safety | [Architect – Foundations](../architect-foundations/README.md), [Architect – Professional](../architect-professional/README.md) |
 
-Note: the Associate exam does not count toward Claude Partner Network tier eligibility. The Developer and both Architect exams do.
+Note: the Associate exam does not count toward Claude Partner Network tier eligibility. Both Developer and both Architect exams do.
+
+## Domain weights, side by side
+
+Every domain on every paper, with its share of the exam. Each exam's own page
+carries the same table with a description of what each domain tests, and the
+[exam guide](official-sources.md) is the authoritative scope in every case.
+
+Three of these blueprints are replaced on 7 December 2026. The revised weights
+are in [program changes](program-changes.md#december-7-three-exams-are-rewritten)
+and on each affected exam's page.
+
+**Associate – Foundations (CCAO-F)**, through 6 December 2026
+
+| Domain | Weight |
+| --- | :---: |
+| Output Evaluation and Validation | 21% |
+| Workflow Integration and Solution Design | 16% |
+| Governance, Risk, and Responsible Use | 15% |
+| Prompting and Task Execution | 14% |
+| Product and Model Selection | 12% |
+| Configuration and Knowledge Management | 12% |
+| Troubleshooting and Optimization | 10% |
+
+**Developer – Foundations (CCDV-F)**, through 6 December 2026. The only
+blueprint in the program published to a tenth of a percent.
+
+| Domain | Weight |
+| --- | :---: |
+| Applications and Integration | 33.1% |
+| Model Selection and Optimization | 16.8% |
+| Agents and Workflows | 14.7% |
+| Prompt and Context Engineering | 11.0% |
+| Tools and MCPs | 10.6% |
+| Security and Safety | 8.1% |
+| Claude Code | 3.1% |
+| Eval, Testing, and Debugging | 2.6% |
+
+**Developer – Professional (CCDV-P)**
+
+| Domain | Weight |
+| --- | :---: |
+| Production Integration, Reliability, and Knowledge Grounding | 20% |
+| Advanced Agent Architecture and Orchestration | 17% |
+| Observability and Production Monitoring | 12% |
+| Evaluation Engineering and Quality Assurance | 12% |
+| Runtime Guardrails and Production Security | 11% |
+| Advanced Debugging and Incident Response | 10% |
+| Agent Fleet Operations for Software Delivery | 10% |
+| Cost and Latency Optimization at Scale | 8% |
+
+**Architect – Foundations (CCAR-F)**. Five domains, the fewest in the program,
+and every question is framed by one of six published product scenarios.
+
+| Domain | Weight |
+| --- | :---: |
+| Agentic Architecture & Orchestration | 27% |
+| Claude Code Configuration & Workflows | 20% |
+| Prompt Engineering & Structured Output | 20% |
+| Tool Design & MCP Integration | 18% |
+| Context Management & Reliability | 15% |
+
+**Architect – Professional (CCAR-P)**, through 6 December 2026
+
+| Domain | Weight |
+| --- | :---: |
+| Integration | 19% |
+| Solution Design & Architecture | 17% |
+| Evaluation, Testing & Optimization | 16% |
+| Governance, Safety & Risk Management | 14% |
+| Stakeholder Communication & Lifecycle Management | 14% |
+| Claude Models, Prompting & Context Engineering | 13% |
+| Developer Productivity & Operational Enablement | 7% |
+
+Each blueprint sums to 100%. The [progress tracker](tracker.md) weights your
+readiness by these shares, and the [flashcard deck](flashcards.md) carries each
+one as a card.
 
 ## Claude Partner Network learning path
 
@@ -44,10 +121,11 @@ Each certification has a dedicated prep path on the [prep courses page](https://
 | --- | --- | --- |
 | Associate – Foundations | [Associate prep path](https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations) | 8 courses |
 | Developer – Foundations | [Developer prep path](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) | 5 courses |
+| Developer – Professional | [Prep courses page](https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses) | See page |
 | Architect – Foundations | [Architect Foundations prep courses](https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses) | See page |
 | Architect – Professional | [Architect Professional prep path](https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional) | 5 courses |
 
-Prep coverage varies by certification and Anthropic adds prep content over time, so check the page for your exam close to your test date. In every case the exam guide, not the prep path, defines the exam scope.
+The sizes above were counted by hand from the prep pages. Those pages are rendered in the browser, so no script here can re-check them and they are the one set of figures on this page that is not machine-verified; treat them as indicative. Prep coverage varies by certification and Anthropic adds prep content over time, so check the page for your exam close to your test date. In every case the exam guide, not the prep path, defines the exam scope.
 
 ## Course catalog
 

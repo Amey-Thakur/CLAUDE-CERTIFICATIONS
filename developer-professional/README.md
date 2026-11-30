@@ -86,6 +86,8 @@ This repository's own material for this exam is [notes.md](notes.md) and [practi
 
 - [Developer – Foundations](../developer-foundations/README.md), whose scope this exam assumes.
 - [Architect – Professional](../architect-professional/README.md), which sits at the same level on the design and governance side rather than the operations side.
+- [Architect – Foundations](../architect-foundations/README.md), which covers the same technologies from a design and tradeoff perspective.
+- [Associate – Foundations](../associate-foundations/README.md), for non-developers who apply Claude to business workflows.
 - [The full comparison](../guide/compared.md) of all five certifications.
 
 ---

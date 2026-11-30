@@ -170,19 +170,19 @@ Course completion certificates are distinct from the certification credentials t
 
 ## Claude Academy completion badges
 
-Twenty-six courses were also issued a digital completion badge on
+Twenty-seven courses were also issued a digital completion badge on
 [Claude Academy](https://academy.claude.com), Anthropic's learning platform, and
 there are twenty-eight badges because AI Fluency for Creative Work issued twice,
 on 22 and 27 August 2026. The rest: one on 18 March 2026, one on 27 March 2026,
 nineteen on 22 August 2026, one on 30 August 2026, one on 8 September 2026, one
-on 25 September 2026, and one on 1 November 2026. These verify separately from
+on 25 September 2026, one on 1 November 2026, and one on 29 November 2026. These verify separately from
 the certificate PDFs above, on Anthropic's own domain rather than through
 Skilljar.
 
-Twenty-two of those courses also appear as a certificate above. Deploying Claude
+Twenty-two of those courses also appear as a certificate above. Five issued a
+badge and no certificate, which is why the two counts differ: Deploying Claude
 Enterprise with Confidence, Building Effective Human Agent Teams, Introduction
-to Claude Tag and Tool use with the Messages API issued a badge and no
-certificate, which is why the two counts differ. Every badge below links to its
+to Claude Tag, Tool use with the Messages API, and Introduction to evals. Every badge below links to its
 verification page.
 
 <div align="center">

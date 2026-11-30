@@ -106,7 +106,7 @@ The check that stops people at the door is not technical. It is the name on the 
 Two fields on that profile are not part of the check and cause avoidable alarm:
 
 - **The address and phone number do not need to be yours.** They are not used to verify identity.
-- **The phone number will be an Anthropic corporate number you do not recognize.** It is added to every candidate profile deliberately, it is never used to contact you, and Anthropic cannot change it. Leave it alone.
+- **You may see an Anthropic address and phone number you do not recognize on your record.** The FAQ calls this a placeholder and says it "won't affect your exam". Neither is used to verify your identity, and the FAQ says both can be updated at any time, so you can correct them or leave them.
 
 ## Exam day
 
@@ -134,7 +134,7 @@ flowchart TD
     P -->|Scheduling, proctoring, exam day| PV[Pearson VUE support]
     P -->|Digital badge| CR[Credly support]
     P -->|Partner domain or crediting| PS[partner-support]
-    P -->|Name correction or record transfer| CS[certifications-support]
+    P -->|Name correction| CS[certifications-support]
     P -->|Academy platform or course access| AS[academy-support]
 ```
 

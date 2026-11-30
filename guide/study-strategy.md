@@ -20,6 +20,8 @@ Everything on this page is recommendation, written from having worked through th
 
 **[Developer – Foundations](../developer-foundations/README.md).** A third of the exam is Applications and integration, so API mechanics deserve the most time: messages, streaming, caching, batch versus realtime, and schema design. Do not over-invest in Claude Code and debugging, which together are under 6%. Build one application end to end that calls the API, uses a tool, and validates structured output.
 
+**[Developer – Professional](../developer-professional/README.md).** Production integration and agent architecture are 37% between them, and every domain is about running what you have already built: observability, guardrails, incident response, cost and latency. Reading the API docs will not carry this paper. Study from systems you have operated, or from post-incident writeups, and treat the ten unscored items as a reason to finish rather than to linger.
+
 **[Architect – Foundations](../architect-foundations/README.md).** The six exam scenarios are published, and four appear per sitting. Study the scenarios until each one's likely questions are predictable, then do the guide's own preparation exercises. The appendix names specific testable items (stop_reason values, isError, fork_session, --json-schema); go down that list and verify you can explain each one.
 
 **[Architect – Professional](../architect-professional/README.md).** More than half the exam is integration, solution design, and evaluation. Build or dissect an end-to-end system with RAG, evaluation, and observability. Do not neglect the soft domains: stakeholder communication and governance are 28% combined, and the sample rationales reward defensible, least-privilege, justified decisions.
@@ -56,7 +58,7 @@ The [progress tracker](tracker.md) keeps this checklist for you in the browser, 
 
 ## During the exam
 
-- 120 minutes for 53 to 63 questions is roughly two minutes each. Flag and move on rather than stalling; unanswered questions score zero, so answer everything.
+- 120 minutes for 53 to 70 questions is between 103 seconds and just over two minutes each, so work out your own exam's pace before the day: the [simulator](exam-simulator.md) prints it. From 7 December 2026 three of the five papers are 70 items, which is the tighter end. Flag and move on rather than stalling; unanswered questions score zero, so answer everything.
 - Multiple-response items state how many responses to select. Read that line first.
 - Scenario questions reward the best answer among defensible ones. The official rationales consistently prefer the option that addresses the stated constraint (cost, privacy, least privilege) over the generically reasonable one.
 - If a question seems faulty, note its number mentally and [report it afterward](policies.md#reporting-a-problem-with-a-question); reporting never hurts your result.

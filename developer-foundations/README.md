@@ -179,6 +179,7 @@ Points worth noting before you schedule:
 - [Claude Certified Associate – Foundations](../associate-foundations/README.md), for non-developers who apply Claude to business workflows
 - [Claude Certified Architect – Foundations](../architect-foundations/README.md), which tests many of the same technologies from a design and tradeoff perspective
 - [Claude Certified Architect – Professional](../architect-professional/README.md), for end-to-end solution design and governance at enterprise scale
+- [Claude Certified Developer – Professional](../developer-professional/README.md), the next step on this track: operating what you have built, from observability and guardrails to cost and incident response
 
 ---
 

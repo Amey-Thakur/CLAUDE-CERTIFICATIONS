@@ -28,7 +28,8 @@ flowchart LR
 ```
 
 - Waiting periods after a failed attempt: 14 days after the first, 30 days after the second, 90 days after the third.
-- Maximum four attempts per exam in any rolling 12-month period. Both the waiting period and the attempt count reset when an exam moves to a new version.
+- Maximum four attempts per exam in any rolling 12-month period.
+- Whether a new version of an exam resets that window or that count is not published anywhere. This page used to say it reset both; no official page says so, and the nearest official statement runs the other way: "If we substantially update an exam, holders may need to pass the current version to stay certified." If you have attempts on the clock and your exam is one of the three being [revised on 7 December](program-changes.md#december-7-three-exams-are-rewritten), ask certification support rather than assuming either answer.
 - Limits apply per exam, so failing one certification does not block registering for a different one.
 - Every attempt costs the full fee, with partner discounts applying as on a first attempt.
 - After a pass, retaking to improve the score is not permitted.

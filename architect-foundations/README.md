@@ -128,6 +128,7 @@ Points worth noting before you schedule:
 ## Related certifications
 
 - [Claude Certified Developer – Foundations](../developer-foundations/README.md), which tests overlapping technologies from an implementation perspective
+- [Claude Certified Developer – Professional](../developer-professional/README.md), which covers the same production concerns from the operator's side rather than the designer's
 - [Claude Certified Architect – Professional](../architect-professional/README.md), the next step for enterprise-scale design and governance
 - [Claude Certified Associate – Foundations](../associate-foundations/README.md), for non-developers who apply Claude to business workflows
 

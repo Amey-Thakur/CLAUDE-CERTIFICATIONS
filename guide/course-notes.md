@@ -1,6 +1,6 @@
 # Course notes
 
-What I took away from each of the 26 courses I have taken, and which exam domains it serves where it serves one. These are working notes, not summaries of the course material: enough to decide what to take, in what order, and what to watch for while taking it. Enrollment links and certificates are in [Anthropic courses](courses.md).
+What I took away from each of the 28 courses I have taken, and which exam domains it serves where it serves one. These are working notes, not summaries of the course material: enough to decide what to take, in what order, and what to watch for while taking it. Enrollment links and certificates are in [Anthropic courses](courses.md).
 
 ## How the courses map to the exams
 
@@ -37,6 +37,8 @@ flowchart LR
 **Building with the Claude API.** The core Developer course and the highest-value hour on this list, because Applications and integration is a third of that exam. Pay closest attention to the parts you would otherwise skim: streaming, batch versus realtime, prompt caching, and error handling. Those are exam-heavy and easy to assume you already know.
 
 **Tool use with the Messages API.** Assumes tool use already runs in your code and fixes it one failure at a time across eight lessons: Claude choosing the wrong tool, the backend rejecting a call, a response that stalls, and input tokens that grow with every tool result. Each lesson works one problem through a fictional consultancy, and you write no code on the page, so the value comes from applying each fix to your own tools afterwards. It does not teach the first round trip, and it sends you to Claude Platform 101 if you have never written the loop by hand. The subject sits inside the Developer exam's Applications and integration domain, but the course is not listed in any prep path. A graded quiz issues a badge, and there is no certificate.
+
+**Introduction to evals.** Four lessons on building a graded eval over your own cases, so a model and a prompt are chosen from evidence rather than impression and keep being checked after release. The newest course in the catalog and the first devoted to evaluation, which is a named domain in both Architect blueprints and becomes a 10% domain on Developer – Foundations [from 7 December](program-changes.md#december-7-three-exams-are-rewritten), up from 2.6%. It stays with prompts that run as a single call to the Messages API, so it does not cover evaluating agents or measuring latency; Claude Platform 101 is the stated prerequisite. The code is Python plus one GitHub Actions workflow. Not listed as prep for any exam, which makes it easy to miss and worth the hour anyway. A graded quiz issues a badge and there is no certificate.
 
 **Introduction to Model Context Protocol.** Builds a server and a client in Python from nothing, which is the fastest way to make MCP concrete. Both Architect exams test MCP judgment (tool descriptions, error shapes, when a server is the right unit of reuse) and that judgment is difficult to fake without having built one.
 

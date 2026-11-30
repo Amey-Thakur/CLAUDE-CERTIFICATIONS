@@ -50,7 +50,7 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
-> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), thirty-three pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
+> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), thirty-five pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
 
 <br>
 
@@ -91,11 +91,11 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 
 - Your exam's own **study guide** and **notes**, linked in the table above
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
-- [The 26 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
+- [The 28 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
 - [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
 - [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
 
-<a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: a scaled score of 742 against the 720 pass line, with percent correct for each of the eight Developer Professional domains, weakest first" width="100%"></a>
+<a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: 50 of 53 scored items correct on Developer Foundations, a scaled score of 949 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first" width="100%"></a>
 
 - [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 
@@ -277,7 +277,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 | Track | Certificates | Academy badges | What it covers |
 | --- | :---: | :---: | --- |
 | [Claude platform](certificates/README.md#claude-platform) | 5 | 6 | Claude 101, the platform, Claude Code, Cowork, and Tag |
-| [Developer and integration](certificates/README.md#developer-and-integration) | 5 | 6 | The API, tool use, Model Context Protocol, and building agents |
+| [Developer and integration](certificates/README.md#developer-and-integration) | 5 | 7 | The API, tool use, Model Context Protocol, and building agents |
 | [Deployment platforms](certificates/README.md#deployment-platforms) | 2 | 3 | Claude on Amazon Bedrock, Google Cloud Vertex AI, and Claude Enterprise rollout |
 | [AI Fluency](certificates/README.md#ai-fluency) | 10 | 12 | The framework, and its versions for builders, educators, students, nonprofits and small businesses |
 

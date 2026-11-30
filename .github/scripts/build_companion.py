@@ -944,7 +944,7 @@ DATE_FIELD = re.compile(rb"/(CreationDate|ModDate) \((D:[^)]*)\)")
 
 # Chrome also stamps its own version, into /Creator as HeadlessChrome/N.0.0.0
 # and into /Producer as Skia/PDF mN. A browser upgrade therefore changed the
-# file while all 33 pages of text stayed byte for byte identical, which is how
+# file while all 35 pages of text stayed byte for byte identical, which is how
 # a Chrome 153 to 155 upgrade on 15 October 2026 nearly stored a 2 MB blob for
 # no reader-visible change. Neither field describes the document, so both are
 # normalized the same way the dates are.
