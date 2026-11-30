@@ -37,7 +37,7 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 
 [:material-download: Download the companion (PDF)](assets/claude-certifications-companion.pdf){ .md-button .md-button--primary }
 
-Thirty-three pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, cheat sheet, and the full method, in one file that works offline. Everything embedded, so it works offline and can be passed on as a single file.
+Thirty-six pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, cheat sheet, and the full method, in one file that works offline. Everything embedded, so it works offline and can be passed on as a single file.
 
 ## The certifications
 

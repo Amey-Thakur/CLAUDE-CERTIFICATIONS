@@ -152,6 +152,91 @@ def official(track):
     return facts
 
 
+REVISED_PDF = "exam-guide-2026-12-07.pdf"
+REVISED_HEADING = "## What changes on 7 December 2026"
+
+
+def revised_official(track):
+    """The figures published in one exam's revised guide, or None."""
+    pdf = ROOT / track / REVISED_PDF
+    if not pdf.exists():
+        return None
+    t = text_of(pdf)
+    facts = {"items": None, "scored": None, "weights": {}}
+
+    m = re.search(r"(\d+),\s*of which\s*(\d+)\s*are scored", t)
+    if m:
+        facts["items"], facts["scored"] = int(m.group(1)), int(m.group(2))
+
+    # The revised guides lay the blueprint out as "<name>\n<n>%".
+    for m in re.finditer(r"^(.{6,72}?)\s*\n\s*(\d{1,2})%\s*$", t, re.M):
+        name = " ".join(m.group(1).split())
+        if name and not name[0].isdigit():
+            facts["weights"][name] = int(m.group(2))
+    return facts
+
+
+def revised_pages():
+    """Every revised figure has to appear in that exam's December section.
+
+    Nothing checked these at all. The section is isolated first, so a weight
+    cannot be satisfied by the current blueprint printed further up the page.
+    """
+    problems, checked = [], 0
+    for track in TRACKS:
+        want = revised_official(track)
+        if not want:
+            continue
+        page = ROOT / track / "README.md"
+        text = page.read_text(encoding="utf-8")
+        if REVISED_HEADING not in text:
+            problems.append(
+                f"{track}: has {REVISED_PDF} but its README has no "
+                f"'{REVISED_HEADING}' section, so the revision is unpublished")
+            continue
+        section = text.split(REVISED_HEADING, 1)[1].split("\n## ", 1)[0]
+
+        if want["items"] and not shown(want["items"], section):
+            problems.append(
+                f"{track}: revised guide publishes {want['items']} items, "
+                f"absent from the December section")
+        if want["scored"] and not shown(want["scored"], section):
+            problems.append(
+                f"{track}: revised guide publishes {want['scored']} scored "
+                f"items, absent from the December section")
+        checked += 2
+
+        if not want["weights"]:
+            problems.append(f"{track}: no revised weights could be read from {REVISED_PDF}")
+            continue
+        if sum(want["weights"].values()) != 100:
+            problems.append(
+                f"{track}: revised weights read from the PDF sum to "
+                f"{sum(want['weights'].values())}, not 100, so the extraction is wrong")
+        for name, weight in sorted(want["weights"].items()):
+            checked += 1
+            if name.lower() not in section.lower():
+                problems.append(
+                    f"{track}: revised guide lists domain '{name}', "
+                    f"missing from the December section")
+            else:
+                # Two table shapes are in use. One lists the revised weight
+                # alone; the other lists current and revised side by side, so
+                # the row carries two percentages and the revised one is last.
+                row = next((ln for ln in section.splitlines()
+                            if name.lower() in ln.lower() and "%" in ln), None)
+                found = re.findall(r"(\d{1,2}(?:\.\d)?)%", row or "")
+                if not found:
+                    problems.append(
+                        f"{track}: revised domain '{name}' appears in the "
+                        f"December section with no weight beside it")
+                elif float(found[-1]) != float(weight):
+                    problems.append(
+                        f"{track}: revised domain '{name}' should be {weight}%, "
+                        f"the December section says {found[-1]}%")
+    return problems, checked
+
+
 def docs_for(track):
     """Every markdown page that states facts for this track.
 
@@ -302,6 +387,9 @@ def main():
                         f"structured data")
 
     problems.extend(shared_tables())
+    revised_problems, revised_checked = revised_pages()
+    problems.extend(revised_problems)
+    checked += revised_checked
 
     print()
     for p in problems:

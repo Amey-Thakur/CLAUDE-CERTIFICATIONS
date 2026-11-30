@@ -9,7 +9,7 @@ On the website each video plays inline. On GitHub the thumbnails link out to You
 
 ## AI Fluency, the complete course
 
-Anthropic publishes **AI Fluency: Framework & Foundations** as a full video course, and it is also [one of the 25 Academy courses](courses.md) with its own certificate. It underpins the Associate exam: the 4D framework, capabilities and limitations, and the prompting and judgment habits the scenarios assume.
+Anthropic publishes **AI Fluency: Framework & Foundations** as a full video course, and it is also [one of the 28 Academy courses](courses.md) with its own certificate. It underpins the Associate exam: the 4D framework, capabilities and limitations, and the prompting and judgment habits the scenarios assume.
 
 The [complete playlist](https://www.youtube.com/playlist?list=PLf2m23nhTg1NjL3-jL3s0qZCYzO07ZQPv) runs about 70 minutes. The lessons that carry the most exam weight:
 

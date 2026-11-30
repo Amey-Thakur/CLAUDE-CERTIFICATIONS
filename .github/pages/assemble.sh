@@ -125,7 +125,7 @@ for rel, desc in json.loads(Path('.github/pages/descriptions.json').read_text(en
     if not text.startswith('---'):
         # Quoted: descriptions contain colons, which are YAML mapping syntax unquoted.
         safe = desc.replace('"', "'")
-        # The nav label is short and repeats across the four exams, so the
+        # The nav label is short and repeats across the five exams, so the
         # page title comes from the page's own heading instead. Material
         # prefers a frontmatter title for <title>; the nav keeps its label.
         head = re.search('^# (.+)$', text, re.M)

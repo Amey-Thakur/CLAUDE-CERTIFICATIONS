@@ -58,7 +58,7 @@
   "guide/exam-simulator.md": "A free full-length Claude certification exam simulator: your paper's real item count, an unpausable 120-minute clock, and a scored report by domain.",
   "guide/questions.md": "Straight answers on the Claude certification exams: difficulty, pass rates, study time, cost, eligibility, retakes, and what happens if you fail.",
   "guide/compared.md": "The Claude certification program measured against AWS, Azure, Google Cloud and NVIDIA AI certifications: cost, length, difficulty, and who each is for.",
-  "guide/confusions.md": "The things candidates get wrong about the Claude exams: reading 720 as a percentage, confusing the two Developer papers, and five more.",
+  "guide/confusions.md": "Nine pairs candidates mix up on the Claude exams: agent or workflow, scaled score or percentage, certification or course certificate, and six more.",
   "guide/is-it-worth-it.md": "An honest answer on whether a Claude certification is worth your time and money, including the cases where it is not.",
   "guide/program-changes.md": "A dated record of every change Anthropic has made to the Claude certification program, and who each change still affects."
 }
