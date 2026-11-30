@@ -704,7 +704,7 @@ def main() -> int:
         "flashcard-back.svg": flashcard_back(),
         "exam-simulator-report.svg": score_report_card(),
     }
-    # --check compares and writes nothing; it used to be an unrecognised
+    # --check compares and writes nothing; it used to be an unrecognized
     # argument that fell straight through to the write path below, so a
     # maintainer running a read-only check rewrote every card instead.
     if "--check" in sys.argv:

@@ -5,8 +5,8 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "935ddf3dafef06f2",
-    ".github/scripts/build_images.py": "2952d17ff3d10731",
+    ".github/scripts/build_extra_images.py": "e0d91e95ca4a5400",
+    ".github/scripts/build_images.py": "68bcb956e6c026ed",
     "flashcards.tsv": "aa992f615efef397"
   },
   "companion": {
@@ -26,7 +26,7 @@
     ".github/assets/flashcard-front.png": "e39cd0261c725da8",
     ".github/assets/roadmap.png": "6a6a3a830f358788",
     ".github/scripts/build_companion.py": "645972cfa7f9831c",
-    ".github/scripts/build_images.py": "2952d17ff3d10731",
+    ".github/scripts/build_images.py": "68bcb956e6c026ed",
     "certificates/README.md": "9ff481ca412fd44f",
     "certificates/ai-capabilities-and-limitations.pdf": "a22715defa331fad",
     "certificates/ai-fluency-for-builders.pdf": "c921bafd2180996e",
@@ -89,6 +89,6 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_images.py": "2952d17ff3d10731"
+    ".github/scripts/build_images.py": "68bcb956e6c026ed"
   }
 }

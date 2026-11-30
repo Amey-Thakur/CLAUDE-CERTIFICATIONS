@@ -498,7 +498,7 @@ def main() -> int:
     for cert in CERTS:
         images[f"cheat-sheet-{cert['slug']}.svg"] = cheat_sheet(cert)
 
-    # --check compares and writes nothing. It used to be an unrecognised
+    # --check compares and writes nothing. It used to be an unrecognized
     # argument that fell straight through to the write path below, so a
     # maintainer running a read-only check rewrote every SVG instead.
     if "--check" in sys.argv:
