@@ -44,4 +44,4 @@ CCDV-P has 70 questions in the bank: 25 in [practice-questions.md](practice-ques
 
 ---
 
-Facts last verified against the official sources on 2026-11-29. These notes are the maintainer's own. Exam facts come from the [official guide](exam-guide.pdf). [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-30. These notes are the maintainer's own. Exam facts come from the [official guide](exam-guide.pdf). [Repository index](../README.md)

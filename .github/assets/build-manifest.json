@@ -27,7 +27,7 @@
     ".github/assets/roadmap.png": "6a6a3a830f358788",
     ".github/scripts/build_companion.py": "788ff75f2ed04650",
     ".github/scripts/build_images.py": "68bcb956e6c026ed",
-    "certificates/README.md": "a00f1e729c0716a9",
+    "certificates/README.md": "c02f0423176c0c86",
     "certificates/ai-capabilities-and-limitations.pdf": "a22715defa331fad",
     "certificates/ai-fluency-for-builders.pdf": "c921bafd2180996e",
     "certificates/ai-fluency-for-creative-work.pdf": "eef01f6723a7ccc5",
@@ -80,7 +80,7 @@
     "certificates/model-context-protocol-advanced-topics.pdf": "5fc4ad1a51a3a2fc",
     "certificates/teaching-ai-fluency.pdf": "a71b70345e7cd436",
     "flashcards.tsv": "0af5b7b14ad4a757",
-    "guide/glossary.md": "8c868cd11481e78a",
+    "guide/glossary.md": "2d87e880bef31b82",
     "question-bank.json": "8a21b8bb867ddfee"
   },
   "images": {

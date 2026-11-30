@@ -117,4 +117,4 @@ python .github/scripts/mock_exam.py --exam developer-professional --count 70 --s
 
 ---
 
-Facts last verified against the official sources on 2026-11-29. [Practice engine](quiz.md) · [Flashcards](flashcards.md) · [Progress tracker](tracker.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-11-30. [Practice engine](quiz.md) · [Flashcards](flashcards.md) · [Progress tracker](tracker.md) · [Repository index](../README.md)
