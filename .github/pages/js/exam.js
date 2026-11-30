@@ -1149,7 +1149,8 @@
     c.fillText(String(data.scaled), W / 2, by + 114);
     c.fillStyle = CARD_MUTED;
     c.font = "400 19px Segoe UI, Helvetica, Arial, sans-serif";
-    c.fillText("scaled score, 100 to 1,000, passing at 720", W / 2, by + 140);
+    c.fillText("scaled score, " + SCALE_LO + " to " + SCALE_HI.toLocaleString()
+      + ", passing at " + PASS, W / 2, by + 140);
     c.textAlign = "left";
 
     var ry = by + 214;

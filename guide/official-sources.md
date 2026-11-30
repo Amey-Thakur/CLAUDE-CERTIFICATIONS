@@ -8,7 +8,7 @@ All files below were last checked against their sources on 2026-11-29. Refresh w
 
 Every guide states its own version and effective date on page one. Those dates are reproduced below exactly as the documents give them, including the program's own reuse of the number 1.1 for two editions of the same exam that take effect at different times.
 
-Three exams are revised with effect from 7 December 2026, and Partner Academy publishes both editions side by side with the instruction to prepare from the guide matching your exam date. Both editions are mirrored here while both are current. See [what changes](program-changes.md#december-2026).
+Three exams are revised with effect from 7 December 2026, and Partner Academy publishes both editions side by side with the instruction to prepare from the guide matching your exam date. Both editions are mirrored here while both are current. See [what changes](program-changes.md#december-7-three-exams-are-rewritten).
 
 ### Current, for exams taken through 6 December 2026
 

@@ -13,10 +13,10 @@ collected and organized so you can spend your time studying, not searching.
 
 **[Download the companion (PDF)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf)** · the whole guide in one printable file
 
-[![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
-[![Checks](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
-[![Release](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=Release&color=c15f3c)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
-[![Curated by](https://img.shields.io/badge/Curated%20by-Amey%20Thakur-0969DA)](https://github.com/Amey-Thakur)
+[![Licensed under MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+[![Status of the automated checks on the main branch](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
+[![Latest release version](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=Release&color=c15f3c)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
+[![Curated by Amey Thakur](https://img.shields.io/badge/Curated%20by-Amey%20Thakur-0969DA)](https://github.com/Amey-Thakur)
 
 <a href=".github/assets/roadmap.png" title="View the certification roadmap at full size"><img src=".github/assets/roadmap.png" alt="Claude certification roadmap: all five certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each" width="100%"></a>
 
@@ -45,7 +45,7 @@ Each certification has its own folder containing the study guide, the official e
 | Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [PDF](architect-foundations/exam-guide.pdf) | [Notes](architect-foundations/notes.md) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
 | Architect – Professional | CCAR-P | 63 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf) | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
 
-Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 of 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
+Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
 
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
@@ -282,7 +282,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 | [AI Fluency](certificates/README.md#ai-fluency) | 10 | 12 | The framework, and its versions for builders, educators, students, nonprofits and small businesses |
 
 > [!NOTE]
-> **A course certificate is not a certification credential, and this section claims only the first.** The 22 courses above are free, self-paced, and open to anyone on the public [Claude Academy](https://academy.claude.com/). The five certifications are separate: each requires a proctored Pearson exam, a passing score of 720 of 1,000, and Claude Partner Network membership to register, and each is issued as a Credly badge that is valid for 12 months. The two are verified on different systems and should never be presented as the same thing.
+> **A course certificate is not a certification credential, and this section claims only the first.** The 22 courses above are free, self-paced, and open to anyone on the public [Claude Academy](https://academy.claude.com/). The five certifications are separate: each requires a proctored Pearson exam, a passing score of 720 on a scaled range of 100 to 1,000, and Claude Partner Network membership to register, and each is issued as a Credly badge that is valid for 12 months. The two are verified on different systems and should never be presented as the same thing.
 
 ---
 

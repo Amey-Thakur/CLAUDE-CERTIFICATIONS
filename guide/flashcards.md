@@ -2,6 +2,14 @@
 
 Every fact, weight, rule, and term in this repository as a deck of 181 cards. Turn them here, or take the file and study them anywhere.
 
+> [!IMPORTANT]
+> **The weight and item-count cards describe the exams as sat through 6
+> December 2026.** Associate – Foundations, Developer – Foundations and
+> Architect – Professional are revised on 7 December: [what changes](program-changes.md#december-7-three-exams-are-rewritten).
+> The Developer – Foundations weight cards are the ones to be most careful
+> with, because every weight on that paper moves and two move by a factor
+> of three. The rule, policy and glossary cards are unaffected.
+
 <div id="deck" class="quiz">
   <noscript>The interactive deck needs JavaScript. Every card is written out further down this page.</noscript>
 </div>
@@ -17,9 +25,9 @@ https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/flashcards.tsv
 > [!TIP]
 > In Anki, choose File, then Import, select the file, set the field separator to Tab, and map the third column to Tags. Filter by a tag such as `developer-foundations` or `policy` to drill one area.
 
-![A card, front face](../.github/assets/flashcard-front.png)
+![A flashcard, front face, reading "Developer Foundations: heaviest domain and its weight?"](../.github/assets/flashcard-front.png)
 
-![The same card turned over](../.github/assets/flashcard-back.png)
+![The same flashcard turned over, reading "Applications and integration, 33.1% of the paper"](../.github/assets/flashcard-back.png)
 
 ## Every card in writing
 

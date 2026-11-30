@@ -41,7 +41,6 @@ The simulator follows the shape of a real appointment rather than a quiz.
 | **Unscored items** | Developer Professional publishes that 10 of its 70 items do not count. Ten are picked at random, excluded from the score, and marked in the review afterwards. You are not told which during the sitting |
 | **Scoring** | A scaled score on the 100 to 1,000 range with the 720 line, and percent correct for every domain, which is what the real report gives you |
 | **Pacing** | The per-item pace is shown before you start: about two minutes on Associate, under two on Developer Professional |
-
 | **One tab** | A sitting runs in one window. Opening a second tab closes the first behind a panel and records it, so two papers cannot run side by side |
 | **The system clock** | The deadline is checked against a monotonic clock as well as the wall clock, and the shorter of the two wins. Winding the computer's clock back does not buy a minute, and the attempt is recorded |
 | **Walking away** | Five minutes with no key and no click is recorded as an idle period |

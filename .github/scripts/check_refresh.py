@@ -2,7 +2,7 @@
 """Confirm the facts that live on Anthropic's pages are still on them.
 
 `verify_facts.py` reads the figures out of the mirrored exam guides, and ends by
-listing six facts it cannot reach because they are published on Anthropic's
+listing the facts it cannot reach because they are published on Anthropic's
 certification policy and FAQ pages rather than in any PDF. It quotes the
 sentence that carries each one so the next person can re-read six short
 paragraphs instead of searching. This script does that re-reading.
@@ -282,13 +282,13 @@ def main():
     parser.add_argument("--no-catalog", action="store_true",
                         help="skip the course catalog diff")
     parser.add_argument("--links", action="store_true",
-                        help="also check the 48 verification links (lychee "
+                        help="also check the 50 verification links (lychee "
                              "already does this in CI)")
     args = parser.parse_args()
 
     stages = []
     if not args.no_policy:
-        stages.append(("The six facts published on Anthropic's pages", check_policy))
+        stages.append(("The facts published on Anthropic's pages", check_policy))
     if not args.no_catalog:
         stages.append(("The public course catalog", check_catalog))
     if args.links:

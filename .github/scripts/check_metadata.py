@@ -97,11 +97,14 @@ def main():
     # was released and must not move afterwards; `dateModified` is when the
     # repository last changed and moves whenever anything is edited. The real
     # constraint is ordering.
-    if meta_d < cff_d:
+    # Guarded because these comparisons used to raise TypeError when a field
+    # was absent, which replaced the diagnosis collected just above with a
+    # traceback: CI went red without saying what to fix.
+    if meta_d and cff_d and meta_d < cff_d:
         problems.append(
             f"codemeta.json dateModified {meta_d} is before the release date "
             f"{cff_d}; the repository cannot have been modified before it shipped")
-    if header_date and header_date.group(1) < cff_d:
+    if header_date and cff_d and header_date.group(1) < cff_d:
         problems.append(
             f"CITATION.cff header comment says {header_date.group(1)}, "
             f"which is before date-released {cff_d}")

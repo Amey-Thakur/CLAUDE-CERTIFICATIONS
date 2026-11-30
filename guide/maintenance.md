@@ -11,7 +11,8 @@ The repository's value is that its facts match the official program. The volatil
 | Prices, discounts, question counts | README, all five certification pages, FAQ | [Certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications), exam guides |
 | Exam guide versions and blueprints | Certification pages, mirrored PDFs | Exam guide PDFs on the certifications page |
 | Policies: retakes, validity, renewal | guide/policies.md, guide/faq.md | [Policies page](https://anthropic-partners.skilljar.com/page/policies-certifications), policy PDFs |
-| Course catalog and prep paths | guide/learning-paths.md | [All courses](https://anthropic-partners.skilljar.com/page/all-courses), [prep courses](https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses) |
+| Course catalog | guide/courses.md, guide/course-notes.md | [All courses](https://anthropic-partners.skilljar.com/page/all-courses) |
+| Prep paths | guide/learning-paths.md | [Prep courses](https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses) |
 | OnVUE requirements | guide/registration.md | [Setup page](https://anthropic-partners.skilljar.com/page/computer-and-network-setup) |
 
 Every page that states official facts carries a "facts last verified" date in its footer. Update that date only after actually re-checking the page's facts against the sources above. Pages that are this repository's own tooling or recommendation carry no date, because they assert nothing official to verify; their footers say so instead.
@@ -34,7 +35,7 @@ The script re-downloads every mirrored official PDF, verifies each file is a val
 | --- | --- |
 | `python .github/scripts/verify_facts.py` | every figure published in the mirrored exam guides still matches the documentation |
 | `python .github/scripts/update_resources.py --check` | no mirrored PDF has changed upstream |
-| `python .github/scripts/check_refresh.py --links` | the six quoted policy sentences are still on the pages they were read from, the published catalog still matches [courses.md](courses.md), and all 48 verification links resolve |
+| `python .github/scripts/check_refresh.py --links` | the seven quoted policy sentences are still on the pages they were read from, the published catalog still matches [courses.md](courses.md), and all 50 verification links resolve |
 
 `check_refresh.py` reads the catalog as the union of `/all`, `/collections/ai-fluency` and the five `/products/*` pages, because a course can be live and absent from `/all`, and two of them are. Three of its behaviors are deliberate and worth knowing before trusting a green run. A listing page that returns no course links at all is reported as a failure to read the catalog rather than as a catalog with nothing new in it, because that is what a move to client-rendered cards would look like. A documented course missing from every listing is reported with whatever its own page answers, never assumed withdrawn. And exit 2 means a page could not be read, which is never the same thing as a fact having changed.
 
@@ -53,8 +54,8 @@ Most of what this repository ships is generated from a source somewhere else in 
 | `python .github/scripts/build_question_bank.py` | the practice and mock markdown in each exam folder | `question-bank.json` |
 | `python .github/scripts/build_tracker.py` | `CERTS` | `.github/assets/tracker.json` |
 | `python .github/scripts/build_flashcards.py` | `CERTS` and [glossary.md](glossary.md) | `flashcards.tsv`, `guide/flashcards.md`, `.github/assets/flashcards.json` |
-| `python .github/scripts/build_images.py --render` | `CERTS`, which it defines | the roadmap, the five cheat sheets, the social preview, both flashcard faces |
-| `python .github/scripts/build_extra_images.py --render` | shared helpers from `build_images.py` | the six supporting cards |
+| `python .github/scripts/build_images.py --render` | `CERTS`, which it defines | the roadmap, the five cheat sheets, the social preview |
+| `python .github/scripts/build_extra_images.py --render` | shared helpers from `build_images.py`, `flashcards.tsv` | the eight supporting cards, both flashcard faces, the sample score report |
 | `python .github/scripts/build_companion.py --render` | every image above, plus the glossary and the certificates gallery | `claude-certifications-companion.pdf` |
 | `python .github/scripts/update_resources.py` | the official source URLs | the mirrored PDFs |
 

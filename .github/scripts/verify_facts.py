@@ -19,7 +19,7 @@ compared. The retake intervals, the twelve-month validity, the renewal terms and
 the delivery and badging platforms are published on Anthropic's certification
 pages rather than in any mirrored PDF, so this cannot reach them; they are
 listed at the end with the sentence that carries each one, quoted from those
-pages, so re-checking is reading four short paragraphs rather than a search.
+pages, so re-checking is reading a few short paragraphs rather than a search.
 """
 
 import re

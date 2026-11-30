@@ -71,7 +71,7 @@ every other tool slightly harder to choose correctly.
 
 ## Recall list
 
-63 questions, 120 minutes, 720 of 1,000 to pass, $175 list, counts toward partner tier, no prerequisite (Architect Foundations is recommended order only), credential valid 12 months with free renewal, retake waits of 14, 30, then 90 days.
+63 questions, 120 minutes, 720 on the 100 to 1,000 scale to pass, $175 list, counts toward partner tier, no prerequisite (Architect Foundations is recommended order only), credential valid 12 months with free renewal, retake waits of 14, 30, then 90 days.
 
 ---
 

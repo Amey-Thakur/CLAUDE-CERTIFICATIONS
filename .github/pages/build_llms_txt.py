@@ -108,11 +108,13 @@ def main() -> int:
                 f"and {tally[-1]} for the newest"
                 if len(set(tally)) > 1 else f"{tally[0]} per exam")
     # A second assignment used to follow, rebinding per_exam to a
-    # defaultdict(Counter) for a "breakdown so the summary cannot drift".
-    # The sentence above became dead code and the repr went out in the
-    # published file: machine readers were served
-    # "defaultdict(<class 'collections.Counter'>, {...})" as prose. The
-    # sentence is derived from the bank, so it cannot drift either.
+    # defaultdict(Counter). The sentence above became dead code and the repr
+    # went out in the published file: machine readers were served
+    # "defaultdict(<class 'collections.Counter'>, {...})" as prose where a
+    # description belonged. Both values are needed, so both now have a name.
+    by_exam = collections.defaultdict(collections.Counter)
+    for q in (bank["questions"] if isinstance(bank, dict) else bank):
+        by_exam[q.get("exam")][q.get("source", "practice")] += 1
 
     # The course catalog is one table, and its row count is the only figure
     # that cannot disagree with itself. Four different counts were published
@@ -155,9 +157,9 @@ def main() -> int:
         # a mock exam" for several releases while the real figures were 35 and
         # three, which understated the resource in the one file written for
         # machines to read.
-        practice = per_exam[slug]["practice"]
-        mocks = sum(1 for k in per_exam[slug] if k.startswith("mock"))
-        total = sum(per_exam[slug].values())
+        practice = by_exam[slug]["practice"]
+        mocks = sum(1 for k in by_exam[slug] if k.startswith("mock"))
+        total = sum(by_exam[slug].values())
         lines.append(f"- [{name}]({BASE}/{slug}/index.html): {code}, {facts}. "
                      f"Study guide, blueprint with domain weights, study notes, "
                      f"{practice} practice questions, {mocks} full mock exams, "

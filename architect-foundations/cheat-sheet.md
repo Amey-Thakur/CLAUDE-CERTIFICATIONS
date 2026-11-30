@@ -13,7 +13,7 @@ Save or share the card above; the full sheet follows.
 | Code | CCAR-F |
 | Items | 60, framed by 4 scenarios drawn from a published bank of 6 |
 | Time | 120 minutes, about 2 minutes per item |
-| Pass | 720 of 1,000, scaled |
+| Pass | 720 on 100 to 1,000, scaled |
 | Fee | 125 USD before partner discount, raised from 99 on June 30, 2026 |
 | Valid | 12 months, free renewal assessment |
 

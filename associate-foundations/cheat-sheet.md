@@ -6,6 +6,14 @@ Everything worth holding in your head the hour before the exam, on one page. Fac
 
 Save or share the card above; the full sheet follows.
 
+> [!IMPORTANT]
+> **This sheet describes the exam sat through 6 December 2026.** From 7
+> December the paper is 70, of which 60 are scored items instead of 60, multiple choice only,
+> and the blueprint below is replaced. If you are sitting on or after that
+> date, use the revised blueprint on the [exam page](README.md#what-changes-on-7-december-2026)
+> and the revised guide in [exam-guide-2026-12-07.pdf](exam-guide-2026-12-07.pdf).
+> [What changes](../guide/program-changes.md#december-7-three-exams-are-rewritten).
+
 ## The exam
 
 | | |
@@ -13,7 +21,7 @@ Save or share the card above; the full sheet follows.
 | Code | CCAO-F |
 | Items | 60, multiple choice and multiple response |
 | Time | 120 minutes, about 2 minutes per item |
-| Pass | 720 of 1,000, scaled |
+| Pass | 720 on 100 to 1,000, scaled |
 | Fee | 99 USD before partner discount |
 | Valid | 12 months, free renewal assessment |
 

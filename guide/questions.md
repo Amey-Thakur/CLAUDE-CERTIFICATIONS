@@ -68,7 +68,7 @@ The consistent trap is that people prepare for a prompting exam and sit an engin
 
 Anthropic does not publish one, and anybody who tells you a number is making it up.
 
-What is published is the standard: a scaled score of 720 out of 1,000, criterion-referenced, which means you are measured against a fixed bar rather than against other candidates. There is no curve and no quota. [Policies](policies.md) has the scoring detail.
+What is published is the standard: a scaled score of 720 on a range of 100 to 1,000, criterion-referenced, which means you are measured against a fixed bar rather than against other candidates. There is no curve and no quota. [Policies](policies.md) has the scoring detail.
 
 **How long should I study?**
 

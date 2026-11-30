@@ -75,7 +75,7 @@ loop that spins.
 
 ## Recall list
 
-60 questions across 4 of 6 published scenarios, 120 minutes, 720 of 1,000 to pass, $125 list (was $99 before June 30, 2026), counts toward partner tier, pre-migration failed attempts cleared, credential valid 12 months with free renewal.
+60 questions across 4 of 6 published scenarios, 120 minutes, 720 on the 100 to 1,000 scale to pass, $125 list (was $99 before June 30, 2026), counts toward partner tier, pre-migration failed attempts cleared, credential valid 12 months with free renewal.
 
 ---
 

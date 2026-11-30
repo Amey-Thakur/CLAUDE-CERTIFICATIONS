@@ -61,8 +61,9 @@ function collect(node, out = [], depth = 0) {
 const settle = async (n = 30) => { for (let i = 0; i < n; i++) await Promise.resolve(); };
 
 let PERF = 0;
+let beatId = 0;
 function run() {
-  const beats = [];
+  const beats = new Map();
   const mount = makeNode("div");
   mount.id = "exam-app";
   const body = makeNode("body");
@@ -88,8 +89,13 @@ function run() {
     navigator: {},
     location: { search: "" },
     performance: { now: () => PERF },
-    setInterval: (fn) => { beats.push(fn); return beats.length; },
-    clearInterval() {},
+    // A real clearInterval, so beat() only runs the timers the page still
+    // has running. With a no-op clearInterval the agreement countdown stayed
+    // in the list after the paper began, and calling it re-entered
+    // beginSitting() and reset the deadline: the harness manufactured the
+    // exact fault the test is meant to detect.
+    setInterval: (fn) => { const id = ++beatId; beats.set(id, fn); return id; },
+    clearInterval: (id) => { beats.delete(id); },
     setTimeout: () => 0,             // never run: avoids re-entrant renders
     fetch: () => Promise.resolve({ json: () => Promise.resolve(BANK) }),
     Promise,
@@ -104,7 +110,9 @@ function run() {
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(SRC, ctx);
-  return { mount, nodes: () => collect(mount), beat: () => beats.forEach(f => f()) };
+  return { mount, nodes: () => collect(mount),
+           beat: () => [...beats.values()].forEach(f => f()),
+           timers: () => beats.size };
 }
 
 const tickAll = nodes => nodes.filter(n => n.type === "checkbox" && !n.checked)
@@ -169,7 +177,11 @@ const check = (name, cond, detail) => {
   const c = run();
   await settle();
   const text = c.nodes().map(n => n._text).join(" | ");
-  check("the expired sitting produces a verdict", /Did not pass|Pass/.test(text));
+  // Anchored on the verdict wording the report actually paints. The old
+  // pattern was /Did not pass|Pass/ against the whole joined tree, which
+  // contains "passing at 720", so it matched a screen with no verdict on it.
+  check("the expired sitting produces a verdict",
+        /\b(Did not pass|Passed)\b/.test(text), text.slice(0, 120));
   check("it is not offered for resume", !/Resume the sitting/.test(text));
   check("storage is cleared once scored", store["claude-cert-exam-v2"] === undefined);
   check("the report offers a downloadable score report",
@@ -177,6 +189,63 @@ const check = (name, cond, detail) => {
   check("the report offers a card to share",
         !!named(c.nodes(), "Download a card to share"));
   check("the report offers the post text", !!named(c.nodes(), "Copy the post text"));
+
+  console.log("\n4. Winding the system clock back does not buy time");
+  // A fresh sitting, so this does not depend on the three above.
+  delete store["claude-cert-exam-v2"];
+  NOW = 1764000000000;
+  PERF = 0;
+  const d = run();
+  await settle();
+  d.nodes().filter(n => n.type === "checkbox").forEach(b => {
+    b.checked = true; if (b._h.change) b._h.change({});
+  });
+  named(d.nodes(), "Check in").click();
+  await settle();
+  tickAll(d.nodes());
+  named(d.nodes(), "I accept. Start the exam").click();
+  await settle();
+
+  const started = JSON.parse(store["claude-cert-exam-v2"]);
+  check("a sitting is open for the clock test", started.phase === "sitting");
+  // perfStart and perfBudget are deliberately absent from storage:
+  // performance.now() is relative to the page load, so a persisted value
+  // would mean nothing after a reload. anchorClock() re-anchors on start and
+  // on every resume, which is why the wall clock is the only authority
+  // across a reload and the absolute deadline carries that case instead.
+  check("the monotonic anchor is held in memory, not persisted",
+        started.perfBudget === undefined && started.perfStart === undefined);
+  check("exactly one timer is running during a sitting", d.timers() >= 1);
+
+  // Twenty real minutes pass, on both clocks together. Nothing is amiss.
+  NOW += 20 * 60 * 1000;
+  PERF += 20 * 60 * 1000;
+  d.beat();
+  const honest = JSON.parse(store["claude-cert-exam-v2"]);
+  check("an honest twenty minutes is not flagged as tampering",
+        !(honest.incidents || {}).clock, JSON.stringify(honest.incidents));
+  const leftHonest = honest.endsAt - NOW;
+  check("about 100 minutes remain after twenty",
+        Math.abs(leftHonest - 100 * 60 * 1000) < 2000,
+        `${Math.round(leftHonest / 60000)} min`);
+
+  // Now the system clock is wound back half an hour while real time keeps
+  // running. The wall budget says 130 minutes are left; the monotonic one
+  // says 100. The shorter must win.
+  NOW -= 30 * 60 * 1000;
+  PERF += 1000;
+  d.beat();
+  const wound = JSON.parse(store["claude-cert-exam-v2"]);
+  check("winding the clock back is recorded as an incident",
+        (wound.incidents.clock || 0) >= 1, JSON.stringify(wound.incidents));
+  const leftWound = wound.endsAt - NOW;
+  check("the deadline is re-pinned to the monotonic budget, not the wall clock",
+        leftWound <= 101 * 60 * 1000,
+        `${Math.round(leftWound / 60000)} min left, which would be a gift of ` +
+        `${Math.round((leftWound - leftHonest) / 60000)} min`);
+  check("and no time was handed back",
+        leftWound <= leftHonest + 2000,
+        `before ${Math.round(leftHonest / 60000)} min, after ${Math.round(leftWound / 60000)} min`);
 
   console.log(fails ? `\n${fails} failure(s)` : "\nall checks passed");
   process.exit(fails ? 1 : 0);

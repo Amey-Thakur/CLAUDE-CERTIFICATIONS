@@ -120,7 +120,7 @@ The exam's model answer for prompt injection, worth memorizing as a pattern: tre
 
 ## Recall list
 
-53 questions, 120 minutes, 720 of 1,000 to pass, closed book, $125 list, counts toward partner tier eligibility, credential valid 12 months with free renewal, retake waits of 14, 30, then 90 days.
+53 questions, 120 minutes, 720 on the 100 to 1,000 scale to pass, closed book, $125 list, counts toward partner tier eligibility, credential valid 12 months with free renewal, retake waits of 14, 30, then 90 days.
 
 ---
 

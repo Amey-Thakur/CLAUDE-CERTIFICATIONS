@@ -75,7 +75,7 @@ The tradeoff table to know cold:
 
 ## Recall list
 
-Facts worth having instantly available on exam day: 60 questions, 120 minutes, 720 of 1,000 to pass, closed book, results on screen immediately, badge via Credly, credential valid 12 months with a free renewal assessment, retake waits of 14, 30, then 90 days, and the Associate exam does not count toward partner tier eligibility.
+Facts worth having instantly available on exam day: 60 questions, 120 minutes, 720 on the 100 to 1,000 scale to pass, closed book, results on screen immediately, badge via Credly, credential valid 12 months with a free renewal assessment, retake waits of 14, 30, then 90 days, and the Associate exam does not count toward partner tier eligibility.
 
 ---
 
