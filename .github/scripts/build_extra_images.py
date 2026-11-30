@@ -24,7 +24,6 @@ from build_images import (SHADE, footer_at, record_build,   # noqa: E402
     claude_symbol, esc, footer, render,
 )
 
-HEAD_NOTE = "A community study resource. Not affiliated with or endorsed by Anthropic."
 
 # The flashcard artwork states the size of the deck. Typed by hand it said 126
 # while the deck held 181, and the wrong figure was rendered into a PNG that

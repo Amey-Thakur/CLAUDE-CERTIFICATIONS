@@ -198,7 +198,7 @@ No. The official program lives on [Anthropic Partner Academy](https://anthropic-
 
 **What is in it?**
 
-Study guides and the mirrored official exam guide for all five certifications, the maintainer's study notes, a one-page cheat sheet each, 390 original practice questions with rationales, three timed mock exams per certification, 181 flashcards that import into Anki, a progress tracker, a full-length exam simulator, and a 35-page printable companion for working on paper.
+Study guides and the mirrored official exam guide for all five certifications, the maintainer's study notes, a one-page cheat sheet each, 390 original practice questions with rationales, three timed mock exams per certification, 181 flashcards that import into Anki, a progress tracker, a full-length exam simulator, and a 36-page printable companion for working on paper.
 
 It exists three ways: [a repository to read](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS), [a website to search](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/), and one file to print.
 

@@ -687,6 +687,78 @@ def cert_page(cert, label=None):
       title=f'Claude Certified {cert["role"].title()}, {cert["level"]}')
 
 
+def december_page(label):
+    """The 7 December 2026 revision of three of the five papers.
+
+    Every figure here is from the mirrored exam-guide-2026-12-07.pdf files and
+    agrees with the domain tables the certifications page publishes for the
+    revised exams.
+    """
+    rows = "".join(
+        f'<tr><td>{name}</td>'
+        f'<td style="text-align:right;width:20mm" class="muted">{was}</td>'
+        f'<td style="text-align:right;width:20mm;font-weight:600">{now}</td></tr>'
+        for name, was, now in (
+            ("Associate \u2013 Foundations", "60 items", "70 items"),
+            ("Developer \u2013 Foundations", "53 items", "70 items"),
+            ("Architect \u2013 Professional", "63 items", "70 items"),
+        ))
+    dev = "".join(
+        f'<tr><td>{name}</td>'
+        f'<td style="text-align:right;width:18mm" class="muted">{was}</td>'
+        f'<td style="text-align:right;width:18mm;font-weight:600">{now}</td></tr>'
+        for name, was, now in (
+            ("Applications and Integration", "33.1%", "20%"),
+            ("Agents and Workflows", "14.7%", "17%"),
+            ("Prompt and Context Engineering", "11.0%", "15%"),
+            ("Model Selection and Optimization", "16.8%", "12%"),
+            ("Eval, Testing, and Debugging", "2.6%", "10%"),
+            ("Tools and MCP", "10.6%", "10%"),
+            ("Claude Code", "3.1%", "8%"),
+            ("Security and Safety", "8.1%", "8%"),
+        ))
+    return page(f'''<h3 style="color:#c15f3c">Before you book</h3>
+      <h1>Three exams change on 7 December 2026</h1>
+      <p>Anthropic publishes two editions of three exam guides and asks you to
+      prepare from the one matching your exam date. Everything else in this
+      companion describes the papers as they are sat
+      <strong>through 6 December</strong>. Architect \u2013 Foundations and
+      Developer \u2013 Professional are not revised.</p>
+      <div class="cols grow">
+        <div class="col">
+          <h3>What changes</h3>
+          <table class="blueprint"><tbody>{rows}</tbody></table>
+          <p style="font-size:10pt">On all three the paper becomes
+          <strong>70 items, of which 60 are scored and 10 are unscored</strong>,
+          and the format narrows to <strong>scenario-based multiple-choice
+          only</strong>. Advice about items that ask for more than one response
+          stops applying to these three.</p>
+          <p style="font-size:10pt">Pace becomes about 103 seconds an item
+          rather than two minutes.</p>
+          <h3>What does not</h3>
+          <p style="font-size:10pt;margin-bottom:0">120 minutes. 720 on the 100
+          to 1,000 range. The fees. Twelve months of validity with free
+          renewal. The retake and attempt rules.</p>
+        </div>
+        <div class="col">
+          <h3>The blueprint that moves most</h3>
+          <p style="font-size:10pt">Developer \u2013 Foundations reweights every
+          domain, and the two it was rational to skim become the two you
+          cannot.</p>
+          <table class="blueprint"><tbody>{dev}</tbody></table>
+          <p style="font-size:10pt;margin-bottom:0">Associate \u2013 Foundations
+          drops to six domains and renames all of them; Troubleshooting and
+          Optimization is removed. Architect \u2013 Professional halves
+          Stakeholder Communication, from 14% to 7%. Both revised blueprints
+          are printed in full on the website.</p>
+        </div>
+      </div>
+      <p class="muted" style="font-size:9.5pt;margin-bottom:0">Both editions of
+      all three guides are mirrored, with their versions and source URLs, at
+      {link(SITE, SITE_URL)}</p>''', label,
+      title="Three exams change on 7 December 2026")
+
+
 def preparing():
     return page('''<h1>Preparing</h1>
       <div class="cols grow">
@@ -864,6 +936,7 @@ def build_html():
                                          "card-architect-scenarios.png", label,
                                          f'Practice questions framed inside these scenarios are in the practice '
                                          f'engine at {link(SITE, SITE_URL)}'))
+    exam_pages.append(december_page("Part 2: Know your exam"))
     parts.append((2, "Know your exam",
                   "A page of facts and a cheat sheet for each certification: the blueprint with real domain weights, "
                   "and the rules that decide questions.",
@@ -944,7 +1017,7 @@ DATE_FIELD = re.compile(rb"/(CreationDate|ModDate) \((D:[^)]*)\)")
 
 # Chrome also stamps its own version, into /Creator as HeadlessChrome/N.0.0.0
 # and into /Producer as Skia/PDF mN. A browser upgrade therefore changed the
-# file while all 35 pages of text stayed byte for byte identical, which is how
+# file while all 36 pages of text stayed byte for byte identical, which is how
 # a Chrome 153 to 155 upgrade on 15 October 2026 nearly stored a 2 MB blob for
 # no reader-visible change. Neither field describes the document, so both are
 # normalized the same way the dates are.
@@ -1002,10 +1075,18 @@ def main() -> int:
             if keep_if_unchanged(previous):
                 print(f"{OUT_PDF.name}: content unchanged, kept the committed file")
             print(f"{OUT_PDF.name}: {OUT_PDF.stat().st_size // 1024} KB")
+            # Every file the cover's figures and the proof page are read
+            # from. question-bank.json and flashcards.tsv were missing here
+            # once, and the released PDF's cover said 345 questions while the
+            # bank held 390 with every check green. badges.json and the
+            # certificate PDFs feed the same cover and the badge grid, and
+            # were still undeclared.
             record_build("companion", [
                 __file__, Path(__file__).with_name("build_images.py"),
                 ROOT / "guide" / "glossary.md", ROOT / "certificates" / "README.md",
                 ROOT / "question-bank.json", ROOT / "flashcards.tsv",
+                ROOT / "certificates" / "badges" / "badges.json",
+                *sorted((ROOT / "certificates").glob("*.pdf")),
                 *sorted(EMBEDDED),
             ])
         else:

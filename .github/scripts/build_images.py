@@ -192,13 +192,33 @@ def avatar(x, y, size):
     )
 
 
+#: Every card paints the Anthropic wordmark, because the facts on it come from
+#: Anthropic's own documents and the source belongs on the image. A wordmark
+#: with no qualifier reads as endorsement once the card is saved and reposted
+#: without the page around it, which is the whole point of a shareable card.
+#:
+#: The constant for this sentence existed in build_extra_images.py and was
+#: referenced nowhere, so ten of the eleven generated cards carried the
+#: wordmark and no disclaimer. It lives here now, where the wordmark is drawn,
+#: and it is unconditional.
+NOT_AFFILIATED = "Not affiliated with or endorsed by Anthropic"
+
+
 def footer_at(x0, x1, y, note=None):
-    """The standing credit line: who made this, where it lives, whose exams it covers."""
+    """The standing credit line: who made this, where it lives, whose exams it covers.
+
+    The band is y to y+62 whether or not a sourcing note is passed. Some cards
+    clear the footer by only 14px, so the disclaimer is fitted into the
+    existing height rather than added below it: the wordmark moves up six
+    pixels and the right column becomes two lines.
+    """
     parts = [f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{RULE}"/>']
     parts.append(avatar(x0, y + 20, 40))
     parts.append(f'<text x="{x0 + 54}" y="{y + 40}" font-size="15" font-weight="600" fill="{BODY}">{AUTHOR}</text>')
     parts.append(f'<text x="{x0 + 54}" y="{y + 58}" font-size="13.5" fill="{MUTED}">{REPO}</text>')
-    parts.append(anthropic_wordmark(x1 - 130, y + 26, 130))
+    parts.append(anthropic_wordmark(x1 - 130, y + 20, 130))
+    parts.append(f'<text x="{x1}" y="{y + 48}" font-size="12" fill="{FAINT}" '
+                 f'text-anchor="end">{esc(NOT_AFFILIATED)}</text>')
     if note:
         parts.append(f'<text x="{x1}" y="{y + 62}" font-size="12" fill="{FAINT}" text-anchor="end">{esc(note)}</text>')
     return "".join(parts)
