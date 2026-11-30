@@ -151,13 +151,14 @@ def main() -> int:
             seen.add(card[0])
             unique.append(card)
 
-    TSV.write_text("\n".join("\t".join(c) for c in unique) + "\n", encoding="utf-8")
+    TSV.write_text("\n".join("\t".join(c) for c in unique) + "\n",
+                   encoding="utf-8", newline="\n")
     print(f"{TSV.name}: {len(unique)} cards")
 
     # The website's flip cards read this; the TSV stays the portable export.
     JSON_OUT.write_text(json.dumps(
         {"cards": [{"front": f, "back": b, "tags": tg.split()} for f, b, tg in unique]},
-        indent=1) + chr(10), encoding="utf-8")
+        indent=1) + chr(10), encoding="utf-8", newline="\n")
     print(f"{JSON_OUT.name}: written")
 
     groups = {}
@@ -212,7 +213,7 @@ def main() -> int:
     # actually be updated.
     body += ["---", "", "Facts drawn from the official Anthropic exam guides. "
              "[Repository index](../README.md)", ""]
-    MD.write_text("\n".join(body), encoding="utf-8")
+    MD.write_text("\n".join(body), encoding="utf-8", newline="\n")
     print(f"{MD.name}: written")
     return 0
 

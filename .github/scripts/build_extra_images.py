@@ -704,9 +704,29 @@ def main() -> int:
         "flashcard-back.svg": flashcard_back(),
         "exam-simulator-report.svg": score_report_card(),
     }
+    # --check compares and writes nothing; it used to be an unrecognised
+    # argument that fell straight through to the write path below, so a
+    # maintainer running a read-only check rewrote every card instead.
+    if "--check" in sys.argv:
+        drift = []
+        for name, svg in images.items():
+            path = ASSETS / name
+            have = path.read_text(encoding="utf-8") if path.exists() else None
+            if have is None:
+                drift.append(f"{name}: missing")
+            elif have != svg + "\n":
+                drift.append(f"{name}: on disk differs from what this script builds")
+        for d in drift:
+            print(f"  FAIL  {d}")
+        if drift:
+            print(f"\n  {len(drift)} generated card(s) are out of date. Run with --render.")
+            return 1
+        print(f"  all {len(images)} generated cards match their sources")
+        return 0
+
     for name, svg in images.items():
         path = ASSETS / name
-        path.write_text(svg + "\n", encoding="utf-8")
+        path.write_text(svg + "\n", encoding="utf-8", newline="\n")
         print(f"wrote {name}")
         if "--render" in sys.argv:
             render(path)

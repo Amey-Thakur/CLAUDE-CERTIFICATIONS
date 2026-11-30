@@ -457,7 +457,8 @@ def record_build(name, inputs):
     data = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     data[name] = {Path(p).resolve().relative_to(ROOT).as_posix(): _hash(p)
                   for p in sorted(set(map(str, inputs)))}
-    MANIFEST.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n",
+                        encoding="utf-8", newline="\n")
     print(f"recorded {len(data[name])} inputs for '{name}'")
 
 
@@ -497,9 +498,31 @@ def main() -> int:
     for cert in CERTS:
         images[f"cheat-sheet-{cert['slug']}.svg"] = cheat_sheet(cert)
 
+    # --check compares and writes nothing. It used to be an unrecognised
+    # argument that fell straight through to the write path below, so a
+    # maintainer running a read-only check rewrote every SVG instead.
+    if "--check" in sys.argv:
+        drift = []
+        for name, svg in images.items():
+            path = ASSETS / name
+            want = svg + "\n"
+            have = path.read_text(encoding="utf-8") if path.exists() else None
+            if have is None:
+                drift.append(f"{name}: missing")
+            elif have != want:
+                drift.append(f"{name}: on disk differs from what this script builds")
+        for d in drift:
+            print(f"  FAIL  {d}")
+        if drift:
+            print(f"\n  {len(drift)} generated image(s) are out of date. "
+                  f"Run with --render.")
+            return 1
+        print(f"  all {len(images)} generated images match their sources")
+        return 0
+
     for name, svg in images.items():
         path = ASSETS / name
-        path.write_text(svg + "\n", encoding="utf-8")
+        path.write_text(svg + "\n", encoding="utf-8", newline="\n")
         print(f"wrote {name}")
         if "--render" in sys.argv:
             render(path)
