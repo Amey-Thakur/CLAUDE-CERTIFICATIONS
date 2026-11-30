@@ -183,7 +183,7 @@ def main() -> int:
         "and Architect \u2013 Professional are revised on 7 December: "
         "[what changes](program-changes.md#december-7-three-exams-are-rewritten). "
         "The Developer \u2013 Foundations weight cards need the most care, because "
-        "every weight on that paper moves and two move by a factor of three. The "
+        "every weight on that paper moves and evaluation nearly quadruples. The "
         "rule, policy and glossary cards are unaffected.",
         "",
         widget.rstrip(),

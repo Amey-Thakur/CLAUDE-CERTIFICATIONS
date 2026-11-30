@@ -125,7 +125,7 @@ This is the largest of the three December revisions.
 
 Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $125 fee, no prerequisites, 12 months of validity. The eight domains keep their identities; one is renamed from Tools and MCPs to **Tools and MCP**.
 
-Every weight moves, and two move by a factor of three or more.
+Every weight moves, and one moves by a factor of almost four.
 
 | Domain | Through 6 December | From 7 December |
 | --- | :---: | :---: |

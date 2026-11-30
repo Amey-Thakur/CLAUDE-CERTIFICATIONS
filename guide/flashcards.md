@@ -4,7 +4,7 @@
 Every fact, weight, rule, and term in this repository as a deck of 181 cards. Turn them here, or take the file and study them anywhere.
 
 > [!IMPORTANT]
-> **The weight and item-count cards describe the exams as sat through 6 December 2026.** Associate – Foundations, Developer – Foundations and Architect – Professional are revised on 7 December: [what changes](program-changes.md#december-7-three-exams-are-rewritten). The Developer – Foundations weight cards need the most care, because every weight on that paper moves and two move by a factor of three. The rule, policy and glossary cards are unaffected.
+> **The weight and item-count cards describe the exams as sat through 6 December 2026.** Associate – Foundations, Developer – Foundations and Architect – Professional are revised on 7 December: [what changes](program-changes.md#december-7-three-exams-are-rewritten). The Developer – Foundations weight cards need the most care, because every weight on that paper moves and evaluation nearly quadruples. The rule, policy and glossary cards are unaffected.
 
 <div id="deck" class="quiz">
   <noscript>The interactive deck needs JavaScript. Every card is written out further down this page.</noscript>

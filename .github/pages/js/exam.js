@@ -45,14 +45,41 @@
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
   var KEY = "claude-cert-exam-v2", NAME_KEY = "claude-cert-exam-name";
 
-  /* Read from the mirrored exam guides. */
+  /* Read from the mirrored exam guides.
+
+     Associate - Foundations, Developer - Foundations and Architect -
+     Professional are revised with effect from 7 December 2026: 70 items of
+     which 60 are scored, and scenario-based multiple-choice only. Both
+     editions are mirrored in this repository, so the table carries both and
+     the sitting date decides which one is dealt.
+
+     This was a flat set of literals, which would have run three of the five
+     papers at the wrong length from that date, on a page whose whole claim is
+     the real item count. Architect - Foundations and Developer - Professional
+     are not revised and carry no second edition. */
+  var REVISED_FROM = Date.UTC(2026, 11, 7);   /* 7 December 2026, UTC */
   var EXAMS = {
-    "associate-foundations":  { code: "CCAO-F", name: "Claude Certified Associate, Foundations",  items: 60, scored: 60, minutes: 120 },
-    "developer-foundations":  { code: "CCDV-F", name: "Claude Certified Developer, Foundations",  items: 53, scored: 53, minutes: 120 },
-    "developer-professional": { code: "CCDV-P", name: "Claude Certified Developer, Professional", items: 70, scored: 60, minutes: 120 },
-    "architect-foundations":  { code: "CCAR-F", name: "Claude Certified Architect, Foundations",  items: 60, scored: 60, minutes: 120 },
-    "architect-professional": { code: "CCAR-P", name: "Claude Certified Architect, Professional", items: 63, scored: 63, minutes: 120 }
+    "associate-foundations":  { code: "CCAO-F", name: "Claude Certified Associate, Foundations",  items: 60, scored: 60, minutes: 120, mixedFormat: true, revised: { items: 70, scored: 60 } },
+    "developer-foundations":  { code: "CCDV-F", name: "Claude Certified Developer, Foundations",  items: 53, scored: 53, minutes: 120, mixedFormat: true, revised: { items: 70, scored: 60 } },
+    "developer-professional": { code: "CCDV-P", name: "Claude Certified Developer, Professional", items: 70, scored: 60, minutes: 120, mixedFormat: true },
+    "architect-foundations":  { code: "CCAR-F", name: "Claude Certified Architect, Foundations",  items: 60, scored: 60, minutes: 120, mixedFormat: true },
+    "architect-professional": { code: "CCAR-P", name: "Claude Certified Architect, Professional", items: 63, scored: 63, minutes: 120, mixedFormat: true, revised: { items: 70, scored: 60 } }
   };
+
+  /* Resolved once, against the clock the page is loaded with. A candidate
+     sitting on 7 December or later gets the revised paper. */
+  (function applyRevision() {
+    if (Date.now() < REVISED_FROM) return;
+    for (var slug in EXAMS) {
+      if (!Object.prototype.hasOwnProperty.call(EXAMS, slug)) continue;
+      var e = EXAMS[slug];
+      if (!e.revised) continue;
+      e.items = e.revised.items;
+      e.scored = e.revised.scored;
+      e.mixedFormat = false;          /* scenario-based multiple choice only */
+      e.isRevised = true;
+    }
+  }());
   var PASS = 720, SCALE_LO = 100, SCALE_HI = 1000, AGREE_SECONDS = 300;
 
   var INCIDENT_LABEL = {
@@ -587,6 +614,9 @@
       var e = EXAMS[pick.value] || EXAMS[usable[0]];
       facts.innerHTML = "";
       [["Exam code", e.code],
+       ["Edition", e.isRevised
+          ? "revised, effective 7 December 2026"
+          : (e.revised ? "current, until 6 December 2026" : "current")],
        ["Items", e.items === e.scored ? String(e.items) : e.items + ", of which " + e.scored + " are scored"],
        ["Testing time", e.minutes + " minutes"],
        ["Seat time", (e.minutes + AGREE_SECONDS / 60) + " minutes, including the agreement"],
@@ -792,11 +822,17 @@
        "There is no penalty for a wrong answer over a blank one, and an " +
        "unanswered item scores zero. Never leave one empty. If you are stuck, " +
        "eliminate what you can, choose, flag it, and move."],
-      ["Multiple response",
-       "The real paper mixes single-answer and multiple-response items, and each " +
-       "one states how many options to select. An item asking for two that gets " +
-       "one is wrong, not half right. Every item in this simulator is " +
-       "single-answer, so that reading habit is not drilled here."],
+      ["Item format",
+       S.exam.mixedFormat
+         ? "The real paper mixes single-answer and multiple-response items, and each " +
+           "one states how many options to select. An item asking for two that gets " +
+           "one is wrong, not half right. Every item in this simulator is " +
+           "single-answer, so that reading habit is not drilled here."
+         : "From 7 December 2026 this paper is scenario-based multiple-choice only, " +
+           "so there are no multiple-response items to count options for. Every item " +
+           "sets a situation first and asks what to do about it; read the scenario " +
+           "before the options, because the options are written to be plausible " +
+           "answers to a different reading of it."],
       ["Flag and review",
        "Flagging costs nothing and changes nothing about the item. Use it freely. " +
        "The review screen shows every item at once, which is the fastest way to " +

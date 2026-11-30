@@ -180,9 +180,10 @@ def main() -> int:
         "importable into Anki, Quizlet, or RemNote.",
         f"- [Printable companion]({REPO}/raw/main/claude-certifications-companion.pdf): "
         f"the whole guide as a {companion_pages()}-page A4 PDF.",
-        f"- [Study archive]({REPO}/raw/main/Claude%20Certifications%20Study%20Guide.pdf): "
-        "the five study guides, mock exams, cheat sheets and program guide "
-        "gathered into one PDF.",
+        f"- [Repository overview]({REPO}/raw/main/Claude%20Certifications%20Study%20Guide.pdf): "
+        "a 15-page introduction to this repository written in September 2026, when the "
+        "program had four certifications. Superseded for study purposes by the printable "
+        "companion above; kept for reference.",
         f"- [Certificates]({BASE}/certificates/index.html): the maintainer's 22 course certificates "
         "with verification links and completion dates.",
         "",

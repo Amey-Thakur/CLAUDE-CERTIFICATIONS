@@ -92,7 +92,7 @@ Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $175 fee, the prerequ
 | Developer Productivity and Operational Enablement | 7% | **8%** |
 | Stakeholder Communication and Lifecycle Management | 14% | **7%** |
 
-One change dominates: stakeholder communication and lifecycle management is halved, from 14% to 7%, and becomes the lightest domain on the paper. The seven points move to the four technical domains. The combination of governance and stakeholder communication, which this page describes as 28% of the exam and more than a quarter of the questions, becomes 23%.
+One change dominates: stakeholder communication and lifecycle management is halved, from 14% to 7%, and becomes the lightest domain on the paper. The seven points are spread across the five domains that gain: integration and governance take two each, and solution design, evaluation and developer productivity one each. The combination of governance and stakeholder communication, which this page describes as 28% of the exam and more than a quarter of the questions, becomes 23%.
 
 The top four domains now carry 72% between them, up from 66%, so the revised paper is more concentrated in design, integration and evaluation than the current one.
 

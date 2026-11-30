@@ -83,7 +83,7 @@ Everything above describes the exam as it is sat through **6 December 2026**. A 
 
 Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $99 fee, no prerequisites, 12 months of validity.
 
-The blueprint is rewritten rather than reweighted. Every domain is renamed, and Troubleshooting and Optimization is removed.
+The blueprint is rewritten rather than reweighted. Five of the six domains are renamed, Configuration and Knowledge Management keeps its name, and Troubleshooting and Optimization is removed.
 
 | # | Domain, from 7 December | Weight |
 | :---: | --- | :---: |

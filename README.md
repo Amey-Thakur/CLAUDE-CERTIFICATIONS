@@ -54,10 +54,10 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 
 <br>
 
-> [!IMPORTANT]
-> **The study material in one document: [Claude Certifications Study Guide](Claude%20Certifications%20Study%20Guide.pdf)**
+> [!NOTE]
+> **A standing overview of this repository: [Claude Certifications Study Guide](Claude%20Certifications%20Study%20Guide.pdf)**
 >
-> An independent study archive for the five certifications: the five study guides, the mock exams, the cheat sheets and the program guide gathered into a single file. It is a different document from the printable companion above, which flows this guide into five parts for printing; the archive is the study material itself, collected.
+> Fifteen pages introducing the repository and what each folder holds, written in September 2026. It describes the program as it stood then, when there were four certifications, so its scope section and its counts are out of date; it has no generator here and is kept as written rather than silently refreshed. For the current study material in one document, use the printable companion above, which is generated from these pages and rebuilt with every release.
 >
 > [![Read it here](https://img.shields.io/badge/Read-in%20the%20browser-0969DA?style=flat&logo=readthedocs&logoColor=white)](Claude%20Certifications%20Study%20Guide.pdf) [![Download the PDF](https://img.shields.io/badge/Download-the%20PDF-D97757?style=flat&logo=anthropic&logoColor=white)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/Claude%20Certifications%20Study%20Guide.pdf)
 

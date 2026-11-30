@@ -83,6 +83,11 @@ function run() {
   const fakeDate = function (...a) { return new (Date.bind.apply(Date, [null, ...a]))(); };
   fakeDate.now = nowFn;
   fakeDate.prototype = Date.prototype;
+  // The stub only carried .now, so any other Date static the page used threw
+  // at load. exam.js reads Date.UTC to fix the date the revised papers take
+  // effect, and the whole suite failed to parse rather than reporting a fault.
+  fakeDate.UTC = Date.UTC;
+  fakeDate.parse = Date.parse;
 
   const ctx = {
     document, localStorage, console,
@@ -246,6 +251,66 @@ const check = (name, cond, detail) => {
   check("and no time was handed back",
         leftWound <= leftHonest + 2000,
         `before ${Math.round(leftHonest / 60000)} min, after ${Math.round(leftWound / 60000)} min`);
+
+  console.log("\n5. From 7 December 2026 the revised papers are dealt");
+  // Everything above runs on a clock set before the revision, so it only
+  // exercises the current editions. This is the branch that decides whether a
+  // candidate sitting on the day gets a paper of the right length.
+  const EXPECTED = {
+    "CCAO-F": { before: 60, after: 70 },
+    "CCDV-F": { before: 53, after: 70 },
+    "CCAR-P": { before: 63, after: 70 },
+    // Not revised: these must not move.
+    "CCAR-F": { before: 60, after: 60 },
+    "CCDV-P": { before: 70, after: 70 },
+  };
+
+  // The picker renders "<name>  (<code>, <n> items)".
+  const itemCounts = nodes => {
+    const out = {};
+    for (const n of nodes) {
+      const m = /\((CC[A-Z-]+), (\d+) items\)/.exec(n._text || "");
+      if (m) out[m[1]] = Number(m[2]);
+    }
+    return out;
+  };
+
+  for (const [when, offset] of [["before", -86400000], ["after", 86400000]]) {
+    delete store["claude-cert-exam-v2"];
+    NOW = Date.UTC(2026, 11, 7) + offset;
+    PERF = 0;
+    const r = run();
+    await settle();
+    const counts = itemCounts(r.nodes());
+    check(`${when} 7 December: the picker lists all five exams`,
+          Object.keys(counts).length === 5, JSON.stringify(counts));
+    for (const code of Object.keys(EXPECTED)) {
+      const want = EXPECTED[code][when];
+      check(`${when}: ${code} offers ${want} items`,
+            counts[code] === want, `got ${counts[code]}`);
+    }
+  }
+
+  // And the paper itself, not just the label: deal one and count it.
+  delete store["claude-cert-exam-v2"];
+  NOW = Date.UTC(2026, 11, 7) + 86400000;
+  PERF = 0;
+  const rev = run();
+  await settle();
+  rev.nodes().filter(n => n.type === "checkbox").forEach(b => {
+    b.checked = true; if (b._h.change) b._h.change({});
+  });
+  named(rev.nodes(), "Check in").click();
+  await settle();
+  tickAll(rev.nodes());
+  named(rev.nodes(), "I accept. Start the exam").click();
+  await settle();
+  const dealt = JSON.parse(store["claude-cert-exam-v2"]);
+  check("a revised sitting deals a 70-item paper",
+        dealt.items.length === 70, `got ${dealt.items.length}`);
+  check("ten of its items are unscored",
+        dealt.items.filter(i => i.unscored).length === 10,
+        `got ${dealt.items.filter(i => i.unscored).length}`);
 
   console.log(fails ? `\n${fails} failure(s)` : "\nall checks passed");
   process.exit(fails ? 1 : 0);

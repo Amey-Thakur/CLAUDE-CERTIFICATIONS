@@ -345,10 +345,17 @@ def image_page(title, blurb, image, label, note=None):
 
 
 def flashcard_page(label):
-    """Both faces of one card, so the deck is shown rather than described."""
+    """Both faces of one card, so the deck is shown rather than described.
+
+    The count is read from the deck. It was typed as "one hundred and ten" in
+    the same sentence that claims the cards cannot drift out of date, while
+    the deck held 181 and this PDF's own cover said so.
+    """
+    cards = len([x for x in (ROOT / "flashcards.tsv")
+                 .read_text(encoding="utf-8").splitlines() if x.strip()])
     return page(f'''<h2>The deck, one card at a time</h2>
       <p class="muted" style="max-width:210mm">Every fact, domain weight, rule, and glossary term in this companion is
-      also a flashcard. One hundred and ten of them, generated from the same source as everything you have read, so
+      also a flashcard. {cards} of them, generated from the same source as everything you have read, so
       they cannot drift out of date.</p>
       <div class="cols grow" style="margin-top:4mm">
         <div class="col"><div class="media"><img src="{data_uri("flashcard-front.png")}"
@@ -363,6 +370,8 @@ def flashcard_page(label):
 
 
 def worked_question_page(label):
+    _bank = json.loads((ROOT / "question-bank.json").read_text(encoding="utf-8"))
+    _total = len(_bank["questions"])
     """One real question, worked through. The companion describes the practice
     material everywhere else; this is the page that shows it."""
     return page(f'''<h3>What the questions actually look like</h3>
@@ -399,8 +408,8 @@ def worked_question_page(label):
           autonomy. Every distractor here is something a working engineer might genuinely try first, which is
           exactly how the real exam builds its options: plausible, and wrong for a reason you can name.</p>
           <div class="callout" style="margin-top:3mm">
-            <strong>There are 319 more.</strong> Three hundred and twenty original questions, eighty per
-            certification, split between topic practice and three timed mock exams each. Every one carries this
+            <strong>There are {_total - 1} more.</strong> {_total} original questions across the five
+            certifications, split between topic practice and three timed mock exams each. Every one carries this
             kind of reasoning, not just a letter.
             <div style="margin-top:2mm;font-weight:600">{link(SITE, SITE_URL)}</div>
           </div>
@@ -754,7 +763,7 @@ def december_page(label):
           cannot.</p>
           <table class="blueprint"><tbody>{dev}</tbody></table>
           <p style="font-size:10pt;margin-bottom:0">Associate \u2013 Foundations
-          drops to six domains and renames all of them; Troubleshooting and
+          drops to six domains and renames five of them; Troubleshooting and
           Optimization is removed. Architect \u2013 Professional halves
           Stakeholder Communication, from 14% to 7%. Both revised blueprints
           are printed in full on the website.</p>
