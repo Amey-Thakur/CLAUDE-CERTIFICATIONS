@@ -598,11 +598,18 @@ def proof_page(label):
 
     return page(f'''<h3>Receipts, not claims</h3>
       <h1 style="font-size:25pt">The courses behind this companion</h1>
+      <!-- This page is the tightest in the companion: a badge grid, a course
+           listing and a closing line, with no slack. It overflowed on Linux
+           and not on Windows, because the font stack below names Segoe UI and
+           Helvetica Neue and embeds nothing, so Linux falls back to a wider
+           generic sans and every paragraph wraps one line further. Both
+           paragraphs here are kept short for that reason: the margin has to
+           survive the widest fallback, not just the font on the machine that
+           happens to render the PDF. -->
       <p class="lead muted" style="max-width:230mm">Every course and tutorial in the official Claude Academy
-      curriculum, completed before this companion was written. Not all of them issue anything to show:
-      {total} did, {certs} of those carry a Skilljar verification record, and {badged} carry a Claude
-      Academy badge that verifies on Anthropic\'s own domain, {shown} badges in all because one course
-      issued two.</p>
+      curriculum, completed before this companion was written. {total} issued something to show:
+      {certs} carry a Skilljar verification record and {badged} carry a Claude Academy badge on
+      Anthropic\'s own domain, {shown} badges in all because one course issued two.</p>
 
       <p style="margin:0 0 1.5mm;font-size:8.2pt;letter-spacing:0.06em;
       text-transform:uppercase;color:#8a857c;font-weight:600">The {shown} Claude Academy badges</p>
@@ -614,9 +621,9 @@ def proof_page(label):
       <div style="display:grid;grid-template-columns:repeat({columns},1fr);
       column-gap:7mm">{listing}</div>
 
-      <p class="small" style="margin-top:auto;padding-top:1mm">Every certificate, its PDF, and its verification
-      link is at {link(SITE + "/certificates", SITE_URL + "/certificates/index.html")}. The courses are free to
-      anyone on the public Academy.</p>''', label, cls="tight")
+      <p class="small" style="margin-top:auto;padding-top:1mm">Every certificate and verification link is at
+      {link(SITE + "/certificates", SITE_URL + "/certificates/index.html")}. All the courses are free.</p>''',
+      label, cls="tight")
 
 
 def glossary_page(label):

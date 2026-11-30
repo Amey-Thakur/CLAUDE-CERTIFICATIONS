@@ -75,6 +75,17 @@ python .github/scripts/build_images.py --verify
 
 If it reports something stale, run the three render commands above and commit the artifacts together with the updated manifest. The manifest is written automatically by `--render`, so there is nothing to maintain by hand.
 
+## The companion PDF is machine-dependent
+
+`companion.html` sets `font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif` and embeds no font files. Segoe UI exists on Windows, Helvetica Neue on macOS, and neither on the Linux runner, so CI falls back to a wider generic sans and every paragraph wraps one line further than it does on the machine that renders the committed PDF.
+
+Two consequences worth knowing before editing a companion page:
+
+- A page that fits locally can still overflow in CI. The layout check runs on Linux and is the stricter reader of the two; believe it over a clean local run. `The courses behind this companion` is the tightest page and has already failed this way once.
+- The committed PDF is not reproducible across platforms. Rendering it on Linux and on Windows gives different line breaks, so `git diff` on that file is not evidence of a content change.
+
+Leave several millimetres of slack on any page you edit rather than filling it to the local boundary. Embedding a font would remove the problem at the cost of licensing and roughly a megabyte, and has not been done.
+
 ## Editorial rules
 
 - Facts and recommendations stay separated. Certification pages state official facts first and put advice under a clearly labeled preparation section.
