@@ -16,9 +16,9 @@ Every entry below is dated, says what changed, and says who it still affects.
 
 ### December 7: three exams are rewritten
 
-Anthropic revises **Associate – Foundations**, **Developer – Foundations** and
+Anthropic revised **Associate – Foundations**, **Developer – Foundations** and
 **Architect – Professional** with effect from 7 December 2026. Partner Academy
-publishes both editions of each guide and asks candidates to prepare from the
+published both editions of each guide and asked candidates to prepare from the
 one matching their exam date: "Exams taken on or after December 7 will include
 updated content, so prepare with the guide that matches your exam date."
 
@@ -26,24 +26,31 @@ Each revised guide is version 1.1, effective 7 December 2026, and its document
 control page records the change as "Revised objectives, descriptions, and
 sample items".
 
-**All three papers become 70 items, of which 60 are scored and 10 are
-unscored.** That is a change from 60, 53 and 63 respectively, and it brings
+As of 7 December the certifications page still describes the revision in the
+future tense and still lists each superseded guide as the exam's primary file,
+with the revised one under an "update" heading. Both still serve. The effective
+dates printed inside the documents are what this repository follows, so
+`exam-guide.pdf` is the revised edition for these three and the edition it
+replaced is kept beside it as `exam-guide-2026-11.pdf`.
+
+**All three papers became 70 items, of which 60 are scored and 10 are
+unscored.** That is a change from 60, 53 and 63 respectively, and it brought
 them into line with Developer – Professional. The unscored items are not
 identified during the exam and do not affect the score.
 
-**The item format narrows to scenario-based multiple-choice.** The current
+**The item format narrowed to scenario-based multiple-choice.** The current
 guides for these three describe "multiple-choice and multiple-response items";
 the revised guides describe "scenario-based multiple-choice items". Advice
 about multiple-response items, including counting how many responses an item
 asks for, stops applying to these three papers on that date.
 
-**Every blueprint is rewritten.** Not reweighted at the margin: domains are
+**Every blueprint was rewritten.** Not reweighted at the margin: domains were
 renamed, merged and in one case removed.
 
 Associate – Foundations goes from seven domains to six. "Troubleshooting and
 Optimization" no longer exists as a domain.
 
-| Through 6 December | | From 7 December | |
+| Until 6 December | | From 7 December | |
 | --- | :---: | --- | :---: |
 | Output Evaluation and Validation | 21% | Output Evaluation and Quality Control | 20% |
 | Workflow Integration and Solution Design | 16% | Workflow Design and Integration | 18% |
@@ -58,7 +65,7 @@ weights are now whole numbers; the per-skill breakdown to a tenth of a percent
 is gone, and with it the one place in the program that published weights at
 that precision. "Tools and MCPs" becomes "Tools and MCP".
 
-| Domain | Through 6 December | From 7 December |
+| Domain | Until 6 December | From 7 December |
 | --- | :---: | :---: |
 | Applications and Integration | 33.1% | 20% |
 | Agents and Workflows | 14.7% | 17% |
@@ -77,7 +84,7 @@ built on the current weights spends its time in close to the wrong places.
 Architect – Professional keeps its seven domains, renames them from `&` to
 `and`, and halves one.
 
-| Domain | Through 6 December | From 7 December |
+| Domain | Until 6 December | From 7 December |
 | --- | :---: | :---: |
 | Integration | 19% | 21% |
 | Solution Design and Architecture | 17% | 18% |
@@ -93,13 +100,14 @@ free renewal, Pearson delivery, and the retake and attempt rules. Architect –
 Foundations and Developer – Professional are not revised at all; their current
 guides are the guides for every date.
 
-**Who this affects.** Anyone sitting one of those three exams on or after 7
-December 2026, and anyone studying for one now who will sit it then. Both
-editions of all three guides are mirrored in this repository, and every page
-that states a blueprint now states both. The practice questions and mock exams
-in this repository were written against the current blueprints and are being
-reviewed against the revised ones; where a question's domain tag no longer
-exists, that is said on the page rather than quietly re-tagged.
+**Who this affects.** Everyone sitting one of those three exams from 7
+December 2026 onward, which is now everyone. Both editions of all three
+guides are mirrored in this repository, the pages state the current
+blueprint and carry the superseded one as a record, and the exam simulator
+deals the revised paper. The practice questions and mock exams here were
+written against the superseded blueprints: the subject matter still
+applies, the domain tags do not match the current guides, and that is said
+on each page rather than quietly re-tagged.
 
 ### November: a fifth certification, Developer – Professional
 
@@ -401,4 +409,4 @@ with a link to the official source.
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)

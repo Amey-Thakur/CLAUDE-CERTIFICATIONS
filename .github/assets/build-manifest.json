@@ -6,8 +6,8 @@
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
     ".github/scripts/build_extra_images.py": "73cec2e7d88f3e39",
-    ".github/scripts/build_images.py": "68bcb956e6c026ed",
-    "flashcards.tsv": "0af5b7b14ad4a757"
+    ".github/scripts/build_images.py": "47b2d547d481df56",
+    "flashcards.tsv": "10633b74a73c994a"
   },
   "companion": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
@@ -18,16 +18,16 @@
     ".github/assets/card-scoring.png": "3da221c0b0574ffd",
     ".github/assets/card-study-plan.png": "bd6aa16a0bf32493",
     ".github/assets/cheat-sheet-architect-foundations.png": "a845d311589f8a2d",
-    ".github/assets/cheat-sheet-architect-professional.png": "c2acf54f47df8544",
-    ".github/assets/cheat-sheet-associate-foundations.png": "bc8932d56bd76b93",
-    ".github/assets/cheat-sheet-developer-foundations.png": "07655c134a267109",
+    ".github/assets/cheat-sheet-architect-professional.png": "85752d04801a2b0d",
+    ".github/assets/cheat-sheet-associate-foundations.png": "58db6e1c9ec6dd74",
+    ".github/assets/cheat-sheet-developer-foundations.png": "18850895d0449950",
     ".github/assets/cheat-sheet-developer-professional.png": "d82f42bcb3314082",
     ".github/assets/flashcard-back.png": "e9d3ea8a51dd1c52",
-    ".github/assets/flashcard-front.png": "fd2fca4d3de20ffa",
-    ".github/assets/roadmap.png": "6a6a3a830f358788",
-    ".github/scripts/build_companion.py": "788ff75f2ed04650",
-    ".github/scripts/build_images.py": "68bcb956e6c026ed",
-    "certificates/README.md": "c02f0423176c0c86",
+    ".github/assets/flashcard-front.png": "c66e746265a89562",
+    ".github/assets/roadmap.png": "f3fe1e4f7738bce5",
+    ".github/scripts/build_companion.py": "070abdbbf6fc5225",
+    ".github/scripts/build_images.py": "47b2d547d481df56",
+    "certificates/README.md": "adf74def956f593d",
     "certificates/ai-capabilities-and-limitations.pdf": "a22715defa331fad",
     "certificates/ai-fluency-for-builders.pdf": "c921bafd2180996e",
     "certificates/ai-fluency-for-creative-work.pdf": "eef01f6723a7ccc5",
@@ -79,8 +79,8 @@
     "certificates/introduction-to-subagents.pdf": "09ec9738b3652b13",
     "certificates/model-context-protocol-advanced-topics.pdf": "5fc4ad1a51a3a2fc",
     "certificates/teaching-ai-fluency.pdf": "a71b70345e7cd436",
-    "flashcards.tsv": "0af5b7b14ad4a757",
-    "guide/glossary.md": "2d87e880bef31b82",
+    "flashcards.tsv": "10633b74a73c994a",
+    "guide/glossary.md": "484308915f177b5a",
     "question-bank.json": "8a21b8bb867ddfee"
   },
   "images": {
@@ -89,6 +89,6 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_images.py": "68bcb956e6c026ed"
+    ".github/scripts/build_images.py": "47b2d547d481df56"
   }
 }

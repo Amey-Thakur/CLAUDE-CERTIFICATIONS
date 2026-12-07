@@ -104,9 +104,9 @@ def shared_cards():
         # three are facts about the exams rather than a stamp on the deck:
         # without them a candidate studying from the export has no way to know
         # that three of the five papers change under them.
-        ("Which exams change on 7 December 2026", "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged", "facts shared"),
-        ("What those three exams become on 7 December 2026", "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints", "facts shared"),
-        ("What does not change on 7 December 2026", "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules", "facts shared"),
+        ("Which exams were revised on 7 December 2026", "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged", "facts shared"),
+        ("What those three exams became on 7 December 2026", "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints", "facts shared"),
+        ("What the 7 December 2026 revision did not change", "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules", "facts shared"),
         ("Passing score on every Claude certification exam", "720 on a scaled range of 100 to 1,000", "facts shared"),
         ("Time limit on every Claude certification exam", "120 minutes, with about 135 minutes of total seat time", "facts shared"),
         ("How long is a Claude credential valid", "12 months from the date you earn it", "policy shared"),
@@ -184,14 +184,13 @@ def main() -> int:
         f"Every fact, weight, rule, and term in this repository as a deck of {len(unique)} cards. Turn them here, "
         "or take the file and study them anywhere.",
         "",
-        "> [!IMPORTANT]",
-        "> **The weight and item-count cards describe the exams as sat through 6 "
-        "December 2026.** Associate \u2013 Foundations, Developer \u2013 Foundations "
-        "and Architect \u2013 Professional are revised on 7 December: "
-        "[what changes](program-changes.md#december-7-three-exams-are-rewritten). "
-        "The Developer \u2013 Foundations weight cards need the most care, because "
-        "every weight on that paper moves and evaluation nearly quadruples. The "
-        "rule, policy and glossary cards are unaffected.",
+        "> [!NOTE]",
+        "> **The weight and item-count cards describe the exams as they are sat "
+        "now**, including the three revised on 7 December 2026: "
+        "[what changed](program-changes.md#december-7-three-exams-are-rewritten). "
+        "If you imported this deck before that date, re-import it: every "
+        "Developer \u2013 Foundations weight moved, and evaluation nearly "
+        "quadrupled. The rule, policy and glossary cards are unaffected.",
         "",
         widget.rstrip(),
         "",

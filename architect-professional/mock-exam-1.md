@@ -119,20 +119,20 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 
 | # | Answer | Domain | Why |
 | :---: | --- | --- | --- |
-| 1 | C | Solution Design & Architecture | Frequently changing knowledge belongs in retrieval, not in weights or a context window |
+| 1 | C | Solution Design and Architecture | Frequently changing knowledge belongs in retrieval, not in weights or a context window |
 | 2 | D | Integration | Degradation following a re-index points at chunking, embeddings, and index consistency |
 | 3 | A | Integration | At large tool counts, scoping and progressive discovery preserve selection quality |
-| 4 | B | Evaluation, Testing & Optimization | Subjective quality becomes measurable through rubrics, labeled sets, and mixed methodology |
-| 5 | C | Evaluation, Testing & Optimization | Prompt changes are production changes: regression first, then a controlled comparison |
-| 6 | D | Governance, Safety & Risk Management | Compliance boundaries are enforced architecturally before data crosses, and audited |
-| 7 | A | Governance, Safety & Risk Management | Confidence and consequence routing makes human review affordable and effective |
-| 8 | B | Stakeholder Communication & Lifecycle Management | Honest segmentation plus method and end-to-end outcome is what earns and keeps trust |
-| 9 | C | Governance, Safety & Risk Management | GDPR drives minimization, purpose limitation, and erasure, all of which shape design |
-| 10 | D | Solution Design & Architecture | Known path, deterministic orchestration; autonomy earns its complexity only when the path is not known |
-| 11 | A | Claude Models, Prompting & Context Engineering | A stable cached prefix cuts time-to-first-token and per-request cost together |
-| 12 | B | Stakeholder Communication & Lifecycle Management | A decision record captures alternatives and tradeoffs, not just the outcome |
-| 13 | C | Evaluation, Testing & Optimization | Without traces of tool calls and retrieved context, failures cannot be localized to a layer |
-| 14 | D | Developer Productivity & Operational Enablement | Shared, versioned configuration with an onboarding path is what makes adoption stick |
+| 4 | B | Evaluation, Testing, and Optimization | Subjective quality becomes measurable through rubrics, labeled sets, and mixed methodology |
+| 5 | C | Evaluation, Testing, and Optimization | Prompt changes are production changes: regression first, then a controlled comparison |
+| 6 | D | Governance, Safety, and Risk Management | Compliance boundaries are enforced architecturally before data crosses, and audited |
+| 7 | A | Governance, Safety, and Risk Management | Confidence and consequence routing makes human review affordable and effective |
+| 8 | B | Stakeholder Communication and Lifecycle Management | Honest segmentation plus method and end-to-end outcome is what earns and keeps trust |
+| 9 | C | Governance, Safety, and Risk Management | GDPR drives minimization, purpose limitation, and erasure, all of which shape design |
+| 10 | D | Solution Design and Architecture | Known path, deterministic orchestration; autonomy earns its complexity only when the path is not known |
+| 11 | A | Claude Models, Prompting, and Context Engineering | A stable cached prefix cuts time-to-first-token and per-request cost together |
+| 12 | B | Stakeholder Communication and Lifecycle Management | A decision record captures alternatives and tradeoffs, not just the outcome |
+| 13 | C | Evaluation, Testing, and Optimization | Without traces of tool calls and retrieved context, failures cannot be localized to a layer |
+| 14 | D | Developer Productivity and Operational Enablement | Shared, versioned configuration with an onboarding path is what makes adoption stick |
 | 15 | A | Integration | Least privilege plus approval gates on writes reduces the surface rather than monitoring it |
 
 ## Interpreting your score

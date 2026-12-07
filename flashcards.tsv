@@ -1,36 +1,35 @@
 Associate – Foundations: exam code	CCAO-F	facts associate-foundations
-Associate – Foundations: how many items	60 items	facts associate-foundations
+Associate – Foundations: how many items	70 items, 60 scored	facts associate-foundations
 Associate – Foundations: list fee before partner discount	$99	facts associate-foundations
-Associate – Foundations: heaviest domain and its weight	Output evaluation at 21%	blueprint associate-foundations
-Associate – Foundations: lightest domain and its weight	Troubleshooting at 10%	blueprint associate-foundations
-Associate – Foundations: domains in weight order	Output evaluation 21% → Workflow integration 16% → Governance and risk 15% → Prompting 14% → Product and model choice 12% → Configuration 12% → Troubleshooting 10%	blueprint associate-foundations
+Associate – Foundations: heaviest domain and its weight	Output evaluation and quality control at 20%	blueprint associate-foundations
+Associate – Foundations: lightest domain and its weight	Configuration and knowledge at 15%	blueprint associate-foundations
+Associate – Foundations: domains in weight order	Output evaluation and quality control 20% → Workflow design and integration 18% → Responsible use and governance 17% → Task definition and prompting 15% → Capability, model, and context choice 15% → Configuration and knowledge 15%	blueprint associate-foundations
 Associate – Foundations: who is it for	Consultants, sellers, and delivery leads	facts associate-foundations
-Associate – Foundations: weight of Output evaluation	21%	blueprint associate-foundations
-Associate – Foundations: weight of Workflow integration	16%	blueprint associate-foundations
-Associate – Foundations: weight of Governance and risk	15%	blueprint associate-foundations
-Associate – Foundations: weight of Prompting	14%	blueprint associate-foundations
-Associate – Foundations: weight of Product and model choice	12%	blueprint associate-foundations
-Associate – Foundations: weight of Configuration	12%	blueprint associate-foundations
-Associate – Foundations: weight of Troubleshooting	10%	blueprint associate-foundations
+Associate – Foundations: weight of Output evaluation and quality control	20%	blueprint associate-foundations
+Associate – Foundations: weight of Workflow design and integration	18%	blueprint associate-foundations
+Associate – Foundations: weight of Responsible use and governance	17%	blueprint associate-foundations
+Associate – Foundations: weight of Task definition and prompting	15%	blueprint associate-foundations
+Associate – Foundations: weight of Capability, model, and context choice	15%	blueprint associate-foundations
+Associate – Foundations: weight of Configuration and knowledge	15%	blueprint associate-foundations
 Associate – Foundations: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts associate-foundations
 Associate – Foundations: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts associate-foundations
 Associate – Foundations: does it count toward partner tier	Does not count toward partner tier	facts associate-foundations
 Associate – Foundations: what to prepare with	Claude 101, Claude Platform 101, AI Fluency: Framework, AI Capabilities and Limits, Introduction to Cowork	facts associate-foundations
 Developer – Foundations: exam code	CCDV-F	facts developer-foundations
-Developer – Foundations: how many items	53 items	facts developer-foundations
+Developer – Foundations: how many items	70 items, 60 scored	facts developer-foundations
 Developer – Foundations: list fee before partner discount	$125	facts developer-foundations
-Developer – Foundations: heaviest domain and its weight	Applications and integration at 33.1%	blueprint developer-foundations
-Developer – Foundations: lightest domain and its weight	Eval, testing, and debugging at 2.6%	blueprint developer-foundations
-Developer – Foundations: domains in weight order	Applications and integration 33.1% → Model selection and optimization 16.8% → Agents and workflows 14.7% → Prompt and context engineering 11.0% → Tools and MCPs 10.6% → Security and safety 8.1% → Claude Code 3.1% → Eval, testing, and debugging 2.6%	blueprint developer-foundations
+Developer – Foundations: heaviest domain and its weight	Applications and integration at 20%	blueprint developer-foundations
+Developer – Foundations: lightest domain and its weight	Security and safety at 8%	blueprint developer-foundations
+Developer – Foundations: domains in weight order	Applications and integration 20% → Agents and workflows 17% → Prompt and context engineering 15% → Model selection and optimization 12% → Eval, testing, and debugging 10% → Tools and MCP 10% → Claude Code 8% → Security and safety 8%	blueprint developer-foundations
 Developer – Foundations: who is it for	Engineers building on the Claude platform	facts developer-foundations
-Developer – Foundations: weight of Applications and integration	33.1%	blueprint developer-foundations
-Developer – Foundations: weight of Model selection and optimization	16.8%	blueprint developer-foundations
-Developer – Foundations: weight of Agents and workflows	14.7%	blueprint developer-foundations
-Developer – Foundations: weight of Prompt and context engineering	11.0%	blueprint developer-foundations
-Developer – Foundations: weight of Tools and MCPs	10.6%	blueprint developer-foundations
-Developer – Foundations: weight of Security and safety	8.1%	blueprint developer-foundations
-Developer – Foundations: weight of Claude Code	3.1%	blueprint developer-foundations
-Developer – Foundations: weight of Eval, testing, and debugging	2.6%	blueprint developer-foundations
+Developer – Foundations: weight of Applications and integration	20%	blueprint developer-foundations
+Developer – Foundations: weight of Agents and workflows	17%	blueprint developer-foundations
+Developer – Foundations: weight of Prompt and context engineering	15%	blueprint developer-foundations
+Developer – Foundations: weight of Model selection and optimization	12%	blueprint developer-foundations
+Developer – Foundations: weight of Eval, testing, and debugging	10%	blueprint developer-foundations
+Developer – Foundations: weight of Tools and MCP	10%	blueprint developer-foundations
+Developer – Foundations: weight of Claude Code	8%	blueprint developer-foundations
+Developer – Foundations: weight of Security and safety	8%	blueprint developer-foundations
 Developer – Foundations: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts developer-foundations
 Developer – Foundations: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts developer-foundations
 Developer – Foundations: does it count toward partner tier	Counts toward partner tier	facts developer-foundations
@@ -71,19 +70,19 @@ Architect – Foundations: how long the credential lasts	12 months, renewable fr
 Architect – Foundations: does it count toward partner tier	Counts toward partner tier	facts architect-foundations
 Architect – Foundations: what to prepare with	Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent skills and subagents, The six published scenarios	facts architect-foundations
 Architect – Professional: exam code	CCAR-P	facts architect-professional
-Architect – Professional: how many items	63 items	facts architect-professional
+Architect – Professional: how many items	70 items, 60 scored	facts architect-professional
 Architect – Professional: list fee before partner discount	$175	facts architect-professional
-Architect – Professional: heaviest domain and its weight	Integration at 19%	blueprint architect-professional
-Architect – Professional: lightest domain and its weight	Developer enablement at 7%	blueprint architect-professional
-Architect – Professional: domains in weight order	Integration 19% → Solution design 17% → Evaluation and testing 16% → Governance and risk 14% → Stakeholders, lifecycle 14% → Models and prompting 13% → Developer enablement 7%	blueprint architect-professional
+Architect – Professional: heaviest domain and its weight	Integration at 21%	blueprint architect-professional
+Architect – Professional: lightest domain and its weight	Stakeholders, lifecycle at 7%	blueprint architect-professional
+Architect – Professional: domains in weight order	Integration 21% → Solution design 18% → Evaluation and testing 17% → Governance and risk 16% → Models and prompting 13% → Developer enablement 8% → Stakeholders, lifecycle 7%	blueprint architect-professional
 Architect – Professional: who is it for	Architects governing systems at scale	facts architect-professional
-Architect – Professional: weight of Integration	19%	blueprint architect-professional
-Architect – Professional: weight of Solution design	17%	blueprint architect-professional
-Architect – Professional: weight of Evaluation and testing	16%	blueprint architect-professional
-Architect – Professional: weight of Governance and risk	14%	blueprint architect-professional
-Architect – Professional: weight of Stakeholders, lifecycle	14%	blueprint architect-professional
+Architect – Professional: weight of Integration	21%	blueprint architect-professional
+Architect – Professional: weight of Solution design	18%	blueprint architect-professional
+Architect – Professional: weight of Evaluation and testing	17%	blueprint architect-professional
+Architect – Professional: weight of Governance and risk	16%	blueprint architect-professional
 Architect – Professional: weight of Models and prompting	13%	blueprint architect-professional
-Architect – Professional: weight of Developer enablement	7%	blueprint architect-professional
+Architect – Professional: weight of Developer enablement	8%	blueprint architect-professional
+Architect – Professional: weight of Stakeholders, lifecycle	7%	blueprint architect-professional
 Architect – Professional: time limit and pass mark	120 minutes, passing at 720 on a scale of 100 to 1,000	facts architect-professional
 Architect – Professional: how long the credential lasts	12 months, renewable free by an open-book assessment on Partner Academy	facts architect-professional
 Architect – Professional: does it count toward partner tier	No prerequisite. Foundations does not upgrade	facts architect-professional
@@ -133,9 +132,9 @@ Architect – Professional: finish the rule: Compliance is enforced before ...	C
 Architect – Professional: finish the rule: Route human review by ...	Route human review by confidence and consequence.	rules architect-professional
 Architect – Professional: finish the rule: Present segmented, ...	Present segmented, honest numbers, never a flattering average.	rules architect-professional
 Architect – Professional: finish the rule: Observability captures traces, ...	Observability captures traces, not just outputs.	rules architect-professional
-Which exams change on 7 December 2026	Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged	facts shared
-What those three exams become on 7 December 2026	70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints	facts shared
-What does not change on 7 December 2026	120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules	facts shared
+Which exams were revised on 7 December 2026	Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged	facts shared
+What those three exams became on 7 December 2026	70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints	facts shared
+What the 7 December 2026 revision did not change	120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules	facts shared
 Passing score on every Claude certification exam	720 on a scaled range of 100 to 1,000	facts shared
 Time limit on every Claude certification exam	120 minutes, with about 135 minutes of total seat time	facts shared
 How long is a Claude credential valid	12 months from the date you earn it	policy shared

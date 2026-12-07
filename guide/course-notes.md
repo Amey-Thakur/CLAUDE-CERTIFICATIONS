@@ -86,4 +86,4 @@ The [prep paths on Partner Academy](learning-paths.md#certification-prep-courses
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. These notes are the maintainer's own. Course facts come from the [official catalog](courses.md). [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. These notes are the maintainer's own. Course facts come from the [official catalog](courses.md). [Repository index](../README.md)

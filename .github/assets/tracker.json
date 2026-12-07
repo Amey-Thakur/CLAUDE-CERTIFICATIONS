@@ -6,32 +6,28 @@
    "accent": "#c15f3c",
    "domains": [
     {
-     "name": "Output evaluation",
-     "weight": 21
+     "name": "Output evaluation and quality control",
+     "weight": 20
     },
     {
-     "name": "Workflow integration",
-     "weight": 16
+     "name": "Workflow design and integration",
+     "weight": 18
     },
     {
-     "name": "Governance and risk",
+     "name": "Responsible use and governance",
+     "weight": 17
+    },
+    {
+     "name": "Task definition and prompting",
      "weight": 15
     },
     {
-     "name": "Prompting",
-     "weight": 14
+     "name": "Capability, model, and context choice",
+     "weight": 15
     },
     {
-     "name": "Product and model choice",
-     "weight": 12
-    },
-    {
-     "name": "Configuration",
-     "weight": 12
-    },
-    {
-     "name": "Troubleshooting",
-     "weight": 10
+     "name": "Configuration and knowledge",
+     "weight": 15
     }
    ],
    "milestones": [
@@ -52,35 +48,35 @@
    "domains": [
     {
      "name": "Applications and integration",
-     "weight": 33.1
-    },
-    {
-     "name": "Model selection and optimization",
-     "weight": 16.8
+     "weight": 20
     },
     {
      "name": "Agents and workflows",
-     "weight": 14.7
+     "weight": 17
     },
     {
      "name": "Prompt and context engineering",
-     "weight": 11.0
+     "weight": 15
     },
     {
-     "name": "Tools and MCPs",
-     "weight": 10.6
-    },
-    {
-     "name": "Security and safety",
-     "weight": 8.1
-    },
-    {
-     "name": "Claude Code",
-     "weight": 3.1
+     "name": "Model selection and optimization",
+     "weight": 12
     },
     {
      "name": "Eval, testing, and debugging",
-     "weight": 2.6
+     "weight": 10
+    },
+    {
+     "name": "Tools and MCP",
+     "weight": 10
+    },
+    {
+     "name": "Claude Code",
+     "weight": 8
+    },
+    {
+     "name": "Security and safety",
+     "weight": 8
     }
    ],
    "milestones": [
@@ -187,23 +183,19 @@
    "domains": [
     {
      "name": "Integration",
-     "weight": 19
+     "weight": 21
     },
     {
      "name": "Solution design",
-     "weight": 17
+     "weight": 18
     },
     {
      "name": "Evaluation and testing",
-     "weight": 16
+     "weight": 17
     },
     {
      "name": "Governance and risk",
-     "weight": 14
-    },
-    {
-     "name": "Stakeholders, lifecycle",
-     "weight": 14
+     "weight": 16
     },
     {
      "name": "Models and prompting",
@@ -211,6 +203,10 @@
     },
     {
      "name": "Developer enablement",
+     "weight": 8
+    },
+    {
+     "name": "Stakeholders, lifecycle",
      "weight": 7
     }
    ],

@@ -39,21 +39,21 @@ Each certification has its own folder containing the study guide, the official e
 
 | Certification | Exam code | Questions | Fee | Study guide | Exam guide | Notes | Practice | Mocks | Cheat sheet |
 | --- | :---: | :---: | :---: | --- | --- | --- | --- | --- | --- |
-| Associate – Foundations | CCAO-F | 60 | $99 | [Guide](associate-foundations/README.md) | [PDF](associate-foundations/exam-guide.pdf) | [Notes](associate-foundations/notes.md) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
-| Developer – Foundations | CCDV-F | 53 | $125 | [Guide](developer-foundations/README.md) | [PDF](developer-foundations/exam-guide.pdf) | [Notes](developer-foundations/notes.md) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
+| Associate – Foundations | CCAO-F | 70 | $99 | [Guide](associate-foundations/README.md) | [PDF](associate-foundations/exam-guide.pdf) | [Notes](associate-foundations/notes.md) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
+| Developer – Foundations | CCDV-F | 70 | $125 | [Guide](developer-foundations/README.md) | [PDF](developer-foundations/exam-guide.pdf) | [Notes](developer-foundations/notes.md) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
 | Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [PDF](developer-professional/exam-guide.pdf) | [Notes](developer-professional/notes.md) | [Questions](developer-professional/practice-questions.md) | [1](developer-professional/mock-exam-1.md) · [2](developer-professional/mock-exam-2.md) · [3](developer-professional/mock-exam-3.md) | [Sheet](developer-professional/cheat-sheet.md) |
 | Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [PDF](architect-foundations/exam-guide.pdf) | [Notes](architect-foundations/notes.md) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
-| Architect – Professional | CCAR-P | 63 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf) | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
+| Architect – Professional | CCAR-P | 70 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf) | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
 
 Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
 
-> [!IMPORTANT]
-> **The Questions column is the paper as sat through 6 December 2026.** On 7 December,
-> Associate – Foundations, Developer – Foundations and Architect – Professional each
-> become 70 items of which 60 are scored, with rewritten blueprints and a
-> scenario-based multiple-choice format. Architect – Foundations and Developer –
-> Professional are unchanged. Both editions of all three revised guides are mirrored
-> here. See [program changes](guide/program-changes.md#december-7-three-exams-are-rewritten).
+> [!NOTE]
+> **Three of these exams were revised on 7 December 2026.** Associate – Foundations,
+> Developer – Foundations and Architect – Professional each became 70 items of which
+> 60 are scored, scenario-based multiple choice, with rewritten blueprints; the column
+> above is the paper as it is sat now. Architect – Foundations and Developer –
+> Professional were not revised. The superseded guides are still mirrored beside the
+> current ones. See [program changes](guide/program-changes.md#december-7-three-exams-are-rewritten).
 
 <!-- -->
 
@@ -122,7 +122,7 @@ Clone the repository and open Claude Code inside it, and the built-in
 
 ## Flashcards
 
-Every fact, domain weight, rule, and glossary term in this repository, as a deck of 184 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
+Every fact, domain weight, rule, and glossary term in this repository, as a deck of 183 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
 
 <a href=".github/assets/flashcard-front.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-front.png" alt="A flashcard asking which domain carries the most weight on the Developer Foundations exam" width="49%"></a> <a href=".github/assets/flashcard-back.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-back.png" alt="The same flashcard turned over, showing applications and integration at 33 percent of the paper" width="49%"></a>
 
@@ -335,6 +335,6 @@ Contributions that keep facts current are welcome; see [CONTRIBUTING.md](.github
 Repository text is <a href="LICENSE">MIT licensed</a>; mirrored documents and logo artwork keep their own provenance
 (<a href="guide/official-sources.md">sources</a>, <a href=".github/assets/logos/README.md">logos</a>).</sub>
 
-<sub>Facts last verified against the official sources on 2026-11-30.</sub>
+<sub>Facts last verified against the official sources on 2026-12-07.</sub>
 
 </div>

@@ -44,7 +44,7 @@ TRACKS = {
 
 # Published on Partner Academy rather than in any mirrored PDF, so this script
 # cannot reach them. They are not unverified: each was read off Anthropic's own
-# certification policy and FAQ pages on 30 November 2026, and the sentence that carries
+# certification policy and FAQ pages on 7 December 2026, and the sentence that carries
 # it is quoted here so the next check knows what it is looking for.
 #
 # The two page names are data rather than a comment because check_refresh.py
@@ -152,12 +152,20 @@ def official(track):
     return facts
 
 
-REVISED_PDF = "exam-guide-2026-12-07.pdf"
-REVISED_HEADING = "## What changes on 7 December 2026"
+REVISED_PDF = "exam-guide-2026-11.pdf"
+REVISED_HEADING = "## What changed on 7 December 2026"
 
 
 def revised_official(track):
-    """The figures published in one exam's revised guide, or None."""
+    """The figures published in the edition this exam replaced, or None.
+
+    Before 7 December 2026 this read the forthcoming revision and checked it
+    against a forward-looking section. The revision has happened: the revised
+    guide is exam-guide.pdf and the main check covers it, so this now reads
+    the superseded edition and checks the historical section instead. Without
+    that, the before-and-after tables on each exam page would be the one part
+    of the repository nothing verifies.
+    """
     pdf = ROOT / track / REVISED_PDF
     if not pdf.exists():
         return None
@@ -168,11 +176,16 @@ def revised_official(track):
     if m:
         facts["items"], facts["scored"] = int(m.group(1)), int(m.group(2))
 
-    # The revised guides lay the blueprint out as "<name>\n<n>%".
+    # Two layouts. Most guides print "<name>\n<n>%"; the superseded Developer
+    # - Foundations guide prints "Domain N: <name> (n.n%)" with a decimal,
+    # which the first pattern misses entirely.
     for m in re.finditer(r"^(.{6,72}?)\s*\n\s*(\d{1,2})%\s*$", t, re.M):
         name = " ".join(m.group(1).split())
         if name and not name[0].isdigit():
             facts["weights"][name] = int(m.group(2))
+    if not facts["weights"]:
+        for m in re.finditer(r"Domain \d+:\s*([^(\n]{3,80}?)\s*\((\d{1,2}(?:\.\d)?)%\)", t):
+            facts["weights"][" ".join(m.group(1).split())] = float(m.group(2))
     return facts
 
 
@@ -192,19 +205,18 @@ def revised_pages():
         if REVISED_HEADING not in text:
             problems.append(
                 f"{track}: has {REVISED_PDF} but its README has no "
-                f"'{REVISED_HEADING}' section, so the revision is unpublished")
+                f"'{REVISED_HEADING}' section, so what the paper replaced is "
+                f"unrecorded")
             continue
         section = text.split(REVISED_HEADING, 1)[1].split("\n## ", 1)[0]
 
+        # The superseded papers scored every item, so there is no split to
+        # check: only the item count they carried.
         if want["items"] and not shown(want["items"], section):
             problems.append(
-                f"{track}: revised guide publishes {want['items']} items, "
-                f"absent from the December section")
-        if want["scored"] and not shown(want["scored"], section):
-            problems.append(
-                f"{track}: revised guide publishes {want['scored']} scored "
+                f"{track}: the superseded guide published {want['items']} "
                 f"items, absent from the December section")
-        checked += 2
+        checked += 1
 
         if not want["weights"]:
             problems.append(f"{track}: no revised weights could be read from {REVISED_PDF}")
@@ -215,25 +227,32 @@ def revised_pages():
                 f"{sum(want['weights'].values())}, not 100, so the extraction is wrong")
         for name, weight in sorted(want["weights"].items()):
             checked += 1
-            if name.lower() not in section.lower():
+            # "Solution Design & Architecture" became "Solution Design and
+            # Architecture" in the revision, and the comparison table uses one
+            # name column for both editions, so compare on a normalised form.
+            def plain(s):
+                return (s.lower().replace(" & ", " and ").replace(",", "")
+                        .replace("  ", " ").strip())
+
+            if plain(name) not in plain(section):
                 problems.append(
-                    f"{track}: revised guide lists domain '{name}', "
+                    f"{track}: the superseded guide listed domain '{name}', "
                     f"missing from the December section")
             else:
                 # Two table shapes are in use. One lists the revised weight
                 # alone; the other lists current and revised side by side, so
                 # the row carries two percentages and the revised one is last.
                 row = next((ln for ln in section.splitlines()
-                            if name.lower() in ln.lower() and "%" in ln), None)
+                            if plain(name) in plain(ln) and "%" in ln), None)
                 found = re.findall(r"(\d{1,2}(?:\.\d)?)%", row or "")
                 if not found:
                     problems.append(
                         f"{track}: revised domain '{name}' appears in the "
                         f"December section with no weight beside it")
-                elif float(found[-1]) != float(weight):
+                elif float(found[0]) != float(weight):
                     problems.append(
-                        f"{track}: revised domain '{name}' should be {weight}%, "
-                        f"the December section says {found[-1]}%")
+                        f"{track}: '{name}' was {weight}% before the revision, "
+                        f"the December section says {found[0]}%")
     return problems, checked
 
 
@@ -424,7 +443,7 @@ def main():
     print(f"  all {len(TRACKS)} exam pages agree on English and Japanese.")
     print(f"  {checked} published figures checked, all present and matching.")
     print("\n  Not in the mirrored PDFs. Read off Anthropic's certification "
-          "policy and FAQ pages on 30 November 2026, and quoted in this file:")
+          "policy and FAQ pages on 7 December 2026, and quoted in this file:")
     for item, quote in CONFIRMED_ON_THE_SITE:
         print(f"    - {item}")
         print(f"        \"{quote}\"")

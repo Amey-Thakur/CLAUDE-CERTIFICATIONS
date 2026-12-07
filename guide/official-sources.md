@@ -2,33 +2,35 @@
 
 Mirrored copies of every public PDF published by the Claude certification program, kept here so candidates have a stable, single place to find them. All documents are the property of Anthropic PBC; the canonical versions live on [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/page/partner-certifications) and supersede these copies. See the [takedown stance](maintenance.md#takedown-stance).
 
-All files below were last checked against their sources on 2026-11-30. Refresh with `python .github/scripts/update_resources.py`, and compare without writing using `--check`. The exam policy document carries its own revision date of 25 June 2026.
+All files below were last checked against their sources on 2026-12-07. Refresh with `python .github/scripts/update_resources.py`, and compare without writing using `--check`. The exam policy document carries its own revision date of 25 June 2026.
 
 ## Exam guides
 
 Every guide states its own version and effective date on page one. Those dates are reproduced below exactly as the documents give them, including the program's own reuse of the number 1.1 for two editions of the same exam that take effect at different times.
 
-Three exams are revised with effect from 7 December 2026, and Partner Academy publishes both editions side by side with the instruction to prepare from the guide matching your exam date. Both editions are mirrored here while both are current. See [what changes](program-changes.md#december-7-three-exams-are-rewritten).
+Three exams were revised with effect from 7 December 2026. `exam-guide.pdf` is always the guide in force, so for those three it is now the revised edition; the edition each replaced is mirrored beside it as `exam-guide-2026-11.pdf`. Partner Academy still serves both, and as of 7 December its own page still describes the revision in the future tense and still lists the superseded file first, so the effective dates printed in the documents are what the table below follows. See [what changed](program-changes.md#december-7-three-exams-are-rewritten).
 
-### Current, for exams taken through 6 December 2026
+### In force now
 
 | File | Document | Version | Source |
 | --- | --- | --- | --- |
-| [associate-foundations/exam-guide.pdf](../associate-foundations/exam-guide.pdf) | Claude Certified Associate – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) |
-| [developer-foundations/exam-guide.pdf](../developer-foundations/exam-guide.pdf) | Claude Certified Developer – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) |
+| [associate-foundations/exam-guide.pdf](../associate-foundations/exam-guide.pdf) | Claude Certified Associate – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [developer-foundations/exam-guide.pdf](../developer-foundations/exam-guide.pdf) | Claude Certified Developer – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | [developer-professional/exam-guide.pdf](../developer-professional/exam-guide.pdf) | Claude Certified Developer – Professional Exam Guide | 1.0, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
 | [architect-foundations/exam-guide.pdf](../architect-foundations/exam-guide.pdf) | Claude Certified Architect – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
-| [architect-professional/exam-guide.pdf](../architect-professional/exam-guide.pdf) | Claude Certified Architect – Professional Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) |
+| [architect-professional/exam-guide.pdf](../architect-professional/exam-guide.pdf) | Claude Certified Architect – Professional Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
 
-### Revised, for exams taken on or after 7 December 2026
+### Superseded on 7 December 2026
+
+Kept because anyone who sat one of these three before that date was examined on this edition, and because the [program changes](program-changes.md#december-7-three-exams-are-rewritten) page compares the two.
 
 | File | Document | Version | Source |
 | --- | --- | --- | --- |
-| [associate-foundations/exam-guide-2026-12-07.pdf](../associate-foundations/exam-guide-2026-12-07.pdf) | Claude Certified Associate – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
-| [developer-foundations/exam-guide-2026-12-07.pdf](../developer-foundations/exam-guide-2026-12-07.pdf) | Claude Certified Developer – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
-| [architect-professional/exam-guide-2026-12-07.pdf](../architect-professional/exam-guide-2026-12-07.pdf) | Claude Certified Architect – Professional Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
+| [associate-foundations/exam-guide-2026-11.pdf](../associate-foundations/exam-guide-2026-11.pdf) | Claude Certified Associate – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) |
+| [developer-foundations/exam-guide-2026-11.pdf](../developer-foundations/exam-guide-2026-11.pdf) | Claude Certified Developer – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) |
+| [architect-professional/exam-guide-2026-11.pdf](../architect-professional/exam-guide-2026-11.pdf) | Claude Certified Architect – Professional Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) |
 
-Architect – Foundations and Developer – Professional have no revised edition. Their current guides are the guides for every date.
+Architect – Foundations and Developer – Professional were not revised. Their guides are the guides for every date.
 
 ### Japanese editions
 

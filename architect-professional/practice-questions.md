@@ -41,7 +41,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**4. Solution Design & Architecture.** A bank wants a system that answers loan officers' policy questions with citations, and separately drafts decline letters from structured decision data. A vendor proposes one autonomous multi-agent system for both. What is the sounder architecture?
+**4. Solution Design and Architecture.** A bank wants a system that answers loan officers' policy questions with citations, and separately drafts decline letters from structured decision data. A vendor proposes one autonomous multi-agent system for both. What is the sounder architecture?
 
 - A. The proposed multi-agent system, since both tasks involve documents
 - B. One agent with all tools and a routing prompt
@@ -54,7 +54,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**5. Solution Design & Architecture.** Your architecture review board asks why you chose a deterministic workflow over an autonomous agent for claims intake. Which justification reflects the tested decision framework?
+**5. Solution Design and Architecture.** Your architecture review board asks why you chose a deterministic workflow over an autonomous agent for claims intake. Which justification reflects the tested decision framework?
 
 - A. Agents are a newer pattern and less proven in general
 - B. Workflows always outperform agents
@@ -67,7 +67,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**6. Evaluation, Testing & Optimization.** Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are "good." What makes evaluation tractable?
+**6. Evaluation, Testing, and Optimization.** Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are "good." What makes evaluation tractable?
 
 - A. Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review
 - B. Ship and count complaints
@@ -80,7 +80,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**7. Evaluation, Testing & Optimization.** A prompt change looks better in demos. Before rolling it to all users, what is the disciplined path?
+**7. Evaluation, Testing, and Optimization.** A prompt change looks better in demos. Before rolling it to all users, what is the disciplined path?
 
 - A. Roll it out; demos are representative
 - B. Run it against the regression evaluation set, then A/B it against the current prompt on real traffic with predefined metrics before full rollout
@@ -93,7 +93,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**8. Governance, Safety & Risk Management.** A healthcare client requires that no protected health information reach the model provider, while clinicians want free-text queries about patients. Which design meets both?
+**8. Governance, Safety, and Risk Management.** A healthcare client requires that no protected health information reach the model provider, while clinicians want free-text queries about patients. Which design meets both?
 
 - A. Trust clinicians to avoid typing identifiers
 - B. A system prompt instructing the model to forget PHI
@@ -106,7 +106,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**9. Stakeholder Communication & Lifecycle Management.** Your Claude solution's executive sponsor asks for "99.9% accuracy or we cancel." Accuracy on the task plateaus near 92% with human review catching the rest. What is the architect's correct move?
+**9. Stakeholder Communication and Lifecycle Management.** Your Claude solution's executive sponsor asks for "99.9% accuracy or we cancel." Accuracy on the task plateaus near 92% with human review catching the rest. What is the architect's correct move?
 
 - A. Promise 99.9% and hope model upgrades close the gap
 - B. Decline to discuss numbers with non-engineers
@@ -119,7 +119,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**10. Developer Productivity & Operational Enablement.** Three teams configure Claude Code independently: conventions drift, and new engineers take days to become productive. What is the enablement fix?
+**10. Developer Productivity and Operational Enablement.** Three teams configure Claude Code independently: conventions drift, and new engineers take days to become productive. What is the enablement fix?
 
 - A. Ship a shared baseline: version-controlled team configuration, common skills and commands, and an onboarding path, with team-specific rules layered on top
 - B. Mandate that engineers memorize the conventions
@@ -197,7 +197,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**16. Solution Design & Architecture.** A stakeholder asks for an autonomous agent to handle an end-to-end financial approval process. What should the architect establish first?
+**16. Solution Design and Architecture.** A stakeholder asks for an autonomous agent to handle an end-to-end financial approval process. What should the architect establish first?
 
 - A. Which model to use
 - B. The expected token cost
@@ -210,7 +210,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**17. Solution Design & Architecture.** Two designs meet the functional requirement. One is simpler and slightly less capable. What should decide?
+**17. Solution Design and Architecture.** Two designs meet the functional requirement. One is simpler and slightly less capable. What should decide?
 
 - A. The more capable design, since capability is the point
 - B. The design the team finds more interesting
@@ -223,7 +223,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**18. Solution Design & Architecture.** A proposed architecture depends on the model behaving correctly for a control that regulation requires. What is the correct judgment?
+**18. Solution Design and Architecture.** A proposed architecture depends on the model behaving correctly for a control that regulation requires. What is the correct judgment?
 
 - A. Unacceptable: a required control must be enforced deterministically outside the model
 - B. Acceptable if evaluation shows high accuracy
@@ -236,7 +236,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**19. Solution Design & Architecture.** What is the clearest sign that a solution has been over-engineered?
+**19. Solution Design and Architecture.** What is the clearest sign that a solution has been over-engineered?
 
 - A. It uses more than one model
 - B. Components exist that no stated requirement depends on
@@ -249,7 +249,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**20. Evaluation, Testing & Optimization.** What must exist before a solution can be said to be ready for production?
+**20. Evaluation, Testing, and Optimization.** What must exist before a solution can be said to be ready for production?
 
 - A. A demonstration that impressed stakeholders
 - B. Agreement from the engineering team
@@ -262,7 +262,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**21. Evaluation, Testing & Optimization.** An evaluation set is drawn entirely from cases the system already handles well. What is the consequence?
+**21. Evaluation, Testing, and Optimization.** An evaluation set is drawn entirely from cases the system already handles well. What is the consequence?
 
 - A. It gives a reliable measure of quality
 - B. It is acceptable if it is large enough
@@ -275,7 +275,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**22. Evaluation, Testing & Optimization.** A prompt change improves the target metric but degrades an unmeasured behavior. How is this best prevented?
+**22. Evaluation, Testing, and Optimization.** A prompt change improves the target metric but degrades an unmeasured behavior. How is this best prevented?
 
 - A. Maintaining a regression suite that covers behaviors the system must not lose
 - B. Changing one thing at a time
@@ -288,7 +288,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**23. Evaluation, Testing & Optimization.** What should trigger re-evaluation of a deployed solution?
+**23. Evaluation, Testing, and Optimization.** What should trigger re-evaluation of a deployed solution?
 
 - A. Only a reported incident
 - B. A change to the model, the prompt, the data distribution, or the requirement
@@ -301,7 +301,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**24. Governance, Safety & Risk Management.** How should an architect treat a request to log full prompts and responses for audit?
+**24. Governance, Safety, and Risk Management.** How should an architect treat a request to log full prompts and responses for audit?
 
 - A. Implement it, since audit requirements take precedence
 - B. Refuse, since logging creates risk
@@ -314,7 +314,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**25. Governance, Safety & Risk Management.** What is the correct treatment of content retrieved from an untrusted source before it reaches the model?
+**25. Governance, Safety, and Risk Management.** What is the correct treatment of content retrieved from an untrusted source before it reaches the model?
 
 - A. It is safe once scanned for known attack strings
 - B. It is safe if the model is instructed to disregard instructions within it
@@ -327,7 +327,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**26. Governance, Safety & Risk Management.** Who is accountable for a wrong decision produced by an automated Claude workflow?
+**26. Governance, Safety, and Risk Management.** Who is accountable for a wrong decision produced by an automated Claude workflow?
 
 - A. The organization that deployed the workflow
 - B. The model provider
@@ -340,7 +340,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**27. Stakeholder Communication & Lifecycle Management.** An executive sponsor asks for a single number showing how good the solution is. What is the right response?
+**27. Stakeholder Communication and Lifecycle Management.** An executive sponsor asks for a single number showing how good the solution is. What is the right response?
 
 - A. Provide the headline accuracy figure
 - B. Provide the measure that matches the decision they face, with its limits stated
@@ -353,7 +353,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**28. Stakeholder Communication & Lifecycle Management.** A pilot succeeded with ten users and the business wants to roll out to two thousand. What should the architect raise first?
+**28. Stakeholder Communication and Lifecycle Management.** A pilot succeeded with ten users and the business wants to roll out to two thousand. What should the architect raise first?
 
 - A. The cost of additional licenses
 - B. The need for a larger model
@@ -366,7 +366,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**29. Stakeholder Communication & Lifecycle Management.** What most reduces the risk that a delivered solution decays after handover?
+**29. Stakeholder Communication and Lifecycle Management.** What most reduces the risk that a delivered solution decays after handover?
 
 - A. Full documentation at delivery
 - B. A longer warranty period
@@ -379,7 +379,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**30. Claude Models, Prompting & Context Engineering.** How should an architect choose a model for a solution with several different tasks?
+**30. Claude Models, Prompting, and Context Engineering.** How should an architect choose a model for a solution with several different tasks?
 
 - A. Match each task to the smallest model that meets its requirement, and evaluate the choices
 - B. One model for everything, for simplicity
@@ -392,7 +392,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**31. Claude Models, Prompting & Context Engineering.** What is the correct treatment of the context window in a production design?
+**31. Claude Models, Prompting, and Context Engineering.** What is the correct treatment of the context window in a production design?
 
 - A. A capacity to fill as fully as possible
 - B. A budget to allocate deliberately between instructions, retrieved material, and working state
@@ -405,7 +405,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**32. Claude Models, Prompting & Context Engineering.** A solution's prompts are maintained by three teams and have diverged. What is the appropriate remedy?
+**32. Claude Models, Prompting, and Context Engineering.** A solution's prompts are maintained by three teams and have diverged. What is the appropriate remedy?
 
 - A. Appoint one team to own all prompting
 - B. Freeze the prompts
@@ -418,7 +418,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**33. Developer Productivity & Operational Enablement.** An organization wants consistent Claude Code practice across many repositories. What is the most durable approach?
+**33. Developer Productivity and Operational Enablement.** An organization wants consistent Claude Code practice across many repositories. What is the most durable approach?
 
 - A. A written policy circulated by email
 - B. A one-off training session
@@ -431,7 +431,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**34. Developer Productivity & Operational Enablement.** What is the most useful measure of whether a developer enablement program is working?
+**34. Developer Productivity and Operational Enablement.** What is the most useful measure of whether a developer enablement program is working?
 
 - A. Change in the outcomes the tooling was adopted to improve
 - B. The number of people trained
@@ -444,7 +444,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**35. Developer Productivity & Operational Enablement.** A team reports that Claude Code helps with new code but hurts on a legacy service. What should the architect investigate?
+**35. Developer Productivity and Operational Enablement.** A team reports that Claude Code helps with new code but hurts on a legacy service. What should the architect investigate?
 
 - A. Whether the team needs more training
 - B. Whether the legacy service lacks the committed context and conventions the model needs

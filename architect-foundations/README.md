@@ -134,4 +134,4 @@ Points worth noting before you schedule:
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)

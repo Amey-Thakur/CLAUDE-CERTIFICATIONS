@@ -2,10 +2,11 @@
 
 My working notes from preparing for this exam. It is the broadest of the five: less about any single API mechanic, more about defensible end-to-end design. Nothing here comes from the live exam, which is covered by a non-disclosure agreement; everything traces to the [exam guide](exam-guide.pdf).
 
-> [!IMPORTANT]
-> **These notes describe the exam sat through 6 December 2026.** From 7
-> December 63 items becomes 70, of which 60 are scored, and stakeholder communication halves: see [what changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) and the
-> revised blueprint on the [exam page](README.md#what-changes-on-7-december-2026).
+> [!NOTE]
+> **These notes were written for the exam as it stood before 7 December
+> 2026**, when 63 items became 70, of which 60 are scored, and stakeholder communication halved. The subject matter still applies; the weights and
+> the item count on the [exam page](README.md) are the current ones, and
+> the comparison is in [what changed](README.md#what-changed-on-7-december-2026).
 
 ## The pattern ladder
 

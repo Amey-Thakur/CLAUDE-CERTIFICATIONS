@@ -127,7 +127,7 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 | 6 | B | Agents and Workflows | Subagents delegate and isolate context; that isolation is their main architectural value |
 | 7 | C | Security and Safety | Capability the agent does not hold cannot be misused. Prompts and confirmations are not enforcement |
 | 8 | D | Model Selection and Optimization | Pinning makes model behavior a controlled dependency so upgrades pass through evaluation |
-| 9 | A | Tools and MCPs | An MCP server is a reusable, independently maintained capability that multiple clients share |
+| 9 | A | Tools and MCP | An MCP server is a reusable, independently maintained capability that multiple clients share |
 | 10 | B | Prompt and Context Engineering | Context drift and bloat are managed by pruning, compaction, and isolation |
 | 11 | C | Prompt and Context Engineering | Few-shot examples fix format and edge-case behavior far better than more instructions |
 | 12 | D | Security and Safety | Injection defense is structural: separate untrusted content and apply least privilege to consequential tools |

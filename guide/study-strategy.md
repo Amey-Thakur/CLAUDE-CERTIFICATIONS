@@ -58,7 +58,7 @@ The [progress tracker](tracker.md) keeps this checklist for you in the browser, 
 
 ## During the exam
 
-- 120 minutes for 53 to 70 questions is between 103 seconds and just over two minutes each, so work out your own exam's pace before the day: the [simulator](exam-simulator.md) prints it. From 7 December 2026 three of the five papers are 70 items, which is the tighter end. Flag and move on rather than stalling; unanswered questions score zero, so answer everything.
+- 120 minutes for 70 questions is about 103 seconds each, and two minutes on the 60-item Architect Foundations paper. Work out your own exam's pace before the day: the [simulator](exam-simulator.md) prints it. Flag and move on rather than stalling; unanswered questions score zero, so answer everything.
 - Multiple-response items state how many responses to select. Read that line first.
 - Scenario questions reward the best answer among defensible ones. The official rationales consistently prefer the option that addresses the stated constraint (cost, privacy, least privilege) over the generically reasonable one.
 - If a question seems faulty, note its number mentally and [report it afterward](policies.md#reporting-a-problem-with-a-question); reporting never hurts your result.
@@ -71,4 +71,4 @@ The [progress tracker](tracker.md) keeps this checklist for you in the browser, 
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)

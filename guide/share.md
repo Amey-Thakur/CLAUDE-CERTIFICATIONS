@@ -106,7 +106,7 @@ Posts with an image travel further than posts without one. Every card below is f
 
 The pair is completed by the [flashcard answer side](../.github/assets/flashcard-back.png).
 
-The whole guide as one printable file is the [companion PDF](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), and the 184-card deck is [flashcards.tsv](../flashcards.tsv) for Anki, Quizlet, or RemNote.
+The whole guide as one printable file is the [companion PDF](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), and the 183-card deck is [flashcards.tsv](../flashcards.tsv) for Anki, Quizlet, or RemNote.
 
 ## One thing to leave out
 

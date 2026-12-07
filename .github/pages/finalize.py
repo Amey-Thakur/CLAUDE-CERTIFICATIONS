@@ -31,27 +31,29 @@ ANTHROPIC = {"@type": "Organization", "name": "Anthropic",
 # away from the PDFs it claims to describe.
 EXAMS = [
     ("associate-foundations/index.html", "Claude Certified Associate, Foundations",
-     "CCAO-F", 60, 99),
+     "CCAO-F", 70, 99),
     ("developer-foundations/index.html", "Claude Certified Developer, Foundations",
-     "CCDV-F", 53, 125),
+     "CCDV-F", 70, 125),
     ("developer-professional/index.html", "Claude Certified Developer, Professional",
      "CCDV-P", 70, 175),
     ("architect-foundations/index.html", "Claude Certified Architect, Foundations",
      "CCAR-F", 60, 125),
     ("architect-professional/index.html", "Claude Certified Architect, Professional",
-     "CCAR-P", 63, 175),
+     "CCAR-P", 70, 175),
 ]
 
 # The domains each paper tests, which become competencyRequired. Taken from the
 # published blueprints; verify_facts.py checks these names against the guides.
 COMPETENCIES = {
-    "CCAO-F": ["Prompting and Task Execution", "Output Evaluation and Validation",
-               "Product and Model Selection", "Workflow Integration and Solution Design",
+    # Revised with effect from 7 December 2026: six domains, five renamed,
+    # Troubleshooting and Optimization removed.
+    "CCAO-F": ["Task Definition and Prompting", "Output Evaluation and Quality Control",
+               "Capability, Model, and Context Selection", "Workflow Design and Integration",
                "Configuration and Knowledge Management",
-               "Governance, Risk, and Responsible Use", "Troubleshooting and Optimization"],
+               "Responsible Use, Data Protection, and Governance"],
     "CCDV-F": ["Agents and Workflows", "Applications and Integration", "Claude Code",
                "Eval, Testing, and Debugging", "Model Selection and Optimization",
-               "Prompt and Context Engineering", "Security and Safety", "Tools and MCPs"],
+               "Prompt and Context Engineering", "Security and Safety", "Tools and MCP"],
     "CCDV-P": ["Advanced Agent Architecture and Orchestration",
                "Production Integration, Reliability, and Knowledge Grounding",
                "Observability and Production Monitoring",
@@ -63,11 +65,13 @@ COMPETENCIES = {
     "CCAR-F": ["Agentic Architecture & Orchestration", "Tool Design & MCP Integration",
                "Claude Code Configuration & Workflows",
                "Prompt Engineering & Structured Output", "Context Management & Reliability"],
-    "CCAR-P": ["Solution Design & Architecture",
-               "Claude Models, Prompting & Context Engineering", "Integration",
-               "Evaluation, Testing & Optimization", "Governance, Safety & Risk Management",
-               "Stakeholder Communication & Lifecycle Management",
-               "Developer Productivity & Operational Enablement"],
+    # Revised with effect from 7 December 2026: renamed from & to and, and
+    # stakeholder communication halved.
+    "CCAR-P": ["Solution Design and Architecture",
+               "Claude Models, Prompting, and Context Engineering", "Integration",
+               "Evaluation, Testing, and Optimization", "Governance, Safety, and Risk Management",
+               "Stakeholder Communication and Lifecycle Management",
+               "Developer Productivity and Operational Enablement"],
 }
 
 

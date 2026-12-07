@@ -2,16 +2,16 @@
 
 The Claude Certified Associate – Foundations certification validates that an individual can apply Claude to complete business and productivity tasks with minimal guidance. It covers using built-in platform features to streamline workflows, identifying opportunities to improve processes, selecting approaches that balance quality, efficiency, and cost, and recognizing when to escalate technical work to a Claude Developer or Architect.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective 7 December 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
-To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=associate-foundations) runs all 60 items of CCAO-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
+To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=associate-foundations) runs all 70 items of CCAO-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
 ## Exam facts
 
 | Item | Detail |
 | --- | --- |
 | Exam code | CCAO-F |
-| Questions | 60 multiple-choice and multiple-response items |
+| Questions | 70 scenario-based multiple-choice items, of which 60 are scored and 10 are unscored |
 | Time limit | 120 minutes, with about 135 minutes of total seat time |
 | Delivery | Pearson VUE, online proctored or at a test center |
 | Passing score | 720 on a scaled range of 100 to 1,000 |
@@ -41,6 +41,49 @@ The exam guide recommends, but does not require:
 
 | # | Domain | Weight |
 | :---: | --- | :---: |
+| 1 | Task Definition and Prompting | 15% |
+| 2 | Output Evaluation and Quality Control | 20% |
+| 3 | Capability, Model, and Context Selection | 15% |
+| 4 | Workflow Design and Integration | 18% |
+| 5 | Configuration and Knowledge Management | 15% |
+| 6 | Responsible Use, Data Protection, and Governance | 17% |
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"pie1": "#d97757", "pie2": "#c9a227", "pie3": "#7d8c5c", "pie4": "#7a93ab", "pie5": "#a17ba5", "pie6": "#5f9c93", "pie7": "#c8b08a", "pie8": "#cfa18c", "pieOpacity": "1"}}}%%
+pie showData
+    "Output Evaluation and Quality Control" : 20
+    "Workflow Design and Integration" : 18
+    "Responsible Use, Data Protection, and Governance" : 17
+    "Task Definition and Prompting" : 15
+    "Capability, Model, and Context Selection" : 15
+    "Configuration and Knowledge Management" : 15
+```
+
+Summary of what each domain tests. The full objective lists are in section 6 of the exam guide.
+
+1. **Task Definition and Prompting.** Applying prompt structure to a business objective, its audience, constraints and source material, including the context Claude does not have by default; and decomposing deliverables too large or multifaceted for a single request.
+2. **Output Evaluation and Quality Control.** Evaluating an output against its requirements, source material or professional standards, and classifying it as ready to use, needing revision, or needing human correction. Detecting unsupported content, including fabricated citations and confident invention. This is the heaviest domain.
+3. **Capability, Model, and Context Selection.** Matching a task to the available capabilities, including chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors and memory; and weighing model tiers and effort levels against quality, speed and cost.
+4. **Workflow Design and Integration.** Carrying a research, analysis or planning deliverable end to end, from requirements through cited research and code-executed analysis to an actionable plan; and judging an existing workflow against delegation criteria such as reversibility and stakes.
+5. **Configuration and Knowledge Management.** Configuring a Project for a recurring use case, choosing among instruction, knowledge source and Skill for each requirement, keeping unrelated work streams isolated, and managing the connectors a workflow needs.
+6. **Responsible Use, Data Protection, and Governance.** Applying data sensitivity and privacy to what is sent, recognizing where human judgment is required, and working within organizational AI policy.
+
+## What changed on 7 December 2026
+
+Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf), version 1.1, effective November 2026.
+
+| | Until 6 December 2026 | Now |
+| --- | --- | --- |
+| Questions | 60, all scored | **70, of which 60 are scored and 10 unscored** |
+| Item format | Multiple-choice and multiple-response | **Scenario-based multiple-choice** |
+| Domains | 7 | **6** |
+
+Unchanged through the revision: 120 minutes, 720 on the 100 to 1,000 range, the $99 fee, no prerequisites, 12 months of validity.
+
+The blueprint was rewritten rather than reweighted. Five of the six domains were renamed, Configuration and Knowledge Management kept its name, and Troubleshooting and Optimization was removed.
+
+| # | Domain, until 6 December 2026 | Weight |
+| :---: | --- | :---: |
 | 1 | Prompting and Task Execution | 14% |
 | 2 | Output Evaluation and Validation | 21% |
 | 3 | Product and Model Selection | 12% |
@@ -49,56 +92,11 @@ The exam guide recommends, but does not require:
 | 6 | Governance, Risk, and Responsible Use | 15% |
 | 7 | Troubleshooting and Optimization | 10% |
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"pie1": "#d97757", "pie2": "#c9a227", "pie3": "#7d8c5c", "pie4": "#7a93ab", "pie5": "#a17ba5", "pie6": "#5f9c93", "pie7": "#c8b08a", "pie8": "#cfa18c", "pieOpacity": "1"}}}%%
-pie showData
-    "Output Evaluation and Validation" : 21
-    "Workflow Integration and Solution Design" : 16
-    "Governance, Risk, and Responsible Use" : 15
-    "Prompting and Task Execution" : 14
-    "Product and Model Selection" : 12
-    "Configuration and Knowledge Management" : 12
-    "Troubleshooting and Optimization" : 10
-```
+Output evaluation remained the heaviest domain, and prompting rose from 14% to 15% while losing its "Task Execution" half to the new workflow domain. The paper also flattened: the old spread ran 10% to 21%, the current one 15% to 20%, so there is less room to skip a domain.
 
-Summary of what each domain tests. The full objective lists are in section 6 of the exam guide.
+Two things changed for anyone mid-preparation. Pacing went from about two minutes an item to about 103 seconds, because the paper is 70 items rather than 60. And the paper is multiple-choice only now, so guidance about items that ask for more than one response no longer applies here.
 
-1. **Prompting and Task Execution.** Writing effective prompts, decomposing complex requests, iterating to improve output, and adapting strategy to the task type.
-2. **Output Evaluation and Validation.** Checking outputs for accuracy and completeness, identifying hallucinations and bias, applying fact-checking, deciding when human review is needed, and adapting outputs for the intended audience. This is the heaviest domain.
-3. **Product and Model Selection.** Choosing among product features such as Projects, research mode, and Artifacts; differentiating Haiku, Sonnet, and Opus; aligning model choice with cost, speed, and quality; managing context limitations.
-4. **Workflow Integration and Solution Design.** Analyzing requirements, using Claude for research and planning, integrating it into existing workflows, and communicating its value and limits to stakeholders.
-5. **Configuration and Knowledge Management.** Configuring Projects with instructions and knowledge sources, managing connectors such as Google Drive and Gmail, and maintaining system-level instructions.
-6. **Governance, Risk, and Responsible Use.** Identifying appropriate use cases, applying data sensitivity and privacy considerations, and following organizational AI policy.
-7. **Troubleshooting and Optimization.** Diagnosing underperforming prompts, adjusting based on feedback, and optimizing workflows.
-
-## What changes on 7 December 2026
-
-Everything above describes the exam as it is sat through **6 December 2026**. A revised edition takes effect on **7 December**, and Partner Academy publishes both guides with the instruction to prepare from the one matching your exam date. The revised guide is mirrored here as [exam-guide-2026-12-07.pdf](exam-guide-2026-12-07.pdf), version 1.1, effective 7 December 2026.
-
-| | Through 6 December | From 7 December |
-| --- | --- | --- |
-| Questions | 60, all scored | **70, of which 60 are scored and 10 unscored** |
-| Item format | Multiple-choice and multiple-response | **Scenario-based multiple-choice** |
-| Domains | 7 | **6** |
-
-Unchanged: 120 minutes, 720 on the 100 to 1,000 range, the $99 fee, no prerequisites, 12 months of validity.
-
-The blueprint is rewritten rather than reweighted. Five of the six domains are renamed, Configuration and Knowledge Management keeps its name, and Troubleshooting and Optimization is removed.
-
-| # | Domain, from 7 December | Weight |
-| :---: | --- | :---: |
-| 1 | Task Definition and Prompting | 15% |
-| 2 | Output Evaluation and Quality Control | 20% |
-| 3 | Capability, Model, and Context Selection | 15% |
-| 4 | Workflow Design and Integration | 18% |
-| 5 | Configuration and Knowledge Management | 15% |
-| 6 | Responsible Use, Data Protection, and Governance | 17% |
-
-Output evaluation stays the heaviest domain, and prompting rises from 14% to 15% while losing its "Task Execution" half to the new workflow domain. The paper flattens: the current spread runs 10% to 21%, the revised one 15% to 20%, so there is less room to skip a domain.
-
-Two pieces of advice on this page stop applying on that date. The item count in every pacing calculation becomes 70, which is about 103 seconds an item rather than two minutes. And because the revised paper is multiple-choice only, guidance about items that ask for more than one response no longer applies here.
-
-The practice questions and mock exams in this repository were written against the current seven-domain blueprint. They remain valid preparation for the subject matter, and their domain tags will not match the revised guide. See [program changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) for the full comparison.
+The practice questions and mock exams in this repository were written against the superseded seven-domain blueprint. They remain valid preparation for the subject matter, and their domain tags do not match the current guide. See [program changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) for the full comparison.
 
 ## Official documents
 
@@ -138,4 +136,4 @@ Points that commonly surprise candidates, all drawn from the official documents:
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)

@@ -125,6 +125,31 @@ def parse_mock(path, exam, index):
     return questions
 
 
+#: Domains a question may still be tagged with although the published
+#: blueprint no longer lists them.
+#:
+#: Associate - Foundations was rewritten on 7 December 2026 and six of its
+#: seven domains changed scope rather than spelling: Prompting and Task
+#: Execution lost its execution half to a new workflow domain, Product and
+#: Model Selection widened into Capability, Model, and Context Selection, and
+#: Troubleshooting and Optimization was removed with no successor. Re-tagging
+#: these 72 questions would be a judgment about each one's content, and the
+#: exam page says the tags predate the revision rather than re-tagging them
+#: quietly.
+#:
+#: The two exams whose domains were only renamed were re-tagged instead, so
+#: nothing is declared for them. Anything not listed here still fails.
+SUPERSEDED_DOMAINS = {
+    "associate-foundations": {
+        "Prompting and Task Execution",
+        "Output Evaluation and Validation",
+        "Product and Model Selection",
+        "Workflow Integration and Solution Design",
+        "Governance, Risk, and Responsible Use",
+        "Troubleshooting and Optimization",
+    },
+}
+
 def blueprint_domains(slug):
     """The domain names each exam publishes, read from its own study page.
 
@@ -176,8 +201,13 @@ def main() -> int:
             problems.append(f"{slug}: no domain chart found on its study page")
             continue
         used = {q["domain"] for q in bank["questions"] if q["exam"] == slug}
-        for unknown in sorted(used - published):
+        for unknown in sorted(used - published - SUPERSEDED_DOMAINS.get(slug, set())):
             problems.append(f"{slug}: domain {unknown!r} is not on the published blueprint")
+        stale = sorted(used & SUPERSEDED_DOMAINS.get(slug, set()))
+        if stale:
+            print(f"  note: {slug} has {len(stale)} domain(s) from the blueprint "
+                  f"superseded on 7 December 2026, declared and not re-tagged: "
+                  f"{', '.join(stale)}")
     for slug, meta in bank["exams"].items():
         if meta["count"] < 25:
             problems.append(f'{slug}: only {meta["count"]} questions parsed')

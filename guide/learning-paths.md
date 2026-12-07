@@ -34,35 +34,36 @@ Every domain on every paper, with its share of the exam. Each exam's own page
 carries the same table with a description of what each domain tests, and the
 [exam guide](official-sources.md) is the authoritative scope in every case.
 
-Three of these blueprints are replaced on 7 December 2026. The revised weights
-are in [program changes](program-changes.md#december-7-three-exams-are-rewritten)
+Three of these blueprints were replaced on 7 December 2026, and the tables below
+are the current ones. The blueprints they replaced are in
+[program changes](program-changes.md#december-7-three-exams-are-rewritten)
 and on each affected exam's page.
 
-**Associate – Foundations (CCAO-F)**, through 6 December 2026
+**Associate – Foundations (CCAO-F)**
 
 | Domain | Weight |
 | --- | :---: |
-| Output Evaluation and Validation | 21% |
-| Workflow Integration and Solution Design | 16% |
-| Governance, Risk, and Responsible Use | 15% |
-| Prompting and Task Execution | 14% |
-| Product and Model Selection | 12% |
-| Configuration and Knowledge Management | 12% |
-| Troubleshooting and Optimization | 10% |
+| Output Evaluation and Quality Control | 20% |
+| Workflow Design and Integration | 18% |
+| Responsible Use, Data Protection, and Governance | 17% |
+| Task Definition and Prompting | 15% |
+| Capability, Model, and Context Selection | 15% |
+| Configuration and Knowledge Management | 15% |
 
-**Developer – Foundations (CCDV-F)**, through 6 December 2026. The only
-blueprint in the program published to a tenth of a percent.
+**Developer – Foundations (CCDV-F)**. Until 7 December 2026 this was the only
+blueprint in the program published to a tenth of a percent, per individual
+skill. It is whole numbers at domain level now, like the other four.
 
 | Domain | Weight |
 | --- | :---: |
-| Applications and Integration | 33.1% |
-| Model Selection and Optimization | 16.8% |
-| Agents and Workflows | 14.7% |
-| Prompt and Context Engineering | 11.0% |
-| Tools and MCPs | 10.6% |
-| Security and Safety | 8.1% |
-| Claude Code | 3.1% |
-| Eval, Testing, and Debugging | 2.6% |
+| Applications and Integration | 20% |
+| Agents and Workflows | 17% |
+| Prompt and Context Engineering | 15% |
+| Model Selection and Optimization | 12% |
+| Eval, Testing, and Debugging | 10% |
+| Tools and MCP | 10% |
+| Claude Code | 8% |
+| Security and Safety | 8% |
 
 **Developer – Professional (CCDV-P)**
 
@@ -88,17 +89,17 @@ and every question is framed by one of six published product scenarios.
 | Tool Design & MCP Integration | 18% |
 | Context Management & Reliability | 15% |
 
-**Architect – Professional (CCAR-P)**, through 6 December 2026
+**Architect – Professional (CCAR-P)**
 
 | Domain | Weight |
 | --- | :---: |
-| Integration | 19% |
-| Solution Design & Architecture | 17% |
-| Evaluation, Testing & Optimization | 16% |
-| Governance, Safety & Risk Management | 14% |
-| Stakeholder Communication & Lifecycle Management | 14% |
-| Claude Models, Prompting & Context Engineering | 13% |
-| Developer Productivity & Operational Enablement | 7% |
+| Integration | 21% |
+| Solution Design and Architecture | 18% |
+| Evaluation, Testing, and Optimization | 17% |
+| Governance, Safety, and Risk Management | 16% |
+| Claude Models, Prompting, and Context Engineering | 13% |
+| Developer Productivity and Operational Enablement | 8% |
+| Stakeholder Communication and Lifecycle Management | 7% |
 
 Each blueprint sums to 100%. The [progress tracker](tracker.md) weights your
 readiness by these shares, and the [flashcard deck](flashcards.md) carries each
@@ -192,4 +193,4 @@ This is the repository's recommendation, not an official rule:
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)

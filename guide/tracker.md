@@ -2,10 +2,9 @@
 
 Tick each domain as you cover it. Progress is weighted by how much of the real exam that domain carries, so the number tells you how much of the paper you can actually answer, not how many boxes you have ticked.
 
-> [!IMPORTANT]
-> **Progress is weighted by the blueprints in force through 6 December
-> 2026.** Three of the five exams are revised on 7 December, and on those
-> the weights here will not match the paper: [what changes](program-changes.md#december-7-three-exams-are-rewritten).
+> [!NOTE]
+> **Progress is weighted by the blueprints in force now**, including the three
+> exams revised on 7 December 2026: [what changed](program-changes.md#december-7-three-exams-are-rewritten).
 
 Everything is stored in your own browser. Nothing is uploaded, there is no account, and clearing your browser data clears your progress.
 

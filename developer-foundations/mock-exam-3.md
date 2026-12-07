@@ -133,8 +133,8 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 9 | D | Agents and Workflows | Who decides the next step is the distinction that matters. Length (A) is incidental, agents do use tools (B), and workflows do call the model (C) |
 | 10 | C | Prompt and Context Engineering | Contradictory signals produce inconsistent behavior rather than a defined precedence. Neither the instruction (A) nor the example (B) reliably wins, and the request is not rejected (D) |
 | 11 | B | Prompt and Context Engineering | Material at the edges of a long input is attended to more reliably than material buried in the middle. Position is not neutral (A) or advantageous here (C), and it does not error (D) |
-| 12 | A | Tools and MCPs | Returning a handle keeps context free when the payload is only needed for a later call. Always returning everything (B) or nothing (C) ignores the task, and the rule is not about writes (D) |
-| 13 | A | Tools and MCPs | A new tool surface most often degrades selection through overlap and unclear descriptions. Uptime (B) and latency (D) present as errors or slowness, and the model did not change (C) |
+| 12 | A | Tools and MCP | Returning a handle keeps context free when the payload is only needed for a later call. Always returning everything (B) or nothing (C) ignores the task, and the rule is not about writes (D) |
+| 13 | A | Tools and MCP | A new tool surface most often degrades selection through overlap and unclear descriptions. Uptime (B) and latency (D) present as errors or slowness, and the model did not change (C) |
 | 14 | B | Security and Safety | Anything rendered into a page is escaped regardless of source, since output can be influenced by input. Assuming safety (A) and instructing the model (C) are not controls, and model size (D) is irrelevant |
 | 15 | C | Eval, Testing, and Debugging | Regressions are silent by definition and are caught by continuously testing what must not break. Latency (A), limits (B), and cost (D) are operational signals rather than correctness |
 

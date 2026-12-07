@@ -2,10 +2,11 @@
 
 My working notes from preparing for this exam, organized by what the published skill weights say deserves attention. They condense what matters; they do not replace the [exam guide](exam-guide.pdf), and nothing here comes from the live exam, which is covered by a non-disclosure agreement.
 
-> [!IMPORTANT]
-> **These notes describe the exam sat through 6 December 2026.** From 7
-> December 53 items becomes 70, of which 60 are scored, and every domain weight moves: see [what changes](../guide/program-changes.md#december-7-three-exams-are-rewritten) and the
-> revised blueprint on the [exam page](README.md#what-changes-on-7-december-2026).
+> [!NOTE]
+> **These notes were written for the exam as it stood before 7 December
+> 2026**, when 53 items became 70, of which 60 are scored, and every domain weight moved. The subject matter still applies; the weights and
+> the item count on the [exam page](README.md) are the current ones, and
+> the comparison is in [what changed](README.md#what-changed-on-7-december-2026).
 
 The weight math that should drive your time: Applications and Integration (33.1%) plus Model Selection and Optimization (16.8%) plus Agents and Workflows (14.7%) is nearly two thirds of the exam. Claude Code (3.1%) and Eval, Testing, and Debugging (2.6%) together are barely three questions' worth.
 

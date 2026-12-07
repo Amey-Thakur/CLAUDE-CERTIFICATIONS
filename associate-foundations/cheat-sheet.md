@@ -6,21 +6,19 @@ Everything worth holding in your head the hour before the exam, on one page. Fac
 
 Save or share the card above; the full sheet follows.
 
-> [!IMPORTANT]
-> **This sheet describes the exam sat through 6 December 2026.** From 7
-> December the paper is 70, of which 60 are scored items instead of 60, multiple choice only,
-> and the blueprint below is replaced. If you are sitting on or after that
-> date, use the revised blueprint on the [exam page](README.md#what-changes-on-7-december-2026)
-> and the revised guide in [exam-guide-2026-12-07.pdf](exam-guide-2026-12-07.pdf).
-> [What changes](../guide/program-changes.md#december-7-three-exams-are-rewritten).
+> [!NOTE]
+> **This sheet describes the exam as revised on 7 December 2026**: 70 items,
+> 60 of them scored, scenario-based multiple choice, with the blueprint below.
+> If you studied from the previous one, the comparison is on the
+> [exam page](README.md#what-changed-on-7-december-2026).
 
 ## The exam
 
 | | |
 | --- | --- |
 | Code | CCAO-F |
-| Items | 60, multiple choice and multiple response |
-| Time | 120 minutes, about 2 minutes per item |
+| Items | 70 scenario-based multiple choice, 60 scored |
+| Time | 120 minutes, about 103 seconds per item |
 | Pass | 720 on 100 to 1,000, scaled |
 | Fee | 99 USD before partner discount |
 | Valid | 12 months, free renewal assessment |
@@ -28,13 +26,12 @@ Save or share the card above; the full sheet follows.
 ## Where the marks are
 
 ```text
-Output Evaluation and Validation      21%  ████████████████████
-Workflow Integration and Design       16%  ███████████████
-Governance, Risk, Responsible Use     15%  ██████████████
-Prompting and Task Execution          14%  █████████████
-Product and Model Selection           12%  ███████████
-Configuration and Knowledge Mgmt      12%  ███████████
-Troubleshooting and Optimization      10%  █████████
+Output Evaluation and Quality Control   20%  ████████████████████
+Workflow Design and Integration         18%  ██████████████████
+Responsible Use and Governance          17%  █████████████████
+Task Definition and Prompting           15%  ███████████████
+Capability, Model, Context Choice       15%  ███████████████
+Configuration and Knowledge Mgmt        15%  ███████████████
 ```
 
 Evaluating output is worth half again as much as writing prompts. Study accordingly.
@@ -108,4 +105,4 @@ Skip it and keep moving. The blueprint is finite and the items are independent; 
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Study guide](README.md) · [Notes](notes.md) · [Practice questions](practice-questions.md) · [Mock exam](mock-exam-1.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Study guide](README.md) · [Notes](notes.md) · [Practice questions](practice-questions.md) · [Mock exam](mock-exam-1.md) · [Repository index](../README.md)

@@ -10,7 +10,7 @@
   },
   {
    "front": "Associate \u2013 Foundations: how many items",
-   "back": "60 items",
+   "back": "70 items, 60 scored",
    "tags": [
     "facts",
     "associate-foundations"
@@ -26,7 +26,7 @@
   },
   {
    "front": "Associate \u2013 Foundations: heaviest domain and its weight",
-   "back": "Output evaluation at 21%",
+   "back": "Output evaluation and quality control at 20%",
    "tags": [
     "blueprint",
     "associate-foundations"
@@ -34,7 +34,7 @@
   },
   {
    "front": "Associate \u2013 Foundations: lightest domain and its weight",
-   "back": "Troubleshooting at 10%",
+   "back": "Configuration and knowledge at 15%",
    "tags": [
     "blueprint",
     "associate-foundations"
@@ -42,7 +42,7 @@
   },
   {
    "front": "Associate \u2013 Foundations: domains in weight order",
-   "back": "Output evaluation 21% \u2192 Workflow integration 16% \u2192 Governance and risk 15% \u2192 Prompting 14% \u2192 Product and model choice 12% \u2192 Configuration 12% \u2192 Troubleshooting 10%",
+   "back": "Output evaluation and quality control 20% \u2192 Workflow design and integration 18% \u2192 Responsible use and governance 17% \u2192 Task definition and prompting 15% \u2192 Capability, model, and context choice 15% \u2192 Configuration and knowledge 15%",
    "tags": [
     "blueprint",
     "associate-foundations"
@@ -57,23 +57,31 @@
    ]
   },
   {
-   "front": "Associate \u2013 Foundations: weight of Output evaluation",
-   "back": "21%",
+   "front": "Associate \u2013 Foundations: weight of Output evaluation and quality control",
+   "back": "20%",
    "tags": [
     "blueprint",
     "associate-foundations"
    ]
   },
   {
-   "front": "Associate \u2013 Foundations: weight of Workflow integration",
-   "back": "16%",
+   "front": "Associate \u2013 Foundations: weight of Workflow design and integration",
+   "back": "18%",
    "tags": [
     "blueprint",
     "associate-foundations"
    ]
   },
   {
-   "front": "Associate \u2013 Foundations: weight of Governance and risk",
+   "front": "Associate \u2013 Foundations: weight of Responsible use and governance",
+   "back": "17%",
+   "tags": [
+    "blueprint",
+    "associate-foundations"
+   ]
+  },
+  {
+   "front": "Associate \u2013 Foundations: weight of Task definition and prompting",
    "back": "15%",
    "tags": [
     "blueprint",
@@ -81,32 +89,16 @@
    ]
   },
   {
-   "front": "Associate \u2013 Foundations: weight of Prompting",
-   "back": "14%",
+   "front": "Associate \u2013 Foundations: weight of Capability, model, and context choice",
+   "back": "15%",
    "tags": [
     "blueprint",
     "associate-foundations"
    ]
   },
   {
-   "front": "Associate \u2013 Foundations: weight of Product and model choice",
-   "back": "12%",
-   "tags": [
-    "blueprint",
-    "associate-foundations"
-   ]
-  },
-  {
-   "front": "Associate \u2013 Foundations: weight of Configuration",
-   "back": "12%",
-   "tags": [
-    "blueprint",
-    "associate-foundations"
-   ]
-  },
-  {
-   "front": "Associate \u2013 Foundations: weight of Troubleshooting",
-   "back": "10%",
+   "front": "Associate \u2013 Foundations: weight of Configuration and knowledge",
+   "back": "15%",
    "tags": [
     "blueprint",
     "associate-foundations"
@@ -154,7 +146,7 @@
   },
   {
    "front": "Developer \u2013 Foundations: how many items",
-   "back": "53 items",
+   "back": "70 items, 60 scored",
    "tags": [
     "facts",
     "developer-foundations"
@@ -170,7 +162,7 @@
   },
   {
    "front": "Developer \u2013 Foundations: heaviest domain and its weight",
-   "back": "Applications and integration at 33.1%",
+   "back": "Applications and integration at 20%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -178,7 +170,7 @@
   },
   {
    "front": "Developer \u2013 Foundations: lightest domain and its weight",
-   "back": "Eval, testing, and debugging at 2.6%",
+   "back": "Security and safety at 8%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -186,7 +178,7 @@
   },
   {
    "front": "Developer \u2013 Foundations: domains in weight order",
-   "back": "Applications and integration 33.1% \u2192 Model selection and optimization 16.8% \u2192 Agents and workflows 14.7% \u2192 Prompt and context engineering 11.0% \u2192 Tools and MCPs 10.6% \u2192 Security and safety 8.1% \u2192 Claude Code 3.1% \u2192 Eval, testing, and debugging 2.6%",
+   "back": "Applications and integration 20% \u2192 Agents and workflows 17% \u2192 Prompt and context engineering 15% \u2192 Model selection and optimization 12% \u2192 Eval, testing, and debugging 10% \u2192 Tools and MCP 10% \u2192 Claude Code 8% \u2192 Security and safety 8%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -202,15 +194,7 @@
   },
   {
    "front": "Developer \u2013 Foundations: weight of Applications and integration",
-   "back": "33.1%",
-   "tags": [
-    "blueprint",
-    "developer-foundations"
-   ]
-  },
-  {
-   "front": "Developer \u2013 Foundations: weight of Model selection and optimization",
-   "back": "16.8%",
+   "back": "20%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -218,7 +202,7 @@
   },
   {
    "front": "Developer \u2013 Foundations: weight of Agents and workflows",
-   "back": "14.7%",
+   "back": "17%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -226,31 +210,15 @@
   },
   {
    "front": "Developer \u2013 Foundations: weight of Prompt and context engineering",
-   "back": "11.0%",
+   "back": "15%",
    "tags": [
     "blueprint",
     "developer-foundations"
    ]
   },
   {
-   "front": "Developer \u2013 Foundations: weight of Tools and MCPs",
-   "back": "10.6%",
-   "tags": [
-    "blueprint",
-    "developer-foundations"
-   ]
-  },
-  {
-   "front": "Developer \u2013 Foundations: weight of Security and safety",
-   "back": "8.1%",
-   "tags": [
-    "blueprint",
-    "developer-foundations"
-   ]
-  },
-  {
-   "front": "Developer \u2013 Foundations: weight of Claude Code",
-   "back": "3.1%",
+   "front": "Developer \u2013 Foundations: weight of Model selection and optimization",
+   "back": "12%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -258,7 +226,31 @@
   },
   {
    "front": "Developer \u2013 Foundations: weight of Eval, testing, and debugging",
-   "back": "2.6%",
+   "back": "10%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Tools and MCP",
+   "back": "10%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Claude Code",
+   "back": "8%",
+   "tags": [
+    "blueprint",
+    "developer-foundations"
+   ]
+  },
+  {
+   "front": "Developer \u2013 Foundations: weight of Security and safety",
+   "back": "8%",
    "tags": [
     "blueprint",
     "developer-foundations"
@@ -586,7 +578,7 @@
   },
   {
    "front": "Architect \u2013 Professional: how many items",
-   "back": "63 items",
+   "back": "70 items, 60 scored",
    "tags": [
     "facts",
     "architect-professional"
@@ -602,7 +594,7 @@
   },
   {
    "front": "Architect \u2013 Professional: heaviest domain and its weight",
-   "back": "Integration at 19%",
+   "back": "Integration at 21%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -610,7 +602,7 @@
   },
   {
    "front": "Architect \u2013 Professional: lightest domain and its weight",
-   "back": "Developer enablement at 7%",
+   "back": "Stakeholders, lifecycle at 7%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -618,7 +610,7 @@
   },
   {
    "front": "Architect \u2013 Professional: domains in weight order",
-   "back": "Integration 19% \u2192 Solution design 17% \u2192 Evaluation and testing 16% \u2192 Governance and risk 14% \u2192 Stakeholders, lifecycle 14% \u2192 Models and prompting 13% \u2192 Developer enablement 7%",
+   "back": "Integration 21% \u2192 Solution design 18% \u2192 Evaluation and testing 17% \u2192 Governance and risk 16% \u2192 Models and prompting 13% \u2192 Developer enablement 8% \u2192 Stakeholders, lifecycle 7%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -634,7 +626,7 @@
   },
   {
    "front": "Architect \u2013 Professional: weight of Integration",
-   "back": "19%",
+   "back": "21%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -642,7 +634,7 @@
   },
   {
    "front": "Architect \u2013 Professional: weight of Solution design",
-   "back": "17%",
+   "back": "18%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -650,7 +642,7 @@
   },
   {
    "front": "Architect \u2013 Professional: weight of Evaluation and testing",
-   "back": "16%",
+   "back": "17%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -658,15 +650,7 @@
   },
   {
    "front": "Architect \u2013 Professional: weight of Governance and risk",
-   "back": "14%",
-   "tags": [
-    "blueprint",
-    "architect-professional"
-   ]
-  },
-  {
-   "front": "Architect \u2013 Professional: weight of Stakeholders, lifecycle",
-   "back": "14%",
+   "back": "16%",
    "tags": [
     "blueprint",
     "architect-professional"
@@ -682,6 +666,14 @@
   },
   {
    "front": "Architect \u2013 Professional: weight of Developer enablement",
+   "back": "8%",
+   "tags": [
+    "blueprint",
+    "architect-professional"
+   ]
+  },
+  {
+   "front": "Architect \u2013 Professional: weight of Stakeholders, lifecycle",
    "back": "7%",
    "tags": [
     "blueprint",
@@ -1081,7 +1073,7 @@
    ]
   },
   {
-   "front": "Which exams change on 7 December 2026",
+   "front": "Which exams were revised on 7 December 2026",
    "back": "Associate \u2013 Foundations, Developer \u2013 Foundations, and Architect \u2013 Professional. Architect \u2013 Foundations and Developer \u2013 Professional are unchanged",
    "tags": [
     "facts",
@@ -1089,7 +1081,7 @@
    ]
   },
   {
-   "front": "What those three exams become on 7 December 2026",
+   "front": "What those three exams became on 7 December 2026",
    "back": "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints",
    "tags": [
     "facts",
@@ -1097,7 +1089,7 @@
    ]
   },
   {
-   "front": "What does not change on 7 December 2026",
+   "front": "What the 7 December 2026 revision did not change",
    "back": "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules",
    "tags": [
     "facts",

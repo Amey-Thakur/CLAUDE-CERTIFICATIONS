@@ -106,7 +106,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**9. Tools and MCPs.** Three internal applications each need to query the same inventory service through Claude. The capability must be maintained by the platform team independently of the apps. What fits?
+**9. Tools and MCP.** Three internal applications each need to query the same inventory service through Claude. The capability must be maintained by the platform team independently of the apps. What fits?
 
 - A. Each app embeds its own inventory tool with copied code
 - B. An MCP server exposing the inventory operations as tools, which all three applications connect to
@@ -379,7 +379,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**30. Tools and MCPs.** What most determines whether a model calls a tool correctly?
+**30. Tools and MCP.** What most determines whether a model calls a tool correctly?
 
 - A. The number of tools available
 - B. The order the tools are declared in
@@ -392,7 +392,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**31. Tools and MCPs.** An MCP server exposes forty overlapping tools and the model frequently picks the wrong one. What is the best remedy?
+**31. Tools and MCP.** An MCP server exposes forty overlapping tools and the model frequently picks the wrong one. What is the best remedy?
 
 - A. Add instructions telling the model to choose carefully
 - B. Increase the context window
@@ -405,7 +405,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**32. Tools and MCPs.** What is the correct handling when a tool call returns an error?
+**32. Tools and MCP.** What is the correct handling when a tool call returns an error?
 
 - A. Return the error to the model as a tool result so it can adapt
 - B. Return the raw error to the end user

@@ -71,4 +71,4 @@ Domains 1 and 2 are 37% between them. Everything else is in single or low double
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Study guide](README.md) · [Notes](notes.md) · [Practice questions](practice-questions.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Study guide](README.md) · [Notes](notes.md) · [Practice questions](practice-questions.md) · [Repository index](../README.md)

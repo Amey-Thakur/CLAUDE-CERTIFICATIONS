@@ -7,7 +7,7 @@
 <line x1="70" y1="140" x2="1210" y2="140" stroke="#e0ddd4"/>
 <text x="70" y="182" font-size="26" font-weight="600" fill="#1f1e1b">CCAO-F</text>
 <text x="70" y="204" font-size="12.5" fill="#8a857c">exam code</text>
-<text x="260" y="182" font-size="26" font-weight="600" fill="#1f1e1b">60</text>
+<text x="260" y="182" font-size="26" font-weight="600" fill="#1f1e1b">70</text>
 <text x="260" y="204" font-size="12.5" fill="#8a857c">items</text>
 <text x="450" y="182" font-size="26" font-weight="600" fill="#1f1e1b">120</text>
 <text x="450" y="204" font-size="12.5" fill="#8a857c">minutes</text>
@@ -19,27 +19,24 @@
 <text x="1020" y="204" font-size="12.5" fill="#8a857c">months valid</text>
 <line x1="70" y1="232" x2="1210" y2="232" stroke="#e0ddd4"/>
 <text x="70" y="272" font-size="12" font-weight="700" fill="#8a857c" letter-spacing="0.8">WHERE THE MARKS ARE</text>
-<text x="70" y="306" font-size="14" fill="#3d3a35">Output evaluation</text>
-<text x="500" y="306" font-size="14" fill="#6b6862" text-anchor="end">21%</text>
-<rect x="70" y="315" width="274" height="5" rx="2.5" fill="#c15f3c" opacity="1.0"/>
-<text x="70" y="346" font-size="14" fill="#3d3a35">Workflow integration</text>
-<text x="500" y="346" font-size="14" fill="#6b6862" text-anchor="end">16%</text>
-<rect x="70" y="355" width="208" height="5" rx="2.5" fill="#c15f3c" opacity="0.94"/>
-<text x="70" y="386" font-size="14" fill="#3d3a35">Governance and risk</text>
-<text x="500" y="386" font-size="14" fill="#6b6862" text-anchor="end">15%</text>
-<rect x="70" y="395" width="195" height="5" rx="2.5" fill="#c15f3c" opacity="0.88"/>
-<text x="70" y="426" font-size="14" fill="#3d3a35">Prompting</text>
-<text x="500" y="426" font-size="14" fill="#6b6862" text-anchor="end">14%</text>
-<rect x="70" y="435" width="182" height="5" rx="2.5" fill="#c15f3c" opacity="0.8200000000000001"/>
-<text x="70" y="466" font-size="14" fill="#3d3a35">Product and model choice</text>
-<text x="500" y="466" font-size="14" fill="#6b6862" text-anchor="end">12%</text>
-<rect x="70" y="475" width="156" height="5" rx="2.5" fill="#c15f3c" opacity="0.76"/>
-<text x="70" y="506" font-size="14" fill="#3d3a35">Configuration</text>
-<text x="500" y="506" font-size="14" fill="#6b6862" text-anchor="end">12%</text>
-<rect x="70" y="515" width="156" height="5" rx="2.5" fill="#c15f3c" opacity="0.7"/>
-<text x="70" y="546" font-size="14" fill="#3d3a35">Troubleshooting</text>
-<text x="500" y="546" font-size="14" fill="#6b6862" text-anchor="end">10%</text>
-<rect x="70" y="555" width="130" height="5" rx="2.5" fill="#c15f3c" opacity="0.64"/>
+<text x="70" y="306" font-size="14" fill="#3d3a35">Output evaluation and quality control</text>
+<text x="500" y="306" font-size="14" fill="#6b6862" text-anchor="end">20%</text>
+<rect x="70" y="315" width="261" height="5" rx="2.5" fill="#c15f3c" opacity="1.0"/>
+<text x="70" y="346" font-size="14" fill="#3d3a35">Workflow design and integration</text>
+<text x="500" y="346" font-size="14" fill="#6b6862" text-anchor="end">18%</text>
+<rect x="70" y="355" width="235" height="5" rx="2.5" fill="#c15f3c" opacity="0.94"/>
+<text x="70" y="386" font-size="14" fill="#3d3a35">Responsible use and governance</text>
+<text x="500" y="386" font-size="14" fill="#6b6862" text-anchor="end">17%</text>
+<rect x="70" y="395" width="222" height="5" rx="2.5" fill="#c15f3c" opacity="0.88"/>
+<text x="70" y="426" font-size="14" fill="#3d3a35">Task definition and prompting</text>
+<text x="500" y="426" font-size="14" fill="#6b6862" text-anchor="end">15%</text>
+<rect x="70" y="435" width="195" height="5" rx="2.5" fill="#c15f3c" opacity="0.8200000000000001"/>
+<text x="70" y="466" font-size="14" fill="#3d3a35">Capability, model, and context choice</text>
+<text x="500" y="466" font-size="14" fill="#6b6862" text-anchor="end">15%</text>
+<rect x="70" y="475" width="195" height="5" rx="2.5" fill="#c15f3c" opacity="0.76"/>
+<text x="70" y="506" font-size="14" fill="#3d3a35">Configuration and knowledge</text>
+<text x="500" y="506" font-size="14" fill="#6b6862" text-anchor="end">15%</text>
+<rect x="70" y="515" width="195" height="5" rx="2.5" fill="#c15f3c" opacity="0.7"/>
 <text x="580" y="272" font-size="12" font-weight="700" fill="#8a857c" letter-spacing="0.8">IF YOU REMEMBER NOTHING ELSE</text>
 <text x="580" y="304" font-size="13" font-weight="700" fill="#c15f3c">1</text>
 <text x="602" y="304" font-size="13.5" fill="#3d3a35">Verify anything specific and consequential. Confidence is not evidence.</text>

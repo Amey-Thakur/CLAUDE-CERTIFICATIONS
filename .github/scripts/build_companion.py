@@ -740,16 +740,16 @@ def december_page(label):
             ("Claude Code", "3.1%", "8%"),
             ("Security and Safety", "8.1%", "8%"),
         ))
-    return page(f'''<h3 style="color:#c15f3c">Before you book</h3>
-      <h1>Three exams change on 7 December 2026</h1>
-      <p>Anthropic publishes two editions of three exam guides and asks you to
-      prepare from the one matching your exam date. Everything else in this
-      companion describes the papers as they are sat
-      <strong>through 6 December</strong>. Architect \u2013 Foundations and
-      Developer \u2013 Professional are not revised.</p>
+    return page(f'''<h3 style="color:#c15f3c">What changed</h3>
+      <h1>Three exams were rewritten on 7 December 2026</h1>
+      <p>Everything else in this companion describes the papers
+      <strong>as they are sat now</strong>, the revision included. This page
+      records what changed on 7 December 2026, for anyone who prepared from the
+      previous blueprint. Architect \u2013 Foundations and Developer \u2013
+      Professional were not revised.</p>
       <div class="cols grow">
         <div class="col">
-          <h3>What changes</h3>
+          <h3>What changed</h3>
           <table class="blueprint"><tbody>{rows}</tbody></table>
           <p style="font-size:10pt">On all three the paper becomes
           <strong>70 items, of which 60 are scored and 10 are unscored</strong>,
@@ -758,7 +758,7 @@ def december_page(label):
           stops applying to these three.</p>
           <p style="font-size:10pt">Pace becomes about 103 seconds an item
           rather than two minutes.</p>
-          <h3>What does not</h3>
+          <h3>What did not</h3>
           <p style="font-size:10pt;margin-bottom:0">120 minutes. 720 on the 100
           to 1,000 range. The fees. Twelve months of validity with free
           renewal. The retake and attempt rules.</p>
@@ -779,7 +779,7 @@ def december_page(label):
       <p class="muted" style="font-size:9.5pt;margin-bottom:0">Both editions of
       all three guides are mirrored, with their versions and source URLs, at
       {link(SITE, SITE_URL)}</p>''', label,
-      title="Three exams change on 7 December 2026")
+      title="Three exams were rewritten on 7 December 2026")
 
 
 def preparing():

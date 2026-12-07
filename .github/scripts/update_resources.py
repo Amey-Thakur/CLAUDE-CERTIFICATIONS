@@ -35,33 +35,36 @@ S3 = (
 CDN = "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/{doc}"
 
 RESOURCES = {
+    # exam-guide.pdf is always the guide in force. From 7 December 2026 that
+    # is the revised edition for these three; the edition it replaced is kept
+    # beside it as exam-guide-2026-11.pdf.
     "associate-foundations/exam-guide.pdf": CDN.format(
-        doc="1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf",
+        doc="1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     ),
     "developer-foundations/exam-guide.pdf": CDN.format(
-        doc="1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
-    ),
-    "architect-foundations/exam-guide.pdf": CDN.format(
-        doc="1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        doc="1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     ),
     "architect-professional/exam-guide.pdf": CDN.format(
-        doc="1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf",
+        doc="1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+    ),
+    # Not revised: their current guides are the guides for every date.
+    "architect-foundations/exam-guide.pdf": CDN.format(
+        doc="1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
     ),
     "developer-professional/exam-guide.pdf": CDN.format(
         doc="1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
     ),
-    # The revised guides for the three exams that change on 7 December 2026.
-    # The certifications page publishes these alongside the current ones and
-    # asks candidates to prepare with the guide matching their exam date, so
-    # both editions are mirrored here for as long as both are current.
-    "associate-foundations/exam-guide-2026-12-07.pdf": CDN.format(
-        doc="1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    # Superseded on 7 December 2026, still served and still mirrored: these
+    # are the papers anyone who sat before that date was examined on, and the
+    # program changes page cites them.
+    "associate-foundations/exam-guide-2026-11.pdf": CDN.format(
+        doc="1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf",
     ),
-    "developer-foundations/exam-guide-2026-12-07.pdf": CDN.format(
-        doc="1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "developer-foundations/exam-guide-2026-11.pdf": CDN.format(
+        doc="1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
     ),
-    "architect-professional/exam-guide-2026-12-07.pdf": CDN.format(
-        doc="1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+    "architect-professional/exam-guide-2026-11.pdf": CDN.format(
+        doc="1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf",
     ),
     "guide/anthropic-certification-exam-policy.pdf": S3.format(
         instructor="34hhd92iyp94a0gtbr15cy5jk",

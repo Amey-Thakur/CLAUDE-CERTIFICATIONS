@@ -24,7 +24,12 @@ const localStorage = {
   removeItem: k => { delete store[k]; }
 };
 
-let NOW = Date.now();
+// Pinned, not Date.now(). The suite's early sections assert a paper
+// length, and exam.js deals the revised 70-item paper from 7 December
+// 2026, so a test anchored on the real clock asserted 60 items until
+// that date and then started failing on its own. Section 5 sets its own
+// dates either side of the revision.
+let NOW = Date.UTC(2026, 10, 15);   // 15 November 2026, pre-revision
 const nowFn = () => NOW;
 
 function makeNode(tag) {

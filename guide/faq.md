@@ -18,7 +18,7 @@ Condensed from the [official certification FAQ](https://anthropic-partners.skill
 
 **How do I register?** From the certification's page on Partner Academy, select Register. Since 12 November 2026 that hands you to Pearson, where you pay and schedule in one pass, online proctored or at a test center. Any partner-tier discount is applied automatically at Pearson's checkout. The full walkthrough is in [Registration and scheduling](registration.md).
 
-**What is the format?** Multiple-choice and scenario-based multiple-response questions, 120 minutes of testing, roughly 135 minutes of seat time. Per-exam question counts: Associate – Foundations 60, Developer – Foundations 53, Developer – Professional 70 of which 60 are scored, Architect – Foundations 60, Architect – Professional 63. Three of those become 70 items on 7 December 2026; see [program changes](program-changes.md#december-7-three-exams-are-rewritten).
+**What is the format?** Scenario-based multiple-choice questions on four of the five papers, and multiple-choice with multiple-response items on Architect – Foundations, 120 minutes of testing, roughly 135 minutes of seat time. Per-exam question counts: Architect – Foundations 60, and 70 for each of the other four, of which 60 are scored on all but Architect – Foundations. Three of them moved to 70 on 7 December 2026; see [program changes](program-changes.md#december-7-three-exams-are-rewritten).
 
 **Is it open book?** No. Closed book, no notes or documentation, no AI assistants, and no browser translation tools.
 
@@ -83,4 +83,4 @@ Delivery moved to Pearson VUE and badging to Credly on June 30, 2026. If you reg
 
 ---
 
-Facts last verified against the official sources on 2026-11-30. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)
