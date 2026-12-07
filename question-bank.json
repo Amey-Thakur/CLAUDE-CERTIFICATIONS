@@ -1346,7 +1346,7 @@
    "id": "developer-foundations-practice-9",
    "exam": "developer-foundations",
    "source": "practice",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "Three internal applications each need to query the same inventory service through Claude. The capability must be maintained by the platform team independently of the apps. What fits?",
    "options": {
     "A": "Each app embeds its own inventory tool with copied code",
@@ -1661,7 +1661,7 @@
    "id": "developer-foundations-practice-30",
    "exam": "developer-foundations",
    "source": "practice",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "What most determines whether a model calls a tool correctly?",
    "options": {
     "A": "The number of tools available",
@@ -1676,7 +1676,7 @@
    "id": "developer-foundations-practice-31",
    "exam": "developer-foundations",
    "source": "practice",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "An MCP server exposes forty overlapping tools and the model frequently picks the wrong one. What is the best remedy?",
    "options": {
     "A": "Add instructions telling the model to choose carefully",
@@ -1691,7 +1691,7 @@
    "id": "developer-foundations-practice-32",
    "exam": "developer-foundations",
    "source": "practice",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "What is the correct handling when a tool call returns an error?",
    "options": {
     "A": "Return the error to the model as a tool result so it can adapt",
@@ -1871,7 +1871,7 @@
    "id": "developer-foundations-mock1-9",
    "exam": "developer-foundations",
    "source": "mock-1",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "Which describes the correct relationship between an MCP server and the applications that use it?",
    "options": {
     "A": "The server exposes tools and resources that multiple clients connect to, maintained independently of any one application",
@@ -2156,7 +2156,7 @@
    "id": "developer-foundations-mock2-13",
    "exam": "developer-foundations",
    "source": "mock-2",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "What is the most important property of a tool description?",
    "options": {
     "A": "It states what the tool does, when to use it, and what each parameter means",
@@ -2366,7 +2366,7 @@
    "id": "developer-foundations-mock3-12",
    "exam": "developer-foundations",
    "source": "mock-3",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "When should a tool return an identifier rather than the full object?",
    "options": {
     "A": "When the object is large and the model only needs it to make a subsequent call",
@@ -2381,7 +2381,7 @@
    "id": "developer-foundations-mock3-13",
    "exam": "developer-foundations",
    "source": "mock-3",
-   "domain": "Tools and MCPs",
+   "domain": "Tools and MCP",
    "question": "An MCP server is added and the agent's success rate falls. What should be checked first?",
    "options": {
     "A": "Whether the new tools overlap with existing ones and have distinguishable descriptions",
@@ -4731,7 +4731,7 @@
    "id": "architect-professional-practice-4",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "A bank wants a system that answers loan officers' policy questions with citations, and separately drafts decline letters from structured decision data. A vendor proposes one autonomous multi-agent system for both. What is the sounder architecture?",
    "options": {
     "A": "The proposed multi-agent system, since both tasks involve documents",
@@ -4746,7 +4746,7 @@
    "id": "architect-professional-practice-5",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "Your architecture review board asks why you chose a deterministic workflow over an autonomous agent for claims intake. Which justification reflects the tested decision framework?",
    "options": {
     "A": "Agents are a newer pattern and less proven in general",
@@ -4761,7 +4761,7 @@
    "id": "architect-professional-practice-6",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are \"good.\" What makes evaluation tractable?",
    "options": {
     "A": "Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review",
@@ -4776,7 +4776,7 @@
    "id": "architect-professional-practice-7",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "A prompt change looks better in demos. Before rolling it to all users, what is the disciplined path?",
    "options": {
     "A": "Roll it out; demos are representative",
@@ -4791,7 +4791,7 @@
    "id": "architect-professional-practice-8",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "A healthcare client requires that no protected health information reach the model provider, while clinicians want free-text queries about patients. Which design meets both?",
    "options": {
     "A": "Trust clinicians to avoid typing identifiers",
@@ -4806,7 +4806,7 @@
    "id": "architect-professional-practice-9",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "Your Claude solution's executive sponsor asks for \"99.9% accuracy or we cancel.\" Accuracy on the task plateaus near 92% with human review catching the rest. What is the architect's correct move?",
    "options": {
     "A": "Promise 99.9% and hope model upgrades close the gap",
@@ -4821,7 +4821,7 @@
    "id": "architect-professional-practice-10",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "Three teams configure Claude Code independently: conventions drift, and new engineers take days to become productive. What is the enablement fix?",
    "options": {
     "A": "Ship a shared baseline: version-controlled team configuration, common skills and commands, and an onboarding path, with team-specific rules layered on top",
@@ -4911,7 +4911,7 @@
    "id": "architect-professional-practice-16",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "A stakeholder asks for an autonomous agent to handle an end-to-end financial approval process. What should the architect establish first?",
    "options": {
     "A": "Which model to use",
@@ -4926,7 +4926,7 @@
    "id": "architect-professional-practice-17",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "Two designs meet the functional requirement. One is simpler and slightly less capable. What should decide?",
    "options": {
     "A": "The more capable design, since capability is the point",
@@ -4941,7 +4941,7 @@
    "id": "architect-professional-practice-18",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "A proposed architecture depends on the model behaving correctly for a control that regulation requires. What is the correct judgment?",
    "options": {
     "A": "Unacceptable: a required control must be enforced deterministically outside the model",
@@ -4956,7 +4956,7 @@
    "id": "architect-professional-practice-19",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "What is the clearest sign that a solution has been over-engineered?",
    "options": {
     "A": "It uses more than one model",
@@ -4971,7 +4971,7 @@
    "id": "architect-professional-practice-20",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "What must exist before a solution can be said to be ready for production?",
    "options": {
     "A": "A demonstration that impressed stakeholders",
@@ -4986,7 +4986,7 @@
    "id": "architect-professional-practice-21",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "An evaluation set is drawn entirely from cases the system already handles well. What is the consequence?",
    "options": {
     "A": "It gives a reliable measure of quality",
@@ -5001,7 +5001,7 @@
    "id": "architect-professional-practice-22",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "A prompt change improves the target metric but degrades an unmeasured behavior. How is this best prevented?",
    "options": {
     "A": "Maintaining a regression suite that covers behaviors the system must not lose",
@@ -5016,7 +5016,7 @@
    "id": "architect-professional-practice-23",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "What should trigger re-evaluation of a deployed solution?",
    "options": {
     "A": "Only a reported incident",
@@ -5031,7 +5031,7 @@
    "id": "architect-professional-practice-24",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "How should an architect treat a request to log full prompts and responses for audit?",
    "options": {
     "A": "Implement it, since audit requirements take precedence",
@@ -5046,7 +5046,7 @@
    "id": "architect-professional-practice-25",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "What is the correct treatment of content retrieved from an untrusted source before it reaches the model?",
    "options": {
     "A": "It is safe once scanned for known attack strings",
@@ -5061,7 +5061,7 @@
    "id": "architect-professional-practice-26",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "Who is accountable for a wrong decision produced by an automated Claude workflow?",
    "options": {
     "A": "The organization that deployed the workflow",
@@ -5076,7 +5076,7 @@
    "id": "architect-professional-practice-27",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "An executive sponsor asks for a single number showing how good the solution is. What is the right response?",
    "options": {
     "A": "Provide the headline accuracy figure",
@@ -5091,7 +5091,7 @@
    "id": "architect-professional-practice-28",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "A pilot succeeded with ten users and the business wants to roll out to two thousand. What should the architect raise first?",
    "options": {
     "A": "The cost of additional licenses",
@@ -5106,7 +5106,7 @@
    "id": "architect-professional-practice-29",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "What most reduces the risk that a delivered solution decays after handover?",
    "options": {
     "A": "Full documentation at delivery",
@@ -5121,7 +5121,7 @@
    "id": "architect-professional-practice-30",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "How should an architect choose a model for a solution with several different tasks?",
    "options": {
     "A": "Match each task to the smallest model that meets its requirement, and evaluate the choices",
@@ -5136,7 +5136,7 @@
    "id": "architect-professional-practice-31",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "What is the correct treatment of the context window in a production design?",
    "options": {
     "A": "A capacity to fill as fully as possible",
@@ -5151,7 +5151,7 @@
    "id": "architect-professional-practice-32",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "A solution's prompts are maintained by three teams and have diverged. What is the appropriate remedy?",
    "options": {
     "A": "Appoint one team to own all prompting",
@@ -5166,7 +5166,7 @@
    "id": "architect-professional-practice-33",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "An organization wants consistent Claude Code practice across many repositories. What is the most durable approach?",
    "options": {
     "A": "A written policy circulated by email",
@@ -5181,7 +5181,7 @@
    "id": "architect-professional-practice-34",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "What is the most useful measure of whether a developer enablement program is working?",
    "options": {
     "A": "Change in the outcomes the tooling was adopted to improve",
@@ -5196,7 +5196,7 @@
    "id": "architect-professional-practice-35",
    "exam": "architect-professional",
    "source": "practice",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "A team reports that Claude Code helps with new code but hurts on a legacy service. What should the architect investigate?",
    "options": {
     "A": "Whether the team needs more training",
@@ -5211,7 +5211,7 @@
    "id": "architect-professional-mock1-1",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "A retailer wants Claude to answer product questions from a 40,000-document catalog that changes daily. Which architecture fits?",
    "options": {
     "A": "Fine-tune a model on the catalog nightly",
@@ -5256,7 +5256,7 @@
    "id": "architect-professional-mock1-4",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "Which evaluation design best fits a summarization feature where quality is subjective?",
    "options": {
     "A": "Exact match against reference summaries",
@@ -5271,7 +5271,7 @@
    "id": "architect-professional-mock1-5",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "Before a prompt change reaches all users, what is the disciplined sequence?",
    "options": {
     "A": "Ship it and monitor complaints",
@@ -5286,7 +5286,7 @@
    "id": "architect-professional-mock1-6",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "A hospital system requires that protected health information never reach the model provider, while clinicians need free-text search. Which design satisfies both?",
    "options": {
     "A": "A policy instructing clinicians not to type identifiers",
@@ -5301,7 +5301,7 @@
    "id": "architect-professional-mock1-7",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "Which is the correct application of human-in-the-loop review at scale?",
    "options": {
     "A": "Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through",
@@ -5316,7 +5316,7 @@
    "id": "architect-professional-mock1-8",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "An executive sponsor demands a single accuracy number for a system whose performance varies sharply by document type. What does a competent architect present?",
    "options": {
     "A": "The highest observed number",
@@ -5331,7 +5331,7 @@
    "id": "architect-professional-mock1-9",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "Your design must satisfy GDPR for EU customer data. Which requirement most directly shapes the architecture?",
    "options": {
     "A": "Response latency targets",
@@ -5346,7 +5346,7 @@
    "id": "architect-professional-mock1-10",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "Which is the correct reason to prefer a workflow over an agent for a document intake process?",
    "options": {
     "A": "Workflows are always more accurate",
@@ -5361,7 +5361,7 @@
    "id": "architect-professional-mock1-11",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "An application sends an identical 12,000-token policy preamble on every request. Which optimization addresses both latency and cost?",
    "options": {
     "A": "Ordering the static preamble first and enabling prompt caching",
@@ -5376,7 +5376,7 @@
    "id": "architect-professional-mock1-12",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "What belongs in an architecture decision record for a Claude system?",
    "options": {
     "A": "The final design only",
@@ -5391,7 +5391,7 @@
    "id": "architect-professional-mock1-13",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "Observability for a production agent should capture which of the following to make incidents diagnosable?",
    "options": {
     "A": "Final outputs only",
@@ -5406,7 +5406,7 @@
    "id": "architect-professional-mock1-14",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "A partner team wants to adopt your Claude Code setup. What makes adoption durable rather than a one-time handoff?",
    "options": {
     "A": "A recorded walkthrough",
@@ -5481,7 +5481,7 @@
    "id": "architect-professional-mock2-4",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "Two designs both satisfy the requirement; one is materially simpler. What decides?",
    "options": {
     "A": "The more capable design, since headroom is valuable",
@@ -5496,7 +5496,7 @@
    "id": "architect-professional-mock2-5",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "A required compliance control depends on the model behaving correctly. What is the correct judgment?",
    "options": {
     "A": "Acceptable if measured accuracy is very high",
@@ -5511,7 +5511,7 @@
    "id": "architect-professional-mock2-6",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "Where should the boundary of automation be drawn in a solution that makes customer-affecting decisions?",
    "options": {
     "A": "Wherever the model performs well in testing",
@@ -5526,7 +5526,7 @@
    "id": "architect-professional-mock2-7",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "What must exist before a solution is declared production-ready?",
    "options": {
     "A": "A defined success criterion and measured performance against representative data",
@@ -5541,7 +5541,7 @@
    "id": "architect-professional-mock2-8",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "An evaluation set contains only cases the system already handles. What is the effect?",
    "options": {
     "A": "It provides a reliable quality measure",
@@ -5556,7 +5556,7 @@
    "id": "architect-professional-mock2-9",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "How should a request to log every prompt and response for audit be handled?",
    "options": {
     "A": "Implement it, since audit takes precedence",
@@ -5571,7 +5571,7 @@
    "id": "architect-professional-mock2-10",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "Who is accountable when an automated Claude workflow produces a harmful decision?",
    "options": {
     "A": "The model provider",
@@ -5586,7 +5586,7 @@
    "id": "architect-professional-mock2-11",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "A sponsor asks for one number that shows whether the solution is working. What is the right response?",
    "options": {
     "A": "Give the headline accuracy figure",
@@ -5601,7 +5601,7 @@
    "id": "architect-professional-mock2-12",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "A ten-user pilot is about to expand to two thousand users. What should the architect raise first?",
    "options": {
     "A": "Which assumptions held at ten users and may not hold at two thousand",
@@ -5616,7 +5616,7 @@
    "id": "architect-professional-mock2-13",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "How should a model be chosen for a solution containing several distinct tasks?",
    "options": {
     "A": "Match each task to the smallest model meeting its requirement, and evaluate the choices",
@@ -5631,7 +5631,7 @@
    "id": "architect-professional-mock2-14",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "How should the context window be treated in a production design?",
    "options": {
     "A": "As capacity to fill as completely as possible",
@@ -5646,7 +5646,7 @@
    "id": "architect-professional-mock2-15",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "An organization wants consistent Claude Code practice across dozens of repositories. What is most durable?",
    "options": {
     "A": "A policy document circulated once",
@@ -5706,7 +5706,7 @@
    "id": "architect-professional-mock3-4",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "A requirement is stated as make it as accurate as possible. What should the architect do?",
    "options": {
     "A": "Choose the largest model and optimise from there",
@@ -5721,7 +5721,7 @@
    "id": "architect-professional-mock3-5",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Solution Design & Architecture",
+   "domain": "Solution Design and Architecture",
    "question": "Two components each work correctly but the system fails intermittently at their boundary. What does this suggest?",
    "options": {
     "A": "One component needs a larger model",
@@ -5736,7 +5736,7 @@
    "id": "architect-professional-mock3-6",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "A design proposes storing every model interaction indefinitely. What should the architect raise?",
    "options": {
     "A": "Nothing, retention is always safer",
@@ -5751,7 +5751,7 @@
    "id": "architect-professional-mock3-7",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Governance, Safety & Risk Management",
+   "domain": "Governance, Safety, and Risk Management",
    "question": "How should a solution handle the case where the model is confident and wrong?",
    "options": {
     "A": "Design so that consequential outputs are verified against something independent of the model",
@@ -5766,7 +5766,7 @@
    "id": "architect-professional-mock3-8",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "An evaluation shows 94% accuracy. What else must be known before this is actionable?",
    "options": {
     "A": "The model version only",
@@ -5781,7 +5781,7 @@
    "id": "architect-professional-mock3-9",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Evaluation, Testing & Optimization",
+   "domain": "Evaluation, Testing, and Optimization",
    "question": "What should happen when a model version is updated beneath a production solution?",
    "options": {
     "A": "Nothing, versions are compatible",
@@ -5796,7 +5796,7 @@
    "id": "architect-professional-mock3-10",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "A stakeholder asks why the solution cannot simply be fully automated. What is the most useful answer?",
    "options": {
     "A": "That the technology is not ready",
@@ -5811,7 +5811,7 @@
    "id": "architect-professional-mock3-11",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Stakeholder Communication & Lifecycle Management",
+   "domain": "Stakeholder Communication and Lifecycle Management",
    "question": "What should be handed over with a solution so it survives its first year?",
    "options": {
     "A": "The source code",
@@ -5826,7 +5826,7 @@
    "id": "architect-professional-mock3-12",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "A team reports the solution has become worse, but nothing was deployed. What is the most likely explanation?",
    "options": {
     "A": "The inputs or the surrounding usage changed",
@@ -5841,7 +5841,7 @@
    "id": "architect-professional-mock3-13",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Claude Models, Prompting & Context Engineering",
+   "domain": "Claude Models, Prompting, and Context Engineering",
    "question": "How should prompts that determine production behavior be managed?",
    "options": {
     "A": "Versioned, owned, reviewed, and evaluated on change, like code",
@@ -5856,7 +5856,7 @@
    "id": "architect-professional-mock3-14",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "An organization asks how to measure whether Claude Code is worth the license cost. What should be measured?",
    "options": {
     "A": "Number of tool invocations",
@@ -5871,7 +5871,7 @@
    "id": "architect-professional-mock3-15",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Developer Productivity & Operational Enablement",
+   "domain": "Developer Productivity and Operational Enablement",
    "question": "What most often blocks a team from getting good results from Claude Code on an existing codebase?",
    "options": {
     "A": "The size of the repository",
