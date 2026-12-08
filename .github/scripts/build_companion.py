@@ -470,9 +470,8 @@ def hard_won_page(label):
     costs people a sitting rather than as a policy line."""
     items = [
         ("The blueprint is the scope, and it is enforced",
-         "Every exam guide says it plainly: anything outside the blueprint is not tested. People lose weeks "
-         "reading around the subject. Print the blueprint, mark each objective red, amber, or green, and study "
-         "red first."),
+         "Every exam guide says it plainly: anything outside the blueprint is not tested. Print it, mark each "
+         "objective red, amber or green, and study red first."),
         ("Study by weight, not by interest",
          "Applications and integration is 20% of the Developer paper. Claude Code is 8%. Two evenings on the "
          "wrong one is a real cost. The weights are published, and they move: use the current ones."),
@@ -481,8 +480,7 @@ def hard_won_page(label):
          "attempts maximum in a rolling twelve months. That waiting period, not the fee, is what hurts."),
         ("Book earlier than you feel ready",
          "Rescheduling is free until an hour before an online exam, or forty-eight hours before a test "
-         "center one. An early booking costs nothing and supplies the "
-         "deadline that makes the studying happen. Later than that, the fee is gone."),
+         "center one. An early booking costs nothing and supplies the deadline."),
         ("Most failed sittings are logistics",
          "Run the OnVUE system test on the machine and the network you will actually use, not a different one. "
          "A corporate network that blocks a single domain will end the exam after you have paid for it."),
@@ -498,9 +496,6 @@ def hard_won_page(label):
         ("Read the score report properly if you fail",
          "It gives percent-correct by domain. Weight each by its share of the paper and you will usually find "
          "the gap sits in one or two places, not everywhere."),
-        ("Closed book means closed book",
-         "No notes, no documentation, no translation tools, no Claude. Everything in this companion is for "
-         "before the exam, not during it."),
     ]
     left = "".join(f'<p style="margin-bottom:3.5mm"><strong style="color:#1f1e1b">{h}.</strong> '
                    f'<span class="muted">{b}</span></p>' for h, b in items[:5])
