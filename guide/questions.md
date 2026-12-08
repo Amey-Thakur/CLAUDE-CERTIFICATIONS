@@ -4,7 +4,7 @@ The [frequently asked questions](faq.md) page answers the official ones: what th
 
 Every answer here is straight. Where Anthropic has not published something, this page says so rather than guessing, because a confident wrong answer is worse than no answer.
 
-Facts last verified against the official sources on 2026-12-07.
+Facts last verified against the official sources on 2026-12-08.
 
 ---
 
@@ -208,4 +208,4 @@ Please [open an issue](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/issu
 
 ---
 
-Facts last verified against the official sources on 2026-12-07. [Frequently asked questions](faq.md) · [Policies](policies.md) · [Study strategy](study-strategy.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-08. [Frequently asked questions](faq.md) · [Policies](policies.md) · [Study strategy](study-strategy.md) · [Repository index](../README.md)

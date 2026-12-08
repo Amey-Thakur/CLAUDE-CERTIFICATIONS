@@ -330,4 +330,4 @@ Three timed mock exams accompany these: [mock exam 1](mock-exam-1.md), [2](mock-
 </details>
 ---
 
-Facts last verified against the official sources on 2026-12-07. [Study guide](README.md) · [Notes](notes.md) · [Cheat sheet](cheat-sheet.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-08. [Study guide](README.md) · [Notes](notes.md) · [Cheat sheet](cheat-sheet.md) · [Repository index](../README.md)

@@ -713,9 +713,8 @@ def cert_page(cert, label=None):
 def december_page(label):
     """The 7 December 2026 revision of three of the five papers.
 
-    Every figure here is from the mirrored exam-guide-2026-12-07.pdf files and
-    agrees with the domain tables the certifications page publishes for the
-    revised exams.
+    Every figure here is from the mirrored exam-guide.pdf files, which carry the
+    revised editions, and from the exam-guide-2026-11.pdf files they replaced.
     """
     rows = "".join(
         f'<tr><td>{name}</td>'

@@ -2,13 +2,13 @@
 
 Mirrored copies of every public PDF published by the Claude certification program, kept here so candidates have a stable, single place to find them. All documents are the property of Anthropic PBC; the canonical versions live on [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/page/partner-certifications) and supersede these copies. See the [takedown stance](maintenance.md#takedown-stance).
 
-All files below were last checked against their sources on 2026-12-07. Refresh with `python .github/scripts/update_resources.py`, and compare without writing using `--check`. The exam policy document carries its own revision date of 25 June 2026.
+All files below were last checked against their sources on 2026-12-08. Refresh with `python .github/scripts/update_resources.py`, and compare without writing using `--check`. The exam policy document carries its own revision date of 25 June 2026.
 
 ## Exam guides
 
 Every guide states its own version and effective date on page one. Those dates are reproduced below exactly as the documents give them, including the program's own reuse of the number 1.1 for two editions of the same exam that take effect at different times.
 
-Three exams were revised with effect from 7 December 2026. `exam-guide.pdf` is always the guide in force, so for those three it is now the revised edition; the edition each replaced is mirrored beside it as `exam-guide-2026-11.pdf`. Partner Academy still serves both, and as of 7 December its own page still describes the revision in the future tense and still lists the superseded file first, so the effective dates printed in the documents are what the table below follows. See [what changed](program-changes.md#december-7-three-exams-are-rewritten).
+Three exams were revised with effect from 7 December 2026. `exam-guide.pdf` is always the guide in force, so for those three it is now the revised edition; the edition each replaced is mirrored beside it as `exam-guide-2026-11.pdf`. Partner Academy completed its own cutover on 8 December 2026: its page now links only the guides in force, and the dual-edition chooser it carried through the previous day is gone. The superseded PDFs still answer at their own URLs, so the mirrors below remain checkable against them; they are simply no longer linked from any page. See [what changed](program-changes.md#december-7-three-exams-are-rewritten).
 
 ### In force now
 

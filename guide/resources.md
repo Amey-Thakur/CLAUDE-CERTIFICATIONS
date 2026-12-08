@@ -60,4 +60,4 @@ The [Academy courses](courses.md) are themselves video curricula; for structured
 
 ---
 
-Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-08. [Repository index](../README.md)

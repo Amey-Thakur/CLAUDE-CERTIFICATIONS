@@ -26,12 +26,17 @@ Each revised guide is version 1.1, effective 7 December 2026, and its document
 control page records the change as "Revised objectives, descriptions, and
 sample items".
 
-As of 7 December the certifications page still describes the revision in the
-future tense and still lists each superseded guide as the exam's primary file,
-with the revised one under an "update" heading. Both still serve. The effective
-dates printed inside the documents are what this repository follows, so
-`exam-guide.pdf` is the revised edition for these three and the edition it
-replaced is kept beside it as `exam-guide-2026-11.pdf`.
+On the day itself the certifications page still described the revision in the
+future tense, still offered a "Through December 6 / December 7 or later"
+chooser, and still listed each superseded guide as its exam's primary file.
+This repository followed the effective dates printed inside the documents
+instead, so `exam-guide.pdf` became the revised edition for these three and the
+edition it replaced was kept beside it as `exam-guide-2026-11.pdf`.
+
+**8 December:** Partner Academy finished the cutover. Its page now links only
+the guides in force and the chooser is gone. The superseded PDFs still answer
+at their own URLs, so the mirrors here stay checkable against them, but nothing
+links to them any more.
 
 **All three papers became 70 items, of which 60 are scored and 10 are
 unscored.** That is a change from 60, 53 and 63 respectively, and it brought
@@ -409,4 +414,4 @@ with a link to the official source.
 
 ---
 
-Facts last verified against the official sources on 2026-12-07. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-08. [Repository index](../README.md)

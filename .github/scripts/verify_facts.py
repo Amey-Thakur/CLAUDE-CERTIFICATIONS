@@ -44,7 +44,7 @@ TRACKS = {
 
 # Published on Partner Academy rather than in any mirrored PDF, so this script
 # cannot reach them. They are not unverified: each was read off Anthropic's own
-# certification policy and FAQ pages on 7 December 2026, and the sentence that carries
+# certification policy and FAQ pages on 8 December 2026, and the sentence that carries
 # it is quoted here so the next check knows what it is looking for.
 #
 # The two page names are data rather than a comment because check_refresh.py
@@ -443,7 +443,7 @@ def main():
     print(f"  all {len(TRACKS)} exam pages agree on English and Japanese.")
     print(f"  {checked} published figures checked, all present and matching.")
     print("\n  Not in the mirrored PDFs. Read off Anthropic's certification "
-          "policy and FAQ pages on 7 December 2026, and quoted in this file:")
+          "policy and FAQ pages on 8 December 2026, and quoted in this file:")
     for item, quote in CONFIRMED_ON_THE_SITE:
         print(f"    - {item}")
         print(f"        \"{quote}\"")

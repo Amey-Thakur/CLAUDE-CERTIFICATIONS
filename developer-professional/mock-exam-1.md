@@ -152,4 +152,4 @@ Tally misses by domain; two or more in one domain marks your next study target, 
 
 ---
 
-Facts last verified against the official sources on 2026-12-07. [Study guide](README.md) · [Notes](notes.md) · [Practice questions](practice-questions.md) · [Cheat sheet](cheat-sheet.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-08. [Study guide](README.md) · [Notes](notes.md) · [Practice questions](practice-questions.md) · [Cheat sheet](cheat-sheet.md) · [Repository index](../README.md)
