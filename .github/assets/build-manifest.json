@@ -5,9 +5,9 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "73cec2e7d88f3e39",
+    ".github/scripts/build_extra_images.py": "8bd1663d97ea1ccf",
     ".github/scripts/build_images.py": "47b2d547d481df56",
-    "flashcards.tsv": "10633b74a73c994a"
+    "flashcards.tsv": "c34705eb4ca0ee05"
   },
   "companion": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
@@ -22,10 +22,10 @@
     ".github/assets/cheat-sheet-associate-foundations.png": "58db6e1c9ec6dd74",
     ".github/assets/cheat-sheet-developer-foundations.png": "18850895d0449950",
     ".github/assets/cheat-sheet-developer-professional.png": "d82f42bcb3314082",
-    ".github/assets/flashcard-back.png": "e9d3ea8a51dd1c52",
+    ".github/assets/flashcard-back.png": "92e224483ce637f5",
     ".github/assets/flashcard-front.png": "c66e746265a89562",
     ".github/assets/roadmap.png": "f3fe1e4f7738bce5",
-    ".github/scripts/build_companion.py": "f1185a0ae6aba224",
+    ".github/scripts/build_companion.py": "9581e221cb51caee",
     ".github/scripts/build_images.py": "47b2d547d481df56",
     "certificates/README.md": "82263496d64033b9",
     "certificates/ai-capabilities-and-limitations.pdf": "a22715defa331fad",
@@ -79,8 +79,8 @@
     "certificates/introduction-to-subagents.pdf": "09ec9738b3652b13",
     "certificates/model-context-protocol-advanced-topics.pdf": "5fc4ad1a51a3a2fc",
     "certificates/teaching-ai-fluency.pdf": "a71b70345e7cd436",
-    "flashcards.tsv": "10633b74a73c994a",
-    "guide/glossary.md": "53168a29969c469f",
+    "flashcards.tsv": "c34705eb4ca0ee05",
+    "guide/glossary.md": "618702d6529f0da4",
     "question-bank.json": "201a1cf1b584757e"
   },
   "images": {

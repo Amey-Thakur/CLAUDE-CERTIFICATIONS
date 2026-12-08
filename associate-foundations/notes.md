@@ -4,7 +4,7 @@ My working notes from preparing for this exam, organized by blueprint domain. Th
 
 > [!NOTE]
 > **These notes were written for the exam as it stood before 7 December
-> 2026**, when 60 items became 70, of which 60 are scored, and the blueprint was rewritten. The subject matter still applies; the weights and
+> 2026.** On that date 60 items became 70, of which 60 are scored, and the blueprint was rewritten. The subject matter still applies; the weights and
 > the item count on the [exam page](README.md) are the current ones, and
 > the comparison is in [what changed](README.md#what-changed-on-7-december-2026).
 

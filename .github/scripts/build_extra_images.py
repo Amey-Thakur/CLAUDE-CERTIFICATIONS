@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_images import (SHADE, footer_at, record_build,   # noqa: E402
+from build_images import (CERTS, SHADE, footer_at, record_build,   # noqa: E402
     ASSETS, BODY, CARD, CLAUDE, CORAL, FAINT, FONT, INK, MUTED, OLIVE, PAPER, PLUM, RULE, TEAL,
     claude_symbol, esc, footer, render,
 )
@@ -375,7 +375,7 @@ def flashcard_face(back):
     kicker, tag = ("ANSWER", "Back"), ("QUESTION", "Front  ·  tap to flip")
     k, note = (kicker if back else tag)[0], (kicker if back else tag)[1]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
-           f' font-family="{FONT}" role="img" aria-label="Flashcard {"back: applications and integration at 33 percent" if back else "front: the heaviest domain on the Developer exam"}">',
+           f' font-family="{FONT}" role="img" aria-label="Flashcard {f"back: {_heaviest()[0].lower()} at {_heaviest()[1]:g} percent" if back else "front: the heaviest domain on the Developer exam"}">',
            f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
            f'<rect x="{X}" y="{Y}" width="{CW}" height="{CH}" rx="16" fill="{CARD}" stroke="{OLIVE if back else RULE}"/>',
            f'<clipPath id="card"><rect x="{X}" y="{Y}" width="{CW}" height="{CH}" rx="16"/></clipPath>',
@@ -383,11 +383,13 @@ def flashcard_face(back):
            f'<text x="{x0}" y="{Y + 74}" font-size="13" font-weight="700" fill="{OLIVE}" letter-spacing="1.2">{k}</text>',
            claude_symbol(x1 - 46, Y + 56, 0.38)]
     if back:
-        out += [f'<text x="{x0}" y="{Y + 152}" font-size="34" font-weight="600" fill="{INK}">Applications and integration,</text>',
-                f'<text x="{x0}" y="{Y + 196}" font-size="34" font-weight="600" fill="{OLIVE}">33.1% of the paper</text>',
-                f'<text x="{x0}" y="{Y + 256}" font-size="16" fill="{MUTED}">A third of the exam sits in one domain. Study it first.</text>',
-                f'<rect x="{x0}" y="{Y + 282}" width="{int((x1 - x0) * 0.331)}" height="8" rx="4" fill="{OLIVE}"/>',
-                f'<rect x="{x0 + int((x1 - x0) * 0.331)}" y="{Y + 282}" width="{(x1 - x0) - int((x1 - x0) * 0.331)}" height="8" rx="4" fill="{RULE}"/>',
+        _name, _weight, _share = _heaviest()
+        _frac = _weight / 100
+        out += [f'<text x="{x0}" y="{Y + 152}" font-size="34" font-weight="600" fill="{INK}">{_name[0].upper() + _name[1:].lower()},</text>',
+                f'<text x="{x0}" y="{Y + 196}" font-size="34" font-weight="600" fill="{OLIVE}">{_weight:g}% of the paper</text>',
+                f'<text x="{x0}" y="{Y + 256}" font-size="16" fill="{MUTED}">{f"About {_share} of the exam sits in one domain. Study it first." if _share else "The heaviest domain on the paper. Study it first."}</text>',
+                f'<rect x="{x0}" y="{Y + 282}" width="{int((x1 - x0) * _frac)}" height="8" rx="4" fill="{OLIVE}"/>',
+                f'<rect x="{x0 + int((x1 - x0) * _frac)}" y="{Y + 282}" width="{(x1 - x0) - int((x1 - x0) * _frac)}" height="8" rx="4" fill="{RULE}"/>',
                 f'<text x="{x0}" y="{Y + 336}" font-size="13" fill="{FAINT}">blueprint  ·  developer-foundations</text>',
                 f'<text x="{x0}" y="{Y + 386}" font-size="14" fill="{MUTED}">Every fact, weight, rule, and term in the deck</text>']
     else:
@@ -399,6 +401,18 @@ def flashcard_face(back):
     out.append(footer_at(x0, x1, Y + CH - 116, note))
     out.append("</svg>")
     return chr(10).join(out)
+
+
+#: The card shows Developer - Foundations' heaviest domain. Read from the
+#: blueprint rather than typed, because the weight moved on 7 December 2026
+#: and a typed one does not.
+def _heaviest(slug="developer-foundations"):
+    cert = next(c for c in CERTS if c["slug"] == slug)
+    name, weight = max(cert["domains"], key=lambda d: d[1])
+    share = {2: "a half", 3: "a third", 4: "a quarter", 5: "a fifth",
+             6: "a sixth", 7: "a seventh", 8: "an eighth"}.get(
+                 round(100 / weight)) if weight else None
+    return name, weight, share
 
 
 def flashcard_front():

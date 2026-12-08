@@ -101,7 +101,7 @@ The enforcement here exists to make accidental cheating hard and deliberate chea
 
 **Read the domain table before the answers.** The per-domain percentages are the only part of a real score report you can act on, and the habit of reading them first is worth forming now. Two or more misses clustered in one domain is your next study target; misses scattered evenly mean you need breadth rather than depth.
 
-**Weigh the weak domain against the blueprint.** A domain worth 33.1 per cent and a domain worth 2.6 per cent do not deserve the same hour. The [learning paths](learning-paths.md) page carries every weight.
+**Weigh the weak domain against the blueprint.** A domain worth 21 per cent and a domain worth 7 per cent do not deserve the same hour. The [learning paths](learning-paths.md) page carries every weight.
 
 **Then go back to the drill.** Use the [practice engine](quiz.md) on the domain you lost, and the [flashcards](flashcards.md) on the facts you missed.
 

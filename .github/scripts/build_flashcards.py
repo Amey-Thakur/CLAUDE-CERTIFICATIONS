@@ -146,6 +146,20 @@ def clean(value):
     return " ".join(value.replace("\t", " ").split())
 
 
+#: The artwork shows Developer - Foundations' heaviest domain; its alt text
+#: has to say the same weight the card paints, so both read it from the
+#: blueprint. The typed version said 33.1% after the revision made it 20%.
+def _heaviest(slug="developer-foundations"):
+    import sys as _s
+    _s.path.insert(0, str(Path(__file__).parent))
+    from build_images import CERTS
+    cert = next(c for c in CERTS if c["slug"] == slug)
+    return max(cert["domains"], key=lambda d: d[1])
+
+
+_HEAVY = _heaviest()
+
+
 def main() -> int:
     cards = []
     for source in (exam_cards(), rule_cards(), shared_cards(), glossary_cards()):
@@ -209,8 +223,8 @@ def main() -> int:
         "![A flashcard, front face, reading \"Developer Foundations: heaviest "
         "domain and its weight?\"](../.github/assets/flashcard-front.png)",
         "",
-        "![The same flashcard turned over, reading \"Applications and "
-        "integration, 33.1% of the paper\"](../.github/assets/flashcard-back.png)",
+        f"![The same flashcard turned over, reading \"{_HEAVY[0][0].upper() + _HEAVY[0][1:].lower()}, "
+        f"{_HEAVY[1]:g}% of the paper\"](../.github/assets/flashcard-back.png)",
         "",
         "## Every card in writing",
         "",
