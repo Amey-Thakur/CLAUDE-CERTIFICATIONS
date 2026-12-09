@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_images import (CERTS, SHADE, footer_at, record_build,   # noqa: E402
+from build_images import (brand_kicker, CERTS, SHADE, footer_at, record_build,   # noqa: E402
     ASSETS, BODY, CARD, CLAUDE, CORAL, FAINT, FONT, INK, MUTED, OLIVE, PAPER, PLUM, RULE, TEAL,
     claude_symbol, esc, footer, render,
 )
@@ -48,7 +48,7 @@ def frame(width, height, kicker, title, subtitle, accent=CORAL):
         f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
         f'<rect width="{width}" height="8" fill="{accent}"/>',
         claude_symbol(70, 58, 0.46),
-        f'<text x="126" y="76" font-size="12" font-weight="700" fill="{accent}" letter-spacing="1.2">{kicker}</text>',
+        f'<text x="126" y="76" font-size="12" font-weight="700" fill="{accent}" letter-spacing="1.2">{brand_kicker(kicker)}</text>',
         f'<text x="126" y="110" font-size="32" font-weight="600" fill="{INK}">{esc(title)}</text>',
         f'<text x="70" y="150" font-size="15.5" fill="{MUTED}">{esc(subtitle)}</text>',
         f'<line x1="70" y1="176" x2="{width - 70}" y2="176" stroke="{RULE}"/>',
@@ -381,7 +381,7 @@ def flashcard_face(back):
     X, Y = 40, 36
     CW, CH = W - 2 * X, H - 2 * Y
     x0, x1 = X + 40, X + CW - 40
-    k = "ANSWER" if back else "QUESTION"
+    k = brand_kicker("ANSWER" if back else "QUESTION")
     note = "Facts drawn from the official Anthropic exam guides"
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
            f' font-family="{FONT}" role="img" aria-label="Flashcard {f"back: {_heaviest()[0].lower()} at {_heaviest()[1]:g} percent" if back else "front: the heaviest domain on the Developer exam"}">',

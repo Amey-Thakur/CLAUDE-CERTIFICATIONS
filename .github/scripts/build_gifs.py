@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_comparison import domains, facts, DISPLAY, ORDER  # noqa: E402
-from build_images import (ASSETS, BODY, CARD, CORAL, FONT,  # noqa: E402
+from build_images import (brand_kicker, ASSETS, BODY, CARD, CORAL, FONT,  # noqa: E402
                           INK, MUTED, OLIVE, PAPER, RULE, TEAL, claude_symbol,
                           esc, find_chrome, footer_at, record_build)
 
@@ -67,7 +67,7 @@ def frame_shell(title, kicker, note, accent=CORAL):
         f'<rect width="{W}" height="8" fill="{accent}"/>',
         claude_symbol(PAD, 46, 0.46),
         f'<text x="{PAD + 56}" y="{64}" font-size="14" font-weight="700" '
-        f'letter-spacing="1.4" fill="{accent}">{esc(kicker.upper())}</text>',
+        f'letter-spacing="1.4" fill="{accent}">{esc(brand_kicker(kicker))}</text>',
         f'<text x="{PAD}" y="{128}" font-size="32" font-weight="700" '
         f'fill="{INK}">{esc(title)}</text>',
         f'<text x="{PAD}" y="{160}" font-size="16" fill="{MUTED}">{esc(note)}</text>',
@@ -183,7 +183,12 @@ def weights_tour_gif():
 
 
 def pacing_gif():
-    """Why the rhythm of a 60-item paper does not survive a 70-item one."""
+    """Why the rhythm of a 60-item paper does not survive a 70-item one.
+
+    Both rows share one scale: the track spans the slower pace's full duration,
+    so the limit mark sits at the same x on each and the overrun is simply the
+    part of the lower bar past it.
+    """
     long_slug = next(s for s in ORDER if facts(s)["total"] == 70)
     short_slug = next(s for s in ORDER if facts(s)["total"] != 70)
     fl, fs = facts(long_slug), facts(short_slug)
@@ -192,80 +197,67 @@ def pacing_gif():
     right_min = fl["seconds"] * items / 60
     wrong_min = fs["seconds"] * items / 60
     over = wrong_min - limit
+    assert wrong_min > limit, "the shorter paper's pace is supposed to overrun"
 
     track_x, track_w, bar_h = PAD, W - 2 * PAD, 34
     limit_frac = limit / wrong_min
+    lx = track_x + track_w * limit_frac
 
-    def scene(done, pace_s, total_min, label, color, caption, show_over):
-        body = frame_shell(
-            f"{items} items, {limit} minutes",
-            "pacing",
-            caption,
-        )
-        y = 286
-        body.append(f'<rect x="{track_x}" y="{y}" width="{track_w}" '
-                    f'height="{bar_h}" rx="{bar_h / 2}" fill="{CARD}" '
-                    f'stroke="{RULE}"/>')
+    ROW1, ROW2 = 250, 392          # bar tops
+    CAPTION = "Two rhythms on the same paper, drawn to the same clock."
+
+    def row(y, done, pace_s, total_min, label, color, over_text=None):
+        """One track, its label, its arithmetic, and optionally the overrun."""
+        out = [f'<text x="{PAD}" y="{y - 14}" font-size="16" font-weight="700" '
+               f'fill="{color}">{esc(label)}</text>',
+               f'<rect x="{track_x}" y="{y}" width="{track_w}" height="{bar_h}" '
+               f'rx="{bar_h / 2}" fill="{CARD}" stroke="{RULE}"/>']
         filled = track_w * min(done, 1.0)
-        body.append(f'<rect x="{track_x}" y="{y}" width="{filled:.1f}" '
-                    f'height="{bar_h}" rx="{bar_h / 2}" fill="{color}"/>')
-        # The limit is a fixed mark on the track; the bar may pass it.
-        lx = track_x + track_w * limit_frac
-        body.append(f'<line x1="{lx:.1f}" y1="{y - 16}" x2="{lx:.1f}" '
-                    f'y2="{y + bar_h + 16}" stroke="{INK}" stroke-width="2"/>')
-        body.append(f'<text x="{lx:.1f}" y="{y - 24}" font-size="14" '
+        if filled > 1:
+            out.append(f'<rect x="{track_x}" y="{y}" width="{filled:.1f}" '
+                       f'height="{bar_h}" rx="{bar_h / 2}" fill="{color}"/>')
+        # The overrun is painted only once the bar has actually passed the mark.
+        if over_text and done > limit_frac:
+            right = track_x + track_w * min(done, 1.0)
+            out.append(f'<rect x="{lx:.1f}" y="{y}" width="{right - lx:.1f}" '
+                       f'height="{bar_h}" fill="{CORAL}"/>')
+        out.append(f'<text x="{PAD}" y="{y + bar_h + 30}" font-size="16" '
+                   f'fill="{BODY}">{pace_s} seconds an item across {items} '
+                   f'items needs {total_min:.0f} minutes</text>')
+        if over_text and done > 0.985:
+            out.append(f'<text x="{W - PAD}" y="{y + bar_h + 30}" font-size="17" '
+                       f'font-weight="700" text-anchor="end" fill="{CORAL}">'
+                       f'{esc(over_text)}</text>')
+        return out
+
+    def scene(done1, done2):
+        body = frame_shell(f"{items} items, {limit} minutes", "pacing", CAPTION)
+        # One limit mark for both rows, so the eye compares against one line.
+        body.append(f'<line x1="{lx:.1f}" y1="{ROW1 - 34}" x2="{lx:.1f}" '
+                    f'y2="{ROW2 + bar_h + 10}" stroke="{INK}" stroke-width="2"/>')
+        body.append(f'<text x="{lx:.1f}" y="{ROW1 - 42}" font-size="14" '
                     f'font-weight="700" text-anchor="middle" fill="{INK}">'
                     f'{limit} min limit</text>')
-        body.append(f'<text x="{PAD}" y="{y - 24}" font-size="16" '
-                    f'font-weight="700" fill="{color}">{esc(label)}</text>')
-        body.append(f'<text x="{PAD}" y="{y + bar_h + 42}" font-size="16" '
-                    f'fill="{BODY}">{pace_s} seconds an item across {items} items '
-                    f'needs {total_min:.0f} minutes</text>')
-        if show_over:
-            body.append(f'<rect x="{lx:.1f}" y="{y}" '
-                        f'width="{track_x + track_w - lx:.1f}" height="{bar_h}" '
-                        f'fill="{CORAL}"/>')
-            body.append(f'<text x="{PAD}" y="{y + bar_h + 70}" font-size="19" '
-                        f'font-weight="700" fill="{CORAL}">'
-                        f'{over:.0f} minutes over the limit</text>')
+        body += row(ROW1, done1, fl["seconds"], right_min,
+                    f"Practiced on this paper, {items} items", OLIVE)
+        body += row(ROW2, done2, fs["seconds"], wrong_min,
+                    f"Practiced on the shorter {fs['total']} item paper", TEAL,
+                    f"{over:.0f} minutes over")
         body.append(f'<use href="#ftr" y="{H - 92}"/>')
         return body
 
     frames, durations = [], []
-    right_caption = (f"At the pace {DISPLAY[long_slug]} actually allows, the "
-                     f"paper finishes exactly on time.")
-    wrong_caption = (f"At the pace {DISPLAY[short_slug]} allows, it does not. "
-                     f"The limit does not move with the item count.")
-
-    for i in range(MOVE):
-        t = ease(i / (MOVE - 1))
-        frames.append(scene(t * limit_frac, fl["seconds"], right_min,
-                            "Practiced on this paper", OLIVE, right_caption, False))
+    for i in range(MOVE):                       # the pace that fits, filling
+        frames.append(scene(ease(i / (MOVE - 1)) * limit_frac, 0))
         durations.append(55)
-    frames.append(scene(limit_frac, fl["seconds"], right_min,
-                        "Practiced on this paper", OLIVE, right_caption, False))
-    durations.append(1500)
-
-    for i in range(MOVE):
-        t = ease(i / (MOVE - 1))
-        frames.append(scene(t, fs["seconds"], wrong_min,
-                            "Practiced on the shorter paper", TEAL, wrong_caption,
-                            t > 0.985))
+    frames.append(scene(limit_frac, 0))         # hold on the honest rhythm
+    durations.append(1200)
+    for i in range(MOVE):                       # the practiced pace, overrunning
+        frames.append(scene(limit_frac, ease(i / (MOVE - 1))))
         durations.append(55)
-    frames.append(scene(1.0, fs["seconds"], wrong_min,
-                        "Practiced on the shorter paper", TEAL, wrong_caption, True))
+    frames.append(scene(limit_frac, 1.0))       # hold on the overrun
     durations.append(2200)
     return frames, durations
-
-
-GIFS = {
-    "gif-revision-developer-foundations": lambda: revision_gif("developer-foundations"),
-    "gif-revision-architect-professional": lambda: revision_gif("architect-professional"),
-    "gif-domain-weights": weights_tour_gif,
-    "gif-pacing": pacing_gif,
-}
-
-
 def stacked_svg(frames):
     """All frames in one tall SVG, one per band, for a single Chrome call."""
     total = H * len(frames)
@@ -308,6 +300,14 @@ def write_gif(path, images, durations):
     quantized = [im.quantize(colors=128, method=Image.MEDIANCUT) for im in images]
     quantized[0].save(path, save_all=True, append_images=quantized[1:],
                       duration=durations, loop=0, optimize=True, disposal=2)
+
+
+GIFS = {
+    "gif-revision-developer-foundations": lambda: revision_gif("developer-foundations"),
+    "gif-revision-architect-professional": lambda: revision_gif("architect-professional"),
+    "gif-domain-weights": weights_tour_gif,
+    "gif-pacing": pacing_gif,
+}
 
 
 def fingerprint():

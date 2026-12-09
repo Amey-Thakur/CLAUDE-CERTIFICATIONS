@@ -59,10 +59,16 @@ def _wordmark_path():
 
 WORDMARK_PATH = _wordmark_path()
 
+BRAND = "CLAUDE CERTIFICATIONS"
+
 AUTHOR = "Amey Thakur"
 REPO = "github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS"
 
 # The footer note is the end-anchored 12px line in the footer band.
+#: Text in the top band of the card, where the branding belongs.
+HEADER_BAND = 130
+HEADER_RE = re.compile(r'<text[^>]*y="([\d.]+)"[^>]*>([^<]{2,80})</text>')
+
 NOTE_RE = re.compile(r'font-size="12" fill="#[0-9a-fA-F]{3,6}" '
                      r'text-anchor="end">([^<]*)</text>')
 
@@ -89,6 +95,17 @@ def main():
         if WORDMARK_PATH not in t:
             problems.append(f"{where}: no Anthropic wordmark")
 
+        # The kicker is the small capitalised line beside the symbol. Every
+        # card must open with the repository's name, so a card lifted out of
+        # the repo says what it is from and not only what it is about.
+        header = [m.group(2) for m in HEADER_RE.finditer(t)
+                  if float(m.group(1)) <= HEADER_BAND]
+        if not any(BRAND in line.upper().replace("  ·  ", " ")
+                   or BRAND.rstrip("S") in line.upper()
+                   for line in header):
+            problems.append(f"{where}: nothing in the header says this is from "
+                            f"{BRAND.title()}; header reads {header[:3]}")
+
         notes = [n.strip() for n in NOTE_RE.findall(t) if n.strip()]
         if not notes:
             problems.append(f"{where}: no sourcing line under the wordmark")
@@ -106,8 +123,8 @@ def main():
         print(f"\n  {len(problems)} branding problem(s) across {len(svgs)} cards.")
         return 1
 
-    print(f"  all {len(svgs)} generated cards carry the credit line, the "
-          f"wordmark and one agreed sourcing line")
+    print(f"  all {len(svgs)} generated cards are branded in the header and carry "
+          f"the credit line, the wordmark and one agreed sourcing line")
     return 0
 
 

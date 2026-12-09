@@ -174,6 +174,28 @@ def claude_symbol(x, y, scale, fill=CLAUDE):
     return f'<g transform="translate({x},{y}) scale({scale})"><path d="{d}" fill="{fill}"/></g>'
 
 
+#: Every piece of artwork opens with the same kicker: the repository, then the
+#: topic. The sample score report already read "CLAUDE CERTIFICATIONS - SAMPLE
+#: SCORE REPORT" while everything else opened on a bare topic, so a card lifted
+#: out of the repository said what it was about but not what it was from. This
+#: is idempotent, so a kicker that already carries the brand is left alone.
+BRAND = "Claude Certifications"
+SEP = "  ·  "
+
+
+def brand_kicker(topic):
+    # Collapse to single spaces first so the separator is applied once, from
+    # here, whatever spacing the caller used. Without that, a kicker that
+    # already carried the brand kept its own spacing and was the one card out
+    # of step with the rest.
+    topic = " ".join(str(topic).split()).upper()
+    brand = BRAND.upper()
+    if topic.startswith(brand):
+        topic = topic[len(brand):].strip(" ·").strip()
+    parts = [p.strip() for p in topic.split("·") if p.strip()]
+    return SEP.join([brand] + parts)
+
+
 def anthropic_wordmark(x, y, width, fill=BODY):
     svg = (LOGOS / "anthropic-wordmark.svg").read_text(encoding="utf-8")
     paths = re.findall(r'<path[^>]*d="([^"]+)"', svg)
@@ -337,7 +359,8 @@ def cheat_sheet(cert):
            f'<rect width="{W}" height="8" fill="{a}"/>']
 
     out.append(claude_symbol(70, 62, 0.50))
-    out.append(f'<text x="136" y="80" font-size="12.5" font-weight="700" fill="{a}" letter-spacing="1.2">{cert["role"]}  ·  {cert["level"].upper()}  ·  CHEAT SHEET</text>')
+    kicker = brand_kicker(f'{cert["role"]}{SEP}{cert["level"]}{SEP}cheat sheet')
+    out.append(f'<text x="136" y="80" font-size="12.5" font-weight="700" fill="{a}" letter-spacing="1.2">{kicker}</text>')
     out.append(f'<text x="136" y="112" font-size="30" font-weight="600" fill="{INK}">Claude Certified {cert["role"].title()}</text>')
 
     facts = [(cert["code"], "exam code"), (cert["items"].split()[0], "items"), ("120", "minutes"),

@@ -41,7 +41,7 @@ That gap is worth being concrete about, because the time limit does not move wit
 
 So practice at the pace your own paper sets rather than a general one, and check the item count of any mock exam before you trust the rhythm it teaches you.
 
-![Animated comparison of two pacing rhythms on a 70 item paper. At about 103 seconds an item the bar reaches the 120 minute limit exactly. At about 120 seconds an item, the rhythm the 60 item paper allows, it runs 140 minutes, 20 minutes past the limit.](../.github/assets/gif-pacing.gif)
+![Animated comparison of two pacing rhythms on the same 70 item paper, drawn to one clock. The upper bar, about 103 seconds an item, reaches the 120 minute limit exactly. The lower bar, about 120 seconds an item, the rhythm the 60 item paper allows, runs 140 minutes and overruns by 20.](../.github/assets/gif-pacing.gif)
 
 ## Item format and structure
 

@@ -300,13 +300,14 @@ def render():
       "and check the item count of any mock exam before you trust the rhythm "
       "it teaches you.")
     w("")
-    w(f"![Animated comparison of two pacing rhythms on a {long_items} item "
-      f"paper. At about {F[fastest]['seconds']} seconds an item the bar "
-      f"reaches the {F[fastest]['minutes']} minute limit exactly. At about "
+    w(f"![Animated comparison of two pacing rhythms on the same {long_items} "
+      f"item paper, drawn to one clock. The upper bar, about "
+      f"{F[fastest]['seconds']} seconds an item, reaches the "
+      f"{F[fastest]['minutes']} minute limit exactly. The lower bar, about "
       f"{F[slowest]['seconds']} seconds an item, the rhythm the "
-      f"{F[slowest]['total']} item paper allows, it runs "
-      f"{round(F[slowest]['seconds'] * long_items / 60)} minutes, {over} "
-      f"minutes past the limit."
+      f"{F[slowest]['total']} item paper allows, runs "
+      f"{round(F[slowest]['seconds'] * long_items / 60)} minutes and overruns "
+      f"by {over}."
       f"](../.github/assets/gif-pacing.gif)")
     w("")
 
