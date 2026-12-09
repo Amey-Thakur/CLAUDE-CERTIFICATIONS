@@ -128,6 +128,20 @@ of the paper, which may differ slightly in difficulty, can be compared. There is
 no published mapping from questions answered to scaled score, so any "you can
 afford to miss N" figure you have been told was invented.
 
+```mermaid
+flowchart TD
+    A[You answer the paper] --> B[A raw result over the scored items]
+    B --> C[Scaling, which adjusts for how<br/>difficult your version of the paper was]
+    C --> D[A scaled score from 100 to 1,000]
+    D --> E{720 or above?}
+    E -->|Yes| F[Pass]
+    E -->|No| G[Fail, reported with<br/>percent correct per domain]
+    X["72% of the questions"] -.->|not the same thing,<br/>and no published mapping<br/>connects them| D
+```
+
+The dotted line is the whole confusion. There is a step between what you
+answered and what you are scored, and you cannot see into it.
+
 **The question:** am I treating this as a fraction of questions?
 
 If so, stop. Use the per-domain breakdown on the score report instead, which is

@@ -38,11 +38,11 @@ before the per-exam detail:
 
 1. **Every revised paper is now 70 items, of which 60 are scored.** Ten items are unscored and are not marked as such while you sit the paper. You cannot tell which ten, so you answer all 70 as though they count.
 2. **Pacing tightened to about 103 seconds an item.** The time limit stayed at 120 minutes while the item count rose. If you practised to the old pace, practise again.
-3. **The papers are scenario-based multiple-choice only.** Multiple-response items are gone, so any technique you learned for "select all that apply" no longer has anything to apply to.
+3. **The item format line changed.** All three revised guides now describe scenario-based multiple-choice items, where the superseded guides said multiple-choice and multiple-response. Each guide still carries the sentence that every item states how many responses to select, so read that line on the paper rather than assuming one answer.
 
 What did **not** change on any of them: the 120-minute limit, the 720 pass mark
-on the 100 to 1,000 scale, the fee, the prerequisites, and the 12 months of
-validity.
+on the 100 to 1,000 scale, the fee, the absence of any hard prerequisite,
+and the 12 months of validity.
 
 ## What actually changed
 

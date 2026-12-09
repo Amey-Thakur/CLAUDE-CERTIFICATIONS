@@ -80,7 +80,7 @@ Everything above describes the exam **as it is sat now**. This section records w
 | Questions | 63, all scored | **70, of which 60 are scored and 10 unscored** |
 | Item format | Multiple-choice and multiple-response | **Scenario-based multiple-choice** |
 
-Unchanged through the revision: 120 minutes, 720 on the 100 to 1,000 range, the $175 fee, the prerequisite, 12 months of validity. The seven domains kept their identities and were renamed from `&` to `and`.
+Unchanged through the revision: 120 minutes, 720 on the 100 to 1,000 range, the $175 fee, the absence of any hard prerequisite, 12 months of validity. The seven domains kept their identities and were renamed from `&` to `and`.
 
 | Domain | Until 6 December 2026 | Now |
 | --- | :---: | :---: |

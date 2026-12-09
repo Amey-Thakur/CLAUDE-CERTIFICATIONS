@@ -44,6 +44,7 @@
   "guide/confusions.md": "Nine pairs candidates mix up on the Claude exams: agent or workflow, scaled score or percentage, certification or course certificate, and six more.",
   "guide/course-notes.md": "Per-course notes on the 28 Anthropic Claude courses the maintainer has taken: what each is worth, what to watch for, and the order to take them.",
   "guide/courses.md": "All 29 official Anthropic Claude courses: what each teaches, free enrollment links, exam relevance, and verified completion certificates.",
+  "guide/exam-comparison.md": "Every Claude certification exam side by side: item counts, scored and unscored splits, fees, pass marks, pacing in seconds per item, item formats, prerequisites and full domain weights, all read from the official exam guides.",
   "guide/exam-simulator.md": "A free full-length Claude certification exam simulator: your paper's real item count, an unpausable 120-minute clock, and a scored report by domain.",
   "guide/faq.md": "Claude certification FAQ: costs and discounts, eligibility, exam format, passing score, retakes, validity, badges, and support.",
   "guide/flashcards.md": "Flashcard deck for the Claude certifications: exam facts, domain weights, rules, and glossary, ready for Anki or Quizlet.",

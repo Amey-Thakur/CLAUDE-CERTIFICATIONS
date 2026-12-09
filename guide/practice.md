@@ -18,6 +18,21 @@ Start with the written sets. Each certification folder contains thirty-five prac
 
 Take the practice set to learn, then the mock exams under timed conditions to measure, then the simulator at full length to rehearse.
 
+```mermaid
+flowchart LR
+    A["Practice questions<br/>answers and rationales inline"] -->|learn| B["Mock exams<br/>15 items, domains hidden"]
+    B -->|measure| C["Exam simulator<br/>full length, unpausable clock"]
+    C -->|rehearse| D[Sit the exam]
+    E["Flashcards<br/>for recall, not judgment"] -.->|alongside| A
+    F["Practice engine<br/>the whole bank, shuffled"] -.->|drill a weak domain| B
+```
+
+Each arrow is doing different work, which is why skipping a stage does not save
+time. The practice set teaches, because the rationale is next to the answer. The
+mock exams measure, because the domains are hidden and the clock is running. The
+simulator rehearses, because it is the only one at your paper's real length,
+where the thing being tested is your stamina and pacing rather than your recall.
+
 The fastest route: this repository ships the coach as a built-in [Claude skill](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/.claude/skills/exam-coach/SKILL.md). Clone the repository, open Claude Code inside it, and say "quiz me for the Developer exam". The skill reads the blueprints and exam guides in place and runs the whole coaching loop, including domain-weighted quizzes, drills, and a timed-style mock exam with a score-report-style breakdown. The prompts below do the same anywhere else Claude runs.
 
 Setup that makes every prompt below better: create a Claude Project, upload the [exam guide PDF](../guide/official-sources.md) for your certification as knowledge, and set the Project instructions to "You are an exam coach for the {certification name} exam. Ground everything in the attached exam guide. Never invent facts about the exam itself."

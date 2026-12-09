@@ -122,6 +122,12 @@ jobs:
       # mock_exam.py and the site quiz at run time, not to the source file.
       - name: Questions are ordered, lettered, and correctly keyed
         run: python .github/scripts/check_questions.py
+      # guide/exam-comparison.md states every figure for all five papers.
+      # None of them is typed: the generator reads the mirrored exam
+      # guides. This fails if the page and the guides have parted ways,
+      # which is the failure a hand-maintained comparison table hides.
+      - name: The exam comparison still matches the official guides
+        run: python .github/scripts/build_comparison.py --check
       # The simulator's one real promise is that its clock cannot be reset.
       # That is a property of its storage rather than of its pixels, so it is
       # tested headlessly: start a sitting, reload into the same storage, and

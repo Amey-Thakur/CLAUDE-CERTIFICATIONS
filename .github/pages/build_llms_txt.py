@@ -51,6 +51,8 @@ EXAMS = [
 GUIDE = [
     ("is-it-worth-it", "Is it worth it", "An honest answer on whether to certify, including when not to"),
     ("compared", "How it compares", "The Claude program against other AI and cloud certifications"),
+    ("exam-comparison", "The five exams compared",
+     "Every figure for all five papers side by side: items, fees, pacing, formats, prerequisites and full domain weights"),
     ("learning-paths", "Choosing your exam", "Which certification to take, and how they connect"),
     ("study-strategy", "Study strategy", "A three-week study plan that fits alongside a job"),
     ("courses", "Courses", "All {courses} official Claude Academy courses and the exam each serves"),
