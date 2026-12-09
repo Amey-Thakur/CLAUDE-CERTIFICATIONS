@@ -27,7 +27,7 @@ collected and organized so you can spend your time studying, not searching.
 Built and maintained by [Amey Thakur](https://github.com/Amey-Thakur) after completing the program's curriculum. This is a community resource, not an official Anthropic repository: the official program lives on [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/), and exams are delivered by [Pearson VUE](https://www.pearsonvue.com/us/en/anthropic.html).
 
 > [!NOTE]
-> I worked through every course and collected all of this while preparing myself. None of it required anything you do not already have: the official material is free, the blueprints tell you exactly what is tested, and the rest is steady work. I put it in one place so your time goes into learning rather than looking. If it helps you get certified, it did its job.
+> I worked through the courses behind these certifications and collected all of this while preparing myself. None of it required anything you do not already have: the official material is free, the blueprints tell you exactly what is tested, and the rest is steady work. I put it in one place so your time goes into learning rather than looking. If it helps you get certified, it did its job. If you only wanted to learn the material and never sit an exam, that counts too.
 >
 > — Amey Thakur
 
@@ -95,7 +95,11 @@ flowchart TD
 | Run Claude systems in production and answer for them | [Developer Professional, CCDV-P](developer-professional/README.md), which assumes Foundations |
 | Design solutions end to end | [Architect Foundations, CCAR-F](architect-foundations/README.md), then [Architect Professional, CCAR-P](architect-professional/README.md) |
 
-Not sure which fits? Read [how the certifications connect](guide/learning-paths.md).
+Not sure which fits? Read [how the certifications connect](guide/learning-paths.md), or put every figure for all five papers side by side in [the five exams compared](guide/exam-comparison.md).
+
+**Not taking an exam?** Plenty of people land here to learn the material rather than to sit a paper, and the blueprints are a good syllabus whether or not you ever register. Skip the registration and policy pages entirely and read in this order: the [glossary](guide/glossary.md) for the vocabulary, then [things that get mixed up](guide/confusions.md) for the distinctions that actually matter in practice, then the study notes for whichever exam matches your work ([Associate](associate-foundations/notes.md) if you use Claude, [Developer](developer-foundations/notes.md) if you build on it, [Architect](architect-professional/notes.md) if you design systems with it). The [flashcards](guide/flashcards.md) and the [printable companion](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf) work the same way without an exam date attached.
+
+**New to all of this?** Nothing here assumes you have used Claude before. The [29 official courses](guide/courses.md) are free and start from the beginning, and [is it worth it](guide/is-it-worth-it.md) is an honest answer rather than a sales pitch, including the cases where the answer is no.
 
 ### 2. Study
 

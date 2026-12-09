@@ -128,6 +128,14 @@ jobs:
       # which is the failure a hand-maintained comparison table hides.
       - name: The exam comparison still matches the official guides
         run: python .github/scripts/build_comparison.py --check
+      # The word courses covers four different numbers here: what Anthropic
+      # publishes, what the maintainer has taken, the course badges behind
+      # the certificates, and the per-exam recommendations. The catalog grew
+      # from 28 to 29 and two prose claims did not follow. This checks the
+      # claims against the course table, across line breaks, which is where
+      # one of those two was hiding.
+      - name: Course-count claims match the course table
+        run: python .github/scripts/check_counts.py
       # The simulator's one real promise is that its clock cannot be reset.
       # That is a property of its storage rather than of its pixels, so it is
       # tested headlessly: start a sitting, reload into the same storage, and

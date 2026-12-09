@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Course-count claims must match guide/courses.md.
+
+This exists because the same mistake happened twice in one day. The catalog
+grew from 28 courses to 29, and two numbers that should have moved did not: a
+hardcoded list in build_llms_txt.py, and a sentence in the README. Nothing
+checked either, because both were prose rather than data.
+
+Several different numbers hide behind the word "courses" here, which is what
+makes the mistake easy:
+
+    29  courses Anthropic publishes            <- counted here, from courses.md
+    28  courses the maintainer has taken       <- counted here, from courses.md
+    27  course badges behind the certificates     (build_companion.py derives it)
+    22  certificate PDFs in certificates/         (the files themselves)
+    8   courses recommended for one exam          (per-exam, varies)
+
+So this does not force one number everywhere. It matches specific phrasings
+and checks each against the count that phrasing refers to. Matching on the
+phrase rather than on keywords anywhere in the line is what lets it catch the
+worst version of this bug: a sentence that states both numbers, correctly
+spelled, with the two swapped.
+
+Add a phrasing to PATTERNS when you write a new way of saying it.
+
+    python .github/scripts/check_counts.py
+"""
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+COURSES = ROOT / "guide" / "courses.md"
+SKIP_DIRS = {"_site", "site-src", ".git", "node_modules"}
+
+# (regex, which count the captured number must equal, what the phrase means)
+PATTERNS = [
+    (r"(\d+)\s+official\s+courses?", "published", "official courses"),
+    (r"(\d+)\s+courses?\s+in\s+the\s+Claude\s+Academy", "published",
+     "courses in the Claude Academy"),
+    (r"(?:out\s+of\s+the|of\s+the)\s+(\d+)\s+now\s+published", "published",
+     "now published"),
+    (r"all\s+(\d+)\s+(?:official\s+)?courses?\s+(?:are|in\s+the\s+catalog)",
+     "published", "all courses in the catalog"),
+    (r"(\d+)\s+courses?\s+(?:I\s+have\s+taken|I\s+took)", "taken",
+     "courses the maintainer took"),
+    (r"completed\s+(\d+)\s+of\s+the\s+(?:\d+|\{n_courses\})", "taken",
+     "completed N of M"),
+    (r"(\d+)\s+courses?\s+behind\s+these\s+certifications", "taken",
+     "courses behind the certifications"),
+]
+
+
+def counts():
+    """(published, taken), counted from the courses table."""
+    rows = []
+    for line in COURSES.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or cells[0].lower() in ("course", ""):
+            continue
+        if set(cells[0]) <= set("-: "):
+            continue
+        rows.append(cells)
+    assert rows, "no course rows found in guide/courses.md"
+    return len(rows), sum(1 for r in rows
+                          if "not yet taken" not in r[-1].lower())
+
+
+def main():
+    published, taken = counts()
+    want = {"published": published, "taken": taken}
+    print(f"  guide/courses.md: {published} published, {taken} taken")
+
+    compiled = [(re.compile(p, re.IGNORECASE), k, d) for p, k, d in PATTERNS]
+    problems, checked = [], 0
+
+    targets = (sorted(ROOT.rglob("*.md"))
+               + [ROOT / ".github/pages/build_llms_txt.py"])
+    for path in targets:
+        if any(part in SKIP_DIRS for part in path.parts) or not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+
+        # Match across newlines, not line by line. Prose here is hard wrapped
+        # and Python splits long strings, so a claim is regularly broken over
+        # two lines; a per-line scan silently misses exactly those. Quotes are
+        # blanked to spaces so adjacent string literals read as one phrase,
+        # and the blanking preserves length so line numbers stay exact.
+        if path.suffix == ".py":
+            text = text.replace("f" + chr(34), "  ")
+            text = text.replace(chr(34), " ").replace(chr(39), " ")
+
+        for rx, key, desc in compiled:
+            for m in rx.finditer(text):
+                checked += 1
+                got = int(m.group(1))
+                if got != want[key]:
+                    line_no = text[:m.start()].count(chr(10)) + 1
+                    frag = " ".join(m.group(0).split())
+                    problems.append((path.relative_to(ROOT), line_no, got,
+                                     want[key], desc, frag))
+
+    if problems:
+        print(f"\n  {len(problems)} course-count problem(s):")
+        for rel, n, got, exp, desc, frag in problems:
+            print(f"    {rel}:{n}: {frag!r} says {got}, expected {exp} ({desc})")
+        return 1
+
+    print(f"  {checked} course-count claim(s) all match guide/courses.md")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
