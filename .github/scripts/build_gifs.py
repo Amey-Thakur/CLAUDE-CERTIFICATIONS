@@ -32,7 +32,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -272,6 +271,7 @@ def stacked_svg(frames):
 
 
 def rasterize(svg_text, frames_n):
+    from PIL import Image
     chrome = find_chrome()
     if chrome is None:
         raise SystemExit("  no Chrome found. Set CHROME_PATH.")
@@ -295,6 +295,7 @@ def rasterize(svg_text, frames_n):
 
 
 def write_gif(path, images, durations):
+    from PIL import Image
     # An adaptive palette per GIF keeps the coral and olive true; the artwork
     # uses few enough colors that 128 is plenty and keeps the file small.
     quantized = [im.quantize(colors=128, method=Image.MEDIANCUT) for im in images]
