@@ -19,7 +19,7 @@
     }
   ],
   "dateCreated": "2026-07-27",
-  "dateReleased": "2026-12-08",
+  "dateReleased": "2026-12-09",
   "codeRepository": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS",
   "developmentStatus": "complete",
   "applicationCategory": "Education",
@@ -109,8 +109,8 @@
     "Claude Agent SDK"
   ],
   "url": "https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/",
-  "version": "1.17.0",
-  "dateModified": "2026-12-08",
+  "version": "1.18.0",
+  "dateModified": "2026-12-09",
   "issueTracker": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/issues",
   "operatingSystem": [
     "Windows",
