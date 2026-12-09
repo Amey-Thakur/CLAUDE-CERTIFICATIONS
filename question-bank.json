@@ -6,7 +6,7 @@
   },
   "developer-foundations": {
    "title": "Claude Certified Developer - Foundations",
-   "count": 80
+   "count": 88
   },
   "developer-professional": {
    "title": "Claude Certified Developer - Professional",
@@ -26,7 +26,7 @@
    "id": "associate-foundations-practice-1",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Claude summarizes a vendor contract for you and states that the termination clause requires 60 days' notice, citing section 14.2. You are about to send the summary to your legal team. What should you do first?",
    "options": {
     "A": "Check section 14.2 of the contract and confirm the notice period before sending",
@@ -41,7 +41,7 @@
    "id": "associate-foundations-practice-2",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "You ask Claude to draft a competitive analysis, and the output presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?",
    "options": {
     "A": "Include the figures, since plausibility is sufficient for internal documents",
@@ -56,7 +56,7 @@
    "id": "associate-foundations-practice-3",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "You need Claude to produce a quarterly report from meeting notes, a spreadsheet summary, and last quarter's report. The first attempt misses the required structure and tone. What is the most effective next step?",
    "options": {
     "A": "Retry the identical prompt, since outputs vary between runs",
@@ -71,7 +71,7 @@
    "id": "associate-foundations-practice-4",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "A colleague's prompt asks Claude to \"analyze our customer feedback and fix the problems.\" The output is generic. Which revision best applies task decomposition?",
    "options": {
     "A": "Add \"be specific and detailed\" to the prompt",
@@ -86,7 +86,7 @@
    "id": "associate-foundations-practice-5",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "Your team drafts hundreds of short, routine customer replies daily, and cost and speed matter more than nuance. Occasionally a complex escalation needs careful reasoning. What is the sound model strategy?",
    "options": {
     "A": "Use the most capable model for everything to maximize quality",
@@ -101,7 +101,7 @@
    "id": "associate-foundations-practice-6",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "Your monthly close process involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?",
    "options": {
     "A": "Create a Project with the commentary conventions and prior packs as knowledge, plus instructions for the structure, and run each close inside it",
@@ -116,7 +116,7 @@
    "id": "associate-foundations-practice-7",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "A department head asks you whether Claude could \"handle our customer onboarding.\" What is the right first move?",
    "options": {
     "A": "Say yes and start building immediately",
@@ -146,7 +146,7 @@
    "id": "associate-foundations-practice-9",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "You want Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?",
    "options": {
     "A": "Upload the file, since churn analysis is an internal purpose",
@@ -161,7 +161,7 @@
    "id": "associate-foundations-practice-10",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Configuration and Knowledge Management",
    "question": "A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?",
    "options": {
     "A": "Check whether the newly added knowledge is diluting or contradicting the sources the answers should draw from",
@@ -176,7 +176,7 @@
    "id": "associate-foundations-practice-11",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Claude produces a competitor comparison table where one row is marked \u201cdata unavailable\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?",
    "options": {
     "A": "Delete the row, since an incomplete table undermines confidence",
@@ -191,7 +191,7 @@
    "id": "associate-foundations-practice-12",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Two runs of the same prompt give different figures for the same metric. Which conclusion is supported?",
    "options": {
     "A": "The higher figure is more likely correct because the model found more evidence",
@@ -206,7 +206,7 @@
    "id": "associate-foundations-practice-13",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "You ask Claude to extract every payment term from a 40-page contract. The output lists four terms, cleanly formatted. What is the first check?",
    "options": {
     "A": "Confirm the formatting is consistent across the four entries",
@@ -221,7 +221,7 @@
    "id": "associate-foundations-practice-14",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A summary you commissioned states a conclusion that contradicts your own reading of the source. What should you do?",
    "options": {
     "A": "Locate the passage the conclusion rests on and compare it against both readings",
@@ -236,7 +236,7 @@
    "id": "associate-foundations-practice-15",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Claude produces a well-argued recommendation with no citations, on a topic where you have no expertise. What is the appropriate use of it?",
    "options": {
     "A": "Adopt it, since the reasoning is internally consistent",
@@ -251,7 +251,7 @@
    "id": "associate-foundations-practice-16",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "A team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?",
    "options": {
     "A": "Choosing the largest available model",
@@ -266,7 +266,7 @@
    "id": "associate-foundations-practice-17",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "Which task in a monthly reporting process is the weakest candidate for delegation to Claude?",
    "options": {
     "A": "Drafting the narrative summary from agreed figures",
@@ -281,7 +281,7 @@
    "id": "associate-foundations-practice-18",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "A process works well for one analyst and poorly for three others using the same prompt. What is the most likely cause?",
    "options": {
     "A": "The prompt relies on context the first analyst supplies without noticing",
@@ -296,7 +296,7 @@
    "id": "associate-foundations-practice-19",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "When is it appropriate to keep a human approval step in an otherwise automated Claude workflow?",
    "options": {
     "A": "Always, since automation is inherently risky",
@@ -311,7 +311,7 @@
    "id": "associate-foundations-practice-20",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
    "options": {
     "A": "Proceed, since the prompt is not stored anywhere permanent",
@@ -326,7 +326,7 @@
    "id": "associate-foundations-practice-21",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "Which statement about instructing a model not to do something is accurate?",
    "options": {
     "A": "An instruction in the prompt is an enforceable control",
@@ -341,7 +341,7 @@
    "id": "associate-foundations-practice-22",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "A regulated report drafted with Claude is about to be filed. What is the reviewer accountable for?",
    "options": {
     "A": "The accuracy and compliance of the filed document, regardless of how it was drafted",
@@ -356,7 +356,7 @@
    "id": "associate-foundations-practice-23",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "When is disclosing that AI assisted a piece of work most clearly warranted?",
    "options": {
     "A": "Whenever any AI tool touched the work at any stage",
@@ -371,7 +371,7 @@
    "id": "associate-foundations-practice-24",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "A prompt produces output that is accurate but consistently too long. What is the most reliable fix?",
    "options": {
     "A": "Add \u201cbe concise\u201d to the prompt",
@@ -386,7 +386,7 @@
    "id": "associate-foundations-practice-25",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "You need output in a specific structure every time so it can be pasted into a template. What is the most effective technique?",
    "options": {
     "A": "Describing the structure in prose at the end of the prompt",
@@ -401,7 +401,7 @@
    "id": "associate-foundations-practice-26",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "A long prompt with many rules produces output that follows some rules and ignores others. What should you try first?",
    "options": {
     "A": "Separating the task into stages so each output is checked before the next",
@@ -416,7 +416,7 @@
    "id": "associate-foundations-practice-27",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "Which detail most improves a prompt asking Claude to review a document?",
    "options": {
     "A": "Stating that the review should be thorough",
@@ -431,7 +431,7 @@
    "id": "associate-foundations-practice-28",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "A task involves reading a 200-page report once and answering a single question. Which consideration should lead the choice?",
    "options": {
     "A": "The cheapest model available, since the task runs once",
@@ -446,7 +446,7 @@
    "id": "associate-foundations-practice-29",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "When does working in a Claude project make more sense than an API integration?",
    "options": {
     "A": "When the volume is high and predictable",
@@ -461,7 +461,7 @@
    "id": "associate-foundations-practice-30",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "A team asks whether to move to a larger model because outputs are inconsistent. What should be established first?",
    "options": {
     "A": "Whether the inconsistency comes from the prompt and the inputs rather than the model",
@@ -521,7 +521,7 @@
    "id": "associate-foundations-practice-34",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A workflow that has run reliably for months begins returning off-target output. What is the first diagnostic step?",
    "options": {
     "A": "Establish what changed: the inputs, the configuration, or the knowledge",
@@ -536,7 +536,7 @@
    "id": "associate-foundations-practice-35",
    "exam": "associate-foundations",
    "source": "practice",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Workflow Design and Integration",
    "question": "Output quality is acceptable but the process takes too long to be worth using. What should be examined first?",
    "options": {
     "A": "Whether a faster model would meet the quality bar",
@@ -551,7 +551,7 @@
    "id": "associate-foundations-mock1-1",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A colleague shares a Claude-drafted policy summary that reads well and cites three internal documents by name. What is the appropriate review step before it circulates to the whole department?",
    "options": {
     "A": "Circulate it, since the named sources demonstrate grounding",
@@ -566,7 +566,7 @@
    "id": "associate-foundations-mock1-2",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "You need a first draft of a stakeholder update from a long project log. Which prompt is most likely to produce a usable draft on the first attempt?",
    "options": {
     "A": "\"Summarize this project log.\"",
@@ -581,7 +581,7 @@
    "id": "associate-foundations-mock1-3",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "A workflow drafts hundreds of routine appointment confirmations each day. Latency and cost dominate; the language is formulaic. Which choice fits?",
    "options": {
     "A": "A fast, low-cost model, reserving a more capable one for exceptions",
@@ -611,7 +611,7 @@
    "id": "associate-foundations-mock1-5",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "Legal asks you to analyze a spreadsheet of support tickets containing customer names and email addresses. Your organization prohibits sending personal data to external tools. What do you do?",
    "options": {
     "A": "Upload it, since legal requested the analysis",
@@ -626,7 +626,7 @@
    "id": "associate-foundations-mock1-6",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "Claude produces a five-paragraph answer when you needed three bullet points, twice in a row. What is the most effective adjustment?",
    "options": {
     "A": "Ask again and hope for variation",
@@ -641,7 +641,7 @@
    "id": "associate-foundations-mock1-7",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Which of these is the strongest signal that a Claude-generated claim needs verification before use?",
    "options": {
     "A": "The claim is a specific number, date, or citation that would matter if wrong",
@@ -656,7 +656,7 @@
    "id": "associate-foundations-mock1-8",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "A manager wants to know whether Claude can \"replace our weekly reporting process.\" What is the most useful response?",
    "options": {
     "A": "Yes, automation is what AI is for",
@@ -686,7 +686,7 @@
    "id": "associate-foundations-mock1-10",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A summary Claude produced omits a material caveat that appears in the source document. What does this failure mode illustrate?",
    "options": {
     "A": "Hallucination through fabricated detail",
@@ -701,7 +701,7 @@
    "id": "associate-foundations-mock1-11",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Configuration and Knowledge Management",
    "question": "Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?",
    "options": {
     "A": "Whether the new documents are diluting or contradicting the sources the answers should use",
@@ -716,7 +716,7 @@
    "id": "associate-foundations-mock1-12",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "For which task is a Project with persistent instructions and knowledge clearly better than a one-off chat?",
    "options": {
     "A": "Asking for a synonym",
@@ -731,7 +731,7 @@
    "id": "associate-foundations-mock1-13",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Which practice best reduces the risk of sharing an inaccurate Claude output with a customer?",
    "options": {
     "A": "Reading the output for tone before sending",
@@ -746,7 +746,7 @@
    "id": "associate-foundations-mock1-14",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "You want Claude to help redesign a slow approval process rather than just speed up its current steps. Which prompt direction fits that goal?",
    "options": {
     "A": "\"Make our approval process faster.\"",
@@ -761,7 +761,7 @@
    "id": "associate-foundations-mock1-15",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "Which situation most clearly calls for escalating to a technical colleague rather than solving it yourself?",
    "options": {
     "A": "A request to connect Claude directly to the company's internal order database through an integration",
@@ -776,7 +776,7 @@
    "id": "associate-foundations-mock2-1",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Claude returns a policy answer that matches your expectation exactly, with no citation. What does the match tell you?",
    "options": {
     "A": "The answer is confirmed, since it agrees with your understanding",
@@ -791,7 +791,7 @@
    "id": "associate-foundations-mock2-2",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A colleague asks Claude to check its own earlier answer, and it confirms the answer. How much weight does the confirmation carry?",
    "options": {
     "A": "None on its own, because the check is not independent of the thing being checked",
@@ -806,7 +806,7 @@
    "id": "associate-foundations-mock2-3",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A report drafted with Claude contains one figure you cannot verify from any available source. What is the appropriate handling before circulation?",
    "options": {
     "A": "Circulate it with a general disclaimer about AI assistance",
@@ -821,7 +821,7 @@
    "id": "associate-foundations-mock2-4",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "Which of these is the strongest candidate to hand to Claude in a monthly close process?",
    "options": {
     "A": "Approving the final journal entries",
@@ -836,7 +836,7 @@
    "id": "associate-foundations-mock2-5",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "A workflow produces good output but nobody uses it. What should be examined first?",
    "options": {
     "A": "Whether the model should be upgraded",
@@ -851,7 +851,7 @@
    "id": "associate-foundations-mock2-6",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "A team wants to paste anonymised customer feedback into Claude for theme analysis. What remains a risk after names are removed?",
    "options": {
     "A": "Nothing, since anonymisation removes the risk entirely",
@@ -866,7 +866,7 @@
    "id": "associate-foundations-mock2-7",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "Who should decide whether a Claude-assisted output is fit to send to a customer?",
    "options": {
     "A": "The person accountable for the customer relationship",
@@ -881,7 +881,7 @@
    "id": "associate-foundations-mock2-8",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "A prompt works well until the input document is much longer than usual, when quality drops. What is the most likely explanation?",
    "options": {
     "A": "The model became less capable",
@@ -896,7 +896,7 @@
    "id": "associate-foundations-mock2-9",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "You want the same analysis applied to fifty documents with consistent output. What matters most?",
    "options": {
     "A": "Using the largest model available",
@@ -911,7 +911,7 @@
    "id": "associate-foundations-mock2-10",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "A task must return an answer within a second for an interactive interface, and the work is simple classification. What follows?",
    "options": {
     "A": "Use the most capable model to be safe",
@@ -926,7 +926,7 @@
    "id": "associate-foundations-mock2-11",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "What is the correct reading of a model's published benchmark score when choosing for a specific business task?",
    "options": {
     "A": "It predicts performance on your task",
@@ -971,7 +971,7 @@
    "id": "associate-foundations-mock2-14",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?",
    "options": {
     "A": "Assume the user made an error",
@@ -986,7 +986,7 @@
    "id": "associate-foundations-mock2-15",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Capability, Model, and Context Selection",
    "question": "Output quality varies between runs of an identical prompt on identical input. What does this indicate?",
    "options": {
     "A": "The system is broken",
@@ -1001,7 +1001,7 @@
    "id": "associate-foundations-mock3-1",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "A summary cites a statistic that turns out to be correct. Does that validate the rest of the summary?",
    "options": {
     "A": "Yes, one verified claim indicates the whole is reliable",
@@ -1016,7 +1016,7 @@
    "id": "associate-foundations-mock3-2",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Claude declines to answer part of a request and explains why. How should this be read?",
    "options": {
     "A": "As information about a limit or a policy that is worth understanding before proceeding",
@@ -1031,7 +1031,7 @@
    "id": "associate-foundations-mock3-3",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Output Evaluation and Validation",
+   "domain": "Output Evaluation and Quality Control",
    "question": "You need to know whether a long report supports a specific conclusion. What is the most reliable approach?",
    "options": {
     "A": "Ask for a summary and read that",
@@ -1046,7 +1046,7 @@
    "id": "associate-foundations-mock3-4",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "A manual process takes four hours and produces a document nobody reads. What should happen before automating it?",
    "options": {
     "A": "Automate it, since four hours is significant",
@@ -1061,7 +1061,7 @@
    "id": "associate-foundations-mock3-5",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Workflow Integration and Solution Design",
+   "domain": "Workflow Design and Integration",
    "question": "Which sequencing is correct when introducing Claude to a recurring team process?",
    "options": {
     "A": "Automate the whole process, then refine",
@@ -1076,7 +1076,7 @@
    "id": "associate-foundations-mock3-6",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "A policy forbids sending customer data to external services. A colleague asks Claude to summarise a customer email. What applies?",
    "options": {
     "A": "Nothing, because summarising is not sending",
@@ -1091,7 +1091,7 @@
    "id": "associate-foundations-mock3-7",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Governance, Risk, and Responsible Use",
+   "domain": "Responsible Use, Data Protection, and Governance",
    "question": "What is the correct response to a request that a model output be presented as human-written to a customer?",
    "options": {
     "A": "Decline to misrepresent it, and raise the disclosure question with whoever owns the relationship",
@@ -1106,7 +1106,7 @@
    "id": "associate-foundations-mock3-8",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "A prompt asks for a recommendation and gets a balanced discussion instead. What is the most likely cause?",
    "options": {
     "A": "The model is incapable of recommending",
@@ -1121,7 +1121,7 @@
    "id": "associate-foundations-mock3-9",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Prompting and Task Execution",
+   "domain": "Task Definition and Prompting",
    "question": "What is the most effective way to get output pitched at the right level for a specific audience?",
    "options": {
     "A": "Ask for it to be clear",
@@ -1136,7 +1136,7 @@
    "id": "associate-foundations-mock3-10",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "A colleague uses the largest model for every task including formatting. What should you point out?",
    "options": {
     "A": "Nothing, capability is never wasted",
@@ -1151,7 +1151,7 @@
    "id": "associate-foundations-mock3-11",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Product and Model Selection",
+   "domain": "Capability, Model, and Context Selection",
    "question": "When does the choice of interface matter more than the choice of model?",
    "options": {
     "A": "Never, the model determines the outcome",
@@ -1196,7 +1196,7 @@
    "id": "associate-foundations-mock3-14",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Configuration and Knowledge Management",
    "question": "A previously reliable prompt now returns shorter answers than before. What is worth checking first?",
    "options": {
     "A": "Whether the model is deprecated",
@@ -1211,7 +1211,7 @@
    "id": "associate-foundations-mock3-15",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Troubleshooting and Optimization",
+   "domain": "Output Evaluation and Quality Control",
    "question": "Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?",
    "options": {
     "A": "Which model did you use",
@@ -1746,6 +1746,126 @@
    },
    "answer": "D",
    "rationale": "Three hand-picked examples cannot distinguish a real improvement from noise, which is what an evaluation set exists to settle. Self-assessment (B) is not measurement, and shipping first (A, C) makes users the test set."
+  },
+  {
+   "id": "developer-foundations-practice-36",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Claude Code",
+   "question": "Your team keeps a CLAUDE.md at the repository root with the project's build and test commands. You personally prefer a terser commit style and want Claude Code to follow it in every repository you work in, without imposing it on your colleagues. Where does that instruction belong?",
+   "options": {
+    "A": "In the repository's root CLAUDE.md, since that is where instructions live",
+    "B": "In your user-level CLAUDE.md, which applies to your sessions across repositories",
+    "C": "Pasted at the start of each session so it is always fresh",
+    "D": "In a comment in the repository README, where the team will see it"
+   },
+   "answer": "B",
+   "rationale": "Project and user memory are separate on purpose. The repository's CLAUDE.md is committed and shared, so a personal preference placed there (A) is imposed on everyone. A user-level file is read in every session you start and is not part of the repository, which is exactly the scope asked for. Pasting it each time (C) is the thing memory exists to stop, and a README comment (D) is documentation, not something the tool reads as instruction."
+  },
+  {
+   "id": "developer-foundations-practice-37",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Claude Code",
+   "question": "A refactor touches 200 files. Approving each edit individually is impractical, but the work must not be able to run arbitrary shell commands. What is the right way to set this up?",
+   "options": {
+    "A": "Run with all permission checks disabled for the duration of the refactor",
+    "B": "Approve each edit and accept the cost in time",
+    "C": "Allow the file-editing tools and leave command execution still requiring approval",
+    "D": "Run the refactor outside Claude Code entirely"
+   },
+   "answer": "C",
+   "rationale": "Permissions are per tool, so the two halves of the requirement can be satisfied at once: the edits that are the point of the task proceed without prompting, and the capability that carries the risk still stops for a human. Disabling checks wholesale (A) grants the shell access the requirement explicitly rules out. Approving every edit (B) and abandoning the tool (D) both treat an adjustable control as fixed."
+  },
+  {
+   "id": "developer-foundations-practice-38",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Claude Code",
+   "question": "Every engineer on your team runs the same twelve-point review before opening a pull request. They run it on demand, not automatically, and the steps should stay identical across the team and move with the repository. Which extension mechanism fits?",
+   "options": {
+    "A": "A hook, so the review runs on every tool call",
+    "B": "A slash command committed to the repository",
+    "C": "A paragraph in the README describing the twelve points",
+    "D": "A separate subagent that each engineer configures locally"
+   },
+   "answer": "B",
+   "rationale": "The requirement names three things: invoked deliberately, identical for everyone, and versioned with the code. A repository slash command is all three. A hook (A) fires on events rather than on request, which contradicts \"on demand\". Documentation (C) is not an extension and drifts from what people actually do. A locally configured subagent (D) fails the \"identical across the team\" requirement precisely because each person sets it up themselves."
+  },
+  {
+   "id": "developer-foundations-practice-39",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Claude Code",
+   "question": "Your repository requires that the formatter run after any file is written. Asking for it in CLAUDE.md works most of the time but not always. What change makes it reliable?",
+   "options": {
+    "A": "Repeat the instruction more emphatically in CLAUDE.md",
+    "B": "Move the instruction to the user-level memory file as well",
+    "C": "Configure a hook that runs the formatter on the file-write event",
+    "D": "Add the formatter to the README's contributing section"
+   },
+   "answer": "C",
+   "rationale": "An instruction in memory is an instruction: the model follows it at its discretion and discretion is occasionally wrong. A hook is configuration, and it runs on the event whether or not the model thought of it, which is the difference between \"usually\" and \"always\". Emphasis (A) and duplication (B) change the odds rather than the mechanism, and (D) is documentation."
+  },
+  {
+   "id": "developer-foundations-practice-40",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Claude Code",
+   "question": "A task begins by searching a large monorepo for every call site of a deprecated function. The search alone returns far more output than the rest of the task needs, and that output crowds out the context the actual edit depends on. What is the appropriate structure?",
+   "options": {
+    "A": "Raise the context limit and continue in one session",
+    "B": "Delegate the search to a subagent and work from the list it returns",
+    "C": "Search in smaller batches in the same session, clearing between them",
+    "D": "Skip the search and edit the files you already know about"
+   },
+   "answer": "B",
+   "rationale": "A subagent does the reading in its own context and returns only its conclusion, so the file dumps never enter the session doing the edit. That is the problem as stated. Raising a limit (A) delays the same crowding, batching in one session (C) still accumulates the output, and (D) trades a context problem for an incomplete refactor."
+  },
+  {
+   "id": "developer-foundations-practice-41",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Eval, Testing, and Debugging",
+   "question": "You built an LLM-as-judge to score summary quality. Spot checks on a handful of outputs look sensible, so the team proposes using its score as the release gate. What should happen first?",
+   "options": {
+    "A": "Nothing: agreement on spot checks is what calibration means",
+    "B": "Raise the judge to a larger model, which will be more accurate",
+    "C": "Measure the judge against a human-labeled set and report its agreement",
+    "D": "Have the judge score its own reliability"
+   },
+   "answer": "C",
+   "rationale": "A judge is itself a measuring instrument and an uncalibrated one is not evidence. Agreement with a human-labeled set, stated as a number, is what turns the score into something a gate can rest on and is what would reveal a judge that is confidently wrong in one direction. Spot checks (A) are the sample size the problem is complaining about, a larger model (B) changes cost and not whether anyone checked, and self-assessment (D) measures nothing independent."
+  },
+  {
+   "id": "developer-foundations-practice-42",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Eval, Testing, and Debugging",
+   "question": "A feature returns well-formed JSON for short requests. On long conversations the prose is still good but fields start going missing and the shape drifts. Which diagnosis fits the evidence?",
+   "options": {
+    "A": "The model is hallucinating and needs a stricter system prompt",
+    "B": "Format adherence is degrading as the conversation grows, so the structure needs enforcing outside the prompt",
+    "C": "The integration layer is corrupting the response",
+    "D": "The model is refusing part of the request"
+   },
+   "answer": "B",
+   "rationale": "The signal is the pattern: correct when short, drifting when long, and the content itself stays good. That points at format adherence weakening with conversation length rather than at the content being invented. The fix is to constrain the shape where it can be enforced rather than requested. Hallucination (A) would show as wrong content, not a wrong shape; a corrupting integration layer (C) would not correlate with length; and a refusal (D) looks nothing like a partly filled object."
+  },
+  {
+   "id": "developer-foundations-practice-43",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Eval, Testing, and Debugging",
+   "question": "Users report occasional empty responses. You need to know whether the fault is in the model's output or in your own code before you change anything. What establishes that?",
+   "options": {
+    "A": "Retry the request and see whether it succeeds",
+    "B": "Ask the model why it returned nothing",
+    "C": "Capture the raw API response alongside what your application rendered, for the same request",
+    "D": "Switch to a larger model and see whether the reports stop"
+   },
+   "answer": "C",
+   "rationale": "The question is where the content was lost, and the only thing that answers it is seeing both ends of the same request: if the raw response carried content and the application showed none, the fault is yours. Retrying (A) tells you it is intermittent, which you knew. Asking the model (B) invites a plausible story about a response it cannot inspect. Changing the model (D) is a change made before the diagnosis, which is the thing to avoid."
   },
   {
    "id": "developer-foundations-mock1-1",

@@ -131,7 +131,7 @@ for _slug in sorted({q["exam"] for q in QUESTIONS}) or (
 def question_dataset():
     """The question bank as a Dataset, so it is discoverable as data.
 
-    390 original questions with answers, rationales and domain tags is the
+    398 original questions with answers, rationales and domain tags is the
     largest single asset here, and as a bare JSON file in a repository nothing
     was describing it to a search engine.
     """

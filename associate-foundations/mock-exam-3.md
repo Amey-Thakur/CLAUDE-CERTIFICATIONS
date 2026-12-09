@@ -122,21 +122,21 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 | # | Answer | Domain | Why |
 | :---: | --- | --- | --- |
-| 1 | C | Output Evaluation and Validation | Verification does not generalise from one claim to the others. Treating it as a proxy for the whole (A, B) is the error tested, and naming a source (D) does not verify the remaining claims |
-| 2 | A | Output Evaluation and Validation | A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it (B) ignores the reason, and neither prompt length (C) nor model choice (D) is indicated |
-| 3 | D | Output Evaluation and Validation | Retrieving the evidence and reading it keeps the judgment with you. A summary (A) and a direct verdict (B) hand the judgment to the model, and a confidence score (C) is not evidence |
-| 4 | B | Workflow Integration and Solution Design | Automating unnecessary work makes waste faster. Proceeding regardless (A, C) skips the question, and redistributing it (D) does not address whether it is needed |
-| 5 | B | Workflow Integration and Solution Design | A bounded first step produces evidence and trust cheaply. Full automation first (A) risks everything at once, the hardest step (C) is the least likely to succeed early, and uncoordinated adoption (D) produces drift |
-| 6 | D | Governance, Risk, and Responsible Use | Submitting the content is the act the policy governs. Framing it as summarising (A) or by where the output goes (C) misreads the policy, and it is not limited to named individuals (B) |
-| 7 | A | Governance, Risk, and Responsible Use | Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing (C) and internal records (D) do not make the representation true, and quality (B) is not the point |
-| 8 | C | Prompting and Task Execution | Output shape follows the instruction, and no decision was requested. Incapability (A) is not the issue, and neither temperature (B) nor input length (D) determines whether a recommendation is given |
-| 9 | D | Prompting and Task Execution | Naming the reader and their prior knowledge is what calibrates level. Clarity (A), length (B), and vocabulary (C) are consequences rather than the instruction |
-| 10 | C | Product and Model Selection | Fit-to-task is the principle, and simple work does not benefit from extra capability. Capability is not free (A), larger models are not less accurate on simple tasks (B), and manual work (D) is not the alternative |
-| 11 | B | Product and Model Selection | Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive (A) misses that, and neither team size (C) nor cost (D) defines the case |
+| 1 | C | Output Evaluation and Quality Control | Verification does not generalise from one claim to the others. Treating it as a proxy for the whole (A, B) is the error tested, and naming a source (D) does not verify the remaining claims |
+| 2 | A | Output Evaluation and Quality Control | A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it (B) ignores the reason, and neither prompt length (C) nor model choice (D) is indicated |
+| 3 | D | Output Evaluation and Quality Control | Retrieving the evidence and reading it keeps the judgment with you. A summary (A) and a direct verdict (B) hand the judgment to the model, and a confidence score (C) is not evidence |
+| 4 | B | Workflow Design and Integration | Automating unnecessary work makes waste faster. Proceeding regardless (A, C) skips the question, and redistributing it (D) does not address whether it is needed |
+| 5 | B | Workflow Design and Integration | A bounded first step produces evidence and trust cheaply. Full automation first (A) risks everything at once, the hardest step (C) is the least likely to succeed early, and uncoordinated adoption (D) produces drift |
+| 6 | D | Responsible Use, Data Protection, and Governance | Submitting the content is the act the policy governs. Framing it as summarising (A) or by where the output goes (C) misreads the policy, and it is not limited to named individuals (B) |
+| 7 | A | Responsible Use, Data Protection, and Governance | Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing (C) and internal records (D) do not make the representation true, and quality (B) is not the point |
+| 8 | C | Task Definition and Prompting | Output shape follows the instruction, and no decision was requested. Incapability (A) is not the issue, and neither temperature (B) nor input length (D) determines whether a recommendation is given |
+| 9 | D | Task Definition and Prompting | Naming the reader and their prior knowledge is what calibrates level. Clarity (A), length (B), and vocabulary (C) are consequences rather than the instruction |
+| 10 | C | Capability, Model, and Context Selection | Fit-to-task is the principle, and simple work does not benefit from extra capability. Capability is not free (A), larger models are not less accurate on simple tasks (B), and manual work (D) is not the alternative |
+| 11 | B | Capability, Model, and Context Selection | Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive (A) misses that, and neither team size (C) nor cost (D) defines the case |
 | 12 | A | Configuration and Knowledge Management | Superseded material remains retrievable and contradicts the current version. Storage (B) and speed (C) are minor, and the project does not refuse (D) |
 | 13 | A | Configuration and Knowledge Management | Recurrence across conversations is what distinguishes shared knowledge from prompt content. Length (B), recency (C), and sensitivity (D) are unrelated to that test |
-| 14 | B | Troubleshooting and Optimization | A behavioral change points to a change in inputs or configuration. Deprecation (A), network (C), and limits (D) produce errors rather than shorter answers |
-| 15 | C | Troubleshooting and Optimization | The exact exchange is what makes the claim examinable. Model (A), length (B), and retrying (D) may matter later but none of them establishes what happened |
+| 14 | B | Configuration and Knowledge Management | A behavioral change points to a change in inputs or configuration. Deprecation (A), network (C), and limits (D) produce errors rather than shorter answers |
+| 15 | C | Output Evaluation and Quality Control | The exact exchange is what makes the claim examinable. Model (A), length (B), and retrying (D) may matter later but none of them establishes what happened |
 
 ## Interpreting your score
 

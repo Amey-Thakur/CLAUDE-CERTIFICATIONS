@@ -2,7 +2,7 @@
 
 Thirty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style: scenario-based, one best answer, distractors that fail the stated constraint. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
-**1. Output Evaluation and Validation.** Claude summarizes a vendor contract for you and states that the termination clause requires 60 days' notice, citing section 14.2. You are about to send the summary to your legal team. What should you do first?
+**1. Output Evaluation and Quality Control.** Claude summarizes a vendor contract for you and states that the termination clause requires 60 days' notice, citing section 14.2. You are about to send the summary to your legal team. What should you do first?
 
 - A. Check section 14.2 of the contract and confirm the notice period before sending
 - B. Send it, since Claude cited a specific section
@@ -15,7 +15,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**2. Output Evaluation and Validation.** You ask Claude to draft a competitive analysis, and the output presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?
+**2. Output Evaluation and Quality Control.** You ask Claude to draft a competitive analysis, and the output presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?
 
 - A. Include the figures, since plausibility is sufficient for internal documents
 - B. Verify each figure against a market research source and keep only what checks out, with citations
@@ -28,7 +28,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**3. Prompting and Task Execution.** You need Claude to produce a quarterly report from meeting notes, a spreadsheet summary, and last quarter's report. The first attempt misses the required structure and tone. What is the most effective next step?
+**3. Task Definition and Prompting.** You need Claude to produce a quarterly report from meeting notes, a spreadsheet summary, and last quarter's report. The first attempt misses the required structure and tone. What is the most effective next step?
 
 - A. Retry the identical prompt, since outputs vary between runs
 - B. Switch to the most capable model and resend the same prompt
@@ -41,7 +41,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**4. Prompting and Task Execution.** A colleague's prompt asks Claude to "analyze our customer feedback and fix the problems." The output is generic. Which revision best applies task decomposition?
+**4. Task Definition and Prompting.** A colleague's prompt asks Claude to "analyze our customer feedback and fix the problems." The output is generic. Which revision best applies task decomposition?
 
 - A. Add "be specific and detailed" to the prompt
 - B. Ask the same question three times and merge the answers
@@ -54,7 +54,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**5. Product and Model Selection.** Your team drafts hundreds of short, routine customer replies daily, and cost and speed matter more than nuance. Occasionally a complex escalation needs careful reasoning. What is the sound model strategy?
+**5. Capability, Model, and Context Selection.** Your team drafts hundreds of short, routine customer replies daily, and cost and speed matter more than nuance. Occasionally a complex escalation needs careful reasoning. What is the sound model strategy?
 
 - A. Use the most capable model for everything to maximize quality
 - B. Use the fastest, lowest-cost model for routine replies and switch to a more capable model for the complex escalations
@@ -67,7 +67,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**6. Workflow Integration and Solution Design.** Your monthly close process involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?
+**6. Workflow Design and Integration.** Your monthly close process involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?
 
 - A. Create a Project with the commentary conventions and prior packs as knowledge, plus instructions for the structure, and run each close inside it
 - B. Paste everything into a fresh chat each month and ask for the pack
@@ -80,7 +80,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**7. Workflow Integration and Solution Design.** A department head asks you whether Claude could "handle our customer onboarding." What is the right first move?
+**7. Workflow Design and Integration.** A department head asks you whether Claude could "handle our customer onboarding." What is the right first move?
 
 - A. Say yes and start building immediately
 - B. Map the onboarding steps, identify which involve drafting, summarizing, or lookup that Claude does well, and which need human judgment or system access it does not have
@@ -106,7 +106,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**9. Governance, Risk, and Responsible Use.** You want Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?
+**9. Responsible Use, Data Protection, and Governance.** You want Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?
 
 - A. Upload the file, since churn analysis is an internal purpose
 - B. Upload it but instruct Claude to ignore the personal columns
@@ -119,7 +119,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**10. Troubleshooting and Optimization.** A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?
+**10. Configuration and Knowledge Management.** A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?
 
 - A. Check whether the newly added knowledge is diluting or contradicting the sources the answers should draw from
 - B. Rewrite the prompt from scratch
@@ -132,7 +132,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**11. Output Evaluation and Validation.** Claude produces a competitor comparison table where one row is marked “data unavailable” and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?
+**11. Output Evaluation and Quality Control.** Claude produces a competitor comparison table where one row is marked “data unavailable” and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?
 
 - A. Delete the row, since an incomplete table undermines confidence
 - B. Keep the row and its label, because the gap is itself a finding the reader needs
@@ -145,7 +145,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**12. Output Evaluation and Validation.** Two runs of the same prompt give different figures for the same metric. Which conclusion is supported?
+**12. Output Evaluation and Quality Control.** Two runs of the same prompt give different figures for the same metric. Which conclusion is supported?
 
 - A. The higher figure is more likely correct because the model found more evidence
 - B. The figures should be averaged to reduce variance
@@ -158,7 +158,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**13. Output Evaluation and Validation.** You ask Claude to extract every payment term from a 40-page contract. The output lists four terms, cleanly formatted. What is the first check?
+**13. Output Evaluation and Quality Control.** You ask Claude to extract every payment term from a 40-page contract. The output lists four terms, cleanly formatted. What is the first check?
 
 - A. Confirm the formatting is consistent across the four entries
 - B. Ask Claude whether it found all of them
@@ -171,7 +171,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**14. Output Evaluation and Validation.** A summary you commissioned states a conclusion that contradicts your own reading of the source. What should you do?
+**14. Output Evaluation and Quality Control.** A summary you commissioned states a conclusion that contradicts your own reading of the source. What should you do?
 
 - A. Locate the passage the conclusion rests on and compare it against both readings
 - B. Defer to the summary, since the model read the whole document
@@ -184,7 +184,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**15. Output Evaluation and Validation.** Claude produces a well-argued recommendation with no citations, on a topic where you have no expertise. What is the appropriate use of it?
+**15. Output Evaluation and Quality Control.** Claude produces a well-argued recommendation with no citations, on a topic where you have no expertise. What is the appropriate use of it?
 
 - A. Adopt it, since the reasoning is internally consistent
 - B. Treat it as a hypothesis to test against sources before acting
@@ -197,7 +197,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**16. Workflow Integration and Solution Design.** A team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?
+**16. Workflow Design and Integration.** A team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?
 
 - A. Choosing the largest available model
 - B. Running the summary daily instead of weekly
@@ -210,7 +210,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**17. Workflow Integration and Solution Design.** Which task in a monthly reporting process is the weakest candidate for delegation to Claude?
+**17. Workflow Design and Integration.** Which task in a monthly reporting process is the weakest candidate for delegation to Claude?
 
 - A. Drafting the narrative summary from agreed figures
 - B. Reformatting last month's report into the new template
@@ -223,7 +223,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**18. Workflow Integration and Solution Design.** A process works well for one analyst and poorly for three others using the same prompt. What is the most likely cause?
+**18. Workflow Design and Integration.** A process works well for one analyst and poorly for three others using the same prompt. What is the most likely cause?
 
 - A. The prompt relies on context the first analyst supplies without noticing
 - B. The other three need a more capable model
@@ -236,7 +236,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**19. Workflow Integration and Solution Design.** When is it appropriate to keep a human approval step in an otherwise automated Claude workflow?
+**19. Workflow Design and Integration.** When is it appropriate to keep a human approval step in an otherwise automated Claude workflow?
 
 - A. Always, since automation is inherently risky
 - B. When the action is hard to reverse or carries external consequences
@@ -249,7 +249,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**20. Governance, Risk, and Responsible Use.** A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?
+**20. Responsible Use, Data Protection, and Governance.** A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?
 
 - A. Proceed, since the prompt is not stored anywhere permanent
 - B. Ask Claude to keep the names confidential
@@ -262,7 +262,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**21. Governance, Risk, and Responsible Use.** Which statement about instructing a model not to do something is accurate?
+**21. Responsible Use, Data Protection, and Governance.** Which statement about instructing a model not to do something is accurate?
 
 - A. An instruction in the prompt is an enforceable control
 - B. Instructions are enforceable if placed in a system prompt
@@ -275,7 +275,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**22. Governance, Risk, and Responsible Use.** A regulated report drafted with Claude is about to be filed. What is the reviewer accountable for?
+**22. Responsible Use, Data Protection, and Governance.** A regulated report drafted with Claude is about to be filed. What is the reviewer accountable for?
 
 - A. The accuracy and compliance of the filed document, regardless of how it was drafted
 - B. Confirming that Claude was used according to policy
@@ -288,7 +288,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**23. Governance, Risk, and Responsible Use.** When is disclosing that AI assisted a piece of work most clearly warranted?
+**23. Responsible Use, Data Protection, and Governance.** When is disclosing that AI assisted a piece of work most clearly warranted?
 
 - A. Whenever any AI tool touched the work at any stage
 - B. When the audience's judgment of the work depends on how it was produced
@@ -301,7 +301,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**24. Prompting and Task Execution.** A prompt produces output that is accurate but consistently too long. What is the most reliable fix?
+**24. Task Definition and Prompting.** A prompt produces output that is accurate but consistently too long. What is the most reliable fix?
 
 - A. Add “be concise” to the prompt
 - B. Ask for a summary of the output afterwards
@@ -314,7 +314,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**25. Prompting and Task Execution.** You need output in a specific structure every time so it can be pasted into a template. What is the most effective technique?
+**25. Task Definition and Prompting.** You need output in a specific structure every time so it can be pasted into a template. What is the most effective technique?
 
 - A. Describing the structure in prose at the end of the prompt
 - B. Asking for the output to be well organized
@@ -327,7 +327,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**26. Prompting and Task Execution.** A long prompt with many rules produces output that follows some rules and ignores others. What should you try first?
+**26. Task Definition and Prompting.** A long prompt with many rules produces output that follows some rules and ignores others. What should you try first?
 
 - A. Separating the task into stages so each output is checked before the next
 - B. Repeating the ignored rules in capitals
@@ -340,7 +340,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**27. Prompting and Task Execution.** Which detail most improves a prompt asking Claude to review a document?
+**27. Task Definition and Prompting.** Which detail most improves a prompt asking Claude to review a document?
 
 - A. Stating that the review should be thorough
 - B. Stating what the review is for and what would count as a problem
@@ -353,7 +353,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**28. Product and Model Selection.** A task involves reading a 200-page report once and answering a single question. Which consideration should lead the choice?
+**28. Capability, Model, and Context Selection.** A task involves reading a 200-page report once and answering a single question. Which consideration should lead the choice?
 
 - A. The cheapest model available, since the task runs once
 - B. Whether the model supports the fastest response time
@@ -366,7 +366,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**29. Product and Model Selection.** When does working in a Claude project make more sense than an API integration?
+**29. Capability, Model, and Context Selection.** When does working in a Claude project make more sense than an API integration?
 
 - A. When the volume is high and predictable
 - B. When the output must be inserted into another system automatically
@@ -379,7 +379,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**30. Product and Model Selection.** A team asks whether to move to a larger model because outputs are inconsistent. What should be established first?
+**30. Capability, Model, and Context Selection.** A team asks whether to move to a larger model because outputs are inconsistent. What should be established first?
 
 - A. Whether the inconsistency comes from the prompt and the inputs rather than the model
 - B. The cost difference between the two models
@@ -431,7 +431,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**34. Troubleshooting and Optimization.** A workflow that has run reliably for months begins returning off-target output. What is the first diagnostic step?
+**34. Output Evaluation and Quality Control.** A workflow that has run reliably for months begins returning off-target output. What is the first diagnostic step?
 
 - A. Establish what changed: the inputs, the configuration, or the knowledge
 - B. Rewrite the prompt from scratch
@@ -444,7 +444,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**35. Troubleshooting and Optimization.** Output quality is acceptable but the process takes too long to be worth using. What should be examined first?
+**35. Workflow Design and Integration.** Output quality is acceptable but the process takes too long to be worth using. What should be examined first?
 
 - A. Whether a faster model would meet the quality bar
 - B. Whether the slow part is the model or the human steps around it

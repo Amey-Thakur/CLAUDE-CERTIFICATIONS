@@ -54,9 +54,26 @@ PATTERNS = [
     (r"(\d+)\s+courses?\s+in\s+the\s+program", "published", "courses in the program"),
     (r"completed\s+(\d+)\s+of\s+the\s+(?:\d+|\{n_courses\})", "taken",
      "completed N of M"),
+    (r"(\d+)\s+original\s+(?:practice\s+)?questions", "questions",
+     "original practice questions"),
+    (r"\[(\d+)\s+practice\s+questions\]", "questions",
+     "the link to the whole bank"),
+    (r"sheets?,\s+(\d+)\s+practice\s+questions", "questions",
+     "practice questions in a list of what the repository holds"),
+    (r"(\d+)-question\s+bank", "questions", "the bank's size"),
+    (r"bank\s+of\s+(\d+)\s+questions", "questions", "the bank's size"),
+    (r"drawn\s+from\s+all\s+(\d+)\s+questions", "questions",
+     "the bank's size"),
     (r"(\d+)\s+courses?\s+behind\s+these\s+certifications", "taken",
      "courses behind the certifications"),
 ]
+
+
+def question_total():
+    """How many questions the bank actually holds."""
+    import json
+    bank = json.loads((ROOT / "question-bank.json").read_text(encoding="utf-8"))
+    return len(bank["questions"] if isinstance(bank, dict) else bank)
 
 
 def counts():
@@ -78,8 +95,10 @@ def counts():
 
 def main():
     published, taken = counts()
-    want = {"published": published, "taken": taken}
+    n_questions = question_total()
+    want = {"published": published, "taken": taken, "questions": n_questions}
     print(f"  guide/courses.md: {published} published, {taken} taken")
+    print(f"  question-bank.json: {n_questions} questions")
 
     compiled = [(re.compile(p, re.IGNORECASE), k, d) for p, k, d in PATTERNS]
     problems, checked = [], 0

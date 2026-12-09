@@ -221,10 +221,10 @@ def main() -> int:
         "third column to Tags. Filter by a tag such as `developer-foundations` or `policy` to drill one area.",
         "",
         "![A flashcard, front face, reading \"Developer Foundations: heaviest "
-        "domain and its weight?\"](../.github/assets/flashcard-front.png)",
+        "domain and its weight?\"](../.github/assets/flashcard-front.png \"A flashcard, front\")",
         "",
         f"![The same flashcard turned over, reading \"{_HEAVY[0][0].upper() + _HEAVY[0][1:].lower()}, "
-        f"{_HEAVY[1]:g}% of the paper\"](../.github/assets/flashcard-back.png)",
+        f"{_HEAVY[1]:g}% of the paper\"](../.github/assets/flashcard-back.png \"A flashcard, back\")",
         "",
         "## Every card in writing",
         "",

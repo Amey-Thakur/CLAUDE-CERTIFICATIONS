@@ -114,6 +114,10 @@ jobs:
       # checks they brand and source it the same way.
       - name: Every generated card is branded and sourced alike
         run: python .github/scripts/check_branding.py
+      # A domain tag that the exam guide no longer lists is how eighty
+      # Associate questions survived a blueprint rewrite unnoticed.
+      - name: Questions are tagged to domains their guide publishes
+        run: python .github/scripts/check_question_domains.py
       # The word courses covers four different numbers here: what Anthropic
       # publishes, what the maintainer has taken, the course badges behind
       # the certificates, and the per-exam recommendations. The catalog grew

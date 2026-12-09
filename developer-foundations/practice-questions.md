@@ -457,6 +457,110 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
+**36. Claude Code.** Your team keeps a CLAUDE.md at the repository root with the project's build and test commands. You personally prefer a terser commit style and want Claude Code to follow it in every repository you work in, without imposing it on your colleagues. Where does that instruction belong?
+
+- A. In the repository's root CLAUDE.md, since that is where instructions live
+- B. In your user-level CLAUDE.md, which applies to your sessions across repositories
+- C. Pasted at the start of each session so it is always fresh
+- D. In a comment in the repository README, where the team will see it
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Project and user memory are separate on purpose. The repository's CLAUDE.md is committed and shared, so a personal preference placed there (A) is imposed on everyone. A user-level file is read in every session you start and is not part of the repository, which is exactly the scope asked for. Pasting it each time (C) is the thing memory exists to stop, and a README comment (D) is documentation, not something the tool reads as instruction.
+
+</details>
+
+**37. Claude Code.** A refactor touches 200 files. Approving each edit individually is impractical, but the work must not be able to run arbitrary shell commands. What is the right way to set this up?
+
+- A. Run with all permission checks disabled for the duration of the refactor
+- B. Approve each edit and accept the cost in time
+- C. Allow the file-editing tools and leave command execution still requiring approval
+- D. Run the refactor outside Claude Code entirely
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Permissions are per tool, so the two halves of the requirement can be satisfied at once: the edits that are the point of the task proceed without prompting, and the capability that carries the risk still stops for a human. Disabling checks wholesale (A) grants the shell access the requirement explicitly rules out. Approving every edit (B) and abandoning the tool (D) both treat an adjustable control as fixed.
+
+</details>
+
+**38. Claude Code.** Every engineer on your team runs the same twelve-point review before opening a pull request. They run it on demand, not automatically, and the steps should stay identical across the team and move with the repository. Which extension mechanism fits?
+
+- A. A hook, so the review runs on every tool call
+- B. A slash command committed to the repository
+- C. A paragraph in the README describing the twelve points
+- D. A separate subagent that each engineer configures locally
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The requirement names three things: invoked deliberately, identical for everyone, and versioned with the code. A repository slash command is all three. A hook (A) fires on events rather than on request, which contradicts "on demand". Documentation (C) is not an extension and drifts from what people actually do. A locally configured subagent (D) fails the "identical across the team" requirement precisely because each person sets it up themselves.
+
+</details>
+
+**39. Claude Code.** Your repository requires that the formatter run after any file is written. Asking for it in CLAUDE.md works most of the time but not always. What change makes it reliable?
+
+- A. Repeat the instruction more emphatically in CLAUDE.md
+- B. Move the instruction to the user-level memory file as well
+- C. Configure a hook that runs the formatter on the file-write event
+- D. Add the formatter to the README's contributing section
+
+<details><summary>Answer and rationale</summary>
+
+**C.** An instruction in memory is an instruction: the model follows it at its discretion and discretion is occasionally wrong. A hook is configuration, and it runs on the event whether or not the model thought of it, which is the difference between "usually" and "always". Emphasis (A) and duplication (B) change the odds rather than the mechanism, and (D) is documentation.
+
+</details>
+
+**40. Claude Code.** A task begins by searching a large monorepo for every call site of a deprecated function. The search alone returns far more output than the rest of the task needs, and that output crowds out the context the actual edit depends on. What is the appropriate structure?
+
+- A. Raise the context limit and continue in one session
+- B. Delegate the search to a subagent and work from the list it returns
+- C. Search in smaller batches in the same session, clearing between them
+- D. Skip the search and edit the files you already know about
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A subagent does the reading in its own context and returns only its conclusion, so the file dumps never enter the session doing the edit. That is the problem as stated. Raising a limit (A) delays the same crowding, batching in one session (C) still accumulates the output, and (D) trades a context problem for an incomplete refactor.
+
+</details>
+
+**41. Eval, Testing, and Debugging.** You built an LLM-as-judge to score summary quality. Spot checks on a handful of outputs look sensible, so the team proposes using its score as the release gate. What should happen first?
+
+- A. Nothing: agreement on spot checks is what calibration means
+- B. Raise the judge to a larger model, which will be more accurate
+- C. Measure the judge against a human-labeled set and report its agreement
+- D. Have the judge score its own reliability
+
+<details><summary>Answer and rationale</summary>
+
+**C.** A judge is itself a measuring instrument and an uncalibrated one is not evidence. Agreement with a human-labeled set, stated as a number, is what turns the score into something a gate can rest on and is what would reveal a judge that is confidently wrong in one direction. Spot checks (A) are the sample size the problem is complaining about, a larger model (B) changes cost and not whether anyone checked, and self-assessment (D) measures nothing independent.
+
+</details>
+
+**42. Eval, Testing, and Debugging.** A feature returns well-formed JSON for short requests. On long conversations the prose is still good but fields start going missing and the shape drifts. Which diagnosis fits the evidence?
+
+- A. The model is hallucinating and needs a stricter system prompt
+- B. Format adherence is degrading as the conversation grows, so the structure needs enforcing outside the prompt
+- C. The integration layer is corrupting the response
+- D. The model is refusing part of the request
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The signal is the pattern: correct when short, drifting when long, and the content itself stays good. That points at format adherence weakening with conversation length rather than at the content being invented. The fix is to constrain the shape where it can be enforced rather than requested. Hallucination (A) would show as wrong content, not a wrong shape; a corrupting integration layer (C) would not correlate with length; and a refusal (D) looks nothing like a partly filled object.
+
+</details>
+
+**43. Eval, Testing, and Debugging.** Users report occasional empty responses. You need to know whether the fault is in the model's output or in your own code before you change anything. What establishes that?
+
+- A. Retry the request and see whether it succeeds
+- B. Ask the model why it returned nothing
+- C. Capture the raw API response alongside what your application rendered, for the same request
+- D. Switch to a larger model and see whether the reports stop
+
+<details><summary>Answer and rationale</summary>
+
+**C.** The question is where the content was lost, and the only thing that answers it is seeing both ends of the same request: if the raw response carried content and the application showed none, the fault is yours. Retrying (A) tells you it is intermittent, which you knew. Asking the model (B) invites a plausible story about a response it cannot inspect. Changing the model (D) is a change made before the diagnosis, which is the thing to avoid.
+
+</details>
+
 ---
 
 These questions are the maintainer's original work for self-assessment. [Study guide](README.md) · [Study notes](notes.md) · [Mock exam](mock-exam-1.md) · [Repository index](../README.md)

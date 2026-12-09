@@ -119,21 +119,21 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 
 | # | Answer | Domain | Why |
 | :---: | --- | --- | --- |
-| 1 | C | Output Evaluation and Validation | Named sources can be fabricated; verification against the actual documents is the diligence step. Self-checking (B) is not independent evidence, and a disclaimer (D) does not make content correct |
-| 2 | D | Prompting and Task Execution | Role, audience, explicit structure, and length constraints are what turn a vague request into a usable draft. Intensifiers like "detailed and thorough" (C) add no structure |
-| 3 | A | Product and Model Selection | Match the model tier to the work: fast and cheap for formulaic volume, capable for exceptions |
+| 1 | C | Output Evaluation and Quality Control | Named sources can be fabricated; verification against the actual documents is the diligence step. Self-checking (B) is not independent evidence, and a disclaimer (D) does not make content correct |
+| 2 | D | Task Definition and Prompting | Role, audience, explicit structure, and length constraints are what turn a vague request into a usable draft. Intensifiers like "detailed and thorough" (C) add no structure |
+| 3 | A | Capability, Model, and Context Selection | Match the model tier to the work: fast and cheap for formulaic volume, capable for exceptions |
 | 4 | B | Configuration and Knowledge Management | Project knowledge is maintained by you; stale documents produce confidently outdated answers |
-| 5 | C | Governance, Risk, and Responsible Use | Make the task compliant, then do it. A requester's seniority does not override policy, and instructing the model to ignore data does not un-send it |
-| 6 | D | Prompting and Task Execution | Format failures are fixed by stating the format, not by re-rolling or upgrading the model |
-| 7 | A | Output Evaluation and Validation | Specific, consequential details are the highest-risk surface for fabrication. Length, speed, and vocabulary carry no accuracy signal |
-| 8 | B | Workflow Integration and Solution Design | The valued skill is a realistic division of labor with a review step, not a yes or a no |
+| 5 | C | Responsible Use, Data Protection, and Governance | Make the task compliant, then do it. A requester's seniority does not override policy, and instructing the model to ignore data does not un-send it |
+| 6 | D | Task Definition and Prompting | Format failures are fixed by stating the format, not by re-rolling or upgrading the model |
+| 7 | A | Output Evaluation and Quality Control | Specific, consequential details are the highest-risk surface for fabrication. Length, speed, and vocabulary carry no accuracy signal |
+| 8 | B | Workflow Design and Integration | The valued skill is a realistic division of labor with a review step, not a yes or a no |
 | 9 | C | Configuration and Knowledge Management | Durable, shared conventions belong in instructions; per-message specifics belong in the prompt |
-| 10 | D | Output Evaluation and Validation | Omission is as damaging as fabrication and is only visible if you read the source, not just the output |
-| 11 | A | Troubleshooting and Optimization | Diagnose the change that coincided with the regression before rewriting anything |
-| 12 | B | Workflow Integration and Solution Design | Repeated work with stable context and structure is exactly what Projects are for |
-| 13 | C | Output Evaluation and Validation | Verification of consequential claims plus human review for customer-facing material. Model size is not a control |
-| 14 | D | Workflow Integration and Solution Design | Process redesign requires giving Claude the current steps, the pain points, and asking for alternatives with tradeoffs |
-| 15 | A | Governance, Risk, and Responsible Use | System integrations belong to the Developer and Architect scope; recognizing that boundary is an Associate competency |
+| 10 | D | Output Evaluation and Quality Control | Omission is as damaging as fabrication and is only visible if you read the source, not just the output |
+| 11 | A | Configuration and Knowledge Management | Diagnose the change that coincided with the regression before rewriting anything |
+| 12 | B | Workflow Design and Integration | Repeated work with stable context and structure is exactly what Projects are for |
+| 13 | C | Output Evaluation and Quality Control | Verification of consequential claims plus human review for customer-facing material. Model size is not a control |
+| 14 | D | Workflow Design and Integration | Process redesign requires giving Claude the current steps, the pain points, and asking for alternatives with tradeoffs |
+| 15 | A | Responsible Use, Data Protection, and Governance | System integrations belong to the Developer and Architect scope; recognizing that boundary is an Associate competency |
 
 ## Interpreting your score
 

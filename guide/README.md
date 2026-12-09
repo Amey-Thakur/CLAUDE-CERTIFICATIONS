@@ -27,7 +27,7 @@ flowchart LR
 | [Study strategy](study-strategy.md) | You have chosen an exam and want a plan |
 | [Official resources](resources.md) | Anthropic's documentation, courses, engineering articles, videos, and code, mapped to each exam |
 | [Progress tracker](tracker.md) | Tick each domain as you cover it; progress is weighted by exam share |
-| [Practice engine](quiz.md) | A shuffled, timed, scored exam drawn from the 390-question bank, in the browser or a terminal |
+| [Practice engine](quiz.md) | A shuffled, timed, scored exam drawn from the 398-question bank, in the browser or a terminal |
 | [Exam simulator](exam-simulator.md) | A full-length sitting: your paper's real item count, an unpausable 120-minute clock, a score report by domain |
 | [Questions people ask](questions.md) | Difficulty, pass rates, study time, eligibility, dumps, and whether it gets you a job |
 | [Practice with Claude](practice.md) | Generating blueprint-based practice questions with Claude, within the exam NDA |
@@ -48,4 +48,4 @@ Official PDFs in this folder: the [Anthropic Certification Exam Policy](anthropi
 
 ---
 
-Facts last verified against the official sources on 2026-12-08. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-09. [Repository index](../README.md)

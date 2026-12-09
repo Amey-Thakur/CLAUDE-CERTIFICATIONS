@@ -64,13 +64,6 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 
 <br>
 
-> [!NOTE]
-> **A standing overview of this repository: [Claude Certifications Study Guide](Claude%20Certifications%20Study%20Guide.pdf)**
->
-> Fifteen pages introducing the repository and what each folder holds, written in September 2026. It describes the program as it stood then, when there were four certifications, so its scope section and its counts are out of date; it has no generator here and is kept as written rather than silently refreshed. For the current study material in one document, use the printable companion above, which is generated from these pages and rebuilt with every release.
->
-> [![Read it here](https://img.shields.io/badge/Read-in%20the%20browser-0969DA?style=flat&logo=readthedocs&logoColor=white "Open the companion in the browser")](Claude%20Certifications%20Study%20Guide.pdf) [![Download the PDF](https://img.shields.io/badge/Download-the%20PDF-D97757?style=flat&logo=anthropic&logoColor=white "Download the printable companion")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/Claude%20Certifications%20Study%20Guide.pdf)
-
 ---
 
 ## Start here
@@ -107,7 +100,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The five exams compared](guide/exam-comparison.md), every figure for all five papers side by side
 - [The 29 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
-- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
+- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 398 original questions
 - [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
 
 <a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: 56 of 60 scored items correct on Developer Foundations, a scaled score of 940 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first" width="100%"></a>
@@ -340,6 +333,6 @@ Contributions that keep facts current are welcome; see [CONTRIBUTING.md](.github
 Repository text is <a href="LICENSE">MIT licensed</a>; mirrored documents and logo artwork keep their own provenance
 (<a href="guide/official-sources.md">sources</a>, <a href=".github/assets/logos/README.md">logos</a>).</sub>
 
-<sub>Facts last verified against the official sources on 2026-12-08.</sub>
+<sub>Facts last verified against the official sources on 2026-12-09.</sub>
 
 </div>
