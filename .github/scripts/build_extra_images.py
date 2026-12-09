@@ -32,6 +32,15 @@ DECK_SIZE = len([ln for ln in (ASSETS.parent.parent / "flashcards.tsv")
                  .read_text(encoding="utf-8").splitlines() if ln.strip()])
 
 
+# The five lane captions on the choose-a-certification card used to be typed.
+# They said 60, 53 and 63 items for three exams that became 70 on 7 December
+# 2026, and nothing caught it: --check only proves the SVG matches what this
+# script builds, not that what this script builds is true. Derived from CERTS,
+# which build_images.py keeps in step with the guides.
+EXAM_LINE = {c["code"]: f'{c["code"]}  \u00b7  {c["items"]}  \u00b7  {c["fee"]}'
+             for c in CERTS}
+
+
 def frame(width, height, kicker, title, subtitle, accent=CORAL):
     return [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}"'
@@ -54,31 +63,31 @@ def choose_card():
 
     lanes = [
         (CORAL, "You advise customers and run engagements",
-         "Associate  ·  Foundations", "CCAO-F  ·  60 items  ·  $99",
+         "Associate  ·  Foundations", EXAM_LINE["CCAO-F"],
          ["Turning business problems into Claude workflows",
           "Judging output quality and knowing when to escalate",
           "Data sensitivity and responsible use"],
          "Does not count toward partner tier"),
         (OLIVE, "You build with the API, Claude Code, or MCP",
-         "Developer  ·  Foundations", "CCDV-F  ·  53 items  ·  $125",
+         "Developer  ·  Foundations", EXAM_LINE["CCDV-F"],
          ["API mechanics: messages, streaming, batches, caching",
           "Agents, tools, MCP servers, and structured output",
           "Security, cost control, and evaluation"],
          "Counts toward partner tier"),
         (CLAUDE, "You run Claude systems in production",
-         "Developer  ·  Professional", "CCDV-P  ·  70 items  ·  $175",
+         "Developer  ·  Professional", EXAM_LINE["CCDV-P"],
          ["Reliability, grounding, and observability at scale",
           "Evaluation engineering and runtime guardrails",
           "Fleets of coding agents doing engineering work"],
          "Counts toward partner tier"),
         (TEAL, "You design Claude solutions end to end",
-         "Architect  ·  Foundations", "CCAR-F  ·  60 items  ·  $125",
+         "Architect  ·  Foundations", EXAM_LINE["CCAR-F"],
          ["Agentic architecture and orchestration",
           "Claude Code configuration for teams and CI",
           "Four of six published scenarios appear on your paper"],
          "Counts toward partner tier"),
         (PLUM, "You govern Claude systems at enterprise scale",
-         "Architect  ·  Professional", "CCAR-P  ·  63 items  ·  $175",
+         "Architect  ·  Professional", EXAM_LINE["CCAR-P"],
          ["Integration, retrieval, and observability at scale",
           "Evaluation frameworks and governance",
           "Communicating architecture to stakeholders"],
@@ -372,8 +381,8 @@ def flashcard_face(back):
     X, Y = 40, 36
     CW, CH = W - 2 * X, H - 2 * Y
     x0, x1 = X + 40, X + CW - 40
-    kicker, tag = ("ANSWER", "Back"), ("QUESTION", "Front  ·  tap to flip")
-    k, note = (kicker if back else tag)[0], (kicker if back else tag)[1]
+    k = "ANSWER" if back else "QUESTION"
+    note = "Facts drawn from the official Anthropic exam guides"
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
            f' font-family="{FONT}" role="img" aria-label="Flashcard {f"back: {_heaviest()[0].lower()} at {_heaviest()[1]:g} percent" if back else "front: the heaviest domain on the Developer exam"}">',
            f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
@@ -536,32 +545,64 @@ def registration_card():
 
 SAMPLE_NAME = "Amey Thakur"
 
-# Developer Foundations, because 53 scored items is the only length on which
-# the number below lands exactly. Asked counts follow the published weights;
-# correct counts are chosen to total 50, which is what makes the scaled score
-# come out where it does.
+# The sample score report is Developer Foundations. Its asked-counts are not
+# chosen: they are the current guide's own domain weights applied to the 60
+# scored items, by largest remainder so they total exactly 60. Only the misses
+# below are hand-set, because a sample report has to show somebody getting
+# something wrong, and they are spread across four domains rather than
+# concentrated in one.
+#
+# The old version of this card was the superseded blueprint: 53 items, the
+# domain name "Tools and MCPs", and a score of 949 chosen because Claude
+# Shannon published "Communication Theory of Secrecy Systems" in 1949. On a
+# 60-item paper the linear mapping cannot produce 949 at all, so the nod is
+# gone rather than faked.
 SAMPLE_EXAM = "Claude Certified Developer, Foundations  (CCDV-F)"
-SAMPLE_SITTING = "53 items  ·  120 minutes  ·  full length, timed"
-SAMPLE_DOMAINS = [
-    ("Applications and Integration", 17, 18),
-    ("Model Selection and Optimization", 9, 9),
-    ("Agents and Workflows", 7, 8),
-    ("Prompt and Context Engineering", 6, 6),
-    ("Tools and MCPs", 4, 5),
-    ("Security and Safety", 4, 4),
-    ("Claude Code", 2, 2),
-    ("Eval, Testing and Debugging", 1, 1),
-]
 
-# 1949 is the year Claude Shannon published "Communication Theory of Secrecy
-# Systems". The model's name is widely read as a nod to him, which Anthropic
-# has never confirmed, so the repository says that rather than asserting it.
-# The score is not decoration: it is what 50 of 53 actually scales to.
+#: Domains the sitting did not get full marks in, and how many were missed.
+SAMPLE_MISSES = {
+    "Applications and Integration": 1,
+    "Agents and Workflows": 1,
+    "Model Selection and Optimization": 1,
+    "Eval, Testing, and Debugging": 1,
+}
+
+
+def _sample_domains():
+    """(domain, correct, asked) for the sample, derived from the live guide."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from build_comparison import domains, facts
+
+    f = facts("developer-foundations")
+    scored = f["scored"]
+    doms = sorted(domains("developer-foundations"), key=lambda d: (-d[2], d[0]))
+
+    exact = [(name, scored * w / 100) for _n, name, w in doms]
+    asked = {name: int(v) for name, v in exact}
+    short = scored - sum(asked.values())
+    # Largest remainder, so the paper is exactly the length the guide states.
+    for name, v in sorted(exact, key=lambda x: -(x[1] - int(x[1])))[:short]:
+        asked[name] += 1
+
+    rows = []
+    for name, _v in exact:
+        missed = SAMPLE_MISSES.get(name, 0)
+        assert missed <= asked[name], f"{name}: more misses than items asked"
+        rows.append((name, asked[name] - missed, asked[name]))
+    return rows, scored, f["total"]
+
+
+SAMPLE_DOMAINS, _SCORED, _TOTAL = _sample_domains()
+SAMPLE_SITTING = f"{_TOTAL} items, {_SCORED} scored  \u00b7  120 minutes  \u00b7  full length, timed"
 SAMPLE_RIGHT = sum(got for _, got, _ in SAMPLE_DOMAINS)
 SAMPLE_ASKED = sum(asked for _, _, asked in SAMPLE_DOMAINS)
+#: The simulator places a raw percentage linearly on the published range, and
+#: says so on its own page. This card shows what that simulator reports, so it
+#: uses the same mapping rather than inventing a different one.
 SAMPLE_SCALED = round(100 + 900 * SAMPLE_RIGHT / SAMPLE_ASKED)
-assert SAMPLE_ASKED == 53, f"the sample must be a full paper, got {SAMPLE_ASKED}"
-assert SAMPLE_SCALED == 949, f"the sample score must be 949, got {SAMPLE_SCALED}"
+assert SAMPLE_ASKED == _SCORED, \
+    f"the sample must be a full scored paper, got {SAMPLE_ASKED} of {_SCORED}"
+assert SAMPLE_SCALED >= 720, f"the sample should pass, got {SAMPLE_SCALED}"
 
 
 def score_report_card():
@@ -730,6 +771,23 @@ def main() -> int:
     # maintainer running a read-only check rewrote every card instead.
     if "--check" in sys.argv:
         drift = []
+        # Three pages describe the sample score report in alt text. The card's
+        # figures are derived from the live guide, so when the blueprint moves
+        # the artwork follows and the prose does not. It did not for the whole
+        # of the December cutover: the alt text still said 50 of 53 and a
+        # scaled score of 949 while the card had been rebuilt.
+        claim = (f"{SAMPLE_RIGHT} of {SAMPLE_ASKED} scored items correct on "
+                 f"Developer Foundations, a scaled score of {SAMPLE_SCALED} "
+                 f"against the 720 pass line")
+        root = ASSETS.parent.parent
+        for rel in ("guide/exam-simulator.md", ".github/pages/index.md", "README.md"):
+            page = root / rel
+            if not page.exists():
+                drift.append(f"{rel}: missing, but it should describe the score report")
+            elif claim not in page.read_text(encoding="utf-8"):
+                drift.append(f"{rel}: its alt text does not match the card, which "
+                             f"now shows {SAMPLE_RIGHT} of {SAMPLE_ASKED} and "
+                             f"{SAMPLE_SCALED}")
         for name, svg in images.items():
             path = ASSETS / name
             have = path.read_text(encoding="utf-8") if path.exists() else None

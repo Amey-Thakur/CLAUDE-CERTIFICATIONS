@@ -2,7 +2,7 @@
 
 The Claude Certified Developer – Professional certification validates that an individual can operate Claude-powered applications, agents, and workflows in production at scale. It builds on the scope of [Developer – Foundations](../developer-foundations/README.md), which the exam guide treats as assumed knowledge, and is aimed at people accountable for the reliability, quality, cost, and safety of live Claude systems serving real users, including those who direct fleets of coding agents working under their supervision.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.0, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF") (version 1.0, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=developer-professional) runs all 70 items of CCDV-P against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -65,7 +65,7 @@ Summary of what each domain tests. The full objective lists are in section 5 of 
 
 ## Official documents
 
-- [Exam guide](exam-guide.pdf), version 1.0, effective November 2026. Section 5 carries the full blueprint, section 7 carries Anthropic's own sample questions.
+- [Exam guide](exam-guide.pdf "The official exam guide in force, as a PDF"), version 1.0, effective November 2026. Section 5 carries the full blueprint, section 7 carries Anthropic's own sample questions.
 - [Certification policies](../guide/policies.md), including retakes, validity, and conduct.
 - [Registration and scheduling](../guide/registration.md).
 

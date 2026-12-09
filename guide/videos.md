@@ -17,19 +17,19 @@ The [complete playlist](https://www.youtube.com/playlist?list=PLf2m23nhTg1NjL3-j
 
 Delegation, Description, Discernment, and Diligence, the spine of the whole course and of the Associate blueprint.
 
-[![Lesson 2B: The 4D Framework, from the Anthropic AI Fluency course](https://img.youtube.com/vi/W4Ua6XFfX9w/hqdefault.jpg)](https://www.youtube.com/watch?v=W4Ua6XFfX9w)
+[![Lesson 2B: The 4D Framework, from the Anthropic AI Fluency course](https://img.youtube.com/vi/W4Ua6XFfX9w/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=W4Ua6XFfX9w)
 
 ### Lesson 3B: Capabilities and limitations
 
 What Claude can and cannot do, and how to tell the difference. This is the material behind the **AI Capabilities and Limitations** course and the questions that ask you to verify rather than trust.
 
-[![Lesson 3B: Capabilities and limitations, from the Anthropic AI Fluency course](https://img.youtube.com/vi/W5cga7xipRI/hqdefault.jpg)](https://www.youtube.com/watch?v=W5cga7xipRI)
+[![Lesson 3B: Capabilities and limitations, from the Anthropic AI Fluency course](https://img.youtube.com/vi/W5cga7xipRI/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=W5cga7xipRI)
 
 ### Lesson 7: Effective prompting techniques
 
 The deep dive on prompting, and the longest lesson in the course.
 
-[![Lesson 7: Effective prompting techniques, from the Anthropic AI Fluency course](https://img.youtube.com/vi/2YCaBqP8muw/hqdefault.jpg)](https://www.youtube.com/watch?v=2YCaBqP8muw)
+[![Lesson 7: Effective prompting techniques, from the Anthropic AI Fluency course](https://img.youtube.com/vi/2YCaBqP8muw/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=2YCaBqP8muw)
 
 <details><summary>Every lesson in the course, in order</summary>
 
@@ -60,19 +60,19 @@ Relevant to **Associate** and **Developer**. Prompt structure and iteration appe
 
 Prompt structure, iteration, and the habits behind reliable output, recorded at the Code w/ Claude conference.
 
-[![Prompting 101, an Anthropic conference session on prompt engineering](https://img.youtube.com/vi/ysPbXH0LpIE/hqdefault.jpg)](https://www.youtube.com/watch?v=ysPbXH0LpIE)
+[![Prompting 101, an Anthropic conference session on prompt engineering](https://img.youtube.com/vi/ysPbXH0LpIE/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=ysPbXH0LpIE)
 
 ### AI prompt engineering: a deep dive
 
 A longer conversation on how prompting actually works, from the people who do it at Anthropic.
 
-[![AI prompt engineering, a deep dive from Anthropic](https://img.youtube.com/vi/T9aRN5JkmL8/hqdefault.jpg)](https://www.youtube.com/watch?v=T9aRN5JkmL8)
+[![AI prompt engineering, a deep dive from Anthropic](https://img.youtube.com/vi/T9aRN5JkmL8/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=T9aRN5JkmL8)
 
 ### Prompting for agents
 
 How prompting changes once the model is acting rather than answering. Relevant to the agent domains on the Developer and Architect papers.
 
-[![Prompting for Agents, an Anthropic conference session](https://img.youtube.com/vi/XSZP9GhhuAc/hqdefault.jpg)](https://www.youtube.com/watch?v=XSZP9GhhuAc)
+[![Prompting for Agents, an Anthropic conference session](https://img.youtube.com/vi/XSZP9GhhuAc/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=XSZP9GhhuAc)
 
 ## Claude Code
 
@@ -82,19 +82,19 @@ Relevant to **Developer** and **Architect Foundations**, and the video counterpa
 
 A compact end-to-end tour. The fastest way to see the whole tool at once.
 
-[![Mastering Claude Code in 30 minutes, an Anthropic video walkthrough](https://img.youtube.com/vi/6eBSHbLKuN0/hqdefault.jpg)](https://www.youtube.com/watch?v=6eBSHbLKuN0)
+[![Mastering Claude Code in 30 minutes, an Anthropic video walkthrough](https://img.youtube.com/vi/6eBSHbLKuN0/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=6eBSHbLKuN0)
 
 ### Claude Code best practices
 
 Configuration, workflows, and working habits, recorded at Code w/ Claude.
 
-[![Claude Code best practices, an Anthropic conference session](https://img.youtube.com/vi/gv0WHhKelSE/hqdefault.jpg)](https://www.youtube.com/watch?v=gv0WHhKelSE)
+[![Claude Code best practices, an Anthropic conference session](https://img.youtube.com/vi/gv0WHhKelSE/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=gv0WHhKelSE)
 
 ### Building headless automation with Claude Code
 
 Headless mode and automation, which the Developer blueprint names explicitly.
 
-[![Building headless automation with Claude Code, an Anthropic conference session](https://img.youtube.com/vi/dRsjO-88nBs/hqdefault.jpg)](https://www.youtube.com/watch?v=dRsjO-88nBs)
+[![Building headless automation with Claude Code, an Anthropic conference session](https://img.youtube.com/vi/dRsjO-88nBs/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=dRsjO-88nBs)
 
 Also worth watching: [Designing Claude Code](https://www.youtube.com/watch?v=vLIDHi-1PVU) on why the tool works the way it does, [The future of agentic coding](https://www.youtube.com/watch?v=iF9iV4xponk), and [a conversation on Claude Code](https://www.youtube.com/watch?v=Yf_1w00qIKc).
 
@@ -106,19 +106,19 @@ Relevant to **Developer** and both **Architect** exams, and the video counterpar
 
 The two together, which is how the exams treat them.
 
-[![Building with MCP and the Claude API, from Anthropic](https://img.youtube.com/vi/aZLr962R6Ag/hqdefault.jpg)](https://www.youtube.com/watch?v=aZLr962R6Ag)
+[![Building with MCP and the Claude API, from Anthropic](https://img.youtube.com/vi/aZLr962R6Ag/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=aZLr962R6Ag)
 
 ### MCP 201
 
 Beyond the basics: the material the Advanced Topics course covers.
 
-[![MCP 201, an Anthropic conference session on the Model Context Protocol](https://img.youtube.com/vi/HNzH5Us1Rvg/hqdefault.jpg)](https://www.youtube.com/watch?v=HNzH5Us1Rvg)
+[![MCP 201, an Anthropic conference session on the Model Context Protocol](https://img.youtube.com/vi/HNzH5Us1Rvg/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=HNzH5Us1Rvg)
 
 ### Why Anthropic built and donated MCP
 
 The reasoning behind the protocol, which explains the design decisions the scenario questions ask you to apply.
 
-[![Why we built and donated the Model Context Protocol, from Anthropic](https://img.youtube.com/vi/PLyCki2K0Lg/hqdefault.jpg)](https://www.youtube.com/watch?v=PLyCki2K0Lg)
+[![Why we built and donated the Model Context Protocol, from Anthropic](https://img.youtube.com/vi/PLyCki2K0Lg/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=PLyCki2K0Lg)
 
 Also worth watching: [The Model Context Protocol](https://www.youtube.com/watch?v=CQywdSdi5iA) as an introduction, and [MCP at Sourcegraph](https://www.youtube.com/watch?v=j8NlbEWAsmc) for a production account.
 
@@ -130,13 +130,13 @@ Relevant to **Developer** and both **Architect** exams. These pair with [Buildin
 
 The workflow-versus-agent decision, which is the judgment the scenario questions test most often.
 
-[![Building more effective AI agents, from Anthropic](https://img.youtube.com/vi/uhJJgc-0iTQ/hqdefault.jpg)](https://www.youtube.com/watch?v=uhJJgc-0iTQ)
+[![Building more effective AI agents, from Anthropic](https://img.youtube.com/vi/uhJJgc-0iTQ/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=uhJJgc-0iTQ)
 
 ### Tips for building AI agents
 
 Practical guidance on scoping, tools, and when to stop adding autonomy.
 
-[![Tips for building AI agents, from Anthropic](https://img.youtube.com/vi/LP5OCa20Zpg/hqdefault.jpg)](https://www.youtube.com/watch?v=LP5OCa20Zpg)
+[![Tips for building AI agents, from Anthropic](https://img.youtube.com/vi/LP5OCa20Zpg/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=LP5OCa20Zpg)
 
 Also worth watching: [Building the future of agents with Claude](https://www.youtube.com/watch?v=XuvKFsktX0Q), [Building blocks for tomorrow's AI agents](https://www.youtube.com/watch?v=oDks2gVHu4k), and [Lessons on AI agents from Claude Plays Pokemon](https://www.youtube.com/watch?v=CXhYDOvgpuU).
 
@@ -146,11 +146,11 @@ Relevant to both **Architect** exams, and the video counterpart to the **Claude 
 
 ### Claude in Amazon Bedrock
 
-[![Building AI agents with Claude in Amazon Bedrock, an Anthropic conference session](https://img.youtube.com/vi/8gTpgWru0Wg/hqdefault.jpg)](https://www.youtube.com/watch?v=8gTpgWru0Wg)
+[![Building AI agents with Claude in Amazon Bedrock, an Anthropic conference session](https://img.youtube.com/vi/8gTpgWru0Wg/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=8gTpgWru0Wg)
 
 ### Claude in Google Cloud's Vertex AI
 
-[![Building AI agents with Claude in Google Cloud's Vertex AI, an Anthropic conference session](https://img.youtube.com/vi/TUysIAtxyrQ/hqdefault.jpg)](https://www.youtube.com/watch?v=TUysIAtxyrQ)
+[![Building AI agents with Claude in Google Cloud's Vertex AI, an Anthropic conference session](https://img.youtube.com/vi/TUysIAtxyrQ/hqdefault.jpg "Watch on YouTube")](https://www.youtube.com/watch?v=TUysIAtxyrQ)
 
 ## Every official playlist
 

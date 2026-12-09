@@ -12,7 +12,7 @@ This is the other half of the [practice engine](quiz.md). That one is a drill, f
 
 What you get at the end, as a downloadable card:
 
-![Sample score report from the Claude certification exam simulator: 50 of 53 scored items correct on Developer Foundations, a scaled score of 949 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first](../.github/assets/exam-simulator-report.png)
+![Sample score report from the Claude certification exam simulator: 56 of 60 scored items correct on Developer Foundations, a scaled score of 940 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first](../.github/assets/exam-simulator-report.png "A sample score report from the exam simulator")
 
 ## The sequence
 
@@ -89,7 +89,7 @@ The enforcement here exists to make accidental cheating hard and deliberate chea
 
 **The raw-to-scaled mapping is an approximation, and a stated one.** Anthropic publishes the range and the passing score. It does not publish how raw marks map onto that range, and real scaled scoring is equated across forms so a harder form needs fewer raw marks. This places your raw percentage linearly. That makes the number comparable between your own sittings and nothing more. Treat 720 here as a study target, not a prediction.
 
-**Every item is single-answer.** The real papers include multiple-response items, and each one states how many options to select. The bank behind this page is single-answer throughout, so that particular reading skill is not exercised here.
+**Every item is single-answer.** Two of the five papers list multiple-response items in their guides, Developer Professional and Architect Foundations, and every guide says each item states how many responses to select. The bank behind this page is single-answer throughout, so that particular reading skill is not exercised here.
 
 **The questions are original.** They are written against the public blueprints and are not items from the live exam, which is covered by a [non-disclosure agreement](policies.md#confidentiality).
 

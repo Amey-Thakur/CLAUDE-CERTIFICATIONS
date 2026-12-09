@@ -23,9 +23,9 @@ you are starting now, you do not need this folder at all. Go to the
 The superseded official exam guides are mirrored alongside the current ones, so
 you can still read the source rather than take this page's word for anything:
 
-- [Associate, superseded guide](../../associate-foundations/exam-guide-2026-11.pdf) · [current guide](../../associate-foundations/exam-guide.pdf)
-- [Developer, superseded guide](../../developer-foundations/exam-guide-2026-11.pdf) · [current guide](../../developer-foundations/exam-guide.pdf)
-- [Architect, superseded guide](../../architect-professional/exam-guide-2026-11.pdf) · [current guide](../../architect-professional/exam-guide.pdf)
+- [Associate, superseded guide](../../associate-foundations/exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF") · [current guide](../../associate-foundations/exam-guide.pdf "The official exam guide in force, as a PDF")
+- [Developer, superseded guide](../../developer-foundations/exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF") · [current guide](../../developer-foundations/exam-guide.pdf "The official exam guide in force, as a PDF")
+- [Architect, superseded guide](../../architect-professional/exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF") · [current guide](../../architect-professional/exam-guide.pdf "The official exam guide in force, as a PDF")
 
 Two of the five exams were not revised. **Developer – Professional** and
 **Architect – Foundations** are unchanged, so nothing about them is archived and

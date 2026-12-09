@@ -2,7 +2,7 @@
 
 The Claude Certified Associate – Foundations certification validates that an individual can apply Claude to complete business and productivity tasks with minimal guidance. It covers using built-in platform features to streamline workflows, identifying opportunities to improve processes, selecting approaches that balance quality, efficiency, and cost, and recognizing when to escalate technical work to a Claude Developer or Architect.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective 7 December 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF") (version 1.1, effective 7 December 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=associate-foundations) runs all 70 items of CCAO-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -70,7 +70,7 @@ Summary of what each domain tests. The full objective lists are in section 6 of 
 
 ## What changed on 7 December 2026
 
-Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/associate-foundations-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
+Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF"), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/associate-foundations-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
 
 | | Until 6 December 2026 | Now |
 | --- | --- | --- |
@@ -102,9 +102,9 @@ The practice questions and mock exams in this repository were written against th
 
 | Document | Local copy | Source |
 | --- | --- | --- |
-| Exam guide | [PDF](exam-guide.pdf) | [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) |
-| Exam policy | [PDF](../guide/anthropic-certification-exam-policy.pdf) | Same page |
-| Terms and conditions | [PDF](../guide/certification-terms-and-conditions.pdf) | Same page |
+| Exam guide | [PDF](exam-guide.pdf "The official exam guide in force, as a PDF") | [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) |
+| Exam policy | [PDF](../guide/anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF") | Same page |
+| Terms and conditions | [PDF](../guide/certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF") | Same page |
 
 Registration: [Claude Certified Associate – Foundations Certification](https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification). Prep courses: [Associate – Foundations prep path](https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations) (8 courses). The registration process itself is described in [Registration and scheduling](../guide/registration.md).
 

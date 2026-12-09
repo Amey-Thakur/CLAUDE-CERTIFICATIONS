@@ -1,6 +1,6 @@
 # Developer – Professional notes
 
-Working notes on the CCDV-P blueprint, written from the [exam guide](exam-guide.pdf) rather than from sitting the exam. Where the guide is explicit, this restates it; where it is terse, this says what the objective seems to be reaching for and marks that as inference.
+Working notes on the CCDV-P blueprint, written from the [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF") rather than from sitting the exam. Where the guide is explicit, this restates it; where it is terse, this says what the objective seems to be reaching for and marks that as inference.
 
 ## What makes this exam different
 
@@ -44,4 +44,4 @@ CCDV-P has 70 questions in the bank: 25 in [practice-questions.md](practice-ques
 
 ---
 
-Facts last verified against the official sources on 2026-12-08. These notes are the maintainer's own. Exam facts come from the [official guide](exam-guide.pdf). [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-08. These notes are the maintainer's own. Exam facts come from the [official guide](exam-guide.pdf "The official exam guide in force, as a PDF"). [Repository index](../README.md)

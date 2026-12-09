@@ -1,6 +1,6 @@
 # Certification policies
 
-A condensed reference to the policies that govern every Claude certification exam. The binding documents are the [Certification Terms and Conditions](certification-terms-and-conditions.pdf) and the [Anthropic Certification Exam Policy](anthropic-certification-exam-policy.pdf), which you accept when you register, together with the [official policies page](https://anthropic-partners.skilljar.com/page/policies-certifications). Where this summary and those documents differ, the documents apply.
+A condensed reference to the policies that govern every Claude certification exam. The binding documents are the [Certification Terms and Conditions](certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF") and the [Anthropic Certification Exam Policy](anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF"), which you accept when you register, together with the [official policies page](https://anthropic-partners.skilljar.com/page/policies-certifications). Where this summary and those documents differ, the documents apply.
 
 ## Ownership of the credential
 
@@ -15,7 +15,7 @@ Your certification belongs to you, not your employer. It stays with you if you c
 > [!WARNING]
 > Reschedule or cancel at least one hour before an online proctored exam, or 48 hours before a test center exam. Later than that, and on a no-show, the full fee is forfeited.
 
-[![How Claude certification scoring, retakes, and renewal work](../.github/assets/card-scoring.png)](../.github/assets/card-scoring.png "View the scoring summary at full size")
+[![How Claude certification scoring, retakes, and renewal work](../.github/assets/card-scoring.png "How scoring, the pass mark and retakes work")](../.github/assets/card-scoring.png "View the scoring summary at full size")
 
 ## Retakes
 
@@ -60,7 +60,7 @@ flowchart LR
 
 Exam content is confidential. Taking an exam commits you not to share, reproduce, or discuss its questions in any form, including in study groups and online forums. This obligation is part of the terms accepted at registration, and it is why this repository's [discussion rules](../.github/CONTRIBUTING.md#discussions) prohibit posting real exam questions.
 
-[![What you may and may not share: exam questions, answer options and live scenarios are never permitted, while blueprints, official sample questions and how you prepared are fair game](../.github/assets/card-what-you-can-share.png)](../.github/assets/card-what-you-can-share.png "View the confidentiality summary at full size")
+[![What you may and may not share: exam questions, answer options and live scenarios are never permitted, while blueprints, official sample questions and how you prepared are fair game](../.github/assets/card-what-you-can-share.png "What the non-disclosure agreement does and does not allow")](../.github/assets/card-what-you-can-share.png "View the confidentiality summary at full size")
 
 ## Appeals
 
@@ -79,7 +79,7 @@ Requested through [Pearson's accommodation process](https://www.pearsonvue.com/u
 
 ## What the Terms and Conditions commit you to
 
-The certification [terms and conditions](certification-terms-and-conditions.pdf)
+The certification [terms and conditions](certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF")
 carry obligations that the exam policy does not, and they bind you from the
 moment you register.
 

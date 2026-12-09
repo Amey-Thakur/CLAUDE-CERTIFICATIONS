@@ -2,7 +2,7 @@
 
 The Claude Certified Architect – Foundations certification validates that practitioners can make informed decisions about tradeoffs when implementing real-world solutions with Claude. It tests foundational knowledge across Claude Code, the Claude Agent SDK, the Claude API, and Model Context Protocol, the core technologies used to build production-grade applications with Claude.
 
-This exam differs from the other four: every question is framed by one of six published production scenarios, and the exam guide is by far the most detailed of the five, with full task statements, preparation exercises, and an appendix of in-scope technologies. The [exam guide](exam-guide.pdf) (version 1.1, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This exam differs from the other four: every question is framed by one of six published production scenarios, and the exam guide is by far the most detailed of the five, with full task statements, preparation exercises, and an appendix of in-scope technologies. The [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF") (version 1.1, effective November 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=architect-foundations) runs all 60 items of CCAR-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -71,7 +71,7 @@ Task statements per domain, condensed from section 6 of the guide:
 
 ## The six exam scenarios
 
-[![The six published Architect Foundations exam scenarios and what each one tests](../.github/assets/card-architect-scenarios.png)](../.github/assets/card-architect-scenarios.png "View the six scenarios at full size")
+[![The six published Architect Foundations exam scenarios and what each one tests](../.github/assets/card-architect-scenarios.png "The six published Architect Foundations scenarios")](../.github/assets/card-architect-scenarios.png "View the six scenarios at full size")
 
 > [!TIP]
 > This is the largest preparation advantage available on any of the five exams: the scenarios are published in advance, and four of these six frame every question you will see. Rehearse each one until its likely questions are predictable.
@@ -103,9 +103,9 @@ The guide's appendix lists what may appear on the exam. Highlights worth studyin
 
 | Document | Local copy | Source |
 | --- | --- | --- |
-| Exam guide | [PDF](exam-guide.pdf) | [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) |
-| Exam policy | [PDF](../guide/anthropic-certification-exam-policy.pdf) | Same page |
-| Terms and conditions | [PDF](../guide/certification-terms-and-conditions.pdf) | Same page |
+| Exam guide | [PDF](exam-guide.pdf "The official exam guide in force, as a PDF") | [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) |
+| Exam policy | [PDF](../guide/anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF") | Same page |
+| Terms and conditions | [PDF](../guide/certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF") | Same page |
 
 Registration: [Claude Certified Architect – Foundations Certification](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification). Prep courses: [Architect – Foundations prep courses](https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses). The registration process itself is described in [Registration and scheduling](../guide/registration.md).
 

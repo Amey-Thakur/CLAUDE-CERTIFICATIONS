@@ -21,9 +21,9 @@ https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/flashcards.tsv
 > [!TIP]
 > In Anki, choose File, then Import, select the file, set the field separator to Tab, and map the third column to Tags. Filter by a tag such as `developer-foundations` or `policy` to drill one area.
 
-![A flashcard, front face, reading "Developer Foundations: heaviest domain and its weight?"](../.github/assets/flashcard-front.png)
+![A flashcard, front face, reading "Developer Foundations: heaviest domain and its weight?"](../.github/assets/flashcard-front.png "A flashcard, front")
 
-![The same flashcard turned over, reading "Applications and integration, 20% of the paper"](../.github/assets/flashcard-back.png)
+![The same flashcard turned over, reading "Applications and integration, 20% of the paper"](../.github/assets/flashcard-back.png "A flashcard, back")
 
 ## Every card in writing
 

@@ -1,8 +1,8 @@
 # Cheat sheet: Architect – Professional
 
-Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](exam-guide.pdf); the rules of thumb are the maintainer's, distilled from the official rationales.
+Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](exam-guide.pdf "The official exam guide in force, as a PDF"); the rules of thumb are the maintainer's, distilled from the official rationales.
 
-[![Claude Certified Architect – Professional cheat sheet: exam facts, domain weights, and the rules that decide questions](../.github/assets/cheat-sheet-architect-professional.png)](../.github/assets/cheat-sheet-architect-professional.png "View this cheat sheet at full size")
+[![Claude Certified Architect – Professional cheat sheet: exam facts, domain weights, and the rules that decide questions](../.github/assets/cheat-sheet-architect-professional.png "The Architect Professional cheat sheet, one printable page")](../.github/assets/cheat-sheet-architect-professional.png "View this cheat sheet at full size")
 
 Save or share the card above; the full sheet follows.
 
@@ -65,11 +65,11 @@ Governance and stakeholder communication are 28% combined. Technical candidates 
 
 ## Working the clock
 
-63 items in 120 minutes, just under two minutes each, and the scenarios are longer than on the Foundations exams.
+70 items in 120 minutes is about 103 seconds each, and the scenarios are longer than on the Foundations exams, so the reading is most of the cost. 60 items are scored and 10 are not, without being marked.
 
-- **First pass, about 75 minutes.** Answer what you know and flag the rest. Design questions with several defensible options are the ones to flag; they reward a second look more than any other type.
-- **Second pass, about 30 minutes.** Work the flags. By then you will have absorbed what this exam considers good architecture, and the previously ambiguous items usually resolve.
-- **Last 15 minutes.** Re-read multiple-response items and confirm selection counts.
+- **First pass, about 72 minutes.** Answer what you know and flag the rest. Design questions with several defensible options are the ones to flag; they reward a second look more than any other type.
+- **Second pass, about 33 minutes.** Work the flags. By then you will have absorbed what this exam considers good architecture, and the previously ambiguous items usually resolve.
+- **Last 15 minutes.** Re-read everything you flagged, and on each one check the item's own instruction about how many responses to select rather than assuming one.
 
 ## Reading a question the way it is written
 

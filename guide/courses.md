@@ -2,7 +2,7 @@
 
 Every course behind the certification program, one entry each: what it teaches, where to take it, which exam it serves, and the maintainer's completion certificate as proof each one is real and finishable. All 28 are free on the public [Claude Academy](https://academy.claude.com/), no partner account needed; partners see the same courses with prep-path structure on [Partner Academy](https://anthropic-partners.skilljar.com/), and several are also on [Coursera](https://www.coursera.org/partners/anthropic).
 
-[![Every official Anthropic course and the certification exam it serves](../.github/assets/card-courses.png)](../.github/assets/card-courses.png "View the course map at full size")
+[![Every official Anthropic course and the certification exam it serves](../.github/assets/card-courses.png "How the official courses map onto the exams")](../.github/assets/card-courses.png "View the course map at full size")
 
 ## Claude platform
 
@@ -10,8 +10,8 @@ For everyday and platform fluency, and the backbone of [Associate – Foundation
 
 | Course | What it teaches | Take it | Certificate |
 | --- | --- | --- | --- |
-| Claude 101 | Using Claude for everyday work: core features, effective conversations, and where to go deeper | [Enroll](https://academy.claude.com/courses/claude-101) | [PDF](../certificates/claude-101.pdf) · [Verify](https://verify.skilljar.com/c/za6zqtc6jkt6) · [Badge](https://academy.claude.com/verify/13103f134da7befe9615ec2adfc8c50e) |
-| Claude Platform 101 | The Claude platform end to end: products, features, and how the pieces fit | [Enroll](https://academy.claude.com/courses/claude-platform-101) | [PDF](../certificates/claude-platform-101.pdf) · [Verify](https://verify.skilljar.com/c/pz4hgm2px76r) · [Badge](https://academy.claude.com/verify/c916ad7d1190ea2447bb2fcf3809ef16) |
+| Claude 101 | Using Claude for everyday work: core features, effective conversations, and where to go deeper | [Enroll](https://academy.claude.com/courses/claude-101) | [PDF](../certificates/claude-101.pdf "Course slides published by Anthropic, as a PDF") · [Verify](https://verify.skilljar.com/c/za6zqtc6jkt6) · [Badge](https://academy.claude.com/verify/13103f134da7befe9615ec2adfc8c50e) |
+| Claude Platform 101 | The Claude platform end to end: products, features, and how the pieces fit | [Enroll](https://academy.claude.com/courses/claude-platform-101) | [PDF](../certificates/claude-platform-101.pdf "Course slides published by Anthropic, as a PDF") · [Verify](https://verify.skilljar.com/c/pz4hgm2px76r) · [Badge](https://academy.claude.com/verify/c916ad7d1190ea2447bb2fcf3809ef16) |
 | Claude Code 101 | Claude Code in the daily development workflow | [Enroll](https://academy.claude.com/courses/claude-code-101) | [PDF](../certificates/claude-code-101.pdf) · [Verify](https://verify.skilljar.com/c/wbf7fherdhsx) · [Badge](https://academy.claude.com/verify/47482157d8dbc48e39d22aaa49d6d9b1) |
 | Claude Code in Action | Long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify | [Enroll](https://academy.claude.com/courses/claude-code-in-action) | [PDF](../certificates/claude-code-in-action.pdf) · [Verify](https://verify.skilljar.com/c/m96ks77aqbfb) · [Badge](https://academy.claude.com/verify/7f0839f0576b57f38658e8784e4c9a83) |
 | Introduction to Claude Cowork | The Cowork task loop, plugins and skills, file and research workflows, and steering multi-step work | [Enroll](https://academy.claude.com/courses/introduction-to-claude-cowork) | [PDF](../certificates/introduction-to-claude-cowork.pdf) · [Verify](https://verify.skilljar.com/c/n63skaqkpxs8) · [Badge](https://academy.claude.com/verify/7e0320325938630d9536a61078cc69a9) |

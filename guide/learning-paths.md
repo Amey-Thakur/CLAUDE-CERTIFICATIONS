@@ -4,7 +4,7 @@ The certification program is backed by free courses on [Anthropic Partner Academ
 
 ## How the certifications connect
 
-[![Which Claude certification is yours: the five exams with who each is for, what it costs, and what it measures](../.github/assets/card-choose-certification.png)](../.github/assets/card-choose-certification.png "View the comparison at full size")
+[![Which Claude certification is yours: the five exams with who each is for, what it costs, and what it measures](../.github/assets/card-choose-certification.png "Which certification matches which kind of work")](../.github/assets/card-choose-certification.png "View the comparison at full size")
 
 There are three roles and five certifications. Foundations is the entry level for each role; the Developer and Architect roles each add a Professional level. There are no formal prerequisites anywhere: you can sit any exam directly, and a Foundations pass does not upgrade into the Professional of the same role.
 

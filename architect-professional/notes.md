@@ -1,6 +1,6 @@
 # Study notes: Architect – Professional
 
-My working notes from preparing for this exam, organized by blueprint domain. They condense what matters; they do not replace the [exam guide](exam-guide.pdf), and nothing here comes from the live exam, which is covered by a non-disclosure agreement.
+My working notes from preparing for this exam, organized by blueprint domain. They condense what matters; they do not replace the [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF"), and nothing here comes from the live exam, which is covered by a non-disclosure agreement.
 
 > [!NOTE]
 > **Re-prepared on 8 December 2026 against the revised exam.** When the

@@ -8,7 +8,7 @@
 
 [Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Practice engine](guide/quiz.md) · [Exam simulator](guide/exam-simulator.md) · [Certificates](certificates/README.md) · [Repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
 
-**[Download the companion (PDF)](assets/claude-certifications-companion.pdf)** · the whole guide in one printable file
+**[Download the companion (PDF)](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")** · the whole guide in one printable file
 
 This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS), built and maintained by [Amey Thakur](https://github.com/Amey-Thakur) after completing the program's curriculum. It is a community resource, not an official Anthropic site: the official program lives on [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/), and exams are delivered by [Pearson VUE](https://www.pearsonvue.com/us/en/anthropic.html).
 
@@ -17,13 +17,13 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 >
 > Amey Thakur
 
-[![Star the repository on GitHub](https://img.shields.io/github/stars/Amey-Thakur/CLAUDE-CERTIFICATIONS?style=social)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
-[![Fork the repository on GitHub](https://img.shields.io/github/forks/Amey-Thakur/CLAUDE-CERTIFICATIONS?style=social)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/fork)
+[![Star the repository on GitHub](https://img.shields.io/github/stars/Amey-Thakur/CLAUDE-CERTIFICATIONS?style=social "Star or fork the repository on GitHub")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
+[![Fork the repository on GitHub](https://img.shields.io/github/forks/Amey-Thakur/CLAUDE-CERTIFICATIONS?style=social "Star or fork the repository on GitHub")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/fork)
 
-[![Licensed under MIT](https://img.shields.io/badge/license-MIT-lightgrey)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/LICENSE)
-[![Status of the automated checks on the main branch](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
-[![Latest release version](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=release&color=c15f3c)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
-[![Curated by Amey Thakur](https://img.shields.io/badge/curated%20by-Amey%20Thakur-0969DA)](https://github.com/Amey-Thakur)
+[![Licensed under MIT](https://img.shields.io/badge/license-MIT-lightgrey "Read the MIT license")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/LICENSE)
+[![Status of the automated checks on the main branch](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg "Open the automated check runs")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
+[![Latest release version](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=release&color=c15f3c "Open the latest release")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
+[![Curated by Amey Thakur](https://img.shields.io/badge/curated%20by-Amey%20Thakur-0969DA "Amey Thakur's GitHub profile")](https://github.com/Amey-Thakur)
 
 ## Try one question
 
@@ -31,11 +31,11 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 
 ## The whole program on one page
 
-[![Claude certification roadmap: all five certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each](assets/roadmap.png)](assets/roadmap.png "View the certification roadmap at full size")
+[![Claude certification roadmap: all five certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each](assets/roadmap.png "The five certifications on one page, with codes, fees and lengths")](assets/roadmap.png "View the certification roadmap at full size")
 
 ## The whole guide as one file
 
-[:material-download: Download the companion (PDF)](assets/claude-certifications-companion.pdf){ .md-button .md-button--primary }
+[:material-download: Download the companion (PDF)](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF"){ .md-button .md-button--primary }
 
 Thirty-six pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, cheat sheet, and the full method, in one file that works offline. Everything embedded, so it works offline and can be passed on as a single file.
 
@@ -43,11 +43,11 @@ Thirty-six pages in five parts: choose your exam, know what it measures, prepare
 
 | Certification | Exam code | Questions | Fee | Study guide | Notes | Exam guide | Practice | Mock | Cheat sheet |
 | --- | :---: | :---: | :---: | --- | --- | --- | --- | --- | --- |
-| Associate – Foundations | CCAO-F | 70 | $99 | [Guide](associate-foundations/README.md) | [Notes](associate-foundations/notes.md) | [PDF](associate-foundations/exam-guide.pdf) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
-| Developer – Foundations | CCDV-F | 70 | $125 | [Guide](developer-foundations/README.md) | [Notes](developer-foundations/notes.md) | [PDF](developer-foundations/exam-guide.pdf) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
-| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [Notes](developer-professional/notes.md) | [PDF](developer-professional/exam-guide.pdf) | [Questions](developer-professional/practice-questions.md) | [1](developer-professional/mock-exam-1.md) · [2](developer-professional/mock-exam-2.md) · [3](developer-professional/mock-exam-3.md) | [Sheet](developer-professional/cheat-sheet.md) |
-| Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [Notes](architect-foundations/notes.md) | [PDF](architect-foundations/exam-guide.pdf) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
-| Architect – Professional | CCAR-P | 70 | $175 | [Guide](architect-professional/README.md) | [Notes](architect-professional/notes.md) | [PDF](architect-professional/exam-guide.pdf) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
+| Associate – Foundations | CCAO-F | 70 | $99 | [Guide](associate-foundations/README.md) | [Notes](associate-foundations/notes.md) | [PDF](associate-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
+| Developer – Foundations | CCDV-F | 70 | $125 | [Guide](developer-foundations/README.md) | [Notes](developer-foundations/notes.md) | [PDF](developer-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
+| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [Notes](developer-professional/notes.md) | [PDF](developer-professional/exam-guide.pdf "The official exam guide in force, as a PDF") | [Questions](developer-professional/practice-questions.md) | [1](developer-professional/mock-exam-1.md) · [2](developer-professional/mock-exam-2.md) · [3](developer-professional/mock-exam-3.md) | [Sheet](developer-professional/cheat-sheet.md) |
+| Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [Notes](architect-foundations/notes.md) | [PDF](architect-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
+| Architect – Professional | CCAR-P | 70 | $175 | [Guide](architect-professional/README.md) | [Notes](architect-professional/notes.md) | [PDF](architect-professional/exam-guide.pdf "The official exam guide in force, as a PDF") | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
 
 Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
 
@@ -64,7 +64,7 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
-> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](assets/claude-certifications-companion.pdf), thirty-six pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
+> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF"), thirty-six pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
 
 ## Start here
 
@@ -99,7 +99,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
 - [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
 
-[![Sample score report from the Claude certification exam simulator: 50 of 53 scored items correct on Developer Foundations, a scaled score of 949 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first](assets/exam-simulator-report.png)](assets/exam-simulator-report.png "View the sample score report at full size")
+[![Sample score report from the Claude certification exam simulator: 56 of 60 scored items correct on Developer Foundations, a scaled score of 940 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first](assets/exam-simulator-report.png "A sample score report from the exam simulator")](assets/exam-simulator-report.png "View the sample score report at full size")
 
 - [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 

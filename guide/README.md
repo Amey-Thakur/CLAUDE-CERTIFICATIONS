@@ -44,7 +44,7 @@ flowchart LR
 | [Share this](share.md) | Links, ready-to-use copy, and images for passing this on |
 | [Maintenance guide](maintenance.md) | Contributing to or maintaining this repository |
 
-Official PDFs in this folder: the [Anthropic Certification Exam Policy](anthropic-certification-exam-policy.pdf), the [Certification Terms and Conditions](certification-terms-and-conditions.pdf), and the illustrated [Exam Registration Guide](exam-registration-guide.pdf). Each certification's exam guide sits in that certification's folder.
+Official PDFs in this folder: the [Anthropic Certification Exam Policy](anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF"), the [Certification Terms and Conditions](certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF"), and the illustrated [Exam Registration Guide](exam-registration-guide.pdf "The official registration guide, as a PDF"). Each certification's exam guide sits in that certification's folder.
 
 ---
 

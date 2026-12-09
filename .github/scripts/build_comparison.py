@@ -108,8 +108,12 @@ def facts(slug):
     }
 
 
-def domains(slug):
+def domains(slug, revised=True):
     """(guide number, name, weight) per domain, in the guide's own order.
+
+    Pass revised=False to read the superseded November guide instead, which
+    is what the animated weight GIFs transition from. Keeping both behind
+    one parser means the two readings can never disagree about a domain name.
 
     Two shapes exist. Four guides print the weight inline after the domain
     heading, as "Domain 2: Output Evaluation and Quality Control (20%)".
@@ -120,10 +124,10 @@ def domains(slug):
     Guide order is NOT weight order on any of the five papers, so callers that
     want the heaviest domain must sort. by_weight() does that.
     """
-    t = guide_text(slug)
+    t = guide_text(slug, revised)
     out = []
-    for m in re.finditer(r"Domain\s*(\d+):\s*(.{3,90}?)\s*\((\d+)%\)", t):
-        out.append((int(m.group(1)), " ".join(m.group(2).split()), int(m.group(3))))
+    for m in re.finditer(r"Domain\s*(\d+):\s*(.{3,90}?)\s*\((\d+(?:\.\d+)?)%\)", t):
+        out.append((int(m.group(1)), " ".join(m.group(2).split()), float(m.group(3))))
 
     if not out:
         i = t.find("Domain Content Domain Weight")
@@ -145,7 +149,7 @@ def domains(slug):
 
     assert uniq, f"{slug}: no domains found"
     total = sum(w for _, _, w in uniq)
-    assert total == 100, f"{slug}: weights sum to {total}, not 100"
+    assert abs(total - 100) < 0.5, f"{slug}: weights sum to {total}, not 100"
     return uniq
 
 
@@ -155,7 +159,7 @@ def by_weight(doms):
 
 
 def bar(weight, width=40):
-    filled = round(weight / 100 * width)
+    filled = round(float(weight) / 100 * width)
     return "█" * filled + "·" * (width - filled)
 
 
@@ -249,8 +253,8 @@ def render():
     row("Seconds per item", lambda f, s: f"~{f['seconds']}")
     row("Pass mark", lambda f, s: f"{f['cut']} / 1,000")
     row("Domains", lambda f, s: str(len(D[s])))
-    row("Heaviest domain", lambda f, s: f"{W[s][0][2]}%")
-    row("Lightest domain", lambda f, s: f"{W[s][-1][2]}%")
+    row("Heaviest domain", lambda f, s: f"{W[s][0][2]:g}%")
+    row("Lightest domain", lambda f, s: f"{W[s][-1][2]:g}%")
     w("")
     w("Reading the last three rows together tells you something the weights "
       "alone do not: how evenly a paper is spread. A paper whose heaviest and "
@@ -295,6 +299,15 @@ def render():
     w("So practice at the pace your own paper sets rather than a general one, "
       "and check the item count of any mock exam before you trust the rhythm "
       "it teaches you.")
+    w("")
+    w(f"![Animated comparison of two pacing rhythms on a {long_items} item "
+      f"paper. At about {F[fastest]['seconds']} seconds an item the bar "
+      f"reaches the {F[fastest]['minutes']} minute limit exactly. At about "
+      f"{F[slowest]['seconds']} seconds an item, the rhythm the "
+      f"{F[slowest]['total']} item paper allows, it runs "
+      f"{round(F[slowest]['seconds'] * long_items / 60)} minutes, {over} "
+      f"minutes past the limit."
+      f"](../.github/assets/gif-pacing.gif)")
     w("")
 
     # ---------- format ----------
@@ -355,6 +368,12 @@ def render():
       "domain's own number in the official guide, so you can map any row back "
       "to the objectives it comes from.")
     w("")
+    w("![Animated tour of all five papers in turn, each showing its domains "
+      "ordered by weight with a bar for each: "
+      + "; ".join(f"{DISPLAY[s]}, heaviest {W[s][0][1]} at {W[s][0][2]:g} percent"
+                  for s in ORDER)
+      + ".](../.github/assets/gif-domain-weights.gif)")
+    w("")
     for s in ORDER:
         w(f"### {DISPLAY[s]}")
         w("")
@@ -368,9 +387,9 @@ def render():
         w("| Guide # | Domain | Weight | Share of the paper |")
         w("| :---: | --- | :---: | --- |")
         for num, name, weight in W[s]:
-            w(f"| {num} | {name} | {weight}% | `{bar(weight)}` |")
+            w(f"| {num} | {name} | {weight:g}% | `{bar(weight)}` |")
         w("")
-        w(f"Top three domains carry **{top_n(s)}%**. Half the paper sits in the "
+        w(f"Top three domains carry **{top_n(s):g}%**. Half the paper sits in the "
           f"heaviest **{to_half(s)}** of {len(D[s])} domains.")
         w("")
 
@@ -384,15 +403,15 @@ def render():
     w("| Exam | Domains | Heaviest | Top three | Domains to reach 50% |")
     w("| --- | :---: | :---: | :---: | :---: |")
     for s in ORDER:
-        w(f"| [{DISPLAY[s]}](../{s}/README.md) | {len(D[s])} | {W[s][0][2]}% "
-          f"| {top_n(s)}% | {to_half(s)} |")
+        w(f"| [{DISPLAY[s]}](../{s}/README.md) | {len(D[s])} | {W[s][0][2]:g}% "
+          f"| {top_n(s):g}% | {to_half(s)} |")
     w("")
     most = max(ORDER, key=top_n)
     least = min(ORDER, key=top_n)
     w(f"{DISPLAY[most]} is the most concentrated paper, with "
-      f"{top_n(most)}% in three domains. "
+      f"{top_n(most):g}% in three domains. "
       f"{DISPLAY[least]} is the most evenly spread at "
-      f"{top_n(least)}%, which is the one to be careful "
+      f"{top_n(least):g}%, which is the one to be careful "
       f"about: there is no small set of domains that carries it, so partial "
       f"preparation shows up directly in the score.")
     w("")

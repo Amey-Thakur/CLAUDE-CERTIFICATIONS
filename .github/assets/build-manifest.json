@@ -5,8 +5,8 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "8bd1663d97ea1ccf",
-    ".github/scripts/build_images.py": "47b2d547d481df56",
+    ".github/scripts/build_extra_images.py": "76a510a8df4212b1",
+    ".github/scripts/build_images.py": "86be0df5cdc82095",
     "flashcards.tsv": "c34705eb4ca0ee05"
   },
   "companion": {
@@ -83,12 +83,17 @@
     "guide/glossary.md": "618702d6529f0da4",
     "question-bank.json": "201a1cf1b584757e"
   },
+  "gifs": {
+    ".github/scripts/build_comparison.py": "c7f593edfbb78796",
+    ".github/scripts/build_gifs.py": "f658aba5696ce090",
+    ".github/scripts/build_images.py": "86be0df5cdc82095"
+  },
   "images": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
     ".github/assets/logos/anthropic-wordmark-dark.svg": "b89b5fb43d5bcfc6",
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_images.py": "47b2d547d481df56"
+    ".github/scripts/build_images.py": "86be0df5cdc82095"
   }
 }

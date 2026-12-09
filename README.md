@@ -11,12 +11,12 @@ collected and organized so you can spend your time studying, not searching.
 
 [Website](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/) · [Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Credentials](#credentials-behind-this-guide) · [Discussions](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions)
 
-**[Download the companion (PDF)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf)** · the whole guide in one printable file
+**[Download the companion (PDF)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")** · the whole guide in one printable file
 
-[![Licensed under MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
-[![Status of the automated checks on the main branch](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
-[![Latest release version](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=Release&color=c15f3c)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
-[![Curated by Amey Thakur](https://img.shields.io/badge/Curated%20by-Amey%20Thakur-0969DA)](https://github.com/Amey-Thakur)
+[![Licensed under MIT](https://img.shields.io/badge/License-MIT-lightgrey "Read the MIT license")](LICENSE)
+[![Status of the automated checks on the main branch](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg "Open the automated check runs")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
+[![Latest release version](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=Release&color=c15f3c "Open the latest release")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
+[![Curated by Amey Thakur](https://img.shields.io/badge/Curated%20by-Amey%20Thakur-0969DA "Amey Thakur's GitHub profile")](https://github.com/Amey-Thakur)
 
 <a href=".github/assets/roadmap.png" title="View the certification roadmap at full size"><img src=".github/assets/roadmap.png" alt="Claude certification roadmap: all five certifications with exam codes, fees, item counts, domain weights, and the courses that prepare for each" width="100%"></a>
 
@@ -39,11 +39,11 @@ Each certification has its own folder containing the study guide, the official e
 
 | Certification | Exam code | Questions | Fee | Study guide | Exam guide | Notes | Practice | Mocks | Cheat sheet |
 | --- | :---: | :---: | :---: | --- | --- | --- | --- | --- | --- |
-| Associate – Foundations | CCAO-F | 70 | $99 | [Guide](associate-foundations/README.md) | [PDF](associate-foundations/exam-guide.pdf) | [Notes](associate-foundations/notes.md) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
-| Developer – Foundations | CCDV-F | 70 | $125 | [Guide](developer-foundations/README.md) | [PDF](developer-foundations/exam-guide.pdf) | [Notes](developer-foundations/notes.md) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
-| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [PDF](developer-professional/exam-guide.pdf) | [Notes](developer-professional/notes.md) | [Questions](developer-professional/practice-questions.md) | [1](developer-professional/mock-exam-1.md) · [2](developer-professional/mock-exam-2.md) · [3](developer-professional/mock-exam-3.md) | [Sheet](developer-professional/cheat-sheet.md) |
-| Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [PDF](architect-foundations/exam-guide.pdf) | [Notes](architect-foundations/notes.md) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
-| Architect – Professional | CCAR-P | 70 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf) | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
+| Associate – Foundations | CCAO-F | 70 | $99 | [Guide](associate-foundations/README.md) | [PDF](associate-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | [Notes](associate-foundations/notes.md) | [Questions](associate-foundations/practice-questions.md) | [1](associate-foundations/mock-exam-1.md) · [2](associate-foundations/mock-exam-2.md) · [3](associate-foundations/mock-exam-3.md) | [Sheet](associate-foundations/cheat-sheet.md) |
+| Developer – Foundations | CCDV-F | 70 | $125 | [Guide](developer-foundations/README.md) | [PDF](developer-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | [Notes](developer-foundations/notes.md) | [Questions](developer-foundations/practice-questions.md) | [1](developer-foundations/mock-exam-1.md) · [2](developer-foundations/mock-exam-2.md) · [3](developer-foundations/mock-exam-3.md) | [Sheet](developer-foundations/cheat-sheet.md) |
+| Developer – Professional | CCDV-P | 70 | $175 | [Guide](developer-professional/README.md) | [PDF](developer-professional/exam-guide.pdf "The official exam guide in force, as a PDF") | [Notes](developer-professional/notes.md) | [Questions](developer-professional/practice-questions.md) | [1](developer-professional/mock-exam-1.md) · [2](developer-professional/mock-exam-2.md) · [3](developer-professional/mock-exam-3.md) | [Sheet](developer-professional/cheat-sheet.md) |
+| Architect – Foundations | CCAR-F | 60 | $125 | [Guide](architect-foundations/README.md) | [PDF](architect-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | [Notes](architect-foundations/notes.md) | [Questions](architect-foundations/practice-questions.md) | [1](architect-foundations/mock-exam-1.md) · [2](architect-foundations/mock-exam-2.md) · [3](architect-foundations/mock-exam-3.md) | [Sheet](architect-foundations/cheat-sheet.md) |
+| Architect – Professional | CCAR-P | 70 | $175 | [Guide](architect-professional/README.md) | [PDF](architect-professional/exam-guide.pdf "The official exam guide in force, as a PDF") | [Notes](architect-professional/notes.md) | [Questions](architect-professional/practice-questions.md) | [1](architect-professional/mock-exam-1.md) · [2](architect-professional/mock-exam-2.md) · [3](architect-professional/mock-exam-3.md) | [Sheet](architect-professional/cheat-sheet.md) |
 
 Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
 
@@ -60,7 +60,7 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
-> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf), thirty-six pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
+> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF"), thirty-six pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
 
 <br>
 
@@ -69,7 +69,7 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 >
 > Fifteen pages introducing the repository and what each folder holds, written in September 2026. It describes the program as it stood then, when there were four certifications, so its scope section and its counts are out of date; it has no generator here and is kept as written rather than silently refreshed. For the current study material in one document, use the printable companion above, which is generated from these pages and rebuilt with every release.
 >
-> [![Read it here](https://img.shields.io/badge/Read-in%20the%20browser-0969DA?style=flat&logo=readthedocs&logoColor=white)](Claude%20Certifications%20Study%20Guide.pdf) [![Download the PDF](https://img.shields.io/badge/Download-the%20PDF-D97757?style=flat&logo=anthropic&logoColor=white)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/Claude%20Certifications%20Study%20Guide.pdf)
+> [![Read it here](https://img.shields.io/badge/Read-in%20the%20browser-0969DA?style=flat&logo=readthedocs&logoColor=white "Open the companion in the browser")](Claude%20Certifications%20Study%20Guide.pdf) [![Download the PDF](https://img.shields.io/badge/Download-the%20PDF-D97757?style=flat&logo=anthropic&logoColor=white "Download the printable companion")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/Claude%20Certifications%20Study%20Guide.pdf)
 
 ---
 
@@ -97,7 +97,7 @@ flowchart TD
 
 Not sure which fits? Read [how the certifications connect](guide/learning-paths.md), or put every figure for all five papers side by side in [the five exams compared](guide/exam-comparison.md).
 
-**Not taking an exam?** Plenty of people land here to learn the material rather than to sit a paper, and the blueprints are a good syllabus whether or not you ever register. Skip the registration and policy pages entirely and read in this order: the [glossary](guide/glossary.md) for the vocabulary, then [things that get mixed up](guide/confusions.md) for the distinctions that actually matter in practice, then the study notes for whichever exam matches your work ([Associate](associate-foundations/notes.md) if you use Claude, [Developer](developer-foundations/notes.md) if you build on it, [Architect](architect-professional/notes.md) if you design systems with it). The [flashcards](guide/flashcards.md) and the [printable companion](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf) work the same way without an exam date attached.
+**Not taking an exam?** Plenty of people land here to learn the material rather than to sit a paper, and the blueprints are a good syllabus whether or not you ever register. Skip the registration and policy pages entirely and read in this order: the [glossary](guide/glossary.md) for the vocabulary, then [things that get mixed up](guide/confusions.md) for the distinctions that actually matter in practice, then the study notes for whichever exam matches your work ([Associate](associate-foundations/notes.md) if you use Claude, [Developer](developer-foundations/notes.md) if you build on it, [Architect](architect-professional/notes.md) if you design systems with it). The [flashcards](guide/flashcards.md) and the [printable companion](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF") work the same way without an exam date attached.
 
 **New to all of this?** Nothing here assumes you have used Claude before. The [29 official courses](guide/courses.md) are free and start from the beginning, and [is it worth it](guide/is-it-worth-it.md) is an honest answer rather than a sales pitch, including the cases where the answer is no.
 
@@ -110,7 +110,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 390 original questions
 - [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
 
-<a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: 50 of 53 scored items correct on Developer Foundations, a scaled score of 949 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first" width="100%"></a>
+<a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: 56 of 60 scored items correct on Developer Foundations, a scaled score of 940 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first" width="100%"></a>
 
 - [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 

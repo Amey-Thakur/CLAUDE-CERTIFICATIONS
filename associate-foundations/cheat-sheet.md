@@ -1,8 +1,8 @@
 # Cheat sheet: Associate – Foundations
 
-Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](exam-guide.pdf); the rules of thumb are the maintainer's, distilled from the official rationales.
+Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](exam-guide.pdf "The official exam guide in force, as a PDF"); the rules of thumb are the maintainer's, distilled from the official rationales.
 
-[![Claude Certified Associate – Foundations cheat sheet: exam facts, domain weights, and the rules that decide questions](../.github/assets/cheat-sheet-associate-foundations.png)](../.github/assets/cheat-sheet-associate-foundations.png "View this cheat sheet at full size")
+[![Claude Certified Associate – Foundations cheat sheet: exam facts, domain weights, and the rules that decide questions](../.github/assets/cheat-sheet-associate-foundations.png "The Associate Foundations cheat sheet, one printable page")](../.github/assets/cheat-sheet-associate-foundations.png "View this cheat sheet at full size")
 
 Save or share the card above; the full sheet follows.
 
@@ -64,11 +64,11 @@ Evaluating output is worth half again as much as writing prompts. Study accordin
 
 ## Working the clock
 
-60 items in 120 minutes is two minutes each, and you will not need two minutes for most of them. My approach:
+70 items in 120 minutes is about 103 seconds each, not the two minutes the 60-item paper allowed. 60 are scored and 10 are not, and the unscored ones are not identified, so there is no item you can afford to skip. My approach:
 
 - **First pass, about 70 minutes.** Answer everything you know. If an item needs more than 90 seconds of thought, choose your best option, flag it, and move. An unanswered item scores zero; a flagged guess is a free option to change your mind.
-- **Second pass, about 30 minutes.** Only the flagged ones. You will find that several are now obvious, because later items remind you of the framing.
-- **Last 20 minutes.** Re-read the multiple-response items specifically. They are where careless marks are lost, because it is easy to select two when the item says three.
+- **Second pass, about 35 minutes.** Only the flagged ones. You will find that several are now obvious, because later items remind you of the framing.
+- **Last 15 minutes.** Re-read everything you flagged, and on each one check the item's own instruction about how many responses to select rather than assuming one.
 
 ## Reading a question the way it is written
 

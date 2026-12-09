@@ -2,7 +2,7 @@
 
 The Claude Certified Developer – Foundations certification validates that an individual can build, integrate, and ship production-grade applications, agents, and workflows on the Claude platform. It covers the Claude API and client SDKs, the Claude Agent SDK, Claude Code, prompt and context engineering, evaluation and debugging, model selection and cost management, security, and tool and MCP development.
 
-This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf) (version 1.1, effective 7 December 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
+This page condenses the official exam guide and program pages. The [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF") (version 1.1, effective 7 December 2026) is the authoritative reference, and the maintainer's study notes for this exam are in [notes.md](notes.md), with original practice questions in [practice-questions.md](practice-questions.md) and a timed [mock exam](mock-exam-1.md). The [cheat sheet](cheat-sheet.md) condenses this whole page to one printable page for the day before.
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=developer-foundations) runs all 53 items of CCDV-F against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
@@ -109,9 +109,11 @@ Summary of what each domain tests, with the sub-skills the guide names. The full
 
 ## What changed on 7 December 2026
 
-Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/developer-foundations-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
+Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF"), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/developer-foundations-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
 
 This was the largest of the three December revisions.
+
+![Animated chart of the Developer Foundations blueprint before and after 7 December 2026, each domain's weight moving from its November value to its current one. The domains that moved at least three points: Applications and Integration 33.1 to 20 percent, Claude Code 3.1 to 8 percent, Eval, Testing, and Debugging 2.6 to 10 percent, Model Selection and Optimization 16.8 to 12 percent, Prompt and Context Engineering 11 to 15 percent. The largest mover is Eval, Testing, and Debugging.](../.github/assets/gif-revision-developer-foundations.gif "Each Developer Foundations domain weight moving from its November value to its current one")
 
 | | Until 6 December 2026 | Now |
 | --- | --- | --- |
@@ -146,9 +148,9 @@ The practice questions and mock exams in this repository were written against th
 
 | Document | Local copy | Source |
 | --- | --- | --- |
-| Exam guide | [PDF](exam-guide.pdf) | [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) |
-| Exam policy | [PDF](../guide/anthropic-certification-exam-policy.pdf) | Same page |
-| Terms and conditions | [PDF](../guide/certification-terms-and-conditions.pdf) | Same page |
+| Exam guide | [PDF](exam-guide.pdf "The official exam guide in force, as a PDF") | [Partner Academy certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) |
+| Exam policy | [PDF](../guide/anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF") | Same page |
+| Terms and conditions | [PDF](../guide/certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF") | Same page |
 
 Registration: [Claude Certified Developer – Foundations Certification](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification). Prep courses: [Developer – Foundations prep path](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) (5 courses). The registration process itself is described in [Registration and scheduling](../guide/registration.md).
 

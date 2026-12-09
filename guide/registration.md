@@ -2,7 +2,7 @@
 
 Exams start on Anthropic Partner Academy, are purchased and scheduled at Pearson, and are delivered either online proctored through OnVUE or at a Pearson test center. Payment moved to Pearson on 12 November 2026. This page covers the full path from registration to exam day, including the computer and network preparation that most often causes problems.
 
-Official references: the [exam registration guide](exam-registration-guide.pdf) (PDF with screenshots of every step) and the [computer and network setup page](https://anthropic-partners.skilljar.com/page/computer-and-network-setup).
+Official references: the [exam registration guide](exam-registration-guide.pdf "The official registration guide, as a PDF") (PDF with screenshots of every step) and the [computer and network setup page](https://anthropic-partners.skilljar.com/page/computer-and-network-setup).
 
 ```mermaid
 flowchart LR
@@ -37,14 +37,14 @@ You must be at least 18 years old to sit a Claude certification exam.
 ## Registering
 
 1. Open the page for your certification from the [certifications overview](https://anthropic-partners.skilljar.com/page/partner-certifications).
-2. Download and read the exam guide, the [terms and conditions](certification-terms-and-conditions.pdf), and the [exam policy](anthropic-certification-exam-policy.pdf). Registering constitutes acceptance of all three.
+2. Download and read the exam guide, the [terms and conditions](certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF"), and the [exam policy](anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF"). Registering constitutes acceptance of all three.
 3. Select Register. Since 12 November 2026 this hands you to Pearson, where you pay and book in one pass; you no longer pay on Partner Academy. Any partner-tier discount is applied automatically at Pearson's checkout, and the price is locked when you schedule.
 4. Check the total before paying. If a discount you expect is missing, do not check out: sign out of Partner Academy, sign back in and start again, and see the [FAQ on pricing](faq.md#pricing-and-discounts). If you paid before the cutover, the total should read $0 and you should not pay twice.
 5. Schedule your session: pick a date, and choose online proctoring or a test center.
 
 The name on your Pearson registration must exactly match the name on the government-issued photo ID you will present. You can correct it yourself in your exam profile before you schedule; the limits and timings are below.
 
-[![What to get right before you register: partner email domain, the name on your Pearson profile matching your photo ID, scheduling, and what a mismatch at check-in costs](../.github/assets/card-registration.png)](../.github/assets/card-registration.png "View the registration summary at full size")
+[![What to get right before you register: partner email domain, the name on your Pearson profile matching your photo ID, scheduling, and what a mismatch at check-in costs](../.github/assets/card-registration.png "The registration steps that most often cost people their fee")](../.github/assets/card-registration.png "View the registration summary at full size")
 
 ## Rescheduling and cancelling
 
@@ -110,7 +110,7 @@ Two fields on that profile are not part of the check and cause avoidable alarm:
 
 ## Exam day
 
-[![Exam day checklist: a week before, the night before, on the morning, and during the exam](../.github/assets/card-exam-day.png)](../.github/assets/card-exam-day.png "View the exam-day checklist at full size")
+[![Exam day checklist: a week before, the night before, on the morning, and during the exam](../.github/assets/card-exam-day.png "What to have ready on the day")](../.github/assets/card-exam-day.png "View the exam-day checklist at full size")
 
 - Have a valid, unexpired government-issued photo ID whose name exactly matches your registration.
 - For online exams: a private room, a clear desk, and a stable connection. You must stay in webcam view for the whole session.

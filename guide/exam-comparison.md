@@ -41,6 +41,8 @@ That gap is worth being concrete about, because the time limit does not move wit
 
 So practice at the pace your own paper sets rather than a general one, and check the item count of any mock exam before you trust the rhythm it teaches you.
 
+![Animated comparison of two pacing rhythms on a 70 item paper. At about 103 seconds an item the bar reaches the 120 minute limit exactly. At about 120 seconds an item, the rhythm the 60 item paper allows, it runs 140 minutes, 20 minutes past the limit.](../.github/assets/gif-pacing.gif)
+
 ## Item format and structure
 
 Quoted from each guide, because the wording is more precise than any paraphrase and the differences between these lines matter.
@@ -88,6 +90,8 @@ A Foundations certification being *recommended* is not a requirement, and a Foun
 The blueprint is the only published statement of what an exam actually tests, and the weights are the only guide to how much each part is worth. Revise in this order unless you have a reason not to.
 
 Each table is ordered by weight, heaviest first. The first column is the domain's own number in the official guide, so you can map any row back to the objectives it comes from.
+
+![Animated tour of all five papers in turn, each showing its domains ordered by weight with a bar for each: Associate – Foundations, heaviest Output Evaluation and Quality Control at 20 percent; Developer – Foundations, heaviest Applications and Integration at 20 percent; Developer – Professional, heaviest Production Integration, Reliability, and Knowledge Grounding at 20 percent; Architect – Foundations, heaviest Agentic Architecture & Orchestration at 27 percent; Architect – Professional, heaviest Integration at 21 percent.](../.github/assets/gif-domain-weights.gif)
 
 ### Associate – Foundations
 

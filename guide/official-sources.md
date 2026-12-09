@@ -14,11 +14,11 @@ Three exams were revised with effect from 7 December 2026. `exam-guide.pdf` is a
 
 | File | Document | Version | Source |
 | --- | --- | --- | --- |
-| [associate-foundations/exam-guide.pdf](../associate-foundations/exam-guide.pdf) | Claude Certified Associate – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
-| [developer-foundations/exam-guide.pdf](../developer-foundations/exam-guide.pdf) | Claude Certified Developer – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
-| [developer-professional/exam-guide.pdf](../developer-professional/exam-guide.pdf) | Claude Certified Developer – Professional Exam Guide | 1.0, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
-| [architect-foundations/exam-guide.pdf](../architect-foundations/exam-guide.pdf) | Claude Certified Architect – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
-| [architect-professional/exam-guide.pdf](../architect-professional/exam-guide.pdf) | Claude Certified Architect – Professional Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
+| [associate-foundations/exam-guide.pdf](../associate-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | Claude Certified Associate – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [developer-foundations/exam-guide.pdf](../developer-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | Claude Certified Developer – Foundations Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [developer-professional/exam-guide.pdf](../developer-professional/exam-guide.pdf "The official exam guide in force, as a PDF") | Claude Certified Developer – Professional Exam Guide | 1.0, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
+| [architect-foundations/exam-guide.pdf](../architect-foundations/exam-guide.pdf "The official exam guide in force, as a PDF") | Claude Certified Architect – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
+| [architect-professional/exam-guide.pdf](../architect-professional/exam-guide.pdf "The official exam guide in force, as a PDF") | Claude Certified Architect – Professional Exam Guide | 1.1, effective 7 December 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
 
 ### Superseded on 7 December 2026
 
@@ -26,9 +26,9 @@ Kept because anyone who sat one of these three before that date was examined on 
 
 | File | Document | Version | Source |
 | --- | --- | --- | --- |
-| [associate-foundations/exam-guide-2026-11.pdf](../associate-foundations/exam-guide-2026-11.pdf) | Claude Certified Associate – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) |
-| [developer-foundations/exam-guide-2026-11.pdf](../developer-foundations/exam-guide-2026-11.pdf) | Claude Certified Developer – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) |
-| [architect-professional/exam-guide-2026-11.pdf](../architect-professional/exam-guide-2026-11.pdf) | Claude Certified Architect – Professional Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) |
+| [associate-foundations/exam-guide-2026-11.pdf](../associate-foundations/exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF") | Claude Certified Associate – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) |
+| [developer-foundations/exam-guide-2026-11.pdf](../developer-foundations/exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF") | Claude Certified Developer – Foundations Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) |
+| [architect-professional/exam-guide-2026-11.pdf](../architect-professional/exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF") | Claude Certified Architect – Professional Exam Guide | 1.1, effective November 2026 | [Original](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) |
 
 Architect – Foundations and Developer – Professional were not revised. Their guides are the guides for every date.
 
@@ -46,9 +46,9 @@ Until 29 November 2026 the four original guides were mirrored from `everpath-cou
 
 | File | Document | Source |
 | --- | --- | --- |
-| [anthropic-certification-exam-policy.pdf](anthropic-certification-exam-policy.pdf) | Anthropic Certification Exam Policy | [Original](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870704%2FAnthropic+Certification+Exam+Policy.pdf) |
-| [certification-terms-and-conditions.pdf](certification-terms-and-conditions.pdf) | Certification Terms and Conditions | [Original](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870634%2FCertification+Terms+and+Conditions.pdf) |
-| [exam-registration-guide.pdf](exam-registration-guide.pdf) | Claude Certification Program: Exam Registration Guide | [Original](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542947%2FClaude+Certification+Program+-+Exam+Registration+Guide.pdf) |
+| [anthropic-certification-exam-policy.pdf](anthropic-certification-exam-policy.pdf "Anthropic's certification exam policy, as a PDF") | Anthropic Certification Exam Policy | [Original](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870704%2FAnthropic+Certification+Exam+Policy.pdf) |
+| [certification-terms-and-conditions.pdf](certification-terms-and-conditions.pdf "Anthropic's certification terms and conditions, as a PDF") | Certification Terms and Conditions | [Original](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870634%2FCertification+Terms+and+Conditions.pdf) |
+| [exam-registration-guide.pdf](exam-registration-guide.pdf "The official registration guide, as a PDF") | Claude Certification Program: Exam Registration Guide | [Original](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542947%2FClaude+Certification+Program+-+Exam+Registration+Guide.pdf) |
 
 These three are still linked from the S3 host by the certifications page itself, so that is where they are mirrored from.
 

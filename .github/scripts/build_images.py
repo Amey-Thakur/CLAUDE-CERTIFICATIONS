@@ -201,24 +201,21 @@ def avatar(x, y, size):
 #: referenced nowhere, so ten of the eleven generated cards carried the
 #: wordmark and no disclaimer. It lives here now, where the wordmark is drawn,
 #: and it is unconditional.
-NOT_AFFILIATED = "Not affiliated with or endorsed by Anthropic"
 
 
 def footer_at(x0, x1, y, note=None):
     """The standing credit line: who made this, where it lives, whose exams it covers.
 
-    The band is y to y+62 whether or not a sourcing note is passed. Some cards
-    clear the footer by only 14px, so the disclaimer is fitted into the
-    existing height rather than added below it: the wordmark moves up six
-    pixels and the right column becomes two lines.
+    The right column is the wordmark and at most one line under it, the card's
+    own sourcing note. A second line was tried here and taken out again: at
+    this width two stacked lines under the wordmark read as cramped, and the
+    note is the line that earns the space.
     """
     parts = [f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{RULE}"/>']
     parts.append(avatar(x0, y + 20, 40))
     parts.append(f'<text x="{x0 + 54}" y="{y + 40}" font-size="15" font-weight="600" fill="{BODY}">{AUTHOR}</text>')
     parts.append(f'<text x="{x0 + 54}" y="{y + 58}" font-size="13.5" fill="{MUTED}">{REPO}</text>')
-    parts.append(anthropic_wordmark(x1 - 130, y + 20, 130))
-    parts.append(f'<text x="{x1}" y="{y + 48}" font-size="12" fill="{FAINT}" '
-                 f'text-anchor="end">{esc(NOT_AFFILIATED)}</text>')
+    parts.append(anthropic_wordmark(x1 - 130, y + 26, 130))
     if note:
         parts.append(f'<text x="{x1}" y="{y + 62}" font-size="12" fill="{FAINT}" text-anchor="end">{esc(note)}</text>')
     return "".join(parts)

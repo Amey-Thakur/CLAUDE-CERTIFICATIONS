@@ -1,8 +1,8 @@
 # Claude Certified Developer – Professional cheat sheet
 
-One page for the day before. The full treatment is in [README.md](README.md); the authority is the [exam guide](exam-guide.pdf).
+One page for the day before. The full treatment is in [README.md](README.md); the authority is the [exam guide](exam-guide.pdf "The official exam guide in force, as a PDF").
 
-[![Claude Certified Developer – Professional cheat sheet: exam code, item count, time, pass mark, fee, domain weights, and nine rules](../.github/assets/cheat-sheet-developer-professional.png)](../.github/assets/cheat-sheet-developer-professional.png "View the cheat sheet at full size")
+[![Claude Certified Developer – Professional cheat sheet: exam code, item count, time, pass mark, fee, domain weights, and nine rules](../.github/assets/cheat-sheet-developer-professional.png "The Developer Professional cheat sheet, one printable page")](../.github/assets/cheat-sheet-developer-professional.png "View the cheat sheet at full size")
 
 ## The facts
 
@@ -60,7 +60,7 @@ Domains 1 and 2 are 37% between them. Everything else is in single or low double
 - Answer everything. An unanswered item scores zero, and ten of the seventy are unscored anyway.
 - Read how many responses each item wants before reading the options.
 - Find the stated constraint, then eliminate. These items usually turn on one.
-- Flag and return rather than stalling. 120 minutes over 70 items is about 100 seconds each.
+- Flag and return rather than stalling. 120 minutes over 70 items is about 103 seconds each.
 
 ## Traps
 

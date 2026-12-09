@@ -1,8 +1,8 @@
 # Cheat sheet: Developer – Foundations
 
-Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](exam-guide.pdf); the rules of thumb are the maintainer's, distilled from the official rationales.
+Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](exam-guide.pdf "The official exam guide in force, as a PDF"); the rules of thumb are the maintainer's, distilled from the official rationales.
 
-[![Claude Certified Developer – Foundations cheat sheet: exam facts, domain weights, and the rules that decide questions](../.github/assets/cheat-sheet-developer-foundations.png)](../.github/assets/cheat-sheet-developer-foundations.png "View this cheat sheet at full size")
+[![Claude Certified Developer – Foundations cheat sheet: exam facts, domain weights, and the rules that decide questions](../.github/assets/cheat-sheet-developer-foundations.png "The Developer Foundations cheat sheet, one printable page")](../.github/assets/cheat-sheet-developer-foundations.png "View this cheat sheet at full size")
 
 Save or share the card above; the full sheet follows.
 
@@ -69,11 +69,11 @@ One domain is a third of the paper. Claude Code and Eval together are under 6%, 
 
 ## Working the clock
 
-53 items in 120 minutes is a comfortable pace, slightly over two minutes each. My approach:
+70 items in 120 minutes is about 103 seconds each. The 53-item paper allowed 136, so the comfortable pace this section used to describe is gone. 60 items are scored and 10 are not, without being marked. My approach:
 
-- **First pass, about 65 minutes.** Answer what you know. Code-shaped questions read slowly; do not let one long snippet eat five minutes. Flag and move.
+- **First pass, about 70 minutes.** Answer what you know. Code-shaped questions read slowly; do not let one long snippet eat five minutes. Flag and move.
 - **Second pass, about 35 minutes.** Work the flags. API mechanics questions in particular tend to resolve once you have seen several: the exam is internally consistent about what it considers good practice.
-- **Last 20 minutes.** Re-read every multiple-response item and confirm the number of selections.
+- **Last 15 minutes.** Re-read everything you flagged, and on each one check the item's own instruction about how many responses to select rather than assuming one.
 
 ## Reading a question the way it is written
 
