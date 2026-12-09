@@ -85,7 +85,7 @@
   },
   "gifs": {
     ".github/scripts/build_comparison.py": "8bb7dc7df0d8fa1c",
-    ".github/scripts/build_gifs.py": "0c779c2b0fd53254",
+    ".github/scripts/build_gifs.py": "bd7ab1174bd0e63f",
     ".github/scripts/build_images.py": "b7ebfc29712739a0"
   },
   "images": {
