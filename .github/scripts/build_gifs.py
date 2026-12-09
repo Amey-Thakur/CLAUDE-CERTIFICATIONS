@@ -76,7 +76,7 @@ def frame_shell(title, kicker, note, accent=CORAL):
 
 
 def weight_rows(rows, y0, maxw, row_h, label_w):
-    """One labelled bar per domain. rows is (name, weight, color, extra)."""
+    """One labeled bar per domain. rows is (name, weight, color, extra)."""
     out = []
     top = max(w for _, w, _, _ in rows) if rows else 1
     scale = max(top, 22)
@@ -240,20 +240,20 @@ def pacing_gif():
     for i in range(MOVE):
         t = ease(i / (MOVE - 1))
         frames.append(scene(t * limit_frac, fl["seconds"], right_min,
-                            "Practised on this paper", OLIVE, right_caption, False))
+                            "Practiced on this paper", OLIVE, right_caption, False))
         durations.append(55)
     frames.append(scene(limit_frac, fl["seconds"], right_min,
-                        "Practised on this paper", OLIVE, right_caption, False))
+                        "Practiced on this paper", OLIVE, right_caption, False))
     durations.append(1500)
 
     for i in range(MOVE):
         t = ease(i / (MOVE - 1))
         frames.append(scene(t, fs["seconds"], wrong_min,
-                            "Practised on the shorter paper", TEAL, wrong_caption,
+                            "Practiced on the shorter paper", TEAL, wrong_caption,
                             t > 0.985))
         durations.append(55)
     frames.append(scene(1.0, fs["seconds"], wrong_min,
-                        "Practised on the shorter paper", TEAL, wrong_caption, True))
+                        "Practiced on the shorter paper", TEAL, wrong_caption, True))
     durations.append(2200)
     return frames, durations
 
@@ -304,7 +304,7 @@ def rasterize(svg_text, frames_n):
 
 def write_gif(path, images, durations):
     # An adaptive palette per GIF keeps the coral and olive true; the artwork
-    # uses few enough colours that 128 is plenty and keeps the file small.
+    # uses few enough colors that 128 is plenty and keeps the file small.
     quantized = [im.quantize(colors=128, method=Image.MEDIANCUT) for im in images]
     quantized[0].save(path, save_all=True, append_images=quantized[1:],
                       duration=durations, loop=0, optimize=True, disposal=2)
@@ -318,7 +318,7 @@ def fingerprint():
     build_comparison.py changed the hash, and the only way to clear it was a
     Chrome render the runner cannot do. Hashing the generated SVG instead is
     exact and needs no browser. If a weight moves in a guide, or a label or a
-    colour changes, the SVG changes and this changes with it; if nothing that
+    color changes, the SVG changes and this changes with it; if nothing that
     reaches a pixel changed, it does not.
     """
     import hashlib

@@ -75,7 +75,6 @@ Summary of what each domain tests. The full objective lists are in section 6 of 
 
 ![Animated chart of the Architect Professional blueprint before and after 7 December 2026, each domain's weight moving from its November value to its current one. The domains that moved at least three points: Stakeholder Communication and Lifecycle Management 14 to 7 percent. The largest mover is Stakeholder Communication and Lifecycle Management.](../.github/assets/gif-revision-architect-professional.gif "Each Architect Professional domain weight moving from its November value to its current one")
 
-
 Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF"), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/architect-professional-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
 
 | | Until 6 December 2026 | Now |
