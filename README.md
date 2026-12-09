@@ -135,7 +135,7 @@ Every fact, domain weight, rule, and glossary term in this repository, as a deck
 
 ## Credentials behind this guide
 
-**All 28 Claude Academy courses and tutorials** behind the certification program, completed and independently verifiable. Not every one issues something to show: **22** carry a Skilljar verification record with a completion date, and **27** were issued a digital completion badge on [Claude Academy](https://academy.claude.com), Anthropic's own domain, **28** badges in all because one course issued twice.
+**All 29 Claude Academy courses and tutorials** behind the certification program, completed and independently verifiable. Not every one issues something to show: **22** carry a Skilljar verification record with a completion date, and **27** were issued a digital completion badge on [Claude Academy](https://academy.claude.com), Anthropic's own domain, **28** badges in all because one course issued twice.
 
 This is here so you can check the material rather than trust it. Every claim in this repository traces to an official source; these show the curriculum behind it was worked through rather than summarized from the outside. Every badge below links to its own verification page.
 

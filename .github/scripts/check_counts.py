@@ -10,7 +10,9 @@ Several different numbers hide behind the word "courses" here, which is what
 makes the mistake easy:
 
     29  courses Anthropic publishes            <- counted here, from courses.md
-    28  courses the maintainer has taken       <- counted here, from courses.md
+    29  courses the maintainer has taken       <- counted here, from courses.md
+           (these two coincide today and must still be checked separately:
+            they disagreed for one day in December, which is how the bug got in)
     27  course badges behind the certificates     (build_companion.py derives it)
     22  certificate PDFs in certificates/         (the files themselves)
     8   courses recommended for one exam          (per-exam, varies)
@@ -44,6 +46,12 @@ PATTERNS = [
      "published", "all courses in the catalog"),
     (r"(\d+)\s+courses?\s+(?:I\s+have\s+taken|I\s+took)", "taken",
      "courses the maintainer took"),
+    (r"All\s+(\d+)\s+Claude\s+Academy\s+courses", "taken",
+     "all Academy courses completed"),
+    (r"has\s+all\s+(\d+)\s+with\s+what\s+each", "published",
+     "the course list covers all of them"),
+    (r"one\s+of\s+the\s+(\d+)\s+Academy", "published", "one of the Academy courses"),
+    (r"(\d+)\s+courses?\s+in\s+the\s+program", "published", "courses in the program"),
     (r"completed\s+(\d+)\s+of\s+the\s+(?:\d+|\{n_courses\})", "taken",
      "completed N of M"),
     (r"(\d+)\s+courses?\s+behind\s+these\s+certifications", "taken",

@@ -157,7 +157,7 @@ def main() -> int:
         f"{n_questions} original practice questions, {n_cards} flashcards, and a printable companion. "
         "Free, open source, and built only from published material.",
         "",
-        f"Maintained by Amey Thakur, who has completed 28 of the "
+        f"Maintained by Amey Thakur, who has completed all "
         f"{n_courses} courses in the Claude Academy catalog. "
         "This is a community resource and is not affiliated with or endorsed by Anthropic. "
         "The official program lives on Anthropic Partner Academy and exams are delivered by Pearson VUE.",

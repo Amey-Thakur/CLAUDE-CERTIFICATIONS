@@ -1,6 +1,6 @@
 # Course notes
 
-What I took away from each of the 28 courses I have taken, out of the 29 now published, and which exam domains it serves where it serves one. These are working notes, not summaries of the course material: enough to decide what to take, in what order, and what to watch for while taking it. Enrollment links and certificates are in [Anthropic courses](courses.md).
+What I took away from each of the 29 courses I have taken, and which exam domains it serves where it serves one. These are working notes, not summaries of the course material: enough to decide what to take, in what order, and what to watch for while taking it. Enrollment links and certificates are in [Anthropic courses](courses.md).
 
 ## How the courses map to the exams
 
@@ -66,7 +66,9 @@ flowchart LR
 
 **AI Fluency for educators**, **for pK-12 Educators**, **for students**, **for nonprofits**, **for Small Businesses**, and **for Creative Work.** Six role-specific editions of the same framework. Take the one matching your context; they do not stack, and taking several adds repetition rather than depth.
 
-**AI Fluency for pK-12 Train the Trainer.** Not another edition of the framework but a workshop kit for running sessions with colleagues, built with the American Federation of Teachers. Worth taking only if you are going to deliver the material to other people; if you just want the framework for yourself, take the pK-12 Educators edition instead. Nothing in it is examined, and it is the one thing in the catalog that issues neither a certificate nor a badge.
+**AI Fluency for pK-12 Train the Trainer.** Not another edition of the framework but a workshop kit for running sessions with colleagues, built with the American Federation of Teachers. Worth taking only if you are going to deliver the material to other people; if you just want the framework for yourself, take the pK-12 Educators edition instead. Nothing in it is examined, and it is one of two courses in the catalog that issue neither a certificate nor a badge.
+
+**AI Fluency for Scientists (beta).** The framework applied to research work: getting help with sensitive data without exposing it, asking for answers you can check against the code, keeping assumptions and sources visible, and handing off a whole workflow then testing whether the result can be trusted. The last of those is the part worth taking even if you never go near a laboratory, because it is the same question the Associate exam asks about evaluating an output you did not produce yourself. Nothing in it is examined. Marked beta, and like the pK-12 Train the Trainer kit it issues neither a certificate nor a badge, so the only record of taking it is this page.
 
 **Teaching AI Fluency.** For teaching and assessing the framework in instructor-led settings. Outside exam scope, valuable if you train others, and the clearest sign that you have genuinely absorbed the framework is being able to teach it.
 
