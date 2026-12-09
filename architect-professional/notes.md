@@ -172,14 +172,14 @@ looks.
 
 **Root-cause isolation from logs and traces.** Among prompt failure, retrieval
 failure, hallucination, tool or subagent error, and model mismatch. Five
-candidates; learn them as a set and practise discriminating them from evidence.
+candidates; learn them as a set and practice discriminating them from evidence.
 The order of the questions is what makes this tractable, because each one
 eliminates a candidate outright:
 
 ```mermaid
 flowchart TD
     F[A failing output, with its trace] --> T{Did a tool or subagent<br/>error or return nothing?}
-    T -->|Yes| TE[Tool or subagent error]
+    T -->|Yes| TOOLERR[Tool or subagent error]
     T -->|No| R{Was the needed source<br/>actually retrieved into context?}
     R -->|No| RF[Retrieval failure]
     R -->|Yes| G{Is the answer contradicted<br/>by what was in context?}

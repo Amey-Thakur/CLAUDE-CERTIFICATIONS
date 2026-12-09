@@ -39,7 +39,7 @@ The spread is 17 seconds an item between Architect – Foundations at about 120 
 
 That gap is worth being concrete about, because the time limit does not move with the item count. Settle into the 120 second rhythm that Architect – Foundations allows, then sit a 70 item paper at it, and you would need 140 minutes for a paper that gives you 120. That is **20 minutes over the limit**, with the overrun landing on the questions you were saving for the end.
 
-So practise at the pace your own paper sets rather than a general one, and check the item count of any mock exam before you trust the rhythm it teaches you.
+So practice at the pace your own paper sets rather than a general one, and check the item count of any mock exam before you trust the rhythm it teaches you.
 
 ## Item format and structure
 

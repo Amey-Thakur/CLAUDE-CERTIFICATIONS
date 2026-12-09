@@ -115,7 +115,7 @@ def domains(slug):
     heading, as "Domain 2: Output Evaluation and Quality Control (20%)".
     Architect Foundations instead prints a table, "Domain Content Domain
     Weight 1 Agentic Architecture & Orchestration 27% ...", because that paper
-    is organised around scenarios rather than domain sections.
+    is organized around scenarios rather than domain sections.
 
     Guide order is NOT weight order on any of the five papers, so callers that
     want the heaviest domain must sort. by_weight() does that.
@@ -292,7 +292,7 @@ def render():
       f"the limit**, with the overrun landing on the questions you were saving "
       f"for the end.")
     w("")
-    w("So practise at the pace your own paper sets rather than a general one, "
+    w("So practice at the pace your own paper sets rather than a general one, "
       "and check the item count of any mock exam before you trust the rhythm "
       "it teaches you.")
     w("")
