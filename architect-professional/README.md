@@ -73,7 +73,7 @@ Summary of what each domain tests. The full objective lists are in section 6 of 
 
 ## What changed on 7 December 2026
 
-Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf), version 1.1, effective November 2026.
+Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/architect-professional-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
 
 | | Until 6 December 2026 | Now |
 | --- | --- | --- |

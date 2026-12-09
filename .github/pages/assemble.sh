@@ -7,7 +7,7 @@ set -euo pipefail
 rm -rf site-src
 mkdir -p site-src/assets site-src/stylesheets site-src/javascripts
 
-cp -r associate-foundations developer-foundations developer-professional architect-foundations architect-professional guide certificates site-src/
+cp -r associate-foundations developer-foundations developer-professional architect-foundations architect-professional guide certificates archive site-src/
 cp -r .github/assets/logos site-src/assets/logos
 cp question-bank.json site-src/assets/question-bank.json
 cp .github/pages/dropdown.js site-src/javascripts/dropdown.js
@@ -145,6 +145,8 @@ find site-src -name '*.md' -exec sed -i \
   -e "s|(../.github/CONTRIBUTING.md#discussions)|(${BLOB}/.github/CONTRIBUTING.md#discussions)|g" \
   -e "s|(../README.md)|(../index.md)|g" \
   -e "s|(../README.md#|(../index.md#|g" \
+  -e "s|(../../README.md)|(../../index.md)|g" \
+  -e "s|(../../README.md#|(../../index.md#|g" \
   -e "s|(../.github/assets/|(../assets/|g" \
   -e "s|(../flashcards.tsv)|(../assets/flashcards.tsv)|g" \
   -e 's|href="\([^"]*\)\.md"|href="\1.html"|g' \
