@@ -1,6 +1,6 @@
 # Course notes
 
-What I took away from each of the 28 courses I have taken, and which exam domains it serves where it serves one. These are working notes, not summaries of the course material: enough to decide what to take, in what order, and what to watch for while taking it. Enrollment links and certificates are in [Anthropic courses](courses.md).
+What I took away from each of the 28 courses I have taken, out of the 29 now published, and which exam domains it serves where it serves one. These are working notes, not summaries of the course material: enough to decide what to take, in what order, and what to watch for while taking it. Enrollment links and certificates are in [Anthropic courses](courses.md).
 
 ## How the courses map to the exams
 

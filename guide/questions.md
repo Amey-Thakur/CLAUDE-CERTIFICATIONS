@@ -20,7 +20,7 @@ What it is not is a job guarantee. It is a signal that you have been through a d
 
 The learning is. The exam is not.
 
-All 28 courses in the program are free to anyone on [Claude Academy](https://academy.claude.com/), with no partner account and no payment. The exams cost 99 to 175 US dollars before partner discounts.
+All 29 courses in the program are free to anyone on [Claude Academy](https://academy.claude.com/), with no partner account and no payment. The exams cost 99 to 175 US dollars before partner discounts.
 
 That split is unusual and worth using deliberately: you can learn the entire syllabus for nothing and decide afterwards whether the credential is worth paying for, rather than paying first to create the pressure to study. [The course list](courses.md) has all 28 with what each one covers.
 

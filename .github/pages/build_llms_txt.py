@@ -15,6 +15,7 @@ import collections
 import json
 import posixpath
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -22,12 +23,24 @@ SITE = ROOT / "_site"
 BASE = "https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS"
 REPO = "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS"
 
+# Derived from build_images.CERTS, which is the same table the social cards and
+# the companion are drawn from. This list used to be typed out here as well,
+# and after the 7 December 2026 revision it was the one copy nobody updated:
+# llms.txt went on telling assistants that Associate was 60 questions and
+# Developer Foundations 53 when both had become 70. One source, three readers.
+sys.path.insert(0, str(ROOT / ".github" / "scripts"))
+from build_images import CERTS  # noqa: E402
+
+
+def _facts(cert):
+    """"70 items, 60 scored" plus a fee becomes "70 questions, 60 scored, $x"."""
+    return f'{cert["items"].replace("items", "questions")}, {cert["fee"]}'
+
+
 EXAMS = [
-    ("associate-foundations", "Claude Certified Associate, Foundations", "CCAO-F", "60 questions, $99"),
-    ("developer-foundations", "Claude Certified Developer, Foundations", "CCDV-F", "53 questions, $125"),
-    ("developer-professional", "Claude Certified Developer, Professional", "CCDV-P", "70 questions, 60 scored, $175"),
-    ("architect-foundations", "Claude Certified Architect, Foundations", "CCAR-F", "60 questions, $125"),
-    ("architect-professional", "Claude Certified Architect, Professional", "CCAR-P", "63 questions, $175"),
+    (c["slug"], f'Claude Certified {c["role"].title()}, {c["level"]}',
+     c["code"], _facts(c))
+    for c in CERTS
 ]
 
 # Slug, the label to print, and the description. The label used to be
@@ -127,11 +140,11 @@ def main() -> int:
     n_courses = len(set(re.findall(
         r"academy\.claude\.com/courses/([a-z0-9-]+)",
         (ROOT / "guide" / "courses.md").read_text(encoding="utf-8"))))
-    if n_courses != 28:
+    if n_courses != 29:
         # Not a lock on 28: a reminder that six other places state this
         # number in prose and none of them is derived.
         print(f"  note: the catalog now holds {n_courses} courses. "
-              f"grep for '28 official' and update the prose.")
+              f"grep for '29 official' and update the prose.")
     counts_for_text = {"courses": n_courses, "questions": n_questions, "cards": n_cards}
 
     lines = [
@@ -142,8 +155,8 @@ def main() -> int:
         f"{n_questions} original practice questions, {n_cards} flashcards, and a printable companion. "
         "Free, open source, and built only from published material.",
         "",
-        "Maintained by Amey Thakur, who has completed every course in the "
-        "Claude Academy catalog. "
+        f"Maintained by Amey Thakur, who has completed 28 of the "
+        f"{n_courses} courses in the Claude Academy catalog. "
         "This is a community resource and is not affiliated with or endorsed by Anthropic. "
         "The official program lives on Anthropic Partner Academy and exams are delivered by Pearson VUE.",
         "",
@@ -170,6 +183,16 @@ def main() -> int:
     for slug, label, desc in GUIDE:
         lines.append(f"- [{label}]({BASE}/guide/{slug}.html): "
                      f"{desc.format(**counts_for_text)}")
+
+    # Not under guide/, so it cannot go through GUIDE, but it answers a question
+    # assistants are asked constantly: what changed in the December 2026
+    # revision, and is preparation done before it still worth anything.
+    lines.append(
+        f"- [Archive: the exams until 6 December 2026]"
+        f"({BASE}/archive/2026-11-edition/index.html): the superseded "
+        "blueprints and study notes, kept verbatim, with a domain-by-domain "
+        "comparison of what the 7 December 2026 revision changed and which "
+        "earlier preparation still counts")
 
     lines += [
         "",
