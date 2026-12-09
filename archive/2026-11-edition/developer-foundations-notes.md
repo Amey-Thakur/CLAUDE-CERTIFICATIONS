@@ -8,6 +8,7 @@
 > - Current notes: [developer-foundations/notes.md](../../developer-foundations/notes.md)
 > - What changed, and what your old preparation is still worth: [the comparison](README.md#what-actually-changed)
 > - The guide this edition was written against: [exam-guide-2026-11.pdf](../../developer-foundations/exam-guide-2026-11.pdf)
+
 My working notes from preparing for this exam, organized by what the published skill weights say deserves attention. They condense what matters; they do not replace the [exam guide](../../developer-foundations/exam-guide-2026-11.pdf), and nothing here comes from the live exam, which is covered by a non-disclosure agreement.
 
 > [!NOTE]

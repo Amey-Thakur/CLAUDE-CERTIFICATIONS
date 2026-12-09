@@ -8,6 +8,7 @@
 > - Current notes: [associate-foundations/notes.md](../../associate-foundations/notes.md)
 > - What changed, and what your old preparation is still worth: [the comparison](README.md#what-actually-changed)
 > - The guide this edition was written against: [exam-guide-2026-11.pdf](../../associate-foundations/exam-guide-2026-11.pdf)
+
 My working notes from preparing for this exam, organized by blueprint domain. They condense what matters; they do not replace the [exam guide](../../associate-foundations/exam-guide-2026-11.pdf), and nothing here comes from the live exam, which is covered by a non-disclosure agreement.
 
 > [!NOTE]

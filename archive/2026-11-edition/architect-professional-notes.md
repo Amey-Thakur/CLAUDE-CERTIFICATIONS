@@ -8,6 +8,7 @@
 > - Current notes: [architect-professional/notes.md](../../architect-professional/notes.md)
 > - What changed, and what your old preparation is still worth: [the comparison](README.md#what-actually-changed)
 > - The guide this edition was written against: [exam-guide-2026-11.pdf](../../architect-professional/exam-guide-2026-11.pdf)
+
 My working notes from preparing for this exam. It is the broadest of the five: less about any single API mechanic, more about defensible end-to-end design. Nothing here comes from the live exam, which is covered by a non-disclosure agreement; everything traces to the [exam guide](../../architect-professional/exam-guide-2026-11.pdf).
 
 > [!NOTE]
