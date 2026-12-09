@@ -274,15 +274,27 @@ def render():
     fastest = min(ORDER, key=lambda s: F[s]["seconds"])
     slowest = max(ORDER, key=lambda s: F[s]["seconds"])
     gap = F[slowest]["seconds"] - F[fastest]["seconds"]
+    # Every paper allows the same 120 minutes, so the gap is not spare time on
+    # the longer paper: it is an overrun. Print the overrun.
+    long_items = F[fastest]["total"]
+    over = round(F[slowest]["seconds"] * long_items / 60) - F[fastest]["minutes"]
     w(f"The spread is {gap} seconds an item between "
       f"{DISPLAY[slowest]} at about {F[slowest]['seconds']} seconds and "
-      f"{DISPLAY[fastest]} at about {F[fastest]['seconds']}. Across a full "
-      f"paper that is most of a quarter of an hour, which is the difference "
-      f"between having time to revisit flagged items and not having it.")
+      f"{DISPLAY[fastest]} at about {F[fastest]['seconds']}.")
     w("")
-    w("Practise at the pace your own paper sets rather than a general one. A "
-      "mock exam built for a 60 item paper teaches a rhythm that will leave "
-      "you short on a 70 item one.")
+    w(f"That gap is worth being concrete about, because the time limit does not "
+      f"move with the item count. Settle into the "
+      f"{F[slowest]['seconds']} second rhythm that "
+      f"{DISPLAY[slowest]} allows, then sit a {long_items} item paper at it, "
+      f"and you would need "
+      f"{round(F[slowest]['seconds'] * long_items / 60)} minutes for a paper "
+      f"that gives you {F[fastest]['minutes']}. That is **{over} minutes over "
+      f"the limit**, with the overrun landing on the questions you were saving "
+      f"for the end.")
+    w("")
+    w("So practise at the pace your own paper sets rather than a general one, "
+      "and check the item count of any mock exam before you trust the rhythm "
+      "it teaches you.")
     w("")
 
     # ---------- format ----------

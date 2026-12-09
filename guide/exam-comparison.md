@@ -35,9 +35,11 @@ Every exam allows 120 minutes. The item count decides what that is worth per que
 | [Architect – Foundations](../architect-foundations/README.md) | 60 | 120 | ~120 |
 | [Architect – Professional](../architect-professional/README.md) | 70 | 120 | ~103 |
 
-The spread is 17 seconds an item between Architect – Foundations at about 120 seconds and Associate – Foundations at about 103. Across a full paper that is most of a quarter of an hour, which is the difference between having time to revisit flagged items and not having it.
+The spread is 17 seconds an item between Architect – Foundations at about 120 seconds and Associate – Foundations at about 103.
 
-Practise at the pace your own paper sets rather than a general one. A mock exam built for a 60 item paper teaches a rhythm that will leave you short on a 70 item one.
+That gap is worth being concrete about, because the time limit does not move with the item count. Settle into the 120 second rhythm that Architect – Foundations allows, then sit a 70 item paper at it, and you would need 140 minutes for a paper that gives you 120. That is **20 minutes over the limit**, with the overrun landing on the questions you were saving for the end.
+
+So practise at the pace your own paper sets rather than a general one, and check the item count of any mock exam before you trust the rhythm it teaches you.
 
 ## Item format and structure
 
