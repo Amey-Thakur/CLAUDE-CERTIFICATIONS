@@ -5,43 +5,57 @@ Four commits in a row went red here, each for a different step, and none of
 the failures were hard to find once CI reported them. They were hard to find
 beforehand because the pre-commit routine was a list of scripts held in
 someone's head, and CI's list is longer than anyone remembers: it installs
-packages the local machine already has, it runs guards from inside the
-workflow file rather than from a script, and it checks staleness of built
-artifacts against the mtime of the generators that build them.
+packages this machine already has, it runs guards from inside the workflow
+file rather than from a script, and it checks built artifacts for staleness
+against the generators that build them.
 
 A list of checks maintained separately from CI's list will drift from it.
-This does not keep a list. It reads the workflow and runs the steps it finds,
-in order, so the only way for a step to escape local verification is for it
-to be removed from CI.
+This keeps no list. It reads the workflow and runs the steps it finds, in
+order, so a step can only escape local verification by leaving CI.
 
 Usage:
-    python .github/scripts/preflight.py                 # every runnable step
+    python .github/scripts/preflight.py                 # everything
     python .github/scripts/preflight.py --job scripts   # one job
     python .github/scripts/preflight.py --list          # show, do not run
 
-Two translations are applied, and both are reported:
+Commit first, then run this, then push only if it is green. CI runs on push,
+and the drift step compares the working tree against HEAD, so it reports
+uncommitted work as drift. Amend if this fails.
+
+Four things differ from the runner, and each is reported rather than assumed:
 
   "python" becomes this interpreter. The runner's "python" is a real
-  interpreter; on the Windows machine this repository is edited from it is
-  the Microsoft Store stub, which exits without running anything. A step that
-  silently does nothing is worse than one that fails. Commands run as argv
-  with no shell, because none of this workflow's lines needs one and the
-  bash Python finds here is WSL's, which cannot see a Windows path.
+  interpreter; here it is the Microsoft Store stub, which exits without
+  running anything. A step that silently does nothing is worse than one that
+  fails.
 
-  "pip install" steps are skipped. They provision the runner, and running
-  them locally would reinstall packages that are already present. They are
-  listed as skipped so that a step added to CI as a dependency install is not
-  mistaken for a check that passed.
+  "bash" becomes Git Bash by absolute path. "bash" on PATH here is the WSL
+  launcher, and on this machine it never returns at all, so the first
+  version of this script stopped dead on CI's one shell step and reported
+  nothing.
 
-Steps that use an action rather than a shell command cannot run here. They
-are reported as such rather than omitted, because a summary that says
-"everything passed" while quietly covering two thirds of the workflow is the
-kind of reassurance that let those four commits through.
+  Dependency installs are dropped, but only the install lines. Treating a
+  whole step as provisioning because one of its lines was lost three real
+  checks that install and then verify in the same block.
+
+  Globs are expanded, because there is no shell to expand them. Without it
+  pyflakes is handed a literal "*.py", matches nothing, and passes.
+
+Nothing runs through a shell: none of this workflow's command lines needs
+one, and introducing one brought in the WSL bash that hangs.
+
+Two of CI's gates are marketplace actions. Their command-line equivalents
+are built from the step's own "with:" values, so a glob or skip list changed
+in CI changes what runs here. Steps with no local equivalent are counted and
+named rather than omitted, because a summary that says everything passed
+while covering a third of the workflow is what let those four commits
+through.
 """
 
 import argparse
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -57,61 +71,128 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 # Steps whose only purpose is to provision the runner.
 PROVISION = re.compile(r"\bpip install\b|\bapt-get\b|\bplaywright install\b")
 
+# Generated directories that exist in this working copy but not in CI's
+# fresh checkout, so a glob CI leaves wide open has to be narrowed here.
+NOT_IN_A_FRESH_CHECKOUT = ("_site", "site-src")
+
+# A limit matters more than its value: the first version had none, inherited
+# a bash that never returns, and sat there reporting nothing.
+STEP_TIMEOUT = 600
+
 GREEN, RED, DIM, YELLOW, OFF = (
     "\033[32m", "\033[31m", "\033[2m", "\033[33m", "\033[0m")
 
 
+def find_bash():
+    """A bash that returns, or None.
+
+    "bash" on PATH is C:\\Windows\\System32\\bash.exe, the WSL launcher,
+    which hangs indefinitely here: `bash -c "echo alive"` never prints and
+    never exits. Git Bash is installed under the user's own Programs
+    directory and is not on PATH.
+    """
+    for c in (Path.home() / "AppData/Local/Programs/Git/bin/bash.exe",
+              Path("C:/Program Files/Git/bin/bash.exe"),
+              Path("C:/Program Files (x86)/Git/bin/bash.exe")):
+        if c.exists():
+            return str(c)
+    found = shutil.which("bash")
+    return found if found and "System32" not in found else None
+
+
+def resolve(program):
+    """An executable this machine can actually spawn, or None.
+
+    With no shell, "npx" does not resolve on Windows: the file is npx.cmd,
+    and subprocess reports only "cannot find the file specified", which
+    reads like the step's own failure rather than this script's.
+    """
+    if program == "python":
+        return sys.executable
+    if program == "bash":
+        return find_bash()
+    return shutil.which(program)
+
+
+def from_action(uses, params):
+    """A local argv equivalent to a marketplace action, or None.
+
+    The markdown job's two gates are actions, so they were reported as not
+    runnable and went unverified before every push. Both have a
+    command-line form, built here from the step's own "with:" values so
+    they cannot drift from CI's configuration.
+    """
+    action = uses.split("@")[0]
+    if action == "DavidAnson/markdownlint-cli2-action":
+        return (["npx", "-y", "markdownlint-cli2@0.23.2",
+                 "--config", params["config"], params.get("globs", "**/*.md")]
+                + [f"!{d}/**" for d in NOT_IN_A_FRESH_CHECKOUT])
+    if action == "codespell-project/actions-codespell":
+        skip = ",".join([params.get("skip", "")]
+                        + [f"./{d}" for d in NOT_IN_A_FRESH_CHECKOUT])
+        return ["codespell", "--skip", skip, "."]
+    return None
+
+
 def steps(workflow):
-    """(job, name, run) for every shell step, in workflow order."""
+    """(job, name, argvs, note) per step, in workflow order.
+
+    argvs is None when the step cannot run here; note then says why.
+    """
     spec = yaml.safe_load(workflow.read_text(encoding="utf-8"))
     for job, jspec in (spec.get("jobs") or {}).items():
         for i, step in enumerate(jspec.get("steps") or [], 1):
             name = step.get("name") or step.get("uses") or f"step {i}"
-            yield job, name, step.get("run")
+            if step.get("run"):
+                yield (job, name) + shell_step(step["run"])
+            elif step.get("uses"):
+                local = from_action(step["uses"], step.get("with") or {})
+                if local is None:
+                    yield job, name, None, "action, no local equivalent"
+                else:
+                    yield (job, name) + fixed_step(local)
+            else:
+                yield job, name, None, "nothing to run"
 
 
-def strip_provisioning(run):
-    """CI's command with its dependency installs removed.
+def fixed_step(argv):
+    """An argv written here, resolved but never glob-expanded.
 
-    Three steps here install a package and then run a check in the same
-    block. Treating the whole step as provisioning, because one of its lines
-    is, silently dropped three real checks: pyflakes, the exam-guide figure
-    verification, and the companion layout test. Returns "" if nothing but
-    provisioning remains.
+    markdownlint takes its globs as arguments and matches them itself.
+    Expanding them first handed it 150 absolute paths, including the
+    site-src copies the exclusions were there to drop.
     """
-    kept = [l for l in run.splitlines()
-            if l.strip() and not PROVISION.search(l)]
-    return "\n".join(kept)
+    exe = resolve(argv[0])
+    if exe is None:
+        return None, f"{argv[0]} not found on this machine"
+    return [[exe] + argv[1:]], f"{argv[0]} resolved locally"
 
 
-def localize(run):
-    """CI's commands as argv lists for this machine, plus any notes.
-
-    No shell. Every one of this workflow's command lines is a plain
-    command with no pipe, redirection, substitution or conditional, so
-    running them through a shell buys nothing and costs correctness: the
-    bash that Python finds on PATH here is WSL's, where a Windows
-    interpreter path does not exist, and every python step failed with
-    "No such file or directory" for an interpreter that was running at
-    the time.
-    """
-    argvs, notes = [], set()
-    # Join the shell's line continuations first: the drift step spreads one
-    # git command over two lines, and splitting on the newline leaves a bare
+def shell_step(run):
+    """CI's run block as argv lists for this machine."""
+    notes = set()
+    # Join the shell's line continuations: the drift step spreads one git
+    # command over two lines, and splitting on the newline leaves a bare
     # backslash that shlex refuses outright.
-    for line in re.sub(r"\\\s*\n\s*", " ", run).splitlines():
+    run = re.sub(r"\\\s*\n\s*", " ", run)
+    argvs = []
+    for line in run.splitlines():
         line = line.strip()
-        if not line:
+        if not line or PROVISION.search(line):
+            if line:
+                notes.add("dependency installs dropped")
             continue
         argv = shlex.split(line, posix=True)
-        if argv and argv[0] == "python":
-            argv[0] = sys.executable
-            notes.add("python -> this interpreter")
-        # Expand the globs the absent shell would have expanded. Without
-        # this, pyflakes is handed a literal ".github/scripts/*.py", finds
-        # no such file, and reports a clean run over nothing at all.
+        exe = resolve(argv[0])
+        if exe is None:
+            why = ("no bash that returns; WSL's hangs"
+                   if argv[0] == "bash" else f"{argv[0]} not found here")
+            return None, why
+        if exe != argv[0]:
+            notes.add(f"{argv[0]} -> {Path(exe).name}")
+        argv[0] = exe
         expanded = []
-        for word in argv:
+        for word in argv[1:]:
             if any(c in word for c in "*?[") and not word.startswith("-"):
                 hits = sorted(str(p.relative_to(ROOT))
                               for p in ROOT.glob(word))
@@ -120,8 +201,10 @@ def localize(run):
                     expanded += hits
                     continue
             expanded.append(word)
-        argvs.append(expanded)
-    return argvs, notes
+        argvs.append([argv[0]] + expanded)
+    if not argvs:
+        return None, "provisions the runner only"
+    return argvs, "; ".join(sorted(notes))
 
 
 def main():
@@ -135,38 +218,30 @@ def main():
     if not wf.exists():
         sys.exit(f"no such workflow: {wf}")
 
-    todo = [(j, n, r) for j, n, r in steps(wf)
-            if args.job is None or j == args.job]
+    todo = [s for s in steps(wf) if args.job in (None, s[0])]
     if not todo:
-        sys.exit(f"no steps found in {args.workflow}"
+        sys.exit(f"no steps in {args.workflow}"
                  + (f" for job {args.job}" if args.job else ""))
 
-    ran = failed = skipped = unrunnable = 0
-    failures, notes = [], set()
-    job_seen = None
+    ran = failed = unrunnable = 0
+    failures, notes, job_seen = [], set(), None
 
-    for job, name, run in todo:
+    for job, name, argvs, note in todo:
         if job != job_seen:
             print(f"\n  {DIM}job {job}{OFF}")
             job_seen = job
-
         label = name if len(name) <= 52 else name[:49] + "..."
 
-        if run is None:
+        if argvs is None:
             unrunnable += 1
-            print(f"    {DIM}{label:54} action, not runnable here{OFF}")
+            print(f"    {DIM}{label:54} {note}{OFF}")
             continue
-        run = strip_provisioning(run)
-        if not run:
-            skipped += 1
-            print(f"    {DIM}{label:54} provisions the runner, skipped{OFF}")
-            continue
-
-        argvs, step_notes = localize(run)
-        notes |= step_notes
+        if note:
+            notes.add(note)
         if args.list:
             shown = "; ".join(" ".join(a) for a in argvs)
-            shown = shown.replace(sys.executable, "python")
+            for long, short in ((sys.executable, "python"),):
+                shown = shown.replace(long, short)
             print(f"    {label:54} {shown[:62]}")
             continue
 
@@ -174,8 +249,16 @@ def main():
         ran += 1
         bad = None
         for argv in argvs:
-            p = subprocess.run(argv, cwd=ROOT, capture_output=True,
-                               text=True, encoding="utf-8", errors="replace")
+            try:
+                p = subprocess.run(argv, cwd=ROOT, capture_output=True,
+                                   text=True, encoding="utf-8",
+                                   errors="replace", timeout=STEP_TIMEOUT)
+            except subprocess.TimeoutExpired:
+                bad = (argv, [f"no output in {STEP_TIMEOUT}s; killed"])
+                break
+            except OSError as e:
+                bad = (argv, [f"could not run: {e}"])
+                break
             if p.returncode != 0:
                 bad = (argv, (p.stdout + p.stderr).strip().splitlines())
                 break
@@ -184,29 +267,29 @@ def main():
         else:
             failed += 1
             print(f"{RED}FAIL{OFF}")
-            shown = " ".join(bad[0]).replace(sys.executable, "python")
-            failures.append((job, f"{name}\n    $ {shown}", bad[1][-12:]))
+            cmd = " ".join(bad[0]).replace(sys.executable, "python")
+            failures.append((job, name, cmd[:150], bad[1][-12:]))
 
     if args.list:
         return 0
 
     print()
-    for note in sorted(notes):
-        print(f"  {DIM}translated: {note}{OFF}")
-    for job, name, tail in failures:
+    for note in sorted(n for n in notes if n):
+        print(f"  {DIM}{note}{OFF}")
+    for job, name, cmd, tail in failures:
         print(f"\n  {RED}FAILED{OFF} {job}: {name}")
+        print(f"    {DIM}$ {cmd}{OFF}")
         for line in tail:
             print(f"    {line[:160]}")
 
     print(f"\n  {ran} step(s) run, {failed} failed; "
-          f"{skipped} skipped as provisioning, "
-          f"{unrunnable} not runnable outside CI")
+          f"{unrunnable} could not run here")
     if failed:
-        print(f"  {RED}do not commit{OFF}")
+        print(f"  {RED}do not push{OFF}")
         return 1
     if unrunnable:
         print(f"  {YELLOW}every runnable step passed{OFF}; the "
-              f"{unrunnable} above still only run on the runner")
+              f"{unrunnable} above only run on the runner")
     else:
         print(f"  {GREEN}every step in {args.workflow} passed{OFF}")
     return 0
