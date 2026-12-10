@@ -334,6 +334,54 @@ def shown(value, blob):
     return re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", blob) is not None
 
 
+def scenario_names():
+    """The published scenarios, checked against the guide's own wording.
+
+    Only Architect - Foundations publishes a scenario bank; the other four
+    guides carry no "Scenario N:" heading at all. That exam draws four of the
+    six at random, so rehearsing them by name is a real advantage and a
+    paraphrase costs a candidate that. The repository used to carry six house
+    paraphrases which disagreed with each other between files: scenario 4 was
+    "Developer productivity agent" in the practice questions, "Developer
+    productivity tooling" in the notes and the cheat sheet, and "Developer
+    productivity tooling on the Agent SDK" in the README, where the guide
+    says "Developer Productivity with Claude". Nothing watched them, because
+    unlike every other fact in this file a scenario title is prose, not a
+    figure.
+    """
+    problems, checked = [], 0
+    for track in TRACKS:
+        published = [name.strip() for _, name in re.findall(
+            r"(?m)^Scenario (\d+):\s*(.+?)\s*$",
+            text_of(ROOT / track / "exam-guide.pdf"))]
+        if not published:
+            continue
+        docs = ("README.md", "notes.md", "cheat-sheet.md",
+                "practice-questions.md")
+        for rel in docs:
+            body = (ROOT / track / rel).read_text(encoding="utf-8")
+            for name in published:
+                checked += 1
+                if name not in body:
+                    problems.append(
+                        f"{track}/{rel}: does not name the published "
+                        f"scenario '{name}'")
+        # The reverse direction: every scenario prefix on a practice question
+        # must be one of the six, so a seventh name cannot creep in beside
+        # them and read as though the guide published it.
+        used = {m.strip() for m in re.findall(
+            r"(?m)^\*\*\d+\.\s*([^:*]+?):",
+            (ROOT / track / "practice-questions.md").read_text(
+                encoding="utf-8"))}
+        for name in sorted(used - set(published)):
+            problems.append(
+                f"{track}/practice-questions.md: question prefix '{name}' is "
+                f"not one of the {len(published)} published scenarios")
+        print(f"  {track.replace('-', ' ')}: {len(published)} published "
+              f"scenarios, each named verbatim in {len(docs)} documents")
+    return problems, checked
+
+
 def main():
     problems, checked = [], 0
 
@@ -404,6 +452,10 @@ def main():
                     problems.append(
                         f"{track}: guide lists domain '{p}', missing from the "
                         f"structured data")
+
+    scenario_problems, scenario_checked = scenario_names()
+    problems.extend(scenario_problems)
+    checked += scenario_checked
 
     problems.extend(shared_tables())
     revised_problems, revised_checked = revised_pages()

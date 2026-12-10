@@ -5,13 +5,13 @@
     ".github/assets/logos/anthropic-wordmark.svg": "c89653a9edd5cb71",
     ".github/assets/logos/claude-symbol-ivory.svg": "2c0a531e555fc89d",
     ".github/assets/logos/claude-symbol.svg": "5de1221c77cc91e7",
-    ".github/scripts/build_extra_images.py": "867ac7874b0010b6",
+    ".github/scripts/build_extra_images.py": "f0145d3e770f7c1e",
     ".github/scripts/build_images.py": "b7ebfc29712739a0",
     "flashcards.tsv": "c34705eb4ca0ee05"
   },
   "companion": {
     ".github/assets/avatar.jpg": "23071e456e9f2d1c",
-    ".github/assets/card-architect-scenarios.png": "98f0029cf64d1578",
+    ".github/assets/card-architect-scenarios.png": "6dedfbc220bfb074",
     ".github/assets/card-choose-certification.png": "f3548a468f31d809",
     ".github/assets/card-courses.png": "a8b4a95c8d0fd05c",
     ".github/assets/card-exam-day.png": "bb0440446368614c",
@@ -81,7 +81,7 @@
     "certificates/teaching-ai-fluency.pdf": "a71b70345e7cd436",
     "flashcards.tsv": "c34705eb4ca0ee05",
     "guide/glossary.md": "22aa0ac795897322",
-    "question-bank.json": "93aa00a3184074d3"
+    "question-bank.json": "37e346e3292fca3d"
   },
   "gifs": {
     ".github/scripts/build_comparison.py": "8bb7dc7df0d8fa1c",

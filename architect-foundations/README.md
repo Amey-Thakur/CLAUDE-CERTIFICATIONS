@@ -80,12 +80,12 @@ Four of these six published scenarios appear on each exam sitting, selected at r
 
 | # | Scenario | Primary domains |
 | :---: | --- | --- |
-| 1 | Customer support resolution agent built on the Agent SDK, with MCP tools such as get_customer, lookup_order, process_refund, and escalate_to_human, targeting 80%+ first-contact resolution | 1, 2, 5 |
-| 2 | Code generation with Claude Code: slash commands, CLAUDE.md configuration, plan mode versus direct execution | 3, 5 |
-| 3 | Multi-agent research system: a coordinator delegating to search, analysis, synthesis, and report subagents producing cited reports | 1, 2, 5 |
-| 4 | Developer productivity tooling on the Agent SDK using the built-in tools and MCP servers for codebase exploration and automation | 2, 3, 1 |
-| 5 | Claude Code in CI/CD: automated code review, test generation, and pull request feedback with low false-positive prompting | 3, 4 |
-| 6 | Structured data extraction from unstructured documents with JSON schema validation and downstream integration | 4, 5 |
+| 1 | Customer Support Resolution Agent: built on the Agent SDK, with MCP tools such as get_customer, lookup_order, process_refund, and escalate_to_human, targeting 80%+ first-contact resolution | 1, 2, 5 |
+| 2 | Code Generation with Claude Code: slash commands, CLAUDE.md configuration, plan mode versus direct execution | 3, 5 |
+| 3 | Multi-Agent Research System: a coordinator delegating to search, analysis, synthesis, and report subagents producing cited reports | 1, 2, 5 |
+| 4 | Developer Productivity with Claude: the Agent SDK's built-in tools and MCP servers for codebase exploration and automation | 2, 3, 1 |
+| 5 | Claude Code for Continuous Integration: automated code review, test generation, and pull request feedback with low false-positive prompting | 3, 4 |
+| 6 | Structured Data Extraction: from unstructured documents, with JSON schema validation and downstream integration | 4, 5 |
 
 ## Technologies named in the appendix
 

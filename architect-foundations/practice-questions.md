@@ -2,7 +2,7 @@
 
 Thirty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), framed inside the [six published scenarios](README.md#the-six-exam-scenarios) the way the real exam frames its items. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. For unlimited practice, use [Practice with Claude](../guide/practice.md) or the repository's built-in exam coach skill.
 
-**1. Support resolution agent: Agentic Architecture & Orchestration.** Your support agent resolves most tickets but sometimes loops indefinitely, re-calling lookup_order on the same order. What is the correct structural fix?
+**1. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** Your support agent resolves most tickets but sometimes loops indefinitely, re-calling lookup_order on the same order. What is the correct structural fix?
 
 - A. Raise max_tokens so the loop has room to finish
 - B. Remove the lookup_order tool
@@ -15,7 +15,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**2. Support resolution agent: Tool Design & MCP Integration.** process_refund currently accepts any amount. Support policy caps agent-initiated refunds at $200; larger refunds need a human. Where does that rule belong?
+**2. Customer Support Resolution Agent: Tool Design & MCP Integration.** process_refund currently accepts any amount. Support policy caps agent-initiated refunds at $200; larger refunds need a human. Where does that rule belong?
 
 - A. In the system prompt, phrased firmly
 - B. In the model's reasoning, since it reads the policy
@@ -28,7 +28,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**3. Multi-agent research: Agentic Architecture & Orchestration.** Your coordinator delegates to search, analysis, and report subagents. Final reports cite sources that do not support their claims, though each subagent behaves sensibly alone. What is the most likely architectural cause?
+**3. Multi-Agent Research System: Agentic Architecture & Orchestration.** Your coordinator delegates to search, analysis, and report subagents. Final reports cite sources that do not support their claims, though each subagent behaves sensibly alone. What is the most likely architectural cause?
 
 - A. Provenance is lost at handoffs: findings and their sources are not passed together in a structured form, so the report writer pairs claims with citations by guesswork
 - B. The report subagent's model is too small
@@ -41,7 +41,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**4. Multi-agent research: Context Management & Reliability.** The analysis subagent returns 30,000-token document dumps to the coordinator, which then fails on context limits. What is the right fix?
+**4. Multi-Agent Research System: Context Management & Reliability.** The analysis subagent returns 30,000-token document dumps to the coordinator, which then fails on context limits. What is the right fix?
 
 - A. Give the coordinator a bigger context window
 - B. Have subagents return structured extracts, findings with citations and confidence, while full documents stay in the subagent's context or a scratchpad file
@@ -54,7 +54,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**5. Claude Code for development: Claude Code Configuration & Workflows.** Your monorepo has frontend and backend directories with different conventions, and one team-wide rule about commit style. Where does each piece of configuration belong?
+**5. Code Generation with Claude Code: Claude Code Configuration & Workflows.** Your monorepo has frontend and backend directories with different conventions, and one team-wide rule about commit style. Where does each piece of configuration belong?
 
 - A. Everything in one root CLAUDE.md
 - B. Each engineer's personal user-level CLAUDE.md
@@ -67,7 +67,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**6. Claude Code in CI: Claude Code Configuration & Workflows.** Your CI job runs Claude Code to review pull requests, and the pipeline must parse the results mechanically. Which invocation is correct?
+**6. Claude Code for Continuous Integration: Claude Code Configuration & Workflows.** Your CI job runs Claude Code to review pull requests, and the pipeline must parse the results mechanically. Which invocation is correct?
 
 - A. Interactive mode with a human copying the output into CI
 - B. Plan mode, which is safer for automation
@@ -80,7 +80,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**7. Claude Code in CI: Prompt Engineering & Structured Output.** The automated reviewer flags dozens of trivial style nits per pull request, and engineers have started ignoring it. Which change addresses the false-positive problem the way the blueprint suggests?
+**7. Claude Code for Continuous Integration: Prompt Engineering & Structured Output.** The automated reviewer flags dozens of trivial style nits per pull request, and engineers have started ignoring it. Which change addresses the false-positive problem the way the blueprint suggests?
 
 - A. Define explicit review criteria in the prompt: what to flag, what to ignore, and a severity bar, with a few worked examples of in-scope and out-of-scope findings
 - B. Run the review twice and post only findings that appear both times
@@ -93,7 +93,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**8. Structured data extraction: Prompt Engineering & Structured Output.** Invoices sometimes lack a purchase-order number, and your extraction schema must handle that honestly while catching real misses. What is the right schema design?
+**8. Structured Data Extraction: Prompt Engineering & Structured Output.** Invoices sometimes lack a purchase-order number, and your extraction schema must handle that honestly while catching real misses. What is the right schema design?
 
 - A. Make every field required so nothing is missed
 - B. Make purchase_order nullable, so absence is recorded as null, and validate that it is present whenever the document type requires it
@@ -106,7 +106,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**9. Structured data extraction: Context Management & Reliability.** Your pipeline reports 98% field accuracy, measured on the documents the schema validated cleanly. An auditor calls the number misleading. Why?
+**9. Structured Data Extraction: Context Management & Reliability.** Your pipeline reports 98% field accuracy, measured on the documents the schema validated cleanly. An auditor calls the number misleading. Why?
 
 - A. Accuracy should be measured only on the hardest documents
 - B. 98% is below industry standard
@@ -119,7 +119,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**10. Developer productivity agent: Tool Design & MCP Integration.** Your codebase-exploration agent has get_file_contents, read_source, and fetch_file tools that all read files, and it frequently picks poorly among them. What is the correct fix?
+**10. Developer Productivity with Claude: Tool Design & MCP Integration.** Your codebase-exploration agent has get_file_contents, read_source, and fetch_file tools that all read files, and it frequently picks poorly among them. What is the correct fix?
 
 - A. Add a fourth, better file-reading tool
 - B. Fine-tune the model on the tool list
@@ -145,7 +145,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**12. Multi-agent research: Agentic Architecture & Orchestration.** Your research system runs one agent that reads regulatory filings and drafts client summaries in the same context. The drafts have begun borrowing the filings' legal phrasing, and the agent re-reads filings it has already summarized. An engineer proposes splitting the work across subagents. What is the strongest justification for doing so?
+**12. Multi-Agent Research System: Agentic Architecture & Orchestration.** Your research system runs one agent that reads regulatory filings and drafts client summaries in the same context. The drafts have begun borrowing the filings' legal phrasing, and the agent re-reads filings it has already summarized. An engineer proposes splitting the work across subagents. What is the strongest justification for doing so?
 
 - A. The task has many steps, and a step count this high is more than any single agent should be asked to carry in one context.
 - B. Separate lines of work each need their own context, and mixing them degrades both, which is the isolation a subagent provides.
@@ -171,7 +171,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**14. Developer productivity agent: Agentic Architecture & Orchestration.** Four designs are proposed for an agent that manages developer environments. One calls two different models, one returns structured output, one runs for several minutes at a time, and one deletes and recreates a developer's workspace without pausing for confirmation. Which property most increases the operational risk of the design?
+**14. Developer Productivity with Claude: Agentic Architecture & Orchestration.** Four designs are proposed for an agent that manages developer environments. One calls two different models, one returns structured output, one runs for several minutes at a time, and one deletes and recreates a developer's workspace without pausing for confirmation. Which property most increases the operational risk of the design?
 
 - A. It calls more than one model, so a change in either one alters the behavior of the run as a whole.
 - B. It produces structured output, which commits the agent to a shape it may turn out not to be able to fill.
@@ -184,7 +184,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**15. Developer productivity agent: Agentic Architecture & Orchestration.** An agent provisioning cloud resources reaches a step whose result it cannot check: the billing API returns no confirmation that a quota increase was applied, and the next step assumes that it was. The team has to decide what the agent does at that point. How should it handle a step whose result it cannot verify?
+**15. Developer Productivity with Claude: Agentic Architecture & Orchestration.** An agent provisioning cloud resources reaches a step whose result it cannot check: the billing API returns no confirmation that a quota increase was applied, and the next step assumes that it was. The team has to decide what the agent does at that point. How should it handle a step whose result it cannot verify?
 
 - A. Surface the unverifiable step for human confirmation before acting on it, since an unchecked result is where judgment is needed.
 - B. Proceed, since the model is usually right and stopping at every uncertain step would make the agent too slow to be useful.
@@ -210,7 +210,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**17. Claude Code in CI: Agentic Architecture & Orchestration.** A headless Claude Code job in CI failed on one pull request last week and has not failed since. The team has the job's exit status and the diff it finally produced, and no way to tell which step went wrong. They are choosing among four changes before the next failure. Which most improves the job's debuggability in production?
+**17. Claude Code for Continuous Integration: Agentic Architecture & Orchestration.** A headless Claude Code job in CI failed on one pull request last week and has not failed since. The team has the job's exit status and the diff it finally produced, and no way to tell which step went wrong. They are choosing among four changes before the next failure. Which most improves the job's debuggability in production?
 
 - A. Reducing the number of tools the job may call, so that there are fewer paths a given run can take through the work.
 - B. Using a single model for every step, so that the run's behavior stays consistent from one step to the next.
@@ -223,7 +223,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**18. Claude Code for development: Claude Code Configuration & Workflows.** A repository has conventions that apply to everyone who works in it: where tests live, how errors are wrapped, and which dependencies may be added. Each developer has told Claude Code these rules in their own words, and code review keeps surfacing the differences between them. Where should the conventions be recorded?
+**18. Code Generation with Claude Code: Claude Code Configuration & Workflows.** A repository has conventions that apply to everyone who works in it: where tests live, how errors are wrapped, and which dependencies may be added. Each developer has told Claude Code these rules in their own words, and code review keeps surfacing the differences between them. Where should the conventions be recorded?
 
 - A. In each developer's personal settings, so that the rules travel with the person who took the trouble to configure them.
 - B. In the pull request template, so that they are in front of the author at the moment the work is submitted for review.
@@ -236,7 +236,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**19. Claude Code in CI: Claude Code Configuration & Workflows.** A team is deciding which of its tasks to move into a headless Claude Code job. The job will run on every pull request with nobody watching it, and its result will be reported to the author as a pass or a failure with no one available to interpret it. What distinguishes work that suits headless mode?
+**19. Claude Code for Continuous Integration: Claude Code Configuration & Workflows.** A team is deciding which of its tasks to move into a headless Claude Code job. The job will run on every pull request with nobody watching it, and its result will be reported to the author as a pass or a failure with no one available to interpret it. What distinguishes work that suits headless mode?
 
 - A. It is well defined and repeatable, so it can run unattended and its result needs no interpretation by the person who receives it.
 - B. It is complex and needs close supervision, which is precisely why automating it saves the most human attention per run.
@@ -262,7 +262,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**21. Claude Code for development: Claude Code Configuration & Workflows.** A team requires that a generated database migration is checked against the live schema before it can be committed. An instruction in project memory asks the model to run that check, and it usually does. The team wants the check to happen whether or not the model decides to run it. What is the correct use of a hook here?
+**21. Code Generation with Claude Code: Claude Code Configuration & Workflows.** A team requires that a generated database migration is checked against the live schema before it can be committed. An instruction in project memory asks the model to run that check, and it usually does. The team wants the check to happen whether or not the model decides to run it. What is the correct use of a hook here?
 
 - A. To hold the instructions the model should follow whenever it works on migrations anywhere in this repository.
 - B. To store the project context a migration task needs, so that the live schema is available to the model as it works.
@@ -314,7 +314,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**25. Structured data extraction: Prompt Engineering & Structured Output.** Invoices in your pipeline sometimes carry no purchase-order number, because some suppliers never issue one. The schema has no way to say so, and downstream reconciliation treats those invoices identically to the ones where extraction failed outright. What should the schema define for a field the source document may not contain?
+**25. Structured Data Extraction: Prompt Engineering & Structured Output.** Invoices in your pipeline sometimes carry no purchase-order number, because some suppliers never issue one. The schema has no way to say so, and downstream reconciliation treats those invoices identically to the ones where extraction failed outright. What should the schema define for a field the source document may not contain?
 
 - A. Nothing, since the model will simply omit the field when the document does not contain any value to put in it.
 - B. A default value that looks plausible, so that every record comes out complete and can be matched by the steps downstream.
@@ -327,7 +327,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**26. Structured data extraction: Prompt Engineering & Structured Output.** An extraction job has run nightly for three months. Results from March and from June disagree on documents of the same kind, and nobody can establish whether the prompt, the schema, or the model version changed in between, because none of the three was recorded with the output. Which practice most improves consistency across a long-running job?
+**26. Structured Data Extraction: Prompt Engineering & Structured Output.** An extraction job has run nightly for three months. Results from March and from June disagree on documents of the same kind, and nobody can establish whether the prompt, the schema, or the model version changed in between, because none of the three was recorded with the output. Which practice most improves consistency across a long-running job?
 
 - A. Randomizing the order in which documents are processed, so that no systematic bias can build up over the course of a run.
 - B. Increasing the output token limit, so that a record is never truncated partway through being written out.
@@ -353,7 +353,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**28. Developer productivity agent: Tool Design & MCP Integration.** An agent that manages build pipelines has fourteen tools, returns JSON from all of them, and reaches three different backing services. Its logs show it regularly calling restart_build when the user asked for the build's logs, and then answering from whatever that returned. What is the strongest indicator that the tool surface needs redesign?
+**28. Developer Productivity with Claude: Tool Design & MCP Integration.** An agent that manages build pipelines has fourteen tools, returns JSON from all of them, and reaches three different backing services. Its logs show it regularly calling restart_build when the user asked for the build's logs, and then answering from whatever that returned. What is the strongest indicator that the tool surface needs redesign?
 
 - A. It contains more than ten tools, which is past the number a model can choose between with any reliability.
 - B. The model regularly selects a tool that cannot accomplish the request, which means the descriptions do not separate them.
@@ -366,7 +366,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**29. Support resolution agent: Tool Design & MCP Integration.** Your support agent is being given a tool that closes a customer's account, which cannot be undone. The team wants assurance that it can only ever be called for the customer in the conversation being handled, and only when the operator is entitled to close accounts at all. How should the tool be designed?
+**29. Customer Support Resolution Agent: Tool Design & MCP Integration.** Your support agent is being given a tool that closes a customer's account, which cannot be undone. The team wants assurance that it can only ever be called for the customer in the conversation being handled, and only when the operator is entitled to close accounts at all. How should the tool be designed?
 
 - A. With a description warning the model to be careful, and to call the tool only when closing the account is clearly what was intended.
 - B. So that it requires more parameters, which makes closing an account a deliberate act rather than a casual one.
@@ -392,7 +392,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**31. Claude Code for development: Tool Design & MCP Integration.** A team is writing the description for a tool that opens a pull request. The drafts on the table variously name the language it is implemented in, the service level it is held to, and the team that owns it. The description's only reader is the model deciding whether to call it. What belongs in it?
+**31. Code Generation with Claude Code: Tool Design & MCP Integration.** A team is writing the description for a tool that opens a pull request. The drafts on the table variously name the language it is implemented in, the service level it is held to, and the team that owns it. The description's only reader is the model deciding whether to call it. What belongs in it?
 
 - A. What the tool does, when to use it, and what its parameters mean, since those are the things the model's choice actually turns on.
 - B. The implementation language and framework, so that the model knows what kind of system it is calling into when it does.
@@ -418,7 +418,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**33. Multi-agent research: Context Management & Reliability.** A research run has been going for an hour and is approaching a compaction boundary. Two constraints were set at the start: one jurisdiction is out of scope, and only primary sources may be cited. The team needs both to hold afterwards, and neither is restated anywhere later in the run. What is the right way to carry that state across the boundary?
+**33. Multi-Agent Research System: Context Management & Reliability.** A research run has been going for an hour and is approaching a compaction boundary. Two constraints were set at the start: one jurisdiction is out of scope, and only primary sources may be cited. The team needs both to hold afterwards, and neither is restated anywhere later in the run. What is the right way to carry that state across the boundary?
 
 - A. Rely on the model to remember what mattered, since both constraints were stated clearly at the very beginning of the run.
 - B. Increase the context window so that compaction is never reached and the constraints are never put at risk in the first place.
@@ -431,7 +431,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**34. Structured data extraction: Context Management & Reliability.** A pipeline extracts dosage figures from clinical documents and writes them into a system clinicians read directly. A wrong figure that happens to look well formed is the outcome the team most needs to prevent, and nothing in the pipeline today distinguishes a confident wrong answer from a correct one. Which measure most improves reliability against silent error?
+**34. Structured Data Extraction: Context Management & Reliability.** A pipeline extracts dosage figures from clinical documents and writes them into a system clinicians read directly. A wrong figure that happens to look well formed is the outcome the team most needs to prevent, and nothing in the pipeline today distinguishes a confident wrong answer from a correct one. Which measure most improves reliability against silent error?
 
 - A. A larger model, which is wrong less often across the whole range of documents the pipeline is given to read.
 - B. A longer prompt that spells out the extraction rules in more detail than the current one manages to do.
@@ -444,7 +444,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**35. Claude Code in CI: Context Management & Reliability.** A headless agent has run in CI for a month. The dashboard shows tokens consumed, mean response time, and tool calls per run, all of them stable. The team still cannot say whether the agent is doing its job, because two of last week's runs reported success on work a reviewer then rejected. What should be measured to know whether it is healthy?
+**35. Claude Code for Continuous Integration: Context Management & Reliability.** A headless agent has run in CI for a month. The dashboard shows tokens consumed, mean response time, and tool calls per run, all of them stable. The team still cannot say whether the agent is doing its job, because two of last week's runs reported success on work a reviewer then rejected. What should be measured to know whether it is healthy?
 
 - A. Task success against a defined criterion, plus the rate and the shape of the failures that occur when it does not succeed.
 - B. Total tokens consumed, which is the clearest available signal of how much work the agent is getting through per run.
@@ -457,7 +457,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**36. Support resolution agent: Agentic Architecture & Orchestration.** Your agent loop decides it is finished by checking whether Claude's reply contains a phrase such as "I have resolved this". Tickets occasionally end with a tool call left unexecuted. What is the correct loop control?
+**36. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** Your agent loop decides it is finished by checking whether Claude's reply contains a phrase such as "I have resolved this". Tickets occasionally end with a tool call left unexecuted. What is the correct loop control?
 
 - A. Add more completion phrases to the check so fewer are missed
 - B. Continue while stop_reason is tool_use and stop when it is end_turn
@@ -470,7 +470,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**37. Multi-agent research: Agentic Architecture & Orchestration.** Your coordinator's prompt tells it to delegate searches to a research subagent, but at run time it never spawns one and answers from its own context instead. The subagent is defined correctly. What should you check first?
+**37. Multi-Agent Research System: Agentic Architecture & Orchestration.** Your coordinator's prompt tells it to delegate searches to a research subagent, but at run time it never spawns one and answers from its own context instead. The subagent is defined correctly. What should you check first?
 
 - A. Whether the coordinator's model is capable enough to delegate
 - B. Whether the subagent's system prompt is too long
@@ -483,7 +483,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**38. Multi-agent research: Agentic Architecture & Orchestration.** A synthesis subagent is asked to write up findings from a prior analysis subagent. Its output is fluent but omits most of what the analysis found and invents connective detail. The analysis subagent's own output was complete and correct. What explains this?
+**38. Multi-Agent Research System: Agentic Architecture & Orchestration.** A synthesis subagent is asked to write up findings from a prior analysis subagent. Its output is fluent but omits most of what the analysis found and invents connective detail. The analysis subagent's own output was complete and correct. What explains this?
 
 - A. The synthesis subagent needs a larger context window
 - B. The analysis subagent's findings were never passed into the synthesis subagent's prompt, so it had nothing to work from
@@ -496,7 +496,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**39. Multi-agent research: Agentic Architecture & Orchestration.** Six independent searches must run before synthesis. Each is self-contained and none depends on another's result. Your coordinator currently issues one Task call per turn and waits. What change makes this concurrent?
+**39. Multi-Agent Research System: Agentic Architecture & Orchestration.** Six independent searches must run before synthesis. Each is self-contained and none depends on another's result. Your coordinator currently issues one Task call per turn and waits. What change makes this concurrent?
 
 - A. Reduce the six searches to three broader ones
 - B. Emit all six Task calls in a single coordinator response
@@ -509,7 +509,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**40. Support resolution agent: Agentic Architecture & Orchestration.** Your agent must verify a customer's identity with get_customer before it may call process_refund. The system prompt says so clearly, and in the large majority of runs the agent complies. Audit finds a small number of refunds issued without a prior verification. What is the right fix?
+**40. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** Your agent must verify a customer's identity with get_customer before it may call process_refund. The system prompt says so clearly, and in the large majority of runs the agent complies. Audit finds a small number of refunds issued without a prior verification. What is the right fix?
 
 - A. State the ordering requirement more emphatically and repeat it
 - B. Add an example of the correct order to the prompt
@@ -522,7 +522,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**41. Multi-agent research: Agentic Architecture & Orchestration.** Asked to survey a broad topic, your coordinator splits it into eight narrow, precisely worded subtopics and delegates one to each subagent. Each subagent returns good material, but reviewers say the survey misses whole areas of the field. What is the flaw?
+**41. Multi-Agent Research System: Agentic Architecture & Orchestration.** Asked to survey a broad topic, your coordinator splits it into eight narrow, precisely worded subtopics and delegates one to each subagent. Each subagent returns good material, but reviewers say the survey misses whole areas of the field. What is the flaw?
 
 - A. Eight subagents is too many for a coordinator to aggregate
 - B. The subagents should have been given the same subtopic for redundancy
@@ -535,7 +535,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**42. Support resolution agent: Agentic Architecture & Orchestration.** Three backend MCP tools return dates in three different formats. Your agent reasons correctly about each in isolation but compares them wrongly when a ticket involves two systems. You would rather not change the backends. What is the appropriate place to fix it?
+**42. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** Three backend MCP tools return dates in three different formats. Your agent reasons correctly about each in isolation but compares them wrongly when a ticket involves two systems. You would rather not change the backends. What is the appropriate place to fix it?
 
 - A. Describe each tool's date format in the system prompt and ask the model to convert
 - B. Normalize the dates in a hook that intercepts tool results before they reach the model
@@ -548,7 +548,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**43. Support resolution agent: Agentic Architecture & Orchestration.** When your agent escalates a dispute to a human, the handoff is a short free-text summary. Agents receiving them repeatedly re-ask the customer for details the agent already had. What should the handoff carry?
+**43. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** When your agent escalates a dispute to a human, the handoff is a short free-text summary. Agents receiving them repeatedly re-ask the customer for details the agent already had. What should the handoff carry?
 
 - A. A transcript of the entire conversation, so nothing is lost
 - B. A structured payload with the customer's details, the root cause established so far, and the recommended action

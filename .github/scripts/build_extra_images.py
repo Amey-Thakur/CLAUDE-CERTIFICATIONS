@@ -122,22 +122,22 @@ def scenarios_card():
                 "Four of these six frame every question on your paper. Knowing them in advance is the largest preparation advantage on any Claude exam.", TEAL)
 
     scenarios = [
-        ("Customer support resolution agent",
+        ("Customer Support Resolution Agent",
          "Agent SDK with MCP tools: get_customer, lookup_order, process_refund, escalate_to_human",
          "Loop termination · escalation triggers · tool scoping · structured errors"),
-        ("Code generation with Claude Code",
+        ("Code Generation with Claude Code",
          "A team using Claude Code for generation, refactoring, debugging, and documentation",
          "CLAUDE.md hierarchy · path-scoped rules · plan mode · custom commands"),
-        ("Multi-agent research system",
+        ("Multi-Agent Research System",
          "A coordinator delegating to search, analysis, synthesis, and report subagents",
          "Context handoffs · provenance · error propagation · citation integrity"),
-        ("Developer productivity tooling",
+        ("Developer Productivity with Claude",
          "Agents exploring unfamiliar codebases with built-in tools and MCP servers",
          "Read, Write, Bash, Grep, Glob selection · MCP integration · large-context strategy"),
-        ("Claude Code in CI/CD",
+        ("Claude Code for Continuous Integration",
          "Automated code review, test generation, and pull request feedback",
          "Headless invocation · JSON output · explicit review criteria · false positives"),
-        ("Structured data extraction",
+        ("Structured Data Extraction",
          "Extraction from unstructured documents, validated against JSON schemas",
          "Schema design · validation retry loops · batch processing · confidence scoring"),
     ]

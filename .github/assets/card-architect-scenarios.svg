@@ -9,37 +9,37 @@
 <rect x="70" y="214" width="1140" height="92" rx="8" fill="#ffffff" stroke="#e0ddd4"/>
 <circle cx="102" cy="260" r="17" fill="#4f7d8c" opacity="0.12"/>
 <text x="102" y="266" font-size="17" font-weight="700" fill="#4f7d8c" text-anchor="middle">1</text>
-<text x="140" y="246" font-size="17" font-weight="600" fill="#1f1e1b">Customer support resolution agent</text>
+<text x="140" y="246" font-size="17" font-weight="600" fill="#1f1e1b">Customer Support Resolution Agent</text>
 <text x="140" y="269" font-size="13.5" fill="#6b6862">Agent SDK with MCP tools: get_customer, lookup_order, process_refund, escalate_to_human</text>
 <text x="140" y="291" font-size="13" fill="#4f7d8c">Loop termination · escalation triggers · tool scoping · structured errors</text>
 <rect x="70" y="314" width="1140" height="92" rx="8" fill="#ffffff" stroke="#e0ddd4"/>
 <circle cx="102" cy="360" r="17" fill="#4f7d8c" opacity="0.12"/>
 <text x="102" y="366" font-size="17" font-weight="700" fill="#4f7d8c" text-anchor="middle">2</text>
-<text x="140" y="346" font-size="17" font-weight="600" fill="#1f1e1b">Code generation with Claude Code</text>
+<text x="140" y="346" font-size="17" font-weight="600" fill="#1f1e1b">Code Generation with Claude Code</text>
 <text x="140" y="369" font-size="13.5" fill="#6b6862">A team using Claude Code for generation, refactoring, debugging, and documentation</text>
 <text x="140" y="391" font-size="13" fill="#4f7d8c">CLAUDE.md hierarchy · path-scoped rules · plan mode · custom commands</text>
 <rect x="70" y="414" width="1140" height="92" rx="8" fill="#ffffff" stroke="#e0ddd4"/>
 <circle cx="102" cy="460" r="17" fill="#4f7d8c" opacity="0.12"/>
 <text x="102" y="466" font-size="17" font-weight="700" fill="#4f7d8c" text-anchor="middle">3</text>
-<text x="140" y="446" font-size="17" font-weight="600" fill="#1f1e1b">Multi-agent research system</text>
+<text x="140" y="446" font-size="17" font-weight="600" fill="#1f1e1b">Multi-Agent Research System</text>
 <text x="140" y="469" font-size="13.5" fill="#6b6862">A coordinator delegating to search, analysis, synthesis, and report subagents</text>
 <text x="140" y="491" font-size="13" fill="#4f7d8c">Context handoffs · provenance · error propagation · citation integrity</text>
 <rect x="70" y="514" width="1140" height="92" rx="8" fill="#ffffff" stroke="#e0ddd4"/>
 <circle cx="102" cy="560" r="17" fill="#4f7d8c" opacity="0.12"/>
 <text x="102" y="566" font-size="17" font-weight="700" fill="#4f7d8c" text-anchor="middle">4</text>
-<text x="140" y="546" font-size="17" font-weight="600" fill="#1f1e1b">Developer productivity tooling</text>
+<text x="140" y="546" font-size="17" font-weight="600" fill="#1f1e1b">Developer Productivity with Claude</text>
 <text x="140" y="569" font-size="13.5" fill="#6b6862">Agents exploring unfamiliar codebases with built-in tools and MCP servers</text>
 <text x="140" y="591" font-size="13" fill="#4f7d8c">Read, Write, Bash, Grep, Glob selection · MCP integration · large-context strategy</text>
 <rect x="70" y="614" width="1140" height="92" rx="8" fill="#ffffff" stroke="#e0ddd4"/>
 <circle cx="102" cy="660" r="17" fill="#4f7d8c" opacity="0.12"/>
 <text x="102" y="666" font-size="17" font-weight="700" fill="#4f7d8c" text-anchor="middle">5</text>
-<text x="140" y="646" font-size="17" font-weight="600" fill="#1f1e1b">Claude Code in CI/CD</text>
+<text x="140" y="646" font-size="17" font-weight="600" fill="#1f1e1b">Claude Code for Continuous Integration</text>
 <text x="140" y="669" font-size="13.5" fill="#6b6862">Automated code review, test generation, and pull request feedback</text>
 <text x="140" y="691" font-size="13" fill="#4f7d8c">Headless invocation · JSON output · explicit review criteria · false positives</text>
 <rect x="70" y="714" width="1140" height="92" rx="8" fill="#ffffff" stroke="#e0ddd4"/>
 <circle cx="102" cy="760" r="17" fill="#4f7d8c" opacity="0.12"/>
 <text x="102" y="766" font-size="17" font-weight="700" fill="#4f7d8c" text-anchor="middle">6</text>
-<text x="140" y="746" font-size="17" font-weight="600" fill="#1f1e1b">Structured data extraction</text>
+<text x="140" y="746" font-size="17" font-weight="600" fill="#1f1e1b">Structured Data Extraction</text>
 <text x="140" y="769" font-size="13.5" fill="#6b6862">Extraction from unstructured documents, validated against JSON schemas</text>
 <text x="140" y="791" font-size="13" fill="#4f7d8c">Schema design · validation retry loops · batch processing · confidence scoring</text>
 <text x="70" y="830" font-size="14" fill="#3d3a35">Rehearse each scenario until its likely questions are predictable. Every scenario names its primary domains in the official exam guide.</text>

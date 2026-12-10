@@ -6,7 +6,7 @@ A timed practice exam in the official style: scenario-framed, domains hidden, an
 
 ---
 
-## Scenario A: customer support resolution agent
+## Scenario A: Customer Support Resolution Agent
 
 An Agent SDK agent handles returns, billing disputes, and account issues through MCP tools: get_customer, lookup_order, process_refund, escalate_to_human.
 
@@ -38,7 +38,7 @@ An Agent SDK agent handles returns, billing disputes, and account issues through
 - C. Merge them into one tool with a mode flag
 - D. Increase the model's temperature
 
-## Scenario B: Claude Code for a development team
+## Scenario B: Code Generation with Claude Code
 
 A team uses Claude Code across a monorepo for generation, refactoring, and review.
 
@@ -63,7 +63,7 @@ A team uses Claude Code across a monorepo for generation, refactoring, and revie
 - C. A saved chat transcript
 - D. A custom slash command or skill committed to the repository
 
-## Scenario C: multi-agent research system
+## Scenario C: Multi-Agent Research System
 
 A coordinator delegates to search, analysis, synthesis, and report subagents that produce cited reports.
 
@@ -88,7 +88,7 @@ A coordinator delegates to search, analysis, synthesis, and report subagents tha
 - C. A propagated error with enough context to decide between retry, exclusion with a noted gap, or abort
 - D. A generic failure flag with no detail
 
-## Scenario D: Claude Code in CI/CD
+## Scenario D: Claude Code for Continuous Integration
 
 Claude Code runs automated review on pull requests and posts feedback.
 
@@ -106,7 +106,7 @@ Claude Code runs automated review on pull requests and posts feedback.
 - C. Run the review only on large pull requests
 - D. Cap output at five findings
 
-## Scenario E: structured data extraction
+## Scenario E: Structured Data Extraction
 
 Documents are parsed into validated records for downstream systems.
 

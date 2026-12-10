@@ -31,12 +31,12 @@ Context Management & Reliability       15%  ████████████
 
 | Scenario | Rehearse |
 | --- | --- |
-| Support resolution agent (MCP tools, 80% first-contact target) | Loop termination, escalation triggers, tool scoping, structured errors |
-| Claude Code for a dev team | CLAUDE.md hierarchy, path-scoped rules, plan mode, commands and skills |
-| Multi-agent research with cited reports | Coordinator and subagent handoffs, provenance, error propagation |
-| Developer productivity tooling | Built-in tool selection, MCP integration, large-codebase context |
-| Claude Code in CI/CD | Headless invocation, JSON output, review criteria, false positives |
-| Structured data extraction | JSON schema design, validation retry, batch processing, confidence |
+| Customer Support Resolution Agent (MCP tools, 80% first-contact target) | Loop termination, escalation triggers, tool scoping, structured errors |
+| Code Generation with Claude Code | CLAUDE.md hierarchy, path-scoped rules, plan mode, commands and skills |
+| Multi-Agent Research System (cited reports) | Coordinator and subagent handoffs, provenance, error propagation |
+| Developer Productivity with Claude | Built-in tool selection, MCP integration, large-codebase context |
+| Claude Code for Continuous Integration | Headless invocation, JSON output, review criteria, false positives |
+| Structured Data Extraction | JSON schema design, validation retry, batch processing, confidence |
 
 ## If you remember nothing else
 

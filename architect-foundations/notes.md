@@ -8,12 +8,12 @@ Four of the six published scenarios appear per sitting. For each one I wrote dow
 
 | Scenario | What it forces you to know |
 | --- | --- |
-| Support resolution agent | Agent loop design, MCP tool boundaries (get_customer, process_refund), when to escalate versus resolve, least privilege on refund-class tools |
-| Claude Code for development | CLAUDE.md hierarchy, slash commands, plan mode versus direct execution, iterative refinement |
-| Multi-agent research | Coordinator and subagent orchestration, context passing, provenance and citation preservation, error propagation |
-| Developer productivity tooling | Built-in tool selection (Read, Write, Bash, Grep, Glob), MCP server integration, codebase-scale context management |
-| Claude Code in CI/CD | Headless mode (-p, --output-format json, --json-schema), review prompts with explicit criteria, false-positive control, multi-pass review |
-| Structured data extraction | tool_use with JSON schemas, validation-retry loops, optional and nullable fields, batch processing |
+| Customer Support Resolution Agent | Agent loop design, MCP tool boundaries (get_customer, process_refund), when to escalate versus resolve, least privilege on refund-class tools |
+| Code Generation with Claude Code | CLAUDE.md hierarchy, slash commands, plan mode versus direct execution, iterative refinement |
+| Multi-Agent Research System | Coordinator and subagent orchestration, context passing, provenance and citation preservation, error propagation |
+| Developer Productivity with Claude | Built-in tool selection (Read, Write, Bash, Grep, Glob), MCP server integration, codebase-scale context management |
+| Claude Code for Continuous Integration | Headless mode (-p, --output-format json, --json-schema), review prompts with explicit criteria, false-positive control, multi-pass review |
+| Structured Data Extraction | tool_use with JSON schemas, validation-retry loops, optional and nullable fields, batch processing |
 
 ## The agentic loop, precisely
 
