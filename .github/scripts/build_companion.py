@@ -651,11 +651,15 @@ def proof_page(label):
            paragraphs here are kept short for that reason: the margin has to
            survive the widest fallback, not just the font on the machine that
            happens to render the PDF. -->
+      <!-- Kept shorter than the paragraph it replaced, deliberately. Naming
+           the two uncredentialed courses added a line to the listing below,
+           and a longer lead on top of that overflowed this page by 0.4mm on
+           Linux while passing on Windows, exactly as the note above predicts.
+           The budget here is words, not millimetres: stay under about fifty. -->
       <p class="lead muted" style="max-width:230mm">All {total} courses and tutorials in the official Claude
-      Academy curriculum, every one completed before this companion was written. {issued} issued
-      something to show: {certs} carry a Skilljar verification record and {badged} carry a Claude
-      Academy badge on Anthropic\'s own domain, {shown} badges in all because one course issued
-      two. The other {total - issued} issue neither, and are listed here on the same footing.</p>
+      Academy curriculum, every one completed. {issued} issued something to show: {certs} carry a
+      Skilljar record and {badged} a badge on Anthropic\'s own domain, {shown} badges in all
+      because one course issued two. The other {total - issued} issue nothing and are listed here too.</p>
 
       <p style="margin:0 0 1.5mm;font-size:8.2pt;letter-spacing:0.06em;
       text-transform:uppercase;color:#8a857c;font-weight:600">The {shown} Claude Academy badges</p>
