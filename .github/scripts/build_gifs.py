@@ -40,8 +40,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_comparison import domains, facts, DISPLAY, ORDER  # noqa: E402
 from build_images import (brand_kicker, ASSETS, BODY, CARD, CORAL, FONT,  # noqa: E402
-                          INK, MUTED, OLIVE, PAPER, RULE, TEAL, claude_symbol,
-                          esc, find_chrome, footer_at, record_build)
+                          INK, MUTED, OLIVE, PAPER, REPO, RULE, TEAL,
+                          claude_symbol, esc, find_chrome, footer_at,
+                          record_build)
 
 W, H = 1000, 640
 PAD = 70
@@ -51,6 +52,15 @@ PAD = 70
 #: Every GIF is derived from the guide PDFs, so they carry the same
 #: sourcing line the cards and cheat sheets do.
 SOURCE_NOTE = "Facts drawn from the official Anthropic exam guides"
+
+#: For frames that also state something the guides do not. Only the Associate
+#: replacement grammar needs it: the guides publish both blueprints and map
+#: neither onto the other, so "renamed", "removed" and the 5/1/1 split are all
+#: read from archive/2026-11-edition/README.md. A frame making that claim
+#: under the line above would put this repository's reading in Anthropic's
+#: mouth.
+ARCHIVE_NOTE = ("Weights from the official exam guides; domain fates from "
+                "this repository's archive")
 
 HOLD = 14
 MOVE = 30
@@ -422,7 +432,7 @@ def delta_chip(w_old, w_new):
 
 
 def revision_gif(slug, exit_n=0, hold_before=READ_BEFORE_MS,
-                 hold_after=READ_AFTER_MS):
+                 hold_after=READ_AFTER_MS, footer="ftr"):
     """Weights travelling from the November blueprint to the current one.
 
     Only built for an exam whose domains survived the revision, which
@@ -489,7 +499,7 @@ def revision_gif(slug, exit_n=0, hold_before=READ_BEFORE_MS,
         inner += state_labels(u, tail)
 
         body = chrome("December 2026 revision") + fading(inner, shot)
-        body.append(f'<use href="#ftr" y="{H - 92}"/>')
+        body.append(f'<use href="#{footer}" y="{H - 92}"/>')
         frames.append(body)
         durations.append(ms)
     return frames, durations
@@ -566,7 +576,7 @@ def archive_fates(slug):
 
 
 def replacement_gif(slug, exit_n=0, hold_before=READ_BEFORE_MS,
-                    hold_after=READ_AFTER_MS):
+                    hold_after=READ_AFTER_MS, footer="ftr-archive"):
     """A blueprint whose domains cannot be mapped across the revision.
 
     Associate Foundations went from seven domains to six, and exactly one
@@ -665,7 +675,7 @@ def replacement_gif(slug, exit_n=0, hold_before=READ_BEFORE_MS,
         inner += state_labels(u, tail)
 
         body = chrome("December 2026 revision") + fading(inner, shot)
-        body.append(f'<use href="#ftr" y="{H - 92}"/>')
+        body.append(f'<use href="#{footer}" y="{H - 92}"/>')
         frames.append(body)
         durations.append(ms)
     return frames, durations
@@ -677,7 +687,7 @@ def revision_frames(slug, **kw):
     return build(slug, **kw)
 
 
-def reel_title_card(slugs, exit_n=EXIT_N):
+def reel_title_card(slugs, exit_n=EXIT_N, footer="ftr"):
     """The reel opens by naming what is about to change."""
     lines = []
     for slug in slugs:
@@ -715,7 +725,7 @@ def reel_title_card(slugs, exit_n=EXIT_N):
                 inner.append("</g>")
             y += 76
         body = chrome("December 2026 revision") + fading(inner, shot)
-        body.append(f'<use href="#ftr" y="{H - 92}"/>')
+        body.append(f'<use href="#{footer}" y="{H - 92}"/>')
         frames.append(body)
         durations.append(ms)
     return frames, durations
@@ -732,10 +742,14 @@ def revision_reel_gif():
     """
     slugs = revised_slugs()
     assert slugs, "no revised editions are mirrored, so there is no reel"
-    frames, durations = reel_title_card(slugs)
+    # One footer for the whole reel. It contains the Associate segment, so
+    # the reel as a whole does rest on the archive, and a credit line that
+    # changed text between exams would read as a glitch in the one piece of
+    # the frame that is meant to hold still.
+    frames, durations = reel_title_card(slugs, footer="ftr-archive")
     for slug in slugs:
         f, d = revision_frames(slug, exit_n=EXIT_N, hold_before=2200,
-                               hold_after=2800)
+                               hold_after=2800, footer="ftr-archive")
         frames += f
         durations += d
     return frames, durations
@@ -743,6 +757,7 @@ def revision_reel_gif():
 
 def weights_tour_gif():
     """Each current paper's weights in turn, for someone still choosing."""
+    footer = "ftr"
     frames, durations = [], []
     for slug in ORDER:
         f = facts(slug)
@@ -758,7 +773,7 @@ def weights_tour_gif():
         )
         track_x, maxw = chart_layout([name for _, name, _ in doms])
         body += weight_rows(rows, track_x, maxw)
-        body.append(f'<use href="#ftr" y="{H - 92}"/>')
+        body.append(f'<use href="#{footer}" y="{H - 92}"/>')
         frames.append(body)
         durations.append(2600)
     return frames, durations
@@ -797,6 +812,7 @@ def pacing_gif():
     so the limit mark sits at the same x on each and the overrun is simply the
     part of the lower bar past it.
     """
+    footer = "ftr"
     long_slug = next(s for s in ORDER if facts(s)["total"] == 70)
     short_slug = next(s for s in ORDER if facts(s)["total"] != 70)
     fl, fs = facts(long_slug), facts(short_slug)
@@ -850,7 +866,7 @@ def pacing_gif():
         body += row(ROW2, done2, fs["seconds"], wrong_min,
                     f"Practiced on the shorter {fs['total']} item paper", TEAL,
                     f"{over:.0f} minutes over")
-        body.append(f'<use href="#ftr" y="{H - 92}"/>')
+        body.append(f'<use href="#{footer}" y="{H - 92}"/>')
         return body
 
     frames, durations = [], []
@@ -868,7 +884,16 @@ def pacing_gif():
 def stacked_svg(frames):
     """All frames in one tall SVG, one per band, for a single Chrome call."""
     total = H * len(frames)
-    defs = (f'<defs><g id="ftr">{footer_at(PAD, W - PAD, 0, SOURCE_NOTE)}</g></defs>')
+    # Both footers are defined whether or not a given GIF uses the second;
+    # an unreferenced <g> in <defs> renders nothing and costs nothing.
+    for note in (SOURCE_NOTE, ARCHIVE_NOTE):
+        room = (W - PAD) - (PAD + 54 + text_width(REPO, 13.5)) - 24
+        assert text_width(note, 12) <= room, (
+            f"this footer note is {text_width(note, 12):.0f}px wide and would "
+            f"run into the repository line, which leaves {room:.0f}px: {note}")
+    defs = (f'<defs><g id="ftr">{footer_at(PAD, W - PAD, 0, SOURCE_NOTE)}</g>'
+            f'<g id="ftr-archive">'
+            f'{footer_at(PAD, W - PAD, 0, ARCHIVE_NOTE)}</g></defs>')
     bands = "".join(
         f'<g transform="translate(0,{i * H})">{"".join(f)}</g>'
         for i, f in enumerate(frames))
