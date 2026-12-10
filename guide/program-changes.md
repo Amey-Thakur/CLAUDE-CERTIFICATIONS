@@ -47,6 +47,8 @@ published both editions of each guide and asked candidates to prepare from the
 one matching their exam date: "Exams taken on or after December 7 will include
 updated content, so prepare with the guide that matches your exam date."
 
+![Animated reel of the three blueprints that changed on 7 December 2026, each in turn. Associate Foundations, whose seven domains were replaced by six with no mapping stated between them. Developer Foundations, whose domains survived, so each weight travels from its November value to its current one, the largest being Eval, Testing, and Debugging rising from 2.6 to 10 percent. Architect Professional, whose largest move is Stakeholder Communication and Lifecycle Management falling from 14 to 7 percent.](../.github/assets/gif-revision-reel.gif "The three blueprints revised on 7 December 2026, each in turn")
+
 Each revised guide is version 1.1, effective 7 December 2026, and its document
 control page records the change as "Revised objectives, descriptions, and
 sample items".

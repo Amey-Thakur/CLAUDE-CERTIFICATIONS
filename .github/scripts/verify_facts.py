@@ -32,6 +32,9 @@ except ImportError:
     print("  pymupdf is required: pip install pymupdf")
     sys.exit(2)
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_comparison import domains  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 TRACKS = {
@@ -382,6 +385,90 @@ def scenario_names():
     return problems, checked
 
 
+def domain_lists():
+    """Every exam page's blueprint, in all three places it is stated.
+
+    Each page says the same thing three times: a weight table, a mermaid pie,
+    and a numbered prose list. A reader takes any one of them as the
+    blueprint, so all three are checked against the guide, and against each
+    other by construction.
+
+    Checked as a sequence rather than as a set, so a page cannot pass by
+    naming the right domains in the wrong order or by pairing a real name
+    with another domain's weight. The weight checks elsewhere in this file
+    look for each published percentage somewhere in the prose, which a page
+    listing 20% beside the wrong domain passes without complaint.
+
+    The pie is drawn heaviest first, ties in guide order, because that is how
+    a reader scans it; the other two follow the guide's own numbering.
+    """
+    problems, checked = [], 0
+    for track in TRACKS:
+        body = (ROOT / track / "README.md").read_text(encoding="utf-8")
+        section = re.search(r"(?ms)^## Skills measured\n(.*?)(?=^## )", body)
+        if not section:
+            problems.append(f"{track}: README.md has no Skills measured section")
+            continue
+        block = section.group(1)
+
+        want = [(name, float(weight)) for _, name, weight in domains(track)]
+        by_weight = sorted(want, key=lambda p: (-p[1], [n for n, _ in want].index(p[0])))
+
+        table = [(" ".join(n.split()), float(w)) for n, w in re.findall(
+            r"(?m)^\| *\d+ *\| *([^|]+?) *\| *(\d+(?:\.\d+)?)% *\|", block)]
+        pie = [(" ".join(n.split()), float(w)) for n, w in re.findall(
+            r'(?m)^ *"([^"]+)" *: *(\d+(?:\.\d+)?) *$', block)]
+        # Two prose shapes. Three pages run a numbered list of sentences,
+        # "1. **Task Definition and Prompting.** Applying prompt structure
+        # to ..."; the other two run a heading per domain that repeats the
+        # guide's own wording, "**Domain 1: Agents and Workflows (17%)**",
+        # and so states a weight a third time.
+        prose = [(" ".join(n.split()), float(w)) for _, n, w in re.findall(
+            r"(?m)^\*\*Domain (\d+): (.+?) \((\d+(?:\.\d+)?)%\)\*\*", block)]
+        if not prose:
+            prose = [(" ".join(n.split()), None) for n in re.findall(
+                r"(?m)^\d+\. \*\*(.+?)\.\*\*", block)]
+
+        shapes = [("weight table", table, want),
+                  ("pie chart", pie, by_weight),
+                  ("prose list", prose, want)]
+        if not any(found for _, found, _ in shapes):
+            problems.append(
+                f"{track}: the Skills measured section states no domains in "
+                f"any shape this check can read")
+            continue
+        # Developer Professional states its weights in the pie alone, with no
+        # table, which is a layout choice rather than an omission. What must
+        # not happen is a page stating its weights nowhere, or naming its
+        # domains without describing them.
+        if not (table or pie):
+            problems.append(
+                f"{track}: the Skills measured section states no domain "
+                f"weights, in a table or a pie")
+        if not prose:
+            problems.append(
+                f"{track}: the Skills measured section names domains but "
+                f"describes none of them")
+
+        for shape, found, expected in shapes:
+            if not found:
+                continue
+            if [n for n, _ in found] != [n for n, _ in expected]:
+                problems.append(
+                    f"{track}: the {shape} names {[n for n, _ in found]}, "
+                    f"and the guide gives {[n for n, _ in expected]}")
+                continue
+            for (name, got), (_, should) in zip(found, expected):
+                # The prose list carries no weight of its own, and nothing
+                # requires it to.
+                if got is not None and got != should:
+                    problems.append(
+                        f"{track}: the {shape} gives '{name}' {got:g}% and "
+                        f"the guide gives {should:g}%")
+            checked += len(found)
+    return problems, checked
+
+
 def main():
     problems, checked = [], 0
 
@@ -456,6 +543,10 @@ def main():
     scenario_problems, scenario_checked = scenario_names()
     problems.extend(scenario_problems)
     checked += scenario_checked
+
+    domain_problems, domain_checked = domain_lists()
+    problems.extend(domain_problems)
+    checked += domain_checked
 
     problems.extend(shared_tables())
     revised_problems, revised_checked = revised_pages()

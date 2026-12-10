@@ -70,6 +70,8 @@ Summary of what each domain tests. The full objective lists are in section 6 of 
 
 ## What changed on 7 December 2026
 
+![Animated chart of the Associate Foundations blueprint before and after 7 December 2026. The seven domains of the November blueprint leave the frame and the six current domains arrive in their place, rather than each bar moving to a new value, because the guides state no mapping between the two editions. Troubleshooting and Optimization, 10 percent, is marked as removed on the way out. Configuration and Knowledge Management is the one name that survived, now 15 percent.](../.github/assets/gif-revision-associate-foundations.gif "The seven November domains of Associate Foundations giving way to the six current ones")
+
 Everything above describes the exam **as it is sat now**. This section records what it replaced, for anyone who studied from the previous blueprint or sat the paper before that date. The superseded guide is mirrored here as [exam-guide-2026-11.pdf](exam-guide-2026-11.pdf "The superseded November 2026 exam guide, as a PDF"), version 1.1, effective November 2026. My notes for that edition are kept verbatim in [the November archive](../archive/2026-11-edition/associate-foundations-notes.md), with a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints.
 
 | | Until 6 December 2026 | Now |
