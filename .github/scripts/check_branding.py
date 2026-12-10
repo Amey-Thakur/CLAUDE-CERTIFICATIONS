@@ -18,7 +18,7 @@ What is checked, for every SVG the generators write:
 The sourcing line is checked against a list rather than merely for existence,
 because the failure this is really guarding against is a near-miss: a second
 wording of the same sentence that reads fine alone and looks wrong beside its
-neighbour. Add a genuinely new wording to NOTES below when a card needs one.
+neighbor. Add a genuinely new wording to NOTES below when a card needs one.
 
 The GIFs are not checked here. They are not written as SVG, and their frames
 are already fingerprinted by build_gifs.py --check, which covers the footer

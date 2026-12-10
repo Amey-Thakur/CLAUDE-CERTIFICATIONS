@@ -46,6 +46,11 @@ STEMS = re.compile(r"\b\w*(" + "|".join(WORDS) + r")\w*\b", re.I)
 #: Every -ise form, before the American ones are subtracted.
 FAMILY = re.compile(r"\b[A-Za-z]{3,}?is(?:ations?|e|ed|es|ing|ers?)\b")
 
+#: Every -our form, likewise. The stem list above happened to name behaviour
+#: and colour, which hid the fact that the rest of the family, honour, favour,
+#: rigour, endeavour and a dozen more, had nothing watching it at all.
+FAMILY_OUR = re.compile(r"\b[A-Za-z]{2,}our(?:s|ed|ing|able|ably)?\b")
+
 #: Words American English spells with an s. Extend this when a real word is
 #: reported; do not loosen FAMILY.
 AMERICAN = frozenset("""
@@ -66,11 +71,15 @@ raised raiser raises raising revise revised revises revising rise risen
 rises riser risers supervise supervised supervises supervising surmise
 surmised surprise surprised surprises surprising televise televised
 treatise treatises underpromise underpromising wise wiser wises
+amour amours contour contoured contouring contours detour detoured detours
+dour devour devoured devouring devours flour floured flours four fours
+glamour hour hours our paramour paramours pour poured pouring pours
+sour soured souring sours troubadour troubadours velour your
 """.split())
 
 
 def american(word):
-    """True when this -ise form is correct American English."""
+    """True when this -ise or -our form is correct American English."""
     low = word.lower()
     if low in AMERICAN:
         return True
@@ -106,7 +115,8 @@ def main():
             # place once: two lines for one word reads like two problems.
             seen = set()
             for m in list(STEMS.finditer(line)) + [
-                    m for m in FAMILY.finditer(line)
+                    m for rx in (FAMILY, FAMILY_OUR)
+                    for m in rx.finditer(line)
                     if not american(m.group(0))]:
                 at = (m.start(), m.group(0))
                 if at not in seen:
@@ -122,7 +132,7 @@ def main():
               "AMERICAN in this script.")
         return 1
     print(f"  spelling is uniform: {len(WORDS)} watched stems and the whole "
-          f"-ise family, across {files} files")
+          f"-ise and -our families, across {files} files")
     return 0
 
 

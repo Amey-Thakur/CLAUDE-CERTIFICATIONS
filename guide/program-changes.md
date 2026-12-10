@@ -14,6 +14,31 @@ Every entry below is dated, says what changed, and says who it still affects.
 
 ## 2026
 
+### December 8: AI Fluency for Scientists, and the catalog reaches twenty-nine
+
+**AI Fluency for Scientists (beta)** is on
+[Claude Academy](https://academy.claude.com/courses/ai-fluency-for-scientists),
+taking the catalog to twenty-nine. Forty lessons over about three hours,
+applying the Delegation, Description, Discernment and Diligence framework to
+life-sciences research: getting help analyzing sensitive data without sharing
+the data, asking for answers you can check with the code, assumptions and
+sources shown, and handing off a whole workflow then testing whether you can
+trust the result. The course page gives each lesson as two to seven minutes and
+says most of them are hands-on exercises in Claude.
+
+It carries no completion badge, which its own page states, and it issues no
+certificate either. That makes it the second course in the catalog to hand back
+nothing on completion, after AI Fluency for pK-12 Train the Trainer, and it is
+why the certificate and badge galleries are shorter than the catalog they are
+drawn from. Both courses were completed; neither had anything to issue.
+
+**Who this affects.** Associate candidates most directly, since the AI Fluency
+Framework and its four competencies underpin objectives in every domain of that
+blueprint, and this is the first course to work them through on research data
+rather than general knowledge work. It is not listed as prep for any exam, so
+the exam guides remain the authoritative scope. The beta label is the course
+page's own.
+
 ### December 7: three exams are rewritten
 
 Anthropic revised **Associate – Foundations**, **Developer – Foundations** and

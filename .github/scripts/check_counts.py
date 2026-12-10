@@ -35,6 +35,23 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 COURSES = ROOT / "guide" / "courses.md"
 SKIP_DIRS = {"_site", "site-src", ".git", "node_modules"}
 
+#: Counts in this repository's prose are written as words as often as digits,
+#: and every pattern below once matched digits only. That is how three copies
+#: of the certificates paragraph went on saying "twenty-eight courses" after
+#: the catalog reached twenty-nine: nothing was looking at the spelled form.
+_ONES = "one two three four five six seven eight nine".split()
+WORD_NUMS = {"twenty": 20, "thirty": 30, "forty": 40}
+for _tens, _base in (("twenty", 20), ("thirty", 30)):
+    for _i, _word in enumerate(_ONES, 1):
+        WORD_NUMS[f"{_tens}-{_word}"] = _base + _i
+SPELLED = "|".join(sorted(WORD_NUMS, key=len, reverse=True))
+
+
+def as_int(token):
+    """A count written either as digits or as words."""
+    return int(token) if token.isdigit() else WORD_NUMS[token.lower()]
+
+
 # (regex, which count the captured number must equal, what the phrase means)
 PATTERNS = [
     (r"(\d+)\s+official\s+courses?", "published", "official courses"),
@@ -66,6 +83,21 @@ PATTERNS = [
      "the bank's size"),
     (r"(\d+)\s+courses?\s+behind\s+these\s+certifications", "taken",
      "courses behind the certifications"),
+
+    # Spelled-out claims. Each is anchored on its surrounding words rather
+    # than on "N courses" alone, because "twenty-eight badges across
+    # twenty-seven courses" is a true statement about the badged courses and
+    # a bare spelled-out rule would fail it.
+    (rf"all\s+({SPELLED})\s+things\s+claude\s+academy\s+publishes",
+     "published", "everything the Academy publishes, spelled out"),
+    (rf"certification\s+program[\s\S]{{0,160}}?\*\*\s+({SPELLED})\s+courses",
+     "published", "the course count after the gallery headline, spelled out"),
+    (rf"(?:{SPELLED})\s+of\s+the\s+({SPELLED})\s+issued\s+a\s+completion",
+     "published", "how many courses issued a badge, spelled out"),
+    # Deliberately not guarded: "the catalog grew to twenty-seven" and its
+    # siblings in the changelog. Those are dated entries recording what the
+    # catalog held in that month, so they are right to disagree with today's
+    # count, and a rule matching them failed three true statements at once.
 ]
 
 
@@ -142,7 +174,7 @@ def main():
                 if re.match(r'\s*"[^"]*mock-exam-\d+\.md"\s*:', line):
                     continue
                 checked += 1
-                got = int(m.group(1))
+                got = as_int(m.group(1))
                 if got != want[key]:
                     line_no = text[:m.start()].count(chr(10)) + 1
                     frag = " ".join(m.group(0).split())

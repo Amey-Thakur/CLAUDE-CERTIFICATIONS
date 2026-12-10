@@ -25,9 +25,9 @@
     ".github/assets/flashcard-back.png": "711c96fbfb926bed",
     ".github/assets/flashcard-front.png": "47056c6f1f73f0c5",
     ".github/assets/roadmap.png": "a92d484fd0bd73fa",
-    ".github/scripts/build_companion.py": "6de557cdbb1e1bc1",
+    ".github/scripts/build_companion.py": "852bc7f277358016",
     ".github/scripts/build_images.py": "b7ebfc29712739a0",
-    "certificates/README.md": "97f61c0c2643b61a",
+    "certificates/README.md": "2aad2aa5b95dcaa5",
     "certificates/ai-capabilities-and-limitations.pdf": "a22715defa331fad",
     "certificates/ai-fluency-for-builders.pdf": "c921bafd2180996e",
     "certificates/ai-fluency-for-creative-work.pdf": "eef01f6723a7ccc5",
@@ -81,7 +81,7 @@
     "certificates/teaching-ai-fluency.pdf": "a71b70345e7cd436",
     "flashcards.tsv": "c34705eb4ca0ee05",
     "guide/glossary.md": "22aa0ac795897322",
-    "question-bank.json": "6614dde5f44d6f71"
+    "question-bank.json": "0ee733a6152c67c4"
   },
   "gifs": {
     ".github/scripts/build_comparison.py": "8bb7dc7df0d8fa1c",

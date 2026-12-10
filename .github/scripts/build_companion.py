@@ -512,6 +512,27 @@ def hard_won_page(label):
       </div>''', label)
 
 
+def uncredentialed_courses():
+    """(track, course) for each completed course that issued nothing to show.
+
+    Read from the catalog, which is also where the cover's course count comes
+    from, so the two can never disagree again. They did: the cover counted 29
+    courses from the catalog while this page built its listing from
+    certificates and badges alone and named 27. The two it could not see are
+    the two that issued neither a certificate nor a badge. A course that was
+    completed belongs on the page whatever it handed back.
+    """
+    text = (ROOT / "guide" / "courses.md").read_text(encoding="utf-8")
+    track, out = None, []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            track = line[3:].strip()
+        elif line.startswith("|") and "issues no certificate or badge" in line:
+            out.append((track, line.split("|")[1].strip()))
+    assert out, "no uncredentialed course found; has the catalog wording changed?"
+    return out
+
+
 def proof_page(label):
     """The certificates behind the companion, grouped as the gallery groups them.
     Names and groupings are read from the gallery so the page cannot drift.
@@ -582,6 +603,19 @@ def proof_page(label):
             if title == badge["track"]:
                 groups[i] = (title, names + [badge["title"]], slugs)
                 break
+    # Everything issued is now accounted for, so what the listing still lacks
+    # is the courses that issued nothing. Counted before they are added, since
+    # afterwards they are indistinguishable from the rest.
+    issued = sum(len(n) for _t, n, _s in groups)
+    for track, name in uncredentialed_courses():
+        if any(name in names for _t, names, _s in groups):
+            continue
+        for i, (title, names, slugs) in enumerate(groups):
+            if title == track:
+                groups[i] = (title, names + [name], slugs)
+                break
+        else:
+            raise SystemExit(f"no track named {track!r} for course {name!r}")
     total = sum(len(n) for _t, n, _s in groups)
 
     def block(title, names, span=1):
@@ -617,10 +651,11 @@ def proof_page(label):
            paragraphs here are kept short for that reason: the margin has to
            survive the widest fallback, not just the font on the machine that
            happens to render the PDF. -->
-      <p class="lead muted" style="max-width:230mm">Every course and tutorial in the official Claude Academy
-      curriculum, completed before this companion was written. {total} issued something to show:
-      {certs} carry a Skilljar verification record and {badged} carry a Claude Academy badge on
-      Anthropic\'s own domain, {shown} badges in all because one course issued two.</p>
+      <p class="lead muted" style="max-width:230mm">All {total} courses and tutorials in the official Claude
+      Academy curriculum, every one completed before this companion was written. {issued} issued
+      something to show: {certs} carry a Skilljar verification record and {badged} carry a Claude
+      Academy badge on Anthropic\'s own domain, {shown} badges in all because one course issued
+      two. The other {total - issued} issue neither, and are listed here on the same footing.</p>
 
       <p style="margin:0 0 1.5mm;font-size:8.2pt;letter-spacing:0.06em;
       text-transform:uppercase;color:#8a857c;font-weight:600">The {shown} Claude Academy badges</p>
@@ -628,7 +663,7 @@ def proof_page(label):
       gap:2mm;width:{GRID_MM}mm">{tiles}</div>
 
       <p style="margin:2.5mm 0 1.5mm;font-size:8.2pt;letter-spacing:0.06em;
-      text-transform:uppercase;color:#8a857c;font-weight:600">The {total} courses and tutorials behind them</p>
+      text-transform:uppercase;color:#8a857c;font-weight:600">The {total} courses and tutorials completed</p>
       <div style="display:grid;grid-template-columns:repeat({columns},1fr);
       column-gap:7mm">{listing}</div>
 
