@@ -50,19 +50,19 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Manually reformat each response
 - D. State the format explicitly, including the number of bullets and their maximum length
 
-**7.** Which of these is the strongest signal that a Claude-generated claim needs verification before use?
+**7.** An analyst receives a long, fluent answer about a market, produced quickly and written in confident technical language. It reports a market share of thirty-four percent and attributes it to a named research firm. The analyst has to decide what to check before using any of it. Which is the strongest signal that a claim needs verification?
 
-- A. The claim is a specific number, date, or citation that would matter if wrong
-- B. The answer is long
-- C. The answer was produced quickly
-- D. The answer uses technical vocabulary
+- A. The claim is a specific number, date, or citation that would matter if it turned out to be wrong.
+- B. The answer is long, and length increases the number of places an error could be sitting unnoticed.
+- C. The answer was produced quickly, which suggests less consideration went into each of its individual parts.
+- D. The answer uses technical vocabulary, which can lend unwarranted authority to a claim nobody has checked.
 
-**8.** A manager wants to know whether Claude can "replace our weekly reporting process." What is the most useful response?
+**8.** A manager asks whether Claude can replace the team's weekly reporting process. That process pulls figures from two systems, writes commentary on them, checks the commentary against the previous week's, and is signed off by the department head before it circulates. What is the most useful response?
 
-- A. Yes, automation is what AI is for
-- B. A breakdown of which reporting steps Claude can draft or summarize, which need human judgment or system access, and what the review step would be
-- C. No, reporting requires human oversight
-- D. A recommendation to hire a consultant
+- A. Yes, since drafting and summarizing of exactly this kind is the work these tools are built to take on.
+- B. A breakdown of which steps Claude can draft or summarize, which need human judgment or system access, and what the review step would be.
+- C. No, since a report that goes to a department head needs human oversight from the first step through to the last.
+- D. A recommendation to bring in a consultant who can assess the process before any part of it is automated.
 
 **9.** You are configuring a Project that several colleagues will use for consistent client communications. What belongs in the Project instructions rather than in each individual prompt?
 
@@ -85,19 +85,19 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Whether colleagues are using different browsers
 - D. Whether the prompt should be longer
 
-**12.** For which task is a Project with persistent instructions and knowledge clearly better than a one-off chat?
+**12.** Someone is deciding which of four tasks justifies setting up a Project with persistent instructions and knowledge rather than using a one-off chat. The four are looking up a synonym, checking a single fact, rewriting one email, and producing a monthly report. For which is a Project clearly the better choice?
 
-- A. Asking for a synonym
-- B. A monthly report that follows the same structure and draws on the same reference documents
-- C. Checking a single fact
-- D. Rewriting one email
+- A. Asking for a synonym, where saved instructions would keep the register consistent with the choices made previously.
+- B. A monthly report that follows the same structure and draws on the same reference documents every time it is produced.
+- C. Checking a single fact, where attached knowledge gives the answer a source that can be pointed to afterwards.
+- D. Rewriting one email, where instructions about tone would save describing the house style over again each time.
 
-**13.** Which practice best reduces the risk of sharing an inaccurate Claude output with a customer?
+**13.** A support team sends Claude-assisted replies to customers. One recent reply stated a warranty period that was wrong, read perfectly well, and was sent after a quick check of its tone. The team wants a practice that would have caught it before it went out. Which best reduces the risk of sharing an inaccurate output with a customer?
 
-- A. Reading the output for tone before sending
-- B. Sending it with a note that AI assisted
-- C. Verifying the claims that would cause harm if wrong, then having a second person review customer-facing material
-- D. Using the largest available model
+- A. Reading the output for tone before sending, so that anything reading oddly is caught and looked at a second time.
+- B. Sending it with a note that AI assisted in the drafting, so the customer knows what weight to give it.
+- C. Verifying the claims that would cause harm if wrong, then having a second person review anything customer-facing.
+- D. Using the largest available model, which is wrong less often on factual questions of the kind customers ask.
 
 **14.** You want Claude to help redesign a slow approval process rather than just speed up its current steps. Which prompt direction fits that goal?
 
@@ -106,12 +106,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. "What do other companies do for approvals?"
 - D. "Here are the current approval steps and where delays occur. Propose two redesigns: one that keeps the current structure and one that reorders or removes steps, with the tradeoffs of each."
 
-**15.** Which situation most clearly calls for escalating to a technical colleague rather than solving it yourself?
+**15.** Four requests arrive on the same morning: a prompt that needs restructuring, an output whose tone is wrong, a Project whose knowledge is out of date, and a proposal to connect Claude directly to the company's internal order database. Which most clearly calls for escalating to a technical colleague rather than handling it yourself?
 
-- A. A request to connect Claude directly to the company's internal order database through an integration
-- B. A prompt that needs better structure
-- C. An output with the wrong tone
-- D. A Project that needs its knowledge updated
+- A. The proposal to connect Claude directly to the internal order database through an integration, which changes what the system can reach.
+- B. The prompt that needs better structure, since a badly structured prompt is what produces unusable output in the first place.
+- C. The output with the wrong tone, since tone is the first thing a customer notices in anything that is sent to them.
+- D. The Project whose knowledge is out of date, since stale knowledge quietly produces confident answers that are wrong.
 
 ---
 

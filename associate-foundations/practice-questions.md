@@ -80,12 +80,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**7. Workflow Design and Integration.** A department head asks you whether Claude could "handle our customer onboarding." What is the right first move?
+**7. Workflow Design and Integration.** A department head asks whether Claude could handle customer onboarding. Onboarding runs identity checks against an internal system, drafts a welcome pack, answers the customer's setup questions, and credits an opening balance. You are asked for a view before any work starts. What is the right first move?
 
-- A. Say yes and start building immediately
-- B. Map the onboarding steps, identify which involve drafting, summarizing, or lookup that Claude does well, and which need human judgment or system access it does not have
-- C. Say no, since onboarding involves customer data
-- D. Forward the question to Anthropic support
+- A. Say yes and start building immediately, since the drafting and the question-answering are clearly within reach already.
+- B. Map the onboarding steps, identify which involve drafting, summarizing, or lookup that Claude does well, and which need human judgment or system access it does not have.
+- C. Say no, since onboarding handles customer data and that puts the whole process outside what can reasonably be delegated.
+- D. Forward the question to Anthropic support, who can advise on what the product is actually able to do here.
 
 <details><summary>Answer and rationale</summary>
 
@@ -210,12 +210,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**17. Workflow Design and Integration.** Which task in a monthly reporting process is the weakest candidate for delegation to Claude?
+**17. Workflow Design and Integration.** A monthly reporting process has four tasks left to assign. One drafts the narrative from agreed figures, one reformats last month's report into a new template, one extracts the top five variances from a spreadsheet export, and one decides which underperforming account goes to the executive team. Which is the weakest candidate for delegation to Claude?
 
-- A. Drafting the narrative summary from agreed figures
-- B. Reformatting last month's report into the new template
-- C. Extracting the top five variances from a spreadsheet export
-- D. Deciding which underperforming account to escalate to the executive team
+- A. Drafting the narrative summary from figures that have already been agreed and will not change afterwards.
+- B. Reformatting last month's report into the new template the team adopted at the start of this quarter.
+- C. Extracting the top five variances from a spreadsheet export that is produced the same way every month.
+- D. Deciding which underperforming account to escalate to the executive team in this month's review.
 
 <details><summary>Answer and rationale</summary>
 
@@ -236,12 +236,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**19. Workflow Design and Integration.** When is it appropriate to keep a human approval step in an otherwise automated Claude workflow?
+**19. Workflow Design and Integration.** A workflow that drafts and issues customer credit notes is being automated. The team is deciding whether to keep its approval step. One view is that approval should always remain; another is that it should be dropped once the workflow has run cleanly for a month. When is it appropriate to keep a human approval step?
 
-- A. Always, since automation is inherently risky
-- B. When the action is hard to reverse or carries external consequences
-- C. Only while the workflow is new, then remove it
-- D. Never, because approval steps defeat the purpose of automation
+- A. Always, since any automated action carries risk that someone should be reviewing before it is allowed to take effect.
+- B. When the action is hard to reverse or carries external consequences, which is where the check earns what it costs.
+- C. Only while the workflow is new, after which the step can be removed once it has run long enough to prove itself.
+- D. Never, since an approval step reintroduces exactly the delay that automating the workflow was meant to remove.
 
 <details><summary>Answer and rationale</summary>
 
@@ -262,12 +262,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**21. Responsible Use, Data Protection, and Governance.** Which statement about instructing a model not to do something is accurate?
+**21. Responsible Use, Data Protection, and Governance.** A team adds a line to its system prompt telling the model never to quote a customer's account balance, and it holds throughout testing. A reviewer asks what happens when a customer's own message asks for the balance in an unusual way, and whether repeating the line would make it firmer. Which statement about instructing a model not to do something is accurate?
 
-- A. An instruction in the prompt is an enforceable control
-- B. Instructions are enforceable if placed in a system prompt
-- C. Instructions are enforceable if repeated several times
-- D. An instruction shapes behavior but does not guarantee it, so controls belong outside the prompt
+- A. An instruction in the prompt is an enforceable control, which is why it held throughout the team's testing.
+- B. Instructions become enforceable once they are placed in a system prompt rather than in a user message.
+- C. Instructions become enforceable if they are repeated several times at different points in the prompt.
+- D. An instruction shapes behavior but does not guarantee it, so a control that must hold belongs outside the prompt.
 
 <details><summary>Answer and rationale</summary>
 
@@ -288,12 +288,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**23. Responsible Use, Data Protection, and Governance.** When is disclosing that AI assisted a piece of work most clearly warranted?
+**23. Responsible Use, Data Protection, and Governance.** A team is settling a disclosure practice. The cases in front of them are an internal summary nobody will act on, a reference letter for a former colleague, an externally published report, and a draft produced under a policy that says nothing about AI at all. When is disclosing that AI assisted a piece of work most clearly warranted?
 
-- A. Whenever any AI tool touched the work at any stage
-- B. When the audience's judgment of the work depends on how it was produced
-- C. Only when the output is published externally
-- D. Only when a written policy requires it
+- A. Whenever any AI tool touched the work at any stage, since consistency is what makes a disclosure practice credible.
+- B. When the audience's judgment of the work depends on how it was produced.
+- C. Only when the output is published externally, since that is the setting where provenance can actually be checked.
+- D. Only when a written policy requires it, since practice should follow what the organization has already agreed.
 
 <details><summary>Answer and rationale</summary>
 
@@ -340,12 +340,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**27. Task Definition and Prompting.** Which detail most improves a prompt asking Claude to review a document?
+**27. Task Definition and Prompting.** A prompt asks Claude to review a supplier contract. Successive versions have added the word thorough, attached three similar contracts for comparison, and asked for the output as a numbered list. The reviews still pass over the clauses the legal team cares about. Which detail most improves the prompt?
 
-- A. Stating that the review should be thorough
-- B. Stating what the review is for and what would count as a problem
-- C. Attaching several similar documents for comparison
-- D. Asking for the review as a numbered list
+- A. Stating that the review should be thorough, so that nothing in the contract is passed over lightly.
+- B. Stating what the review is for and what would count as a problem, so the model knows what it is looking for.
+- C. Attaching several similar contracts for comparison, so the model can see what ordinary terms look like.
+- D. Asking for the review as a numbered list, so that each finding is separated and can be worked through in turn.
 
 <details><summary>Answer and rationale</summary>
 
@@ -366,12 +366,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**29. Capability, Model, and Context Selection.** When does working in a Claude project make more sense than an API integration?
+**29. Capability, Model, and Context Selection.** A team is choosing between working in a Claude Project and building an API integration. The work is a quarterly competitive review: a handful of analysts reading sources, trying angles, and revising as they learn, with the result going into a slide deck by hand afterwards. When does a Project make more sense than an integration?
 
-- A. When the volume is high and predictable
-- B. When the output must be inserted into another system automatically
-- C. When the task must run on a schedule
-- D. When the work is exploratory and done by people rather than systems
+- A. When the volume is high and predictable, so that the same work runs through at a steady and known rate.
+- B. When the output must be inserted into another system automatically as soon as it has been produced.
+- C. When the task must run on a schedule, without anyone being present to start it off each time.
+- D. When the work is exploratory and done by people rather than systems.
 
 <details><summary>Answer and rationale</summary>
 
@@ -392,12 +392,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**31. Configuration and Knowledge Management.** What belongs in a project's knowledge rather than in individual prompts?
+**31. Configuration and Knowledge Management.** A Project supports a recurring risk review. Candidates for its knowledge include today's specific question, the methodology every review follows, a preferred length for one particular report, and a document being looked at only this week. What belongs in the Project's knowledge rather than in an individual prompt?
 
-- A. The specific question being asked today
-- B. Material that every conversation in the project should be able to draw on
-- C. The preferred output length for one report
-- D. A one-off document being reviewed this week
+- A. The specific question being asked today, so that the Project opens with the task already in view.
+- B. Material that every conversation in the Project should be able to draw on.
+- C. The preferred output length for one report, so that the formatting does not have to be restated each time.
+- D. A one-off document being reviewed this week, so that it is available without attaching it again to each message.
 
 <details><summary>Answer and rationale</summary>
 
@@ -418,12 +418,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**33. Configuration and Knowledge Management.** How should project knowledge be treated as the underlying material changes?
+**33. Configuration and Knowledge Management.** A Project's knowledge was curated six months ago from a policy site that has changed twice since. The answers it produces remain plausible and are occasionally wrong in ways nobody has yet noticed. The team is deciding on a maintenance practice. How should project knowledge be treated as the underlying material changes?
 
-- A. It updates automatically from the source systems
-- B. It only needs review when answers are visibly wrong
-- C. It should be rebuilt from scratch each quarter
-- D. It must be maintained deliberately, because it does not update itself
+- A. It updates automatically from the source systems it was originally drawn from, so no maintenance is needed.
+- B. It only needs review at the point when the answers it produces turn out to be visibly wrong.
+- C. It should be rebuilt from scratch each quarter, so that nothing stale is able to survive for long.
+- D. It must be maintained deliberately, because it does not update itself.
 
 <details><summary>Answer and rationale</summary>
 

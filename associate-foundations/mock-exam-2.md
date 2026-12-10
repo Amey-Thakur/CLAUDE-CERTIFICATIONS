@@ -32,12 +32,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Ask Claude to provide a source and keep whatever it returns
 - D. Remove the figure and note that it could not be verified
 
-**4.** Which of these is the strongest candidate to hand to Claude in a monthly close process?
+**4.** A finance team is choosing which part of its monthly close to hand to Claude. The close involves agreeing the figures, writing commentary on the variances, deciding which variances warrant investigation, approving the journal entries, and signing off the reconciliation. Which is the strongest candidate to hand over?
 
-- A. Approving the final journal entries
-- B. Drafting the variance commentary from figures that are already agreed
-- C. Deciding which variances require investigation
-- D. Signing off the reconciliation
+- A. Approving the final journal entries, which is a judgment the team makes the same way every month against the same rules.
+- B. Drafting the variance commentary from figures that have already been agreed, which is writing over inputs that are settled.
+- C. Deciding which variances require investigation, which follows thresholds the team has already written down and agreed.
+- D. Signing off the reconciliation, which is a check against figures that are already available in the system to compare.
 
 **5.** A workflow produces good output but nobody uses it. What should be examined first?
 
@@ -53,12 +53,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Theme analysis is unreliable on anonymized data
 - D. Free text can still identify people through specific details, so review before sending is still needed
 
-**7.** Who should decide whether a Claude-assisted output is fit to send to a customer?
+**7.** A Claude-assisted reply is ready to go to a customer. The prompt was written by a junior colleague, the workflow was approved by the team's manager last quarter, and the model, asked to assess its own draft, reported no concerns with it. Who should decide whether the output is fit to send?
 
-- A. The person accountable for the customer relationship
-- B. Whoever wrote the prompt
-- C. The model, if asked to assess its own output
-- D. Nobody, if the workflow was approved in advance
+- A. The person accountable for the customer relationship, since accountability for the outcome rests with them either way.
+- B. Whoever wrote the prompt, since they understand better than anyone what the output was meant to achieve.
+- C. The model, if it is asked to assess its own output against the request that was originally given to it.
+- D. Nobody further, since the workflow itself was reviewed and approved in advance for precisely this purpose.
 
 **8.** A prompt works well until the input document is much longer than usual, when quality drops. What is the most likely explanation?
 
@@ -81,12 +81,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Use the smallest model that meets the accuracy requirement, since latency is the binding constraint
 - D. Increase the context supplied
 
-**11.** What is the correct reading of a model's published benchmark score when choosing for a specific business task?
+**11.** A team is choosing a model to classify support tickets into twelve internal categories. One candidate leads a published benchmark by several points, and the team also holds two thousand of its own labeled tickets. What is the correct reading of that published score when choosing for this task?
 
-- A. It predicts performance on your task
-- B. It is a general signal that does not substitute for evaluating on your own task
-- C. It is irrelevant
-- D. It determines the price you should expect to pay
+- A. It predicts performance on this task, since a model that leads a benchmark leads on work of a comparable kind.
+- B. It is a general signal that does not substitute for evaluating the candidates on the team's own task and data.
+- C. It is irrelevant, since a public benchmark has no bearing at all on a private classification problem like this.
+- D. It determines the price the team should expect to pay, since benchmark position and cost per token move together.
 
 **12.** Two teams keep separate copies of the same reference documents in their own projects. What is the main risk?
 
@@ -95,12 +95,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Slower responses
 - D. The model becomes confused between projects
 
-**13.** What is the right first step when setting up a project for a recurring task?
+**13.** Someone is setting up a Project for a recurring compliance summary. The options being weighed are uploading every document the team owns, writing the longest instruction they can manage, adding documents as questions come up, and working out first what the task actually needs. What is the right first step?
 
-- A. Decide what the task needs to know every time, and add only that
-- B. Upload every document the team owns
-- C. Write the longest possible instruction
-- D. Add documents as questions come up, without review
+- A. Decide what the task needs to know every time, and add only that, so the knowledge in the Project stays relevant to it.
+- B. Upload every document the team owns, so that nothing the task might one day need is ever missing when it is wanted.
+- C. Write the longest possible instruction, so that every eventuality the task runs into has been covered somewhere in advance.
+- D. Add documents as questions come up, without review, so that the knowledge grows to match the demand actually seen.
 
 **14.** A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?
 

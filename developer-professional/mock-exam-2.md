@@ -106,12 +106,12 @@ A second timed practice exam in the official style, with no questions shared wit
 - C. Network congestion affecting all traffic
 - D. The context window is too small
 
-**15.** After an incident, what converts it into prevention rather than a story?
+**15.** A production agent mis-routed three hundred support tickets over a weekend because a tool began returning stale data. The team has written a postmortem, held a review, and apologized to the affected customers. The same class of fault could recur next month and nothing in place would catch it any sooner. What converts the incident into prevention?
 
-- A. A postmortem document
-- B. Regression evaluations covering the failure, plus monitoring that would have caught it earlier
-- C. A team meeting
-- D. An apology to the customer
+- A. A postmortem document recording what happened, why it happened, and what the team concluded from working through it.
+- B. Regression evaluations covering the failure, plus monitoring that would have caught it earlier than a weekend of mis-routing did.
+- C. A team meeting to walk through the timeline, so that everyone involved shares the same understanding of what occurred.
+- D. An apology to the affected customers, which begins to restore the trust the incident cost the team with them.
 
 ---
 

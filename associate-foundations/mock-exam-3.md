@@ -39,12 +39,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Automate it and measure adoption afterwards
 - D. Split it across more people
 
-**5.** Which sequencing is correct when introducing Claude to a recurring team process?
+**5.** A team wants to bring Claude into its weekly client-reporting process, which has six steps of varying difficulty. One person proposes automating the whole thing at once and refining afterwards; another wants to begin with the hardest step, because that is where the most time would be saved. How should the introduction be sequenced?
 
-- A. Automate the whole process, then refine
-- B. Start with the step that is bounded and checkable, prove it, then extend
-- C. Start with the hardest step, since it has most value
-- D. Let each person adopt it however they prefer
+- A. Automate the whole process, then refine it once there is something running end to end that the team can look at.
+- B. Start with the step that is bounded and checkable, prove that it works, and then extend from there to the rest.
+- C. Start with the hardest step, since that is where the greatest amount of time stands to be saved by the change.
+- D. Let each person adopt it however they prefer, so that the approach which works best emerges from what people do.
 
 **6.** A policy forbids sending customer data to external services. A colleague asks Claude to summarize a customer email. What applies?
 
@@ -53,12 +53,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Nothing, because the output stays internal
 - D. The policy, since the email is customer data
 
-**7.** What is the correct response to a request that a model output be presented as human-written to a customer?
+**7.** A colleague asks you to send a Claude-drafted account review to a client presented as entirely your own work. The draft is good, you edited it substantially, and the team has no written policy on disclosure either way. What is the correct response to the request?
 
-- A. Decline to misrepresent it, and raise the disclosure question with whoever owns the relationship
-- B. Comply, since the customer cares about quality not provenance
-- C. Comply if the output was heavily edited
-- D. Comply and record the decision internally
+- A. Decline to misrepresent it, and raise the disclosure question with whoever owns the client relationship.
+- B. Comply, since what the client cares about is the quality of the review rather than how it came to be written.
+- C. Comply, on the grounds that the draft was edited heavily enough that it now counts as your own work anyway.
+- D. Comply, and record the decision internally so that there is a record of how the review was actually produced.
 
 **8.** A prompt asks for a recommendation and gets a balanced discussion instead. What is the most likely cause?
 
@@ -67,12 +67,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. The prompt did not state that a single recommendation with a reason was required
 - D. The input was too short
 
-**9.** What is the most effective way to get output pitched at the right level for a specific audience?
+**9.** A first draft of a technical summary is too dense for the board that will read it. Three attempts have asked for it to be clearer, then shorter, then in simpler words, and each moved it a little without fixing the problem. What is the most effective way to get output pitched at the right level?
 
-- A. Ask for it to be clear
-- B. Ask for a shorter response
-- C. Ask for simpler words
-- D. Name the audience and what they already know
+- A. Ask for it to be clear, since clarity is the quality this draft is most obviously missing at the moment.
+- B. Ask for a shorter response, since density tends to resolve itself once there is simply less material to get through.
+- C. Ask for simpler words, since vocabulary is what puts a non-specialist reader off a summary of this kind.
+- D. Name the audience and what they already know, so that the model has a level to pitch the writing at.
 
 **10.** A colleague uses the largest model for every task including formatting. What should you point out?
 
@@ -81,26 +81,26 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. That matching the model to the work saves cost without losing anything on simple tasks
 - D. That formatting should be done manually
 
-**11.** When does the choice of interface matter more than the choice of model?
+**11.** A team's Claude-assisted workflow produces good answers that nobody uses. People paste in partial context because gathering the rest is tedious, and the output arrives in a chat window that nobody returns to at the point the work is actually done. When does the choice of interface matter more than the choice of model?
 
-- A. Never, the model determines the outcome
-- B. When the obstacle is how people supply context and act on output, not the quality of the answer
-- C. Only for very large teams
-- D. Only when cost is constrained
+- A. Never, since it is the model that determines the quality of the outcome whatever happens to surround it.
+- B. When the obstacle is how people supply context and act on output, rather than the quality of the answer itself.
+- C. Only for very large teams, where the number of people involved makes the workflow itself the limiting factor.
+- D. Only when cost is constrained, since the interface is what governs how many calls end up being made.
 
-**12.** What is the risk of adding a document to project knowledge without removing the version it replaces?
+**12.** A Project's knowledge holds a pricing policy from March. The April revision is uploaded alongside it and the March file is left in place. Answers afterwards sometimes quote the old discount tiers and sometimes the new ones, with nothing to mark which is which. What is the risk of leaving the superseded version there?
 
-- A. Both versions can be drawn on, producing answers that mix current and superseded material
-- B. Storage cost
-- C. Slower responses
-- D. The project will refuse to answer
+- A. Both versions can be drawn on, producing answers that mix current and superseded material without flagging that they have.
+- B. Storage cost, which grows with every superseded document that is never removed from the Project after it is replaced.
+- C. Slower responses, because the model has more material to read through before it can answer anything at all.
+- D. The Project will refuse to answer, because it cannot resolve the contradiction between the two files it holds.
 
-**13.** Which is the better test of whether something belongs in project knowledge?
+**13.** Someone is deciding whether a document belongs in a Project's knowledge. It is long, it was created last week, and it is marked confidential. None of those three facts has settled the question for the team, who keep arriving at different answers. Which is the better test of whether something belongs there?
 
-- A. Whether every conversation in the project would benefit from it
-- B. Whether it is long enough to be worth uploading
-- C. Whether it was recently created
-- D. Whether it is confidential
+- A. Whether every conversation in the Project would benefit from having it available to draw on.
+- B. Whether it is long enough that uploading it saves more effort than pasting the relevant part in would.
+- C. Whether it was created recently, since the most recent material is the most likely to still be relevant.
+- D. Whether it is confidential, since a Project keeps sensitive material together in one controlled place.
 
 **14.** A previously reliable prompt now returns shorter answers than before. What is worth checking first?
 

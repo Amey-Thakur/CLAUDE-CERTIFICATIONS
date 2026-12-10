@@ -71,12 +71,12 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 - C. A single platform only
 - D. Doubling the rate limit on both
 
-**10.** Which observation would most clearly indicate context growth rather than a traffic increase?
+**10.** Spend on a Claude-backed feature has doubled month over month. Latency at the median is up, output length per response is slightly down, and nobody can yet say whether more people are using the feature or each request has grown larger. Which observation would most clearly indicate context growth rather than a traffic increase?
 
-- A. Total spend rising
-- B. Input tokens per request rising while request count is flat
-- C. Output tokens per request falling
-- D. Latency rising at p50
+- A. Total spend rising, since cost tracks the number of tokens the feature consumes across everything it is asked to do.
+- B. Input tokens per request rising while the request count stays flat, since that separates the size of a request from their number.
+- C. Output tokens per request falling, since a shorter answer suggests the input has crowded out the room left to respond in.
+- D. Latency rising at the median, since a request carrying more context takes proportionally longer for the model to process.
 
 **11.** An agent's tool returns 50,000 tokens of raw JSON on most calls. What is the better design?
 
@@ -92,12 +92,12 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 - C. The measurement window is too short
 - D. Users are mistaken
 
-**13.** A prompt-injection red-team exercise should be designed to test what, primarily?
+**13.** A team is scoping a prompt-injection red-team exercise against an agent that reads inbound customer email and can issue refunds without review. Proposals on the table include testing whether the model can be made to swear, how quickly it answers under load, and whether its system prompt can be extracted. What should the exercise primarily test?
 
-- A. Whether the model can be made to say something rude
-- B. Whether untrusted content can cause the agent to use a capability against the operator's intent
-- C. How fast the model responds under attack
-- D. Whether the system prompt leaks
+- A. Whether the model can be made to say something rude, since offensive output is the failure a customer would report first.
+- B. Whether untrusted content can cause the agent to use a capability against the operator's intent, such as issuing a refund.
+- C. How fast the model responds while under attack, since degraded latency is often the first visible sign that one is underway.
+- D. Whether the system prompt leaks, since an attacker who can read it is able to craft a far more effective injection.
 
 **14.** You want to decide whether a running workflow should become agentic. What evidence settles it?
 
