@@ -34,7 +34,7 @@ If your organization is not a partner, it can [apply](https://claude.com/partner
 
 Take the courses, which are free and open to you, and build something. Then if you join a partner organization later, you sit the exam already prepared rather than starting from zero.
 
-Everything in this repository works without a partner account: the [study guides](../README.md#the-certifications), the [398 practice questions](quiz.md), the [183 flashcards](flashcards.md), the [exam simulator](exam-simulator.md) and the [printable companion](../README.md). Only the proctored exam is gated.
+Everything in this repository works without a partner account: the [study guides](../README.md#the-certifications), the [409 practice questions](quiz.md), the [183 flashcards](flashcards.md), the [exam simulator](exam-simulator.md) and the [printable companion](../README.md). Only the proctored exam is gated.
 
 **Which Claude certification should I take first?**
 
@@ -96,7 +96,7 @@ For both Developer papers, yes. For Architect Foundations, you need to read code
 
 No. There was one on the previous platform and it was retired in the June 2026 migration to Pearson. The official sample questions inside each exam guide are the only official items that exist.
 
-That absence is why this repository exists. It carries [398 original practice questions](quiz.md) with a rationale on every one, three timed mock exams for each of the five certifications, and a [full-length exam simulator](exam-simulator.md) that runs the real item count against a 120-minute countdown and reports a scaled score with percent correct by domain. All of it is written against the public blueprints, and none of it is exam content.
+That absence is why this repository exists. It carries [409 original practice questions](quiz.md) with a rationale on every one, three timed mock exams for each of the five certifications, and a [full-length exam simulator](exam-simulator.md) that runs the real item count against a 120-minute countdown and reports a scaled score with percent correct by domain. All of it is written against the public blueprints, and none of it is exam content.
 
 **Where can I find Claude certification dumps?**
 
@@ -198,7 +198,7 @@ No. The official program lives on [Anthropic Partner Academy](https://anthropic-
 
 **What is in it?**
 
-Study guides and the mirrored official exam guide for all five certifications, the maintainer's study notes, a one-page cheat sheet each, 398 original practice questions with rationales, three timed mock exams per certification, 183 flashcards that import into Anki, a progress tracker, a full-length exam simulator, and a 36-page printable companion for working on paper.
+Study guides and the mirrored official exam guide for all five certifications, the maintainer's study notes, a one-page cheat sheet each, 409 original practice questions with rationales, three timed mock exams per certification, 183 flashcards that import into Anki, a progress tracker, a full-length exam simulator, and a 36-page printable companion for working on paper.
 
 It exists three ways: [a repository to read](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS), [a website to search](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/), and one file to print.
 

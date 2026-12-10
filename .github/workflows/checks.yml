@@ -16,12 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Lint markdown
-        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff  # v24.2.0
+        uses: DavidAnson/markdownlint-cli2-action@36744e48c825cb8d549f6353f8837505de1922c7  # v25.1.0
         with:
           globs: "**/*.md"
           config: .github/.markdownlint.jsonc
       - name: Spell check
-        uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579  # v2.2
+        uses: codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a  # v2.4.3
         with:
           skip: "*.pdf,*.png,./.git"
 
@@ -51,7 +51,7 @@ jobs:
       # simulator's tests are the only thing here that needs it, and a guard
       # that depends on an unpinned runtime is a guard that will one day fail
       # for a reason nobody can reproduce.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Compile every script

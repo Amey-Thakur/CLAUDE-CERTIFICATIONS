@@ -100,7 +100,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The five exams compared](guide/exam-comparison.md), every figure for all five papers side by side
 - [The 29 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
-- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 398 original questions
+- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 409 original questions
 - [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
 
 <a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: 56 of 60 scored items correct on Developer Foundations, a scaled score of 940 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first" width="100%"></a>

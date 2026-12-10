@@ -249,7 +249,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**20. Responsible Use, Data Protection, and Governance.** A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?
+**20. Responsible Use, Data Protection, and Governance.** A colleague proposes pasting a customer list into a prompt to draft personalized outreach. What is the correct handling?
 
 - A. Proceed, since the prompt is not stored anywhere permanent
 - B. Ask Claude to keep the names confidential
@@ -258,7 +258,7 @@ Thirty-five original practice questions written for this repository against the 
 
 <details><summary>Answer and rationale</summary>
 
-**C.** Working on anonymised data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage (A) are not a control, an instruction to the model (B) is not a safeguard, and deleting afterwards (D) does not undo the disclosure.
+**C.** Working on anonymized data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage (A) are not a control, an instruction to the model (B) is not a safeguard, and deleting afterwards (D) does not undo the disclosure.
 
 </details>
 
@@ -310,7 +310,7 @@ Thirty-five original practice questions written for this repository against the 
 
 <details><summary>Answer and rationale</summary>
 
-**C.** Concrete limits are checkable and reproducible in a way that adjectives are not. “Be concise” (A) is interpreted differently each run, summarising afterwards (B) adds a step and a second failure point, and a smaller model (D) trades accuracy for brevity.
+**C.** Concrete limits are checkable and reproducible in a way that adjectives are not. “Be concise” (A) is interpreted differently each run, summarizing afterwards (B) adds a step and a second failure point, and a smaller model (D) trades accuracy for brevity.
 
 </details>
 
@@ -453,7 +453,46 @@ Thirty-five original practice questions written for this repository against the 
 
 <details><summary>Answer and rationale</summary>
 
-**B.** Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model (A) or the prompt (C) assumes the model is the bottleneck, and abandoning (D) discards a process that already produces acceptable output.
+**B.** Locating the actual delay comes before optimizing anything, and in practice the surrounding steps often dominate. Changing the model (A) or the prompt (C) assumes the model is the bottleneck, and abandoning (D) discards a process that already produces acceptable output.
+
+</details>
+
+**36. Responsible Use, Data Protection, and Governance.** A team wants to install a third-party Skill from outside your organization to reformat client deliverables. It would run against documents that include client names and commercial terms. How should this be classified?
+
+- A. Appropriate, because reformatting is a low-risk clerical task
+- B. Inappropriate, because no third-party Skill may touch client material
+- C. Appropriate with safeguards, once what the Skill can access and send has been established and the material has been limited accordingly
+- D. Appropriate, provided the team deletes the documents afterwards
+
+<details><summary>Answer and rationale</summary>
+
+**C.** The task itself is benign and the exposure is not, so the question is what the Skill can reach and where anything it reads can go, which is a thing to establish rather than assume. Once that is known the material can be scoped to match, which is what the middle classification exists for. Judging it on the task alone (A) ignores the data. A blanket prohibition (B) is a policy this scenario does not state and would rule out a usable control. Deleting afterwards (D) does not affect what was exposed in the meantime.
+
+</details>
+
+**37. Responsible Use, Data Protection, and Governance.** You need statistics from a spreadsheet of employee records. The analysis requires the file itself, since the calculation runs over the rows. The file includes names, salaries, and home addresses. What is the appropriate way to proceed?
+
+- A. Upload the file as it is, since the analysis needs the real rows
+- B. Describe the spreadsheet in the prompt and ask for the statistics
+- C. Remove the columns the calculation does not use, then upload
+- D. Upload it in a chat with memory turned off
+
+<details><summary>Answer and rationale</summary>
+
+**C.** What the calculation needs is the columns it operates on, and nothing obliges the rest to travel with them: salaries may be required where names and addresses are not, and dropping those reduces the exposure without changing the result. Uploading as-is (A) sends identifying detail the task never asked for. Describing the file (B) cannot produce statistics over rows the model has not got. Turning off memory (D) governs retention between conversations and not what is sent in this one.
+
+</details>
+
+**38. Responsible Use, Data Protection, and Governance.** Your policy requires that AI-assisted client advice be reviewed by a named person before it is sent. Reviewing a quarter's work, you find most advice was reviewed, and the unreviewed items all came from two people who say they did not know the requirement applied to drafts. What distinguishes the right corrective action here?
+
+- A. Tighten the policy, since it evidently permits too much
+- B. This is a training gap rather than a policy gap, so the fix is making the requirement known and checkable at the point of sending
+- C. Remove the review requirement, since most work passed anyway
+- D. Treat it as individual misconduct by the two people involved
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The policy said the right thing and two people did not know it reached their drafts, which is a failure of communication rather than of drafting, and rewriting the text (A) does not reach anyone who had not read it. The distinction matters because the two call for different work: a policy gap is closed by changing the rule, a training gap by making the rule known where the decision is made. Dropping the requirement (C) treats a compliance rate as evidence the control is unnecessary. Misconduct (D) does not fit people acting on an understanding nobody corrected.
 
 </details>
 

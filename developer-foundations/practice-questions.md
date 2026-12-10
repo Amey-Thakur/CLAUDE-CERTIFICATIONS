@@ -199,7 +199,7 @@ Thirty-five original practice questions written for this repository against the 
 
 **16. Applications and Integration.** A long-running conversation eventually exceeds the context window. What is the appropriate design response?
 
-- A. Summarise earlier turns into a compact running state and carry that forward
+- A. Summarize earlier turns into a compact running state and carry that forward
 - B. Truncate the oldest turns and continue
 - C. Increase the maximum output tokens
 - D. Start a new conversation with no history

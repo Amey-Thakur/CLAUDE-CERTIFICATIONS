@@ -329,7 +329,7 @@ Thirty-five original practice questions written for this repository against the 
 
 **26. Prompt Engineering & Structured Output.** Which practice most improves consistency across a long-running structured extraction job?
 
-- A. Randomising the order of documents
+- A. Randomizing the order of documents
 - B. Increasing the output token limit
 - C. Running each document twice
 - D. Fixing the prompt, the schema, and the model version, and recording them with the output
@@ -370,7 +370,7 @@ Thirty-five original practice questions written for this repository against the 
 
 - A. With a description warning the model to be careful
 - B. So that it requires more parameters
-- C. So that authorisation and confirmation are enforced outside the model
+- C. So that authorization and confirmation are enforced outside the model
 - D. So that it is declared last
 
 <details><summary>Answer and rationale</summary>
@@ -382,7 +382,7 @@ Thirty-five original practice questions written for this repository against the 
 **30. Tool Design & MCP Integration.** A tool returns a large payload that consumes most of the context window. What is the right change?
 
 - A. Increase the context window
-- B. Summarise the payload with a second model call
+- B. Summarize the payload with a second model call
 - C. Call the tool less often
 - D. Return only what the task needs, with a way to request more detail
 
@@ -454,6 +454,110 @@ Thirty-five original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **A.** Health is defined by whether the system accomplishes the task and how it fails when it does not. Tokens (B), latency (C), and call counts (D) are cost and behavior signals that say nothing about correctness.
+
+</details>
+
+**36. Support resolution agent: Agentic Architecture & Orchestration.** Your agent loop decides it is finished by checking whether Claude's reply contains a phrase such as "I have resolved this". Tickets occasionally end with a tool call left unexecuted. What is the correct loop control?
+
+- A. Add more completion phrases to the check so fewer are missed
+- B. Continue while stop_reason is tool_use and stop when it is end_turn
+- C. Cap the loop at five iterations and return whatever is there
+- D. Ask Claude at each turn whether it considers the task complete
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The API already states the turn's status, and the loop's job is to read it: tool_use means a tool was requested and must be executed and returned, end_turn means the turn is complete. Reading the prose for completion phrases (A, and the habit the problem describes) infers a mechanical fact from natural language, which is why a requested tool went unexecuted. An iteration cap (C) is a backstop against runaway loops, not a stopping condition. Asking the model (D) adds a turn and still yields prose to parse.
+
+</details>
+
+**37. Multi-agent research: Agentic Architecture & Orchestration.** Your coordinator's prompt tells it to delegate searches to a research subagent, but at run time it never spawns one and answers from its own context instead. The subagent is defined correctly. What should you check first?
+
+- A. Whether the coordinator's model is capable enough to delegate
+- B. Whether the subagent's system prompt is too long
+- C. Whether the coordinator's allowedTools includes Task
+- D. Whether the subagent has been invoked recently enough to be cached
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Spawning a subagent is a tool call, so the coordinator needs that tool available: without Task in allowedTools there is no mechanism to delegate with, and an instruction to delegate cannot create one. The symptom fits exactly, since the model complies as best it can by answering directly. Model capability (A) and prompt length (B) would degrade the delegation rather than remove it, and there is no invocation cache of the kind (D) describes.
+
+</details>
+
+**38. Multi-agent research: Agentic Architecture & Orchestration.** A synthesis subagent is asked to write up findings from a prior analysis subagent. Its output is fluent but omits most of what the analysis found and invents connective detail. The analysis subagent's own output was complete and correct. What explains this?
+
+- A. The synthesis subagent needs a larger context window
+- B. The analysis subagent's findings were never passed into the synthesis subagent's prompt, so it had nothing to work from
+- C. Synthesis should be done by the coordinator rather than a subagent
+- D. The two subagents should share one conversation history
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Subagents run with isolated context and do not inherit the coordinator's history or each other's output, so anything a subagent must reason over has to appear in its own prompt. Given an instruction to synthesize and no findings, a fluent invention is the expected result. A larger window (A) holds nothing extra if nothing was sent. Moving the work (C) does not address what was passed, and shared history (D) is not how subagents are isolated.
+
+</details>
+
+**39. Multi-agent research: Agentic Architecture & Orchestration.** Six independent searches must run before synthesis. Each is self-contained and none depends on another's result. Your coordinator currently issues one Task call per turn and waits. What change makes this concurrent?
+
+- A. Reduce the six searches to three broader ones
+- B. Emit all six Task calls in a single coordinator response
+- C. Raise the coordinator's token budget so it can hold more at once
+- D. Give each search subagent a shorter system prompt
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Parallelism comes from the shape of the response: several Task calls emitted together are dispatched together, whereas one per turn serializes them however independent they are. Merging the searches (A) trades coverage for a speedup that is available without it. A larger budget (C) and shorter prompts (D) change cost and latency per subagent, not whether they overlap.
+
+</details>
+
+**40. Support resolution agent: Agentic Architecture & Orchestration.** Your agent must verify a customer's identity with get_customer before it may call process_refund. The system prompt says so clearly, and in the large majority of runs the agent complies. Audit finds a small number of refunds issued without a prior verification. What is the right fix?
+
+- A. State the ordering requirement more emphatically and repeat it
+- B. Add an example of the correct order to the prompt
+- C. Block process_refund programmatically until get_customer has returned a verified customer ID
+- D. Review refunds after the fact and reverse any that were unverified
+
+<details><summary>Answer and rationale</summary>
+
+**C.** A prompt instruction is guidance with a non-zero failure rate, and a financial operation gated on identity is exactly where that rate is unacceptable. A prerequisite enforced outside the model cannot be reasoned past. Emphasis (A) and an example (B) move the rate without bounding it, which is the whole problem. After-the-fact reversal (D) accepts the breach and then tries to undo it, which is not the same as preventing it.
+
+</details>
+
+**41. Multi-agent research: Agentic Architecture & Orchestration.** Asked to survey a broad topic, your coordinator splits it into eight narrow, precisely worded subtopics and delegates one to each subagent. Each subagent returns good material, but reviewers say the survey misses whole areas of the field. What is the flaw?
+
+- A. Eight subagents is too many for a coordinator to aggregate
+- B. The subagents should have been given the same subtopic for redundancy
+- C. Decomposition that narrow leaves the gaps between subtopics uncovered, and no subagent is responsible for noticing
+- D. The subagents need access to each other's results
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Partitioning a broad question into narrow slices makes each slice tractable and makes the spaces between them nobody's job, which is why the parts can all be good while the whole is incomplete. The remedy is a coordinator that evaluates the assembled result for gaps and re-delegates against them. The count (A) is not the issue. Identical subtopics (B) buy duplication instead of coverage, and cross-subagent access (D) addresses attribution rather than scope.
+
+</details>
+
+**42. Support resolution agent: Agentic Architecture & Orchestration.** Three backend MCP tools return dates in three different formats. Your agent reasons correctly about each in isolation but compares them wrongly when a ticket involves two systems. You would rather not change the backends. What is the appropriate place to fix it?
+
+- A. Describe each tool's date format in the system prompt and ask the model to convert
+- B. Normalize the dates in a hook that intercepts tool results before they reach the model
+- C. Add a separate conversion tool the model can call when it needs one
+- D. Ask for dates in the output format and let the model infer the rest
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Format reconciliation is deterministic work, and a hook on tool results does it the same way every time before the model ever sees the discrepancy. Describing the formats (A) asks the model to perform a conversion on every comparison, which is the step that is failing. A conversion tool (C) still depends on the model noticing it is needed. Specifying the output format (D) does not touch the inputs being compared.
+
+</details>
+
+**43. Support resolution agent: Agentic Architecture & Orchestration.** When your agent escalates a dispute to a human, the handoff is a short free-text summary. Agents receiving them repeatedly re-ask the customer for details the agent already had. What should the handoff carry?
+
+- A. A transcript of the entire conversation, so nothing is lost
+- B. A structured payload with the customer's details, the root cause established so far, and the recommended action
+- C. A confidence score for the agent's own diagnosis
+- D. A link to the agent's trace for the human to read
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The receiving human needs what was established and what is proposed, in named fields they can act on without reconstructing it, which is what stops the re-asking. A full transcript (A) and a trace link (D) both hand over the raw material and leave the reconstruction to be done again. A confidence score (C) describes the diagnosis without conveying it.
 
 </details>
 

@@ -46,11 +46,11 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Whether the prompt is long enough
 - D. Whether more people need training
 
-**6.** A team wants to paste anonymised customer feedback into Claude for theme analysis. What remains a risk after names are removed?
+**6.** A team wants to paste anonymized customer feedback into Claude for theme analysis. What remains a risk after names are removed?
 
-- A. Nothing, since anonymisation removes the risk entirely
+- A. Nothing, since anonymization removes the risk entirely
 - B. The model may store the text permanently
-- C. Theme analysis is unreliable on anonymised data
+- C. Theme analysis is unreliable on anonymized data
 - D. Free text can still identify people through specific details, so review before sending is still needed
 
 **7.** Who should decide whether a Claude-assisted output is fit to send to a customer?
@@ -127,7 +127,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 | 3 | D | Output Evaluation and Quality Control | An unverifiable claim should not be presented as fact, and a labeled gap is honest. A blanket disclaimer (A) does not address the specific figure, an unfounded estimate (B) misrepresents it, and a citation produced on demand (C) needs the same verification |
 | 4 | B | Workflow Design and Integration | Drafting from agreed inputs is bounded and checkable. Approval (A), sign-off (D), and the decision about what to investigate (C) all carry accountability |
 | 5 | B | Workflow Design and Integration | Adoption usually fails on fit with the existing process rather than on output quality. Model (A) and prompt length (C) address quality that is already acceptable, and training (D) treats a symptom |
-| 6 | D | Responsible Use, Data Protection, and Governance | Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete (A) is the error tested, and neither storage assumptions (B) nor reliability (C) is the governance issue here |
+| 6 | D | Responsible Use, Data Protection, and Governance | Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymization as complete (A) is the error tested, and neither storage assumptions (B) nor reliability (C) is the governance issue here |
 | 7 | A | Responsible Use, Data Protection, and Governance | Accountability for the outgoing communication decides the question. Prompt authorship (B) is incidental, self-assessment (C) is not independent, and prior approval of a workflow (D) does not review this instance |
 | 8 | C | Task Definition and Prompting | Dilution across a much longer input is the usual cause of this pattern. The model has not changed (A), prompt length (B) is not the variable that changed, and length alone is not determinative (D) |
 | 9 | D | Task Definition and Prompting | Consistency across a set comes from holding the instruction and the output shape constant. Model size (A) does not create consistency, one long conversation (B) invites drift, and sampling (C) is a review policy rather than a design |

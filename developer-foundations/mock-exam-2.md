@@ -36,7 +36,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 
 - A. Raise the model's context limit
 - B. Change the tool to return only the fields the task needs
-- C. Summarise the JSON with a second model call
+- C. Summarize the JSON with a second model call
 - D. Call the tool less frequently
 
 **5.** Which condition warrants a retry with backoff rather than surfacing an error?

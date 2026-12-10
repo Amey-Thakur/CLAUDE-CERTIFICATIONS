@@ -2,7 +2,7 @@
 
 There is no official practice exam, and the [exam NDA](policies.md#confidentiality) forbids sharing real questions. What remains, and works well, is generating your own practice from the published blueprints using Claude itself. The questions Claude produces are practice aids in the official style, not leaked items, which keeps this method both effective and clean.
 
-The fastest way to test yourself is the [practice engine](quiz.md): a shuffled, timed, scored exam drawn from all 398 questions, in the browser or from a terminal. It reorders questions and options on every run, so nothing can be memorized by position.
+The fastest way to test yourself is the [practice engine](quiz.md): a shuffled, timed, scored exam drawn from all 409 questions, in the browser or from a terminal. It reorders questions and options on every run, so nothing can be memorized by position.
 
 To sit a paper at its real length under real conditions, use the [exam simulator](exam-simulator.md): the item count your exam actually carries, a 120-minute deadline that does not pause, and a score report with percent correct by domain.
 

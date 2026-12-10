@@ -229,7 +229,7 @@ def revised_pages():
             checked += 1
             # "Solution Design & Architecture" became "Solution Design and
             # Architecture" in the revision, and the comparison table uses one
-            # name column for both editions, so compare on a normalised form.
+            # name column for both editions, so compare on a normalized form.
             def plain(s):
                 return (s.lower().replace(" & ", " and ").replace(",", "")
                         .replace("  ", " ").strip())

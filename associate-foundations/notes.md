@@ -227,7 +227,7 @@ output quality has shifted, attribute the degradation to the responsible layer.
 The candidate layers are a closed list: instructions, knowledge freshness, Skill
 versions, and accumulated memory. This is a diagnostic objective, and the method
 is to isolate one layer at a time rather than rebuild everything. Worth
-practising, because nothing in the old blueprint tested it this directly.
+practicing, because nothing in the old blueprint tested it this directly.
 
 ## Recall list
 

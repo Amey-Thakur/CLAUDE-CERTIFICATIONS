@@ -34,7 +34,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 **4.** A requirement is stated as make it as accurate as possible. What should the architect do?
 
-- A. Choose the largest model and optimise from there
+- A. Choose the largest model and optimize from there
 - B. Establish the accuracy the use case actually needs and what an error costs
 - C. Build the most complex design the budget allows
 - D. Defer the question until after the pilot

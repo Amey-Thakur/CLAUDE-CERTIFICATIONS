@@ -46,9 +46,9 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Start with the hardest step, since it has most value
 - D. Let each person adopt it however they prefer
 
-**6.** A policy forbids sending customer data to external services. A colleague asks Claude to summarise a customer email. What applies?
+**6.** A policy forbids sending customer data to external services. A colleague asks Claude to summarize a customer email. What applies?
 
-- A. Nothing, because summarising is not sending
+- A. Nothing, because summarizing is not sending
 - B. The policy only if the customer is named
 - C. Nothing, because the output stays internal
 - D. The policy, since the email is customer data
@@ -122,12 +122,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 | # | Answer | Domain | Why |
 | :---: | --- | --- | --- |
-| 1 | C | Output Evaluation and Quality Control | Verification does not generalise from one claim to the others. Treating it as a proxy for the whole (A, B) is the error tested, and naming a source (D) does not verify the remaining claims |
+| 1 | C | Output Evaluation and Quality Control | Verification does not generalize from one claim to the others. Treating it as a proxy for the whole (A, B) is the error tested, and naming a source (D) does not verify the remaining claims |
 | 2 | A | Output Evaluation and Quality Control | A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it (B) ignores the reason, and neither prompt length (C) nor model choice (D) is indicated |
 | 3 | D | Output Evaluation and Quality Control | Retrieving the evidence and reading it keeps the judgment with you. A summary (A) and a direct verdict (B) hand the judgment to the model, and a confidence score (C) is not evidence |
 | 4 | B | Workflow Design and Integration | Automating unnecessary work makes waste faster. Proceeding regardless (A, C) skips the question, and redistributing it (D) does not address whether it is needed |
 | 5 | B | Workflow Design and Integration | A bounded first step produces evidence and trust cheaply. Full automation first (A) risks everything at once, the hardest step (C) is the least likely to succeed early, and uncoordinated adoption (D) produces drift |
-| 6 | D | Responsible Use, Data Protection, and Governance | Submitting the content is the act the policy governs. Framing it as summarising (A) or by where the output goes (C) misreads the policy, and it is not limited to named individuals (B) |
+| 6 | D | Responsible Use, Data Protection, and Governance | Submitting the content is the act the policy governs. Framing it as summarizing (A) or by where the output goes (C) misreads the policy, and it is not limited to named individuals (B) |
 | 7 | A | Responsible Use, Data Protection, and Governance | Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing (C) and internal records (D) do not make the representation true, and quality (B) is not the point |
 | 8 | C | Task Definition and Prompting | Output shape follows the instruction, and no decision was requested. Incapability (A) is not the issue, and neither temperature (B) nor input length (D) determines whether a recommendation is given |
 | 9 | D | Task Definition and Prompting | Naming the reader and their prior knowledge is what calibrates level. Clarity (A), length (B), and vocabulary (C) are consequences rather than the instruction |

@@ -2,7 +2,7 @@
  "exams": {
   "associate-foundations": {
    "title": "Claude Certified Associate - Foundations",
-   "count": 80
+   "count": 83
   },
   "developer-foundations": {
    "title": "Claude Certified Developer - Foundations",
@@ -14,7 +14,7 @@
   },
   "architect-foundations": {
    "title": "Claude Certified Architect - Foundations",
-   "count": 80
+   "count": 88
   },
   "architect-professional": {
    "title": "Claude Certified Architect - Professional",
@@ -312,7 +312,7 @@
    "exam": "associate-foundations",
    "source": "practice",
    "domain": "Responsible Use, Data Protection, and Governance",
-   "question": "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
+   "question": "A colleague proposes pasting a customer list into a prompt to draft personalized outreach. What is the correct handling?",
    "options": {
     "A": "Proceed, since the prompt is not stored anywhere permanent",
     "B": "Ask Claude to keep the names confidential",
@@ -320,7 +320,7 @@
     "D": "Proceed but delete the conversation afterwards"
    },
    "answer": "C",
-   "rationale": "Working on anonymised data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage (A) are not a control, an instruction to the model (B) is not a safeguard, and deleting afterwards (D) does not undo the disclosure."
+   "rationale": "Working on anonymized data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage (A) are not a control, an instruction to the model (B) is not a safeguard, and deleting afterwards (D) does not undo the disclosure."
   },
   {
    "id": "associate-foundations-practice-21",
@@ -380,7 +380,7 @@
     "D": "Use a smaller model"
    },
    "answer": "C",
-   "rationale": "Concrete limits are checkable and reproducible in a way that adjectives are not. \u201cBe concise\u201d (A) is interpreted differently each run, summarising afterwards (B) adds a step and a second failure point, and a smaller model (D) trades accuracy for brevity."
+   "rationale": "Concrete limits are checkable and reproducible in a way that adjectives are not. \u201cBe concise\u201d (A) is interpreted differently each run, summarizing afterwards (B) adds a step and a second failure point, and a smaller model (D) trades accuracy for brevity."
   },
   {
    "id": "associate-foundations-practice-25",
@@ -545,7 +545,52 @@
     "D": "Whether the task should be abandoned"
    },
    "answer": "B",
-   "rationale": "Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model (A) or the prompt (C) assumes the model is the bottleneck, and abandoning (D) discards a process that already produces acceptable output."
+   "rationale": "Locating the actual delay comes before optimizing anything, and in practice the surrounding steps often dominate. Changing the model (A) or the prompt (C) assumes the model is the bottleneck, and abandoning (D) discards a process that already produces acceptable output."
+  },
+  {
+   "id": "associate-foundations-practice-36",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Responsible Use, Data Protection, and Governance",
+   "question": "A team wants to install a third-party Skill from outside your organization to reformat client deliverables. It would run against documents that include client names and commercial terms. How should this be classified?",
+   "options": {
+    "A": "Appropriate, because reformatting is a low-risk clerical task",
+    "B": "Inappropriate, because no third-party Skill may touch client material",
+    "C": "Appropriate with safeguards, once what the Skill can access and send has been established and the material has been limited accordingly",
+    "D": "Appropriate, provided the team deletes the documents afterwards"
+   },
+   "answer": "C",
+   "rationale": "The task itself is benign and the exposure is not, so the question is what the Skill can reach and where anything it reads can go, which is a thing to establish rather than assume. Once that is known the material can be scoped to match, which is what the middle classification exists for. Judging it on the task alone (A) ignores the data. A blanket prohibition (B) is a policy this scenario does not state and would rule out a usable control. Deleting afterwards (D) does not affect what was exposed in the meantime."
+  },
+  {
+   "id": "associate-foundations-practice-37",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Responsible Use, Data Protection, and Governance",
+   "question": "You need statistics from a spreadsheet of employee records. The analysis requires the file itself, since the calculation runs over the rows. The file includes names, salaries, and home addresses. What is the appropriate way to proceed?",
+   "options": {
+    "A": "Upload the file as it is, since the analysis needs the real rows",
+    "B": "Describe the spreadsheet in the prompt and ask for the statistics",
+    "C": "Remove the columns the calculation does not use, then upload",
+    "D": "Upload it in a chat with memory turned off"
+   },
+   "answer": "C",
+   "rationale": "What the calculation needs is the columns it operates on, and nothing obliges the rest to travel with them: salaries may be required where names and addresses are not, and dropping those reduces the exposure without changing the result. Uploading as-is (A) sends identifying detail the task never asked for. Describing the file (B) cannot produce statistics over rows the model has not got. Turning off memory (D) governs retention between conversations and not what is sent in this one."
+  },
+  {
+   "id": "associate-foundations-practice-38",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Responsible Use, Data Protection, and Governance",
+   "question": "Your policy requires that AI-assisted client advice be reviewed by a named person before it is sent. Reviewing a quarter's work, you find most advice was reviewed, and the unreviewed items all came from two people who say they did not know the requirement applied to drafts. What distinguishes the right corrective action here?",
+   "options": {
+    "A": "Tighten the policy, since it evidently permits too much",
+    "B": "This is a training gap rather than a policy gap, so the fix is making the requirement known and checkable at the point of sending",
+    "C": "Remove the review requirement, since most work passed anyway",
+    "D": "Treat it as individual misconduct by the two people involved"
+   },
+   "answer": "B",
+   "rationale": "The policy said the right thing and two people did not know it reached their drafts, which is a failure of communication rather than of drafting, and rewriting the text (A) does not reach anyone who had not read it. The distinction matters because the two call for different work: a policy gap is closed by changing the rule, a training gap by making the rule known where the decision is made. Dropping the requirement (C) treats a compliance rate as evidence the control is unnecessary. Misconduct (D) does not fit people acting on an understanding nobody corrected."
   },
   {
    "id": "associate-foundations-mock1-1",
@@ -852,15 +897,15 @@
    "exam": "associate-foundations",
    "source": "mock-2",
    "domain": "Responsible Use, Data Protection, and Governance",
-   "question": "A team wants to paste anonymised customer feedback into Claude for theme analysis. What remains a risk after names are removed?",
+   "question": "A team wants to paste anonymized customer feedback into Claude for theme analysis. What remains a risk after names are removed?",
    "options": {
-    "A": "Nothing, since anonymisation removes the risk entirely",
+    "A": "Nothing, since anonymization removes the risk entirely",
     "B": "The model may store the text permanently",
-    "C": "Theme analysis is unreliable on anonymised data",
+    "C": "Theme analysis is unreliable on anonymized data",
     "D": "Free text can still identify people through specific details, so review before sending is still needed"
    },
    "answer": "D",
-   "rationale": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete (A) is the error tested, and neither storage assumptions (B) nor reliability (C) is the governance issue here"
+   "rationale": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymization as complete (A) is the error tested, and neither storage assumptions (B) nor reliability (C) is the governance issue here"
   },
   {
    "id": "associate-foundations-mock2-7",
@@ -1010,7 +1055,7 @@
     "D": "Only if the source was named"
    },
    "answer": "C",
-   "rationale": "Verification does not generalise from one claim to the others. Treating it as a proxy for the whole (A, B) is the error tested, and naming a source (D) does not verify the remaining claims"
+   "rationale": "Verification does not generalize from one claim to the others. Treating it as a proxy for the whole (A, B) is the error tested, and naming a source (D) does not verify the remaining claims"
   },
   {
    "id": "associate-foundations-mock3-2",
@@ -1077,15 +1122,15 @@
    "exam": "associate-foundations",
    "source": "mock-3",
    "domain": "Responsible Use, Data Protection, and Governance",
-   "question": "A policy forbids sending customer data to external services. A colleague asks Claude to summarise a customer email. What applies?",
+   "question": "A policy forbids sending customer data to external services. A colleague asks Claude to summarize a customer email. What applies?",
    "options": {
-    "A": "Nothing, because summarising is not sending",
+    "A": "Nothing, because summarizing is not sending",
     "B": "The policy only if the customer is named",
     "C": "Nothing, because the output stays internal",
     "D": "The policy, since the email is customer data"
    },
    "answer": "D",
-   "rationale": "Submitting the content is the act the policy governs. Framing it as summarising (A) or by where the output goes (C) misreads the policy, and it is not limited to named individuals (B)"
+   "rationale": "Submitting the content is the act the policy governs. Framing it as summarizing (A) or by where the output goes (C) misreads the policy, and it is not limited to named individuals (B)"
   },
   {
    "id": "associate-foundations-mock3-7",
@@ -1454,7 +1499,7 @@
    "domain": "Applications and Integration",
    "question": "A long-running conversation eventually exceeds the context window. What is the appropriate design response?",
    "options": {
-    "A": "Summarise earlier turns into a compact running state and carry that forward",
+    "A": "Summarize earlier turns into a compact running state and carry that forward",
     "B": "Truncate the oldest turns and continue",
     "C": "Increase the maximum output tokens",
     "D": "Start a new conversation with no history"
@@ -2146,7 +2191,7 @@
    "options": {
     "A": "Raise the model's context limit",
     "B": "Change the tool to return only the fields the task needs",
-    "C": "Summarise the JSON with a second model call",
+    "C": "Summarize the JSON with a second model call",
     "D": "Call the tool less frequently"
    },
    "answer": "B",
@@ -2520,7 +2565,7 @@
    "question": "A model output will be rendered directly into a web page. What must the application do?",
    "options": {
     "A": "Nothing, model output is safe",
-    "B": "Treat the output as untrusted and escape or sanitise it before rendering",
+    "B": "Treat the output as untrusted and escape or sanitize it before rendering",
     "C": "Ask the model not to produce markup",
     "D": "Use a larger model"
    },
@@ -3984,7 +4029,7 @@
    "domain": "Prompt Engineering & Structured Output",
    "question": "Which practice most improves consistency across a long-running structured extraction job?",
    "options": {
-    "A": "Randomising the order of documents",
+    "A": "Randomizing the order of documents",
     "B": "Increasing the output token limit",
     "C": "Running each document twice",
     "D": "Fixing the prompt, the schema, and the model version, and recording them with the output"
@@ -4031,7 +4076,7 @@
    "options": {
     "A": "With a description warning the model to be careful",
     "B": "So that it requires more parameters",
-    "C": "So that authorisation and confirmation are enforced outside the model",
+    "C": "So that authorization and confirmation are enforced outside the model",
     "D": "So that it is declared last"
    },
    "answer": "C",
@@ -4045,7 +4090,7 @@
    "question": "A tool returns a large payload that consumes most of the context window. What is the right change?",
    "options": {
     "A": "Increase the context window",
-    "B": "Summarise the payload with a second model call",
+    "B": "Summarize the payload with a second model call",
     "C": "Call the tool less often",
     "D": "Return only what the task needs, with a way to request more detail"
    },
@@ -4126,6 +4171,134 @@
    },
    "answer": "A",
    "rationale": "Health is defined by whether the system accomplishes the task and how it fails when it does not. Tokens (B), latency (C), and call counts (D) are cost and behavior signals that say nothing about correctness."
+  },
+  {
+   "id": "architect-foundations-practice-36",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Support resolution agent",
+   "question": "Your agent loop decides it is finished by checking whether Claude's reply contains a phrase such as \"I have resolved this\". Tickets occasionally end with a tool call left unexecuted. What is the correct loop control?",
+   "options": {
+    "A": "Add more completion phrases to the check so fewer are missed",
+    "B": "Continue while stop_reason is tool_use and stop when it is end_turn",
+    "C": "Cap the loop at five iterations and return whatever is there",
+    "D": "Ask Claude at each turn whether it considers the task complete"
+   },
+   "answer": "B",
+   "rationale": "The API already states the turn's status, and the loop's job is to read it: tool_use means a tool was requested and must be executed and returned, end_turn means the turn is complete. Reading the prose for completion phrases (A, and the habit the problem describes) infers a mechanical fact from natural language, which is why a requested tool went unexecuted. An iteration cap (C) is a backstop against runaway loops, not a stopping condition. Asking the model (D) adds a turn and still yields prose to parse."
+  },
+  {
+   "id": "architect-foundations-practice-37",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Multi-agent research",
+   "question": "Your coordinator's prompt tells it to delegate searches to a research subagent, but at run time it never spawns one and answers from its own context instead. The subagent is defined correctly. What should you check first?",
+   "options": {
+    "A": "Whether the coordinator's model is capable enough to delegate",
+    "B": "Whether the subagent's system prompt is too long",
+    "C": "Whether the coordinator's allowedTools includes Task",
+    "D": "Whether the subagent has been invoked recently enough to be cached"
+   },
+   "answer": "C",
+   "rationale": "Spawning a subagent is a tool call, so the coordinator needs that tool available: without Task in allowedTools there is no mechanism to delegate with, and an instruction to delegate cannot create one. The symptom fits exactly, since the model complies as best it can by answering directly. Model capability (A) and prompt length (B) would degrade the delegation rather than remove it, and there is no invocation cache of the kind (D) describes."
+  },
+  {
+   "id": "architect-foundations-practice-38",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Multi-agent research",
+   "question": "A synthesis subagent is asked to write up findings from a prior analysis subagent. Its output is fluent but omits most of what the analysis found and invents connective detail. The analysis subagent's own output was complete and correct. What explains this?",
+   "options": {
+    "A": "The synthesis subagent needs a larger context window",
+    "B": "The analysis subagent's findings were never passed into the synthesis subagent's prompt, so it had nothing to work from",
+    "C": "Synthesis should be done by the coordinator rather than a subagent",
+    "D": "The two subagents should share one conversation history"
+   },
+   "answer": "B",
+   "rationale": "Subagents run with isolated context and do not inherit the coordinator's history or each other's output, so anything a subagent must reason over has to appear in its own prompt. Given an instruction to synthesize and no findings, a fluent invention is the expected result. A larger window (A) holds nothing extra if nothing was sent. Moving the work (C) does not address what was passed, and shared history (D) is not how subagents are isolated."
+  },
+  {
+   "id": "architect-foundations-practice-39",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Multi-agent research",
+   "question": "Six independent searches must run before synthesis. Each is self-contained and none depends on another's result. Your coordinator currently issues one Task call per turn and waits. What change makes this concurrent?",
+   "options": {
+    "A": "Reduce the six searches to three broader ones",
+    "B": "Emit all six Task calls in a single coordinator response",
+    "C": "Raise the coordinator's token budget so it can hold more at once",
+    "D": "Give each search subagent a shorter system prompt"
+   },
+   "answer": "B",
+   "rationale": "Parallelism comes from the shape of the response: several Task calls emitted together are dispatched together, whereas one per turn serializes them however independent they are. Merging the searches (A) trades coverage for a speedup that is available without it. A larger budget (C) and shorter prompts (D) change cost and latency per subagent, not whether they overlap."
+  },
+  {
+   "id": "architect-foundations-practice-40",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Support resolution agent",
+   "question": "Your agent must verify a customer's identity with get_customer before it may call process_refund. The system prompt says so clearly, and in the large majority of runs the agent complies. Audit finds a small number of refunds issued without a prior verification. What is the right fix?",
+   "options": {
+    "A": "State the ordering requirement more emphatically and repeat it",
+    "B": "Add an example of the correct order to the prompt",
+    "C": "Block process_refund programmatically until get_customer has returned a verified customer ID",
+    "D": "Review refunds after the fact and reverse any that were unverified"
+   },
+   "answer": "C",
+   "rationale": "A prompt instruction is guidance with a non-zero failure rate, and a financial operation gated on identity is exactly where that rate is unacceptable. A prerequisite enforced outside the model cannot be reasoned past. Emphasis (A) and an example (B) move the rate without bounding it, which is the whole problem. After-the-fact reversal (D) accepts the breach and then tries to undo it, which is not the same as preventing it."
+  },
+  {
+   "id": "architect-foundations-practice-41",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Multi-agent research",
+   "question": "Asked to survey a broad topic, your coordinator splits it into eight narrow, precisely worded subtopics and delegates one to each subagent. Each subagent returns good material, but reviewers say the survey misses whole areas of the field. What is the flaw?",
+   "options": {
+    "A": "Eight subagents is too many for a coordinator to aggregate",
+    "B": "The subagents should have been given the same subtopic for redundancy",
+    "C": "Decomposition that narrow leaves the gaps between subtopics uncovered, and no subagent is responsible for noticing",
+    "D": "The subagents need access to each other's results"
+   },
+   "answer": "C",
+   "rationale": "Partitioning a broad question into narrow slices makes each slice tractable and makes the spaces between them nobody's job, which is why the parts can all be good while the whole is incomplete. The remedy is a coordinator that evaluates the assembled result for gaps and re-delegates against them. The count (A) is not the issue. Identical subtopics (B) buy duplication instead of coverage, and cross-subagent access (D) addresses attribution rather than scope."
+  },
+  {
+   "id": "architect-foundations-practice-42",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Support resolution agent",
+   "question": "Three backend MCP tools return dates in three different formats. Your agent reasons correctly about each in isolation but compares them wrongly when a ticket involves two systems. You would rather not change the backends. What is the appropriate place to fix it?",
+   "options": {
+    "A": "Describe each tool's date format in the system prompt and ask the model to convert",
+    "B": "Normalize the dates in a hook that intercepts tool results before they reach the model",
+    "C": "Add a separate conversion tool the model can call when it needs one",
+    "D": "Ask for dates in the output format and let the model infer the rest"
+   },
+   "answer": "B",
+   "rationale": "Format reconciliation is deterministic work, and a hook on tool results does it the same way every time before the model ever sees the discrepancy. Describing the formats (A) asks the model to perform a conversion on every comparison, which is the step that is failing. A conversion tool (C) still depends on the model noticing it is needed. Specifying the output format (D) does not touch the inputs being compared."
+  },
+  {
+   "id": "architect-foundations-practice-43",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Agentic Architecture & Orchestration",
+   "scenario": "Support resolution agent",
+   "question": "When your agent escalates a dispute to a human, the handoff is a short free-text summary. Agents receiving them repeatedly re-ask the customer for details the agent already had. What should the handoff carry?",
+   "options": {
+    "A": "A transcript of the entire conversation, so nothing is lost",
+    "B": "A structured payload with the customer's details, the root cause established so far, and the recommended action",
+    "C": "A confidence score for the agent's own diagnosis",
+    "D": "A link to the agent's trace for the human to read"
+   },
+   "answer": "B",
+   "rationale": "The receiving human needs what was established and what is proposed, in named fields they can act on without reconstructing it, which is what stops the re-asking. A full transcript (A) and a trace link (D) both hand over the raw material and leave the reconstruction to be done again. A confidence score (C) describes the diagnosis without conveying it."
   },
   {
    "id": "architect-foundations-mock1-1",
@@ -4392,10 +4565,10 @@
     "A": "A more capable model",
     "B": "A longer system prompt describing caution",
     "C": "A retry policy",
-    "D": "A checkpoint where a person authorises the action, or a reversible mechanism"
+    "D": "A checkpoint where a person authorizes the action, or a reversible mechanism"
    },
    "answer": "D",
-   "rationale": "Irreversible external effects need an authorisation boundary or reversibility, enforced outside the model. Capability (A), instruction (B), and retries (C) do not bound the consequence"
+   "rationale": "Irreversible external effects need an authorization boundary or reversibility, enforced outside the model. Capability (A), instruction (B), and retries (C) do not bound the consequence"
   },
   {
    "id": "architect-foundations-mock2-4",
@@ -4524,7 +4697,7 @@
    "domain": "Tool Design & MCP Integration",
    "question": "How should a tool that deletes records be constrained?",
    "options": {
-    "A": "By enforcing authorisation and scope outside the model",
+    "A": "By enforcing authorization and scope outside the model",
     "B": "By a description warning the model to use it carefully",
     "C": "By requiring more parameters",
     "D": "By declaring it last among the tools"
@@ -4972,7 +5145,7 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Integration",
-   "question": "An enterprise standardised on Google Cloud and requires identity, billing, and audit to run through existing controls. What follows?",
+   "question": "An enterprise standardized on Google Cloud and requires identity, billing, and audit to run through existing controls. What follows?",
    "options": {
     "A": "Deploy on Bedrock for feature parity",
     "B": "Use the Claude API and replicate the controls",
@@ -5201,11 +5374,11 @@
    "options": {
     "A": "Provide the headline accuracy figure",
     "B": "Provide the measure that matches the decision they face, with its limits stated",
-    "C": "Explain that quality cannot be summarised",
+    "C": "Explain that quality cannot be summarized",
     "D": "Provide the model's benchmark score"
    },
    "answer": "B",
-   "rationale": "A useful metric is one tied to the decision at hand and honest about what it does not cover. A bare accuracy figure (A) and a benchmark score (D) can mislead, and refusing to summarise (C) fails the sponsor."
+   "rationale": "A useful metric is one tied to the decision at hand and honest about what it does not cover. A bare accuracy figure (A) and a benchmark score (D) can mislead, and refusing to summarize (C) fails the sponsor."
   },
   {
    "id": "architect-professional-practice-28",
@@ -5250,7 +5423,7 @@
     "D": "The newest model for everything"
    },
    "answer": "A",
-   "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimise for convenience rather than fit."
+   "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimize for convenience rather than fit."
   },
   {
    "id": "architect-professional-practice-31",
@@ -5280,7 +5453,7 @@
     "D": "Move all prompts into the system prompt"
    },
    "answer": "C",
-   "rationale": "Prompts that determine production behavior deserve the same lifecycle as code. Centralising ownership (A) may not fit the organization, freezing (B) blocks improvement, and relocation (D) does not address governance."
+   "rationale": "Prompts that determine production behavior deserve the same lifecycle as code. Centralizing ownership (A) may not fit the organization, freezing (B) blocks improvement, and relocation (D) does not address governance."
   },
   {
    "id": "architect-professional-practice-33",
@@ -5572,7 +5745,7 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Integration",
-   "question": "An enterprise standardised on Google Cloud wants identity and audit handled by existing controls. What follows?",
+   "question": "An enterprise standardized on Google Cloud wants identity and audit handled by existing controls. What follows?",
    "options": {
     "A": "Deploy through Vertex AI so the platform's identity, billing, and audit apply",
     "B": "Use the Claude API and rebuild the controls",
@@ -5745,7 +5918,7 @@
     "D": "The newest model everywhere"
    },
    "answer": "A",
-   "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimise for convenience rather than fit"
+   "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimize for convenience rather than fit"
   },
   {
    "id": "architect-professional-mock2-14",
@@ -5829,7 +6002,7 @@
    "domain": "Solution Design and Architecture",
    "question": "A requirement is stated as make it as accurate as possible. What should the architect do?",
    "options": {
-    "A": "Choose the largest model and optimise from there",
+    "A": "Choose the largest model and optimize from there",
     "B": "Establish the accuracy the use case actually needs and what an error costs",
     "C": "Build the most complex design the budget allows",
     "D": "Defer the question until after the pilot"

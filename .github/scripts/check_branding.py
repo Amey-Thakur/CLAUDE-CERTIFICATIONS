@@ -95,7 +95,7 @@ def main():
         if WORDMARK_PATH not in t:
             problems.append(f"{where}: no Anthropic wordmark")
 
-        # The kicker is the small capitalised line beside the symbol. Every
+        # The kicker is the small capitalized line beside the symbol. Every
         # card must open with the repository's name, so a card lifted out of
         # the repo says what it is from and not only what it is about.
         header = [m.group(2) for m in HEADER_RE.finditer(t)

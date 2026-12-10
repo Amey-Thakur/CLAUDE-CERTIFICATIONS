@@ -18,7 +18,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Deployment through Amazon Bedrock in the client's account and region
 - D. That request logging must be disabled
 
-**2.** An enterprise standardised on Google Cloud wants identity and audit handled by existing controls. What follows?
+**2.** An enterprise standardized on Google Cloud wants identity and audit handled by existing controls. What follows?
 
 - A. Deploy through Vertex AI so the platform's identity, billing, and audit apply
 - B. Use the Claude API and rebuild the controls
@@ -134,7 +134,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 | 10 | C | Governance, Safety, and Risk Management | Deploying an automated decision means owning its outcomes. The provider (A) supplies a capability, individual authorship (B) does not transfer organizational responsibility, and automation does not remove accountability (D) |
 | 11 | B | Stakeholder Communication and Lifecycle Management | A useful metric matches the decision and is honest about its limits. A bare accuracy figure (A) and a benchmark (D) can mislead, and refusing (C) fails the sponsor |
 | 12 | A | Stakeholder Communication and Lifecycle Management | Scale invalidates assumptions about inputs, support, and edge cases, and surfacing those is the architect's contribution. Cost (B), model size (C), and training (D) follow from knowing what breaks |
-| 13 | A | Claude Models, Prompting, and Context Engineering | Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimise for convenience rather than fit |
+| 13 | A | Claude Models, Prompting, and Context Engineering | Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimize for convenience rather than fit |
 | 14 | B | Claude Models, Prompting, and Context Engineering | Context is scarce and its allocation drives quality, so it is designed. Filling it (A) dilutes, it matters beyond long documents (C), and enlarging it (D) does not fix allocation |
 | 15 | C | Developer Productivity and Operational Enablement | Conventions persist when they live in the repository and are reviewed with the work. Policies (A) and training (B) fade, and per-use approval (D) adds friction without conveying practice |
 

@@ -103,8 +103,16 @@ def main():
     compiled = [(re.compile(p, re.IGNORECASE), k, d) for p, k, d in PATTERNS]
     problems, checked = [], 0
 
+    # Markdown is where most claims live, but not all of them: the page
+    # descriptions, the site's own footer text and the citation metadata
+    # each state a count too. Scanning only .md left three of the twelve
+    # places that advertised the bank's size unchecked, so they would have
+    # gone on saying 398 while every page a reader sees said otherwise.
     targets = (sorted(ROOT.rglob("*.md"))
-               + [ROOT / ".github/pages/build_llms_txt.py"])
+               + [ROOT / ".github/pages/build_llms_txt.py",
+                  ROOT / ".github/pages/finalize.py",
+                  ROOT / ".github/pages/descriptions.json",
+                  ROOT / "codemeta.json"])
     for path in targets:
         if any(part in SKIP_DIRS for part in path.parts) or not path.exists():
             continue
@@ -121,6 +129,18 @@ def main():
 
         for rx, key, desc in compiled:
             for m in rx.finditer(text):
+                # A mock exam's own description says "15 original questions",
+                # meaning that paper's fifteen, and it is right to. Match on
+                # the description's key, not on the words "mock exam"
+                # appearing nearby: the real claims about the bank say
+                # "398 original practice questions, three mock exams for
+                # every certification" in one breath, so excluding any line
+                # that mentions a mock silenced four of them.
+                nl = text.find("\n", m.end())
+                line = text[text.rfind("\n", 0, m.start()) + 1:
+                            len(text) if nl == -1 else nl]
+                if re.match(r'\s*"[^"]*mock-exam-\d+\.md"\s*:', line):
+                    continue
                 checked += 1
                 got = int(m.group(1))
                 if got != want[key]:

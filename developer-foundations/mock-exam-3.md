@@ -105,7 +105,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 **14.** A model output will be rendered directly into a web page. What must the application do?
 
 - A. Nothing, model output is safe
-- B. Treat the output as untrusted and escape or sanitise it before rendering
+- B. Treat the output as untrusted and escape or sanitize it before rendering
 - C. Ask the model not to produce markup
 - D. Use a larger model
 

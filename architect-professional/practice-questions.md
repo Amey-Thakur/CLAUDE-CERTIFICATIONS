@@ -145,7 +145,7 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**12. Integration.** An enterprise standardised on Google Cloud and requires identity, billing, and audit to run through existing controls. What follows?
+**12. Integration.** An enterprise standardized on Google Cloud and requires identity, billing, and audit to run through existing controls. What follows?
 
 - A. Deploy on Bedrock for feature parity
 - B. Use the Claude API and replicate the controls
@@ -344,12 +344,12 @@ Thirty-five original practice questions written for this repository against the 
 
 - A. Provide the headline accuracy figure
 - B. Provide the measure that matches the decision they face, with its limits stated
-- C. Explain that quality cannot be summarised
+- C. Explain that quality cannot be summarized
 - D. Provide the model's benchmark score
 
 <details><summary>Answer and rationale</summary>
 
-**B.** A useful metric is one tied to the decision at hand and honest about what it does not cover. A bare accuracy figure (A) and a benchmark score (D) can mislead, and refusing to summarise (C) fails the sponsor.
+**B.** A useful metric is one tied to the decision at hand and honest about what it does not cover. A bare accuracy figure (A) and a benchmark score (D) can mislead, and refusing to summarize (C) fails the sponsor.
 
 </details>
 
@@ -388,7 +388,7 @@ Thirty-five original practice questions written for this repository against the 
 
 <details><summary>Answer and rationale</summary>
 
-**A.** Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimise for convenience rather than fit.
+**A.** Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimize for convenience rather than fit.
 
 </details>
 
@@ -414,7 +414,7 @@ Thirty-five original practice questions written for this repository against the 
 
 <details><summary>Answer and rationale</summary>
 
-**C.** Prompts that determine production behavior deserve the same lifecycle as code. Centralising ownership (A) may not fit the organization, freezing (B) blocks improvement, and relocation (D) does not address governance.
+**C.** Prompts that determine production behavior deserve the same lifecycle as code. Centralizing ownership (A) may not fit the organization, freezing (B) blocks improvement, and relocation (D) does not address governance.
 
 </details>
 

@@ -13,7 +13,7 @@ My working notes from preparing for this exam, organized by blueprint domain. Th
 >
 > The November edition of these notes is kept verbatim in [the archive](../archive/2026-11-edition/architect-professional-notes.md), next to a [detailed comparison](../archive/2026-11-edition/README.md#what-actually-changed) of the two blueprints and what the older preparation is still worth.
 
-This is the professional-level paper, and the difference from the foundations exams is not difficulty but altitude. Almost every objective is phrased as *evaluate*, *select under constraints*, or *identify what fails first*. You are not asked whether something works. You are asked which of four things that all work is correct given a stated ceiling, and why the other three fail. I found that studying this exam meant practising a habit more than memorizing a syllabus: for every architecture, name the binding constraint, then name the component that breaks first.
+This is the professional-level paper, and the difference from the foundations exams is not difficulty but altitude. Almost every objective is phrased as *evaluate*, *select under constraints*, or *identify what fails first*. You are not asked whether something works. You are asked which of four things that all work is correct given a stated ceiling, and why the other three fail. I found that studying this exam meant practicing a habit more than memorizing a syllabus: for every architecture, name the binding constraint, then name the component that breaks first.
 
 The order below is by weight, heaviest first.
 

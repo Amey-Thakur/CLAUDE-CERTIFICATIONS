@@ -124,7 +124,7 @@ def from_action(uses, params):
     """
     action = uses.split("@")[0]
     if action == "DavidAnson/markdownlint-cli2-action":
-        return (["npx", "-y", "markdownlint-cli2@0.23.2",
+        return (["npx", "-y", "markdownlint-cli2@0.24.2",
                  "--config", params["config"], params.get("globs", "**/*.md")]
                 + [f"!{d}/**" for d in NOT_IN_A_FRESH_CHECKOUT])
     if action == "codespell-project/actions-codespell":

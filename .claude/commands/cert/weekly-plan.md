@@ -15,7 +15,7 @@ Read the certification's `README.md`, `notes.md`, and `guide/study-strategy.md`,
 
 Lay out the week as dated sessions, each with:
 
-- A duration that fits the stated hours, in blocks a person will actually sit through rather than idealised marathons
+- A duration that fits the stated hours, in blocks a person will actually sit through rather than idealized marathons
 - One specific objective or small group of objectives from the blueprint, named exactly as the guide names them
 - The specific material for it: the course lesson, documentation page, or article, linked from the repository's pages rather than described vaguely
 - A concrete output for the session, so completion is verifiable: notes written, a schema designed, an agent loop running, a domain drilled to a stated score
