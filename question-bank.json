@@ -3817,15 +3817,16 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Agentic Architecture & Orchestration",
-   "question": "What is the strongest justification for splitting work across subagents?",
+   "scenario": "Multi-agent research",
+   "question": "Your research system runs one agent that reads regulatory filings and drafts client summaries in the same context. The drafts have begun borrowing the filings' legal phrasing, and the agent re-reads filings it has already summarized. An engineer proposes splitting the work across subagents. What is the strongest justification for doing so?",
    "options": {
-    "A": "The task has many steps",
-    "B": "Separate lines of work each need their own context, and mixing them degrades both",
-    "C": "Subagents are faster than a single agent",
-    "D": "The output must be assembled from several sections"
+    "A": "The task has many steps, and a step count this high is more than any single agent should be asked to carry in one context.",
+    "B": "Separate lines of work each need their own context, and mixing them degrades both, which is the isolation a subagent provides.",
+    "C": "Subagents are faster than a single agent, because the work is spread across several contexts that advance at the same time.",
+    "D": "The output must be assembled from several sections, and a subagent can own each section of the document that is finally produced."
    },
    "answer": "B",
-   "rationale": "Subagents exist to isolate context, so the case for them is contamination between concerns rather than volume. Step count (A) and sectioned output (D) suit a workflow, and delegation usually adds latency rather than removing it (C)."
+   "rationale": "Subagents exist to isolate context, so the case for them is contamination between concerns rather than volume. Step count (A) and sectioned output (D) describe a workflow, which is a different shape, and delegation usually adds latency rather than removing it (C)."
   },
   {
    "id": "architect-foundations-practice-13",
@@ -3847,12 +3848,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Agentic Architecture & Orchestration",
-   "question": "Which property most increases the operational risk of an agentic design?",
+   "scenario": "Developer productivity agent",
+   "question": "Four designs are proposed for an agent that manages developer environments. One calls two different models, one returns structured output, one runs for several minutes at a time, and one deletes and recreates a developer's workspace without pausing for confirmation. Which property most increases the operational risk of the design?",
    "options": {
-    "A": "It calls more than one model",
-    "B": "It produces structured output",
-    "C": "It runs longer than a minute",
-    "D": "It takes irreversible actions without a checkpoint"
+    "A": "It calls more than one model, so a change in either one alters the behavior of the run as a whole.",
+    "B": "It produces structured output, which commits the agent to a shape it may turn out not to be able to fill.",
+    "C": "It runs longer than a minute, which widens the window in which something can go wrong before anyone notices.",
+    "D": "It takes irreversible actions without a checkpoint, so a wrong decision cannot be undone once the agent has made it."
    },
    "answer": "D",
    "rationale": "Reversibility governs the cost of being wrong, which is the dominant risk in autonomous execution. Multiple models (A), structure (B), and duration (C) affect cost and complexity rather than blast radius."
@@ -3862,12 +3864,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Agentic Architecture & Orchestration",
-   "question": "How should an agentic system handle a step whose result it cannot verify?",
+   "scenario": "Developer productivity agent",
+   "question": "An agent provisioning cloud resources reaches a step whose result it cannot check: the billing API returns no confirmation that a quota increase was applied, and the next step assumes that it was. The team has to decide what the agent does at that point. How should it handle a step whose result it cannot verify?",
    "options": {
-    "A": "Surface the unverifiable step for human confirmation before acting on it",
-    "B": "Proceed, since the model is usually right",
-    "C": "Retry the step until two runs agree",
-    "D": "Log the step and continue"
+    "A": "Surface the unverifiable step for human confirmation before acting on it, since an unchecked result is where judgment is needed.",
+    "B": "Proceed, since the model is usually right and stopping at every uncertain step would make the agent too slow to be useful.",
+    "C": "Retry the step until two runs agree, treating agreement between attempts as evidence that the result is correct.",
+    "D": "Log the step and continue, so the run completes and the uncertainty is available afterwards for someone to review."
    },
    "answer": "A",
    "rationale": "An unverifiable result is exactly where human judgment belongs, before it is acted upon. Assuming correctness (B) and logging without stopping (D) both act on unchecked output, and agreement across runs (C) establishes consistency rather than truth."
@@ -3892,12 +3895,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Agentic Architecture & Orchestration",
-   "question": "What most improves the debuggability of an agentic system in production?",
+   "scenario": "Claude Code in CI",
+   "question": "A headless Claude Code job in CI failed on one pull request last week and has not failed since. The team has the job's exit status and the diff it finally produced, and no way to tell which step went wrong. They are choosing among four changes before the next failure. Which most improves the job's debuggability in production?",
    "options": {
-    "A": "Reducing the number of tools",
-    "B": "Using a single model for every step",
-    "C": "Recording the inputs, tool calls, and outputs of each step as a trace",
-    "D": "Increasing the step limit"
+    "A": "Reducing the number of tools the job may call, so that there are fewer paths a given run can take through the work.",
+    "B": "Using a single model for every step, so that the run's behavior stays consistent from one step to the next.",
+    "C": "Recording the inputs, tool calls, and outputs of each step as a trace, so that a run can be reconstructed after it has finished.",
+    "D": "Increasing the step limit, so that a run cut short before its conclusion has the room it needs to reach one."
    },
    "answer": "C",
    "rationale": "A per-step trace is what makes a nondeterministic run reconstructable after the fact. Fewer tools (A) and one model (B) simplify without explaining, and a higher ceiling (D) makes failures longer rather than clearer."
@@ -3907,12 +3911,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Claude Code Configuration & Workflows",
-   "question": "Where should conventions that apply to everyone working in a repository be recorded?",
+   "scenario": "Claude Code for development",
+   "question": "A repository has conventions that apply to everyone who works in it: where tests live, how errors are wrapped, and which dependencies may be added. Each developer has told Claude Code these rules in their own words, and code review keeps surfacing the differences between them. Where should the conventions be recorded?",
    "options": {
-    "A": "In each developer's personal settings",
-    "B": "In the pull request template",
-    "C": "In a pinned chat message",
-    "D": "In a CLAUDE.md committed to the repository"
+    "A": "In each developer's personal settings, so that the rules travel with the person who took the trouble to configure them.",
+    "B": "In the pull request template, so that they are in front of the author at the moment the work is submitted for review.",
+    "C": "In a pinned chat message, so that the team can find them quickly and revise them without any process overhead.",
+    "D": "In a CLAUDE.md committed to the repository, so that they are versioned, reviewable, and read as working context by everyone."
    },
    "answer": "D",
    "rationale": "Committed project memory is versioned, reviewable, and shared, which is what a team convention requires. Personal settings (A) do not propagate, and templates (B) and messages (C) are not read as working context."
@@ -3922,12 +3927,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Claude Code Configuration & Workflows",
-   "question": "What distinguishes work suited to headless mode?",
+   "scenario": "Claude Code in CI",
+   "question": "A team is deciding which of its tasks to move into a headless Claude Code job. The job will run on every pull request with nobody watching it, and its result will be reported to the author as a pass or a failure with no one available to interpret it. What distinguishes work that suits headless mode?",
    "options": {
-    "A": "It is well defined and repeatable, so it can run unattended in automation",
-    "B": "It is complex and needs close supervision",
-    "C": "It requires many tools",
-    "D": "It produces a long output"
+    "A": "It is well defined and repeatable, so it can run unattended and its result needs no interpretation by the person who receives it.",
+    "B": "It is complex and needs close supervision, which is precisely why automating it saves the most human attention per run.",
+    "C": "It requires many tools, so the work benefits from the broad tool access a headless run can be granted without review.",
+    "D": "It produces a long output, which is easier to read in a CI log than in the scroll of an interactive session."
    },
    "answer": "A",
    "rationale": "Headless execution suits bounded, repeatable work where no one is watching. Supervision (B) argues for interactive use, and tool count (C) and output length (D) do not determine suitability."
@@ -3952,12 +3958,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Claude Code Configuration & Workflows",
-   "question": "What is the correct use of a hook in a Claude Code workflow?",
+   "scenario": "Claude Code for development",
+   "question": "A team requires that a generated database migration is checked against the live schema before it can be committed. An instruction in project memory asks the model to run that check, and it usually does. The team wants the check to happen whether or not the model decides to run it. What is the correct use of a hook here?",
    "options": {
-    "A": "To hold instructions the model should follow",
-    "B": "To store project context",
-    "C": "To enforce a deterministic action at a defined point, independently of the model",
-    "D": "To define which model is used"
+    "A": "To hold the instructions the model should follow whenever it works on migrations anywhere in this repository.",
+    "B": "To store the project context a migration task needs, so that the live schema is available to the model as it works.",
+    "C": "To enforce a deterministic action at a defined point, independently of what the model chooses to do on any given run.",
+    "D": "To define which model is used for migration work, so that the check is carried out by one capable of doing it well."
    },
    "answer": "C",
    "rationale": "Hooks run as code at fixed points, so they enforce rather than request. Instructions (A) and context (B) belong in project memory, and model choice (D) is configuration."
@@ -4012,12 +4019,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Prompt Engineering & Structured Output",
-   "question": "What should a schema define for a field the source document may not contain?",
+   "scenario": "Structured data extraction",
+   "question": "Invoices in your pipeline sometimes carry no purchase-order number, because some suppliers never issue one. The schema has no way to say so, and downstream reconciliation treats those invoices identically to the ones where extraction failed outright. What should the schema define for a field the source document may not contain?",
    "options": {
-    "A": "Nothing, since the model will omit it",
-    "B": "A default value that looks plausible",
-    "C": "An explicit representation for absence, so a missing value is distinguishable from an unfilled one",
-    "D": "A free-text field for notes"
+    "A": "Nothing, since the model will simply omit the field when the document does not contain any value to put in it.",
+    "B": "A default value that looks plausible, so that every record comes out complete and can be matched by the steps downstream.",
+    "C": "An explicit representation for absence, so that a missing value is distinguishable from one that was never filled in.",
+    "D": "A free-text field for notes, so that the extractor can explain in words why the value could not be found in the document."
    },
    "answer": "C",
    "rationale": "Absence must be representable, or downstream code cannot tell a genuine gap from a failure. Silent omission (A) is ambiguous, plausible defaults (B) fabricate data, and a notes field (D) does not make the state machine-readable."
@@ -4027,12 +4035,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Prompt Engineering & Structured Output",
-   "question": "Which practice most improves consistency across a long-running structured extraction job?",
+   "scenario": "Structured data extraction",
+   "question": "An extraction job has run nightly for three months. Results from March and from June disagree on documents of the same kind, and nobody can establish whether the prompt, the schema, or the model version changed in between, because none of the three was recorded with the output. Which practice most improves consistency across a long-running job?",
    "options": {
-    "A": "Randomizing the order of documents",
-    "B": "Increasing the output token limit",
-    "C": "Running each document twice",
-    "D": "Fixing the prompt, the schema, and the model version, and recording them with the output"
+    "A": "Randomizing the order in which documents are processed, so that no systematic bias can build up over the course of a run.",
+    "B": "Increasing the output token limit, so that a record is never truncated partway through being written out.",
+    "C": "Running each document twice and comparing the results, so that a disagreement between the two attempts becomes visible.",
+    "D": "Fixing the prompt, the schema, and the model version, and recording them with the output, so that results stay comparable."
    },
    "answer": "D",
    "rationale": "Consistency requires that the things that shape output are pinned and recorded, so results remain comparable and reproducible. Ordering (A) is irrelevant, the token cap (B) affects length, and duplicate runs (C) measure variance without removing it."
@@ -4057,12 +4066,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Tool Design & MCP Integration",
-   "question": "What is the strongest indicator that a tool surface needs redesign?",
+   "scenario": "Developer productivity agent",
+   "question": "An agent that manages build pipelines has fourteen tools, returns JSON from all of them, and reaches three different backing services. Its logs show it regularly calling restart_build when the user asked for the build's logs, and then answering from whatever that returned. What is the strongest indicator that the tool surface needs redesign?",
    "options": {
-    "A": "It contains more than ten tools",
-    "B": "The model regularly selects a tool that cannot accomplish the request",
-    "C": "The tools return JSON",
-    "D": "The tools are implemented across several services"
+    "A": "It contains more than ten tools, which is past the number a model can choose between with any reliability.",
+    "B": "The model regularly selects a tool that cannot accomplish the request, which means the descriptions do not separate them.",
+    "C": "The tools return JSON, so the model has to parse a structure before it can tell whether the call it made succeeded.",
+    "D": "The tools are implemented across several services, so their behavior varies in ways the model has no way to see."
    },
    "answer": "B",
    "rationale": "Repeated wrong selection is evidence that the tools are not distinguishable from their descriptions, which is a design fault. Tool count (A), return format (C), and implementation topology (D) are not themselves problems."
@@ -4072,12 +4082,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Tool Design & MCP Integration",
-   "question": "How should a tool that performs an irreversible action be designed?",
+   "scenario": "Support resolution agent",
+   "question": "Your support agent is being given a tool that closes a customer's account, which cannot be undone. The team wants assurance that it can only ever be called for the customer in the conversation being handled, and only when the operator is entitled to close accounts at all. How should the tool be designed?",
    "options": {
-    "A": "With a description warning the model to be careful",
-    "B": "So that it requires more parameters",
-    "C": "So that authorization and confirmation are enforced outside the model",
-    "D": "So that it is declared last"
+    "A": "With a description warning the model to be careful, and to call the tool only when closing the account is clearly what was intended.",
+    "B": "So that it requires more parameters, which makes closing an account a deliberate act rather than a casual one.",
+    "C": "So that authorization and confirmation are enforced outside the model, in the layer that actually executes the call.",
+    "D": "So that it is declared last among the tools, leaving the model to reach the safer alternatives before it arrives at this one."
    },
    "answer": "C",
    "rationale": "Irreversibility is controlled by the surrounding system, because a prompt-level warning is a request rather than a guarantee. Extra parameters (B) and ordering (D) do not constrain authority."
@@ -4102,12 +4113,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Tool Design & MCP Integration",
-   "question": "What belongs in a tool's description?",
+   "scenario": "Claude Code for development",
+   "question": "A team is writing the description for a tool that opens a pull request. The drafts on the table variously name the language it is implemented in, the service level it is held to, and the team that owns it. The description's only reader is the model deciding whether to call it. What belongs in it?",
    "options": {
-    "A": "What the tool does, when to use it, and what its parameters mean",
-    "B": "The implementation language and framework",
-    "C": "The service level agreement",
-    "D": "The name of the team that owns it"
+    "A": "What the tool does, when to use it, and what its parameters mean, since those are the things the model's choice actually turns on.",
+    "B": "The implementation language and framework, so that the model knows what kind of system it is calling into when it does.",
+    "C": "The service level agreement, so that the model can judge whether the call will return inside the time budget it has.",
+    "D": "The name of the team that owns it, so that the model can direct a failure to the people who are responsible for fixing it."
    },
    "answer": "A",
    "rationale": "The description is the model's selection guide, so it must answer purpose, applicability, and parameters. Implementation detail (B), service levels (C), and ownership (D) are irrelevant to the choice."
@@ -4132,12 +4144,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Context Management & Reliability",
-   "question": "What is the right way to carry state across a compaction boundary?",
+   "scenario": "Multi-agent research",
+   "question": "A research run has been going for an hour and is approaching a compaction boundary. Two constraints were set at the start: one jurisdiction is out of scope, and only primary sources may be cited. The team needs both to hold afterwards, and neither is restated anywhere later in the run. What is the right way to carry that state across the boundary?",
    "options": {
-    "A": "Rely on the model to remember what mattered",
-    "B": "Increase the context window so compaction is never needed",
-    "C": "Write the decisions and constraints that must persist into an explicit summary that is carried forward",
-    "D": "Restart the task after compaction"
+    "A": "Rely on the model to remember what mattered, since both constraints were stated clearly at the very beginning of the run.",
+    "B": "Increase the context window so that compaction is never reached and the constraints are never put at risk in the first place.",
+    "C": "Write the decisions and constraints that must persist into an explicit summary that is carried forward past the boundary.",
+    "D": "Restart the task after compaction, so that the run begins again with both of the constraints freshly in context."
    },
    "answer": "C",
    "rationale": "Persistence must be deliberate, because compaction is lossy by design. Relying on recall (A) is unreliable, a larger window (B) only delays the boundary, and restarting (D) discards the work."
@@ -4147,12 +4160,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Context Management & Reliability",
-   "question": "Which measure most improves reliability for a workflow that must not silently produce wrong output?",
+   "scenario": "Structured data extraction",
+   "question": "A pipeline extracts dosage figures from clinical documents and writes them into a system clinicians read directly. A wrong figure that happens to look well formed is the outcome the team most needs to prevent, and nothing in the pipeline today distinguishes a confident wrong answer from a correct one. Which measure most improves reliability against silent error?",
    "options": {
-    "A": "A larger model",
-    "B": "A longer prompt",
-    "C": "More examples in the prompt",
-    "D": "A validation step that can reject output and trigger a defined fallback"
+    "A": "A larger model, which is wrong less often across the whole range of documents the pipeline is given to read.",
+    "B": "A longer prompt that spells out the extraction rules in more detail than the current one manages to do.",
+    "C": "More examples in the prompt, so that the model has closer precedents for the documents it is actually being asked about.",
+    "D": "A validation step that can reject output and trigger a defined fallback, so that a bad record is caught and handled rather than written."
    },
    "answer": "D",
    "rationale": "Reliability against silent failure requires detection and a defined response, which is what validation with a fallback provides. Model size (A), prompt length (B), and examples (C) improve the average case without catching the bad one."
@@ -4162,12 +4176,13 @@
    "exam": "architect-foundations",
    "source": "practice",
    "domain": "Context Management & Reliability",
-   "question": "What should be measured to know whether a production agentic system is healthy?",
+   "scenario": "Claude Code in CI",
+   "question": "A headless agent has run in CI for a month. The dashboard shows tokens consumed, mean response time, and tool calls per run, all of them stable. The team still cannot say whether the agent is doing its job, because two of last week's runs reported success on work a reviewer then rejected. What should be measured to know whether it is healthy?",
    "options": {
-    "A": "Task success against a defined criterion, plus the rate and shape of failures",
-    "B": "Total tokens consumed",
-    "C": "Average response time",
-    "D": "The number of tool calls per run"
+    "A": "Task success against a defined criterion, plus the rate and the shape of the failures that occur when it does not succeed.",
+    "B": "Total tokens consumed, which is the clearest available signal of how much work the agent is getting through per run.",
+    "C": "Average response time, since a healthy agent completes the runs it is given inside a reasonably predictable window.",
+    "D": "The number of tool calls per run, which shows whether the agent is taking an efficient path through the work it is given."
    },
    "answer": "A",
    "rationale": "Health is defined by whether the system accomplishes the task and how it fails when it does not. Tokens (B), latency (C), and call counts (D) are cost and behavior signals that say nothing about correctness."
@@ -4335,12 +4350,12 @@
    "exam": "architect-foundations",
    "source": "mock-1",
    "domain": "Context Management & Reliability",
-   "question": "Which condition should route a ticket to escalate_to_human rather than continue autonomous resolution?",
+   "question": "A support agent resolves billing disputes without a person in the loop and has escalate_to_human available. Today it escalates whenever a conversation passes five turns, which sends routine cases to the queue while a dispute over an undocumented fee was resolved autonomously and wrongly. Which condition should route a ticket to escalation instead?",
    "options": {
-    "A": "The customer writes in a language the agent supports",
-    "B": "The order is more than thirty days old",
-    "C": "The conversation exceeds five turns",
-    "D": "The request falls outside documented policy, or the agent cannot make progress after a bounded number of attempts"
+    "A": "The customer writes in a language the agent supports, since a reply in that language should be reviewed by someone who reads it fluently.",
+    "B": "The order is more than thirty days old, since the policy window has closed and any adjustment is therefore an exception.",
+    "C": "The conversation exceeds five turns, since length is a reliable indication that the agent is not converging on a resolution.",
+    "D": "The request falls outside documented policy, or the agent cannot make progress after a bounded number of attempts, since neither case has a defined correct answer the agent can reach."
    },
    "answer": "D",
    "rationale": "Policy gaps and lack of progress are the documented escalation triggers; turn counts and order age are not"
@@ -4380,12 +4395,12 @@
    "exam": "architect-foundations",
    "source": "mock-1",
    "domain": "Claude Code Configuration & Workflows",
-   "question": "When is plan mode the appropriate choice over direct execution?",
+   "question": "A team is refactoring an authentication module that forty files import. One engineer wants Claude Code to begin editing immediately; another wants the approach agreed first. The team is trying to settle when plan mode earns the extra round trip rather than slowing the work down. When is it the appropriate choice over direct execution?",
    "options": {
-    "A": "For every change, since planning is always safer",
-    "B": "Only when the model is unfamiliar with the language",
-    "C": "When the change is large or risky enough that a human should review the approach before edits are made",
-    "D": "When the context window is nearly full"
+    "A": "For every change, since planning before editing is always the safer default and the cost of the extra step is small.",
+    "B": "Only when the model is unfamiliar with the language in use, since that is where its first attempt is least likely to be correct.",
+    "C": "When the change is large or risky enough that a person should review the approach before any edits are made, so a wrong direction is caught early.",
+    "D": "When the context window is nearly full, since planning summarizes the work and leaves more room for the edits themselves."
    },
    "answer": "C",
    "rationale": "Plan mode is a human review gate for approach, warranted by risk rather than universally"
@@ -4500,12 +4515,12 @@
    "exam": "architect-foundations",
    "source": "mock-1",
    "domain": "Prompt Engineering & Structured Output",
-   "question": "Which loop gives the most reliable extraction output?",
+   "question": "An extraction pipeline reads contract terms into a fixed record. About four percent of responses come back as prose or as JSON that does not parse, and those records reach the warehouse malformed. The team wants the loop itself to stop producing unusable records rather than cleaning them up afterwards. Which loop gives the most reliable output?",
    "options": {
-    "A": "Generate, then manually review every record",
-    "B": "Generate three times and take the majority",
-    "C": "Enforce a JSON schema through tool use, validate, and on failure retry with the validation error provided to the model",
-    "D": "Generate with temperature zero and accept the result"
+    "A": "Generate, then have a person review every record before it is loaded, so nothing malformed can reach the warehouse unexamined.",
+    "B": "Generate three times and take the majority answer, so a single malformed response is outvoted by the two that parsed.",
+    "C": "Enforce a JSON schema through tool use, validate on receipt, and on failure retry with the validation error given back to the model.",
+    "D": "Generate with temperature set to zero and accept the result, since deterministic sampling removes the variation that produces bad records."
    },
    "answer": "C",
    "rationale": "Schema enforcement plus a validation-retry loop is the reliability pattern the guide describes"
@@ -4770,12 +4785,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Agentic Architecture & Orchestration",
-   "question": "What determines whether two lines of work belong in separate subagents?",
+   "question": "An architect is splitting a compliance review agent. One line of work reads the full policy corpus; the other drafts customer-facing wording. Both currently run in one context, and the drafts have started quoting internal policy language verbatim. What determines whether two lines of work belong in separate subagents?",
    "options": {
-    "A": "Whether each needs context the other would pollute",
-    "B": "Their combined length",
-    "C": "Whether they use different tools",
-    "D": "Whether they can run in parallel"
+    "A": "Whether each needs context the other would pollute, since isolation is the thing a separate context actually buys.",
+    "B": "Their combined length, since two lines of work that together exceed the window have to be separated whatever else is true of them.",
+    "C": "Whether they use different tools, since a subagent is the unit at which a tool surface can be narrowed to what the work needs.",
+    "D": "Whether they can run in parallel, since the point of a subagent is the wall-clock time saved by running two things at once."
    },
    "answer": "A",
    "rationale": "Context isolation is the reason subagents exist. Length (B), tool difference (C), and parallelism (D) can all be handled within one context"
@@ -4785,12 +4800,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Agentic Architecture & Orchestration",
-   "question": "Which design most reduces the cost of a wrong autonomous decision?",
+   "question": "An operations agent closes expense reports autonomously, including issuing reimbursements. Finance accepts that some decisions will be wrong and wants the design to make a wrong one cheap rather than rare. Which design most reduces the cost of a wrong autonomous decision?",
    "options": {
-    "A": "A larger model",
-    "B": "A longer prompt",
-    "C": "More tools",
-    "D": "Making the action reversible, or gating it behind confirmation"
+    "A": "Moving to a larger model, so that the rate of wrong decisions falls and the aggregate cost of error falls with it.",
+    "B": "Writing a longer prompt that enumerates the cases the agent has previously got wrong, so each one is explicitly covered.",
+    "C": "Giving the agent more tools, so it has a way to gather the evidence it needs before committing to a decision.",
+    "D": "Making the action reversible, or gating it behind confirmation, so that a wrong decision can be undone or is caught before it takes effect."
    },
    "answer": "D",
    "rationale": "Reversibility and gating bound the consequence, which is what the risk is. Capability (A), prompt length (B), and tools (C) affect the chance of error rather than its cost"
@@ -4815,12 +4830,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Claude Code Configuration & Workflows",
-   "question": "What should be true of a skill before it is committed to a shared repository?",
+   "question": "An engineer proposes committing a skill to the team repository. It is thorough, written by the team's most senior developer, and covers edge cases the team has not yet encountered. Reviewers are unsure what the bar for a shared skill should be. What should be true of it before it is committed?",
    "options": {
-    "A": "It is long enough to be useful",
-    "B": "It encodes a procedure the team genuinely repeats, and it is reviewable",
-    "C": "It is written by the most senior engineer",
-    "D": "It covers every edge case"
+    "A": "It is long enough to be useful, since a skill too thin to cover the task will be abandoned the first time it falls short.",
+    "B": "It encodes a procedure the team genuinely repeats, and it is reviewable, so its value is real and its correctness can be checked by someone else.",
+    "C": "It is written by the most senior engineer available, since a shared skill carries that person's judgment to everyone who invokes it.",
+    "D": "It covers every edge case the team can foresee, so no one has to fall back to doing the task by hand partway through."
    },
    "answer": "B",
    "rationale": "A shared skill is justified by genuine repetition and must be reviewable like code. Length (A), authorship (C), and exhaustiveness (D) do not establish that"
@@ -4830,12 +4845,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Claude Code Configuration & Workflows",
-   "question": "Why is committed configuration preferable to per-developer configuration for team conventions?",
+   "question": "A team keeps its Claude Code conventions in each developer's local configuration. New joiners get different behavior from the same prompts, a convention changed in April is still applied by two machines, and the CI job that runs Claude Code headlessly follows none of them. Why is committed configuration preferable for team conventions?",
    "options": {
-    "A": "It is faster to load",
-    "B": "It uses less context",
-    "C": "It cannot be overridden",
-    "D": "It is versioned, reviewed, and applies to everyone including automation"
+    "A": "It is faster to load, since the file sits beside the code rather than being read from each developer's own machine.",
+    "B": "It uses less context, since one shared file replaces the several that individual developers would each maintain.",
+    "C": "It cannot be overridden, so a convention the team has agreed is applied uniformly and no local setting can defeat it.",
+    "D": "It is versioned, reviewed, and applies to everyone including automation, so a convention changes once and takes effect everywhere."
    },
    "answer": "D",
    "rationale": "Shared, reviewed, versioned context is what makes a convention hold across people and CI. Speed (A) and context size (B) are not the reason, and it can still be overridden locally (C)"
@@ -4860,12 +4875,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Prompt Engineering & Structured Output",
-   "question": "What is the advantage of validating structured output at the boundary rather than downstream?",
+   "question": "A pipeline asks Claude for a structured record, passes it to an enrichment step, then writes it to a warehouse. Validation currently happens at the warehouse. A field that arrives as a string where a number is expected now surfaces as a failed load hours later, with the enrichment already written and the original response discarded. What is the advantage of validating at the boundary instead?",
    "options": {
-    "A": "It is cheaper",
-    "B": "It removes the need for a schema",
-    "C": "The failure is caught where it can still be retried or rejected, before it contaminates later steps",
-    "D": "It improves model accuracy"
+    "A": "It is cheaper, since one validation at the point of receipt replaces the repeated checks each later step would otherwise perform.",
+    "B": "It removes the need for a schema, since the shape is established by the check at the boundary rather than declared up front.",
+    "C": "The failure is caught where it can still be retried or rejected, before it contaminates the steps that run after it.",
+    "D": "It improves the model's accuracy, since a response checked immediately can be corrected while the request is still in flight."
    },
    "answer": "C",
    "rationale": "Catching at the boundary contains the fault. It is not primarily a cost question (A), the schema is what makes it possible (B), and it does not change the model's accuracy (D)"
@@ -4905,12 +4920,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Tool Design & MCP Integration",
-   "question": "What should a tool do when given arguments it cannot satisfy?",
+   "question": "An agent calls a tool with a date range the backing service cannot serve, because the range predates the data. The tool currently returns the nearest range it does hold. The agent presents those figures as the answer, and no one downstream can tell the range was changed. What should a tool do when given arguments it cannot satisfy?",
    "options": {
-    "A": "Return the closest result it can",
-    "B": "Return a clear error stating what was wrong, so the model can correct the call",
-    "C": "Return an empty result",
-    "D": "Raise an exception that terminates the run"
+    "A": "Return the closest result it can produce, so the agent has something to work with rather than nothing at all.",
+    "B": "Return a clear error stating what was wrong with the arguments, so the model can correct the call rather than build on a substituted answer.",
+    "C": "Return an empty result, so the agent sees that nothing matched and can decide for itself how to proceed.",
+    "D": "Raise an exception that terminates the run, so an unsatisfiable call cannot produce a misleading answer under any circumstances."
    },
    "answer": "B",
    "rationale": "An informative error keeps the model able to adapt. A closest-guess (A) and an empty result (C) are silently wrong, and terminating (D) discards a recoverable run"
@@ -4935,12 +4950,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Context Management & Reliability",
-   "question": "What is the earliest reliable signal that context management has failed in a long run?",
+   "question": "An agent has been running for forty minutes against a large migration. The operator wants to know the earliest point at which to intervene, before the run produces work that has to be thrown away. Cost and duration are both climbing, and one tool call has already failed and been retried. What is the earliest reliable signal that context management has failed?",
    "options": {
-    "A": "The agent begins repeating work or contradicting earlier decisions",
-    "B": "The run takes longer than expected",
-    "C": "Token cost rises",
-    "D": "A tool returns an error"
+    "A": "The agent begins repeating work it has already done, or contradicting decisions it made earlier in the run.",
+    "B": "The run takes longer than the team expected when they scoped it, measured against comparable migrations.",
+    "C": "Token cost rises above the budget set for the run, which is the first quantity an operator sees move.",
+    "D": "A tool returns an error, which is the first point at which the run visibly departs from its intended path."
    },
    "answer": "A",
    "rationale": "Repetition and self-contradiction are the behavioral signature of lost state. Duration (B) and cost (C) rise for many reasons, and a tool error (D) is unrelated"
@@ -4950,12 +4965,12 @@
    "exam": "architect-foundations",
    "source": "mock-3",
    "domain": "Context Management & Reliability",
-   "question": "Why is a defined success criterion necessary for a reliable agentic system?",
+   "question": "An agent is asked to triage an inbox and stops when it runs out of messages, reporting success. Half the messages were left unanswered because a tool was failing silently, and nothing in the run distinguished that outcome from a clean finish. Why is a defined success criterion necessary for a reliable agentic system?",
    "options": {
-    "A": "It reduces token cost",
-    "B": "Without it there is no way to tell completion from failure, so the system cannot stop correctly or be measured",
-    "C": "It makes the prompt shorter",
-    "D": "It is required by the platform"
+    "A": "It reduces token cost, because an agent with a clear target stops at the point the work is done instead of continuing to explore.",
+    "B": "Without it there is no way to tell completion from failure, so the system cannot stop correctly or be measured against what it was asked to do.",
+    "C": "It makes the prompt shorter, because a stated criterion replaces the instructions that would otherwise describe when to stop.",
+    "D": "It is required by the platform, which will not run an agent loop that has no terminating condition declared on it."
    },
    "answer": "B",
    "rationale": "Termination and measurement both depend on a definition of done. Cost (A), prompt length (C), and platform requirements (D) are not the reason"

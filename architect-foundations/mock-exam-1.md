@@ -24,12 +24,12 @@ An Agent SDK agent handles returns, billing disputes, and account issues through
 - C. A structured error with a category and a retryable flag, so the agent can retry or escalate deliberately
 - D. The exception stack trace
 
-**3.** Which condition should route a ticket to escalate_to_human rather than continue autonomous resolution?
+**3.** A support agent resolves billing disputes without a person in the loop and has escalate_to_human available. Today it escalates whenever a conversation passes five turns, which sends routine cases to the queue while a dispute over an undocumented fee was resolved autonomously and wrongly. Which condition should route a ticket to escalation instead?
 
-- A. The customer writes in a language the agent supports
-- B. The order is more than thirty days old
-- C. The conversation exceeds five turns
-- D. The request falls outside documented policy, or the agent cannot make progress after a bounded number of attempts
+- A. The customer writes in a language the agent supports, since a reply in that language should be reviewed by someone who reads it fluently.
+- B. The order is more than thirty days old, since the policy window has closed and any adjustment is therefore an exception.
+- C. The conversation exceeds five turns, since length is a reliable indication that the agent is not converging on a resolution.
+- D. The request falls outside documented policy, or the agent cannot make progress after a bounded number of attempts, since neither case has a defined correct answer the agent can reach.
 
 **4.** The agent sometimes calls get_customer when it should call lookup_order. What is the most effective change?
 
@@ -49,12 +49,12 @@ A team uses Claude Code across a monorepo for generation, refactoring, and revie
 - C. In each engineer's user-level configuration
 - D. In the repository wiki
 
-**6.** When is plan mode the appropriate choice over direct execution?
+**6.** A team is refactoring an authentication module that forty files import. One engineer wants Claude Code to begin editing immediately; another wants the approach agreed first. The team is trying to settle when plan mode earns the extra round trip rather than slowing the work down. When is it the appropriate choice over direct execution?
 
-- A. For every change, since planning is always safer
-- B. Only when the model is unfamiliar with the language
-- C. When the change is large or risky enough that a human should review the approach before edits are made
-- D. When the context window is nearly full
+- A. For every change, since planning before editing is always the safer default and the cost of the extra step is small.
+- B. Only when the model is unfamiliar with the language in use, since that is where its first attempt is least likely to be correct.
+- C. When the change is large or risky enough that a person should review the approach before any edits are made, so a wrong direction is caught early.
+- D. When the context window is nearly full, since planning summarizes the work and leaves more room for the edits themselves.
 
 **7.** A repeated multi-step review procedure should be available to the whole team as a single invocation. What is the right mechanism?
 
@@ -117,12 +117,12 @@ Documents are parsed into validated records for downstream systems.
 - C. Omit the field from the schema
 - D. Default it to today's date
 
-**14.** Which loop gives the most reliable extraction output?
+**14.** An extraction pipeline reads contract terms into a fixed record. About four percent of responses come back as prose or as JSON that does not parse, and those records reach the warehouse malformed. The team wants the loop itself to stop producing unusable records rather than cleaning them up afterwards. Which loop gives the most reliable output?
 
-- A. Generate, then manually review every record
-- B. Generate three times and take the majority
-- C. Enforce a JSON schema through tool use, validate, and on failure retry with the validation error provided to the model
-- D. Generate with temperature zero and accept the result
+- A. Generate, then have a person review every record before it is loaded, so nothing malformed can reach the warehouse unexamined.
+- B. Generate three times and take the majority answer, so a single malformed response is outvoted by the two that parsed.
+- C. Enforce a JSON schema through tool use, validate on receipt, and on failure retry with the validation error given back to the model.
+- D. Generate with temperature set to zero and accept the result, since deterministic sampling removes the variation that produces bad records.
 
 **15.** Your team reports 97% accuracy measured only on records that passed validation. Why is that number misleading?
 

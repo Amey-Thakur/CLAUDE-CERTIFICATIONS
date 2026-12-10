@@ -145,16 +145,16 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**12. Agentic Architecture & Orchestration.** What is the strongest justification for splitting work across subagents?
+**12. Multi-agent research: Agentic Architecture & Orchestration.** Your research system runs one agent that reads regulatory filings and drafts client summaries in the same context. The drafts have begun borrowing the filings' legal phrasing, and the agent re-reads filings it has already summarized. An engineer proposes splitting the work across subagents. What is the strongest justification for doing so?
 
-- A. The task has many steps
-- B. Separate lines of work each need their own context, and mixing them degrades both
-- C. Subagents are faster than a single agent
-- D. The output must be assembled from several sections
+- A. The task has many steps, and a step count this high is more than any single agent should be asked to carry in one context.
+- B. Separate lines of work each need their own context, and mixing them degrades both, which is the isolation a subagent provides.
+- C. Subagents are faster than a single agent, because the work is spread across several contexts that advance at the same time.
+- D. The output must be assembled from several sections, and a subagent can own each section of the document that is finally produced.
 
 <details><summary>Answer and rationale</summary>
 
-**B.** Subagents exist to isolate context, so the case for them is contamination between concerns rather than volume. Step count (A) and sectioned output (D) suit a workflow, and delegation usually adds latency rather than removing it (C).
+**B.** Subagents exist to isolate context, so the case for them is contamination between concerns rather than volume. Step count (A) and sectioned output (D) describe a workflow, which is a different shape, and delegation usually adds latency rather than removing it (C).
 
 </details>
 
@@ -171,12 +171,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**14. Agentic Architecture & Orchestration.** Which property most increases the operational risk of an agentic design?
+**14. Developer productivity agent: Agentic Architecture & Orchestration.** Four designs are proposed for an agent that manages developer environments. One calls two different models, one returns structured output, one runs for several minutes at a time, and one deletes and recreates a developer's workspace without pausing for confirmation. Which property most increases the operational risk of the design?
 
-- A. It calls more than one model
-- B. It produces structured output
-- C. It runs longer than a minute
-- D. It takes irreversible actions without a checkpoint
+- A. It calls more than one model, so a change in either one alters the behavior of the run as a whole.
+- B. It produces structured output, which commits the agent to a shape it may turn out not to be able to fill.
+- C. It runs longer than a minute, which widens the window in which something can go wrong before anyone notices.
+- D. It takes irreversible actions without a checkpoint, so a wrong decision cannot be undone once the agent has made it.
 
 <details><summary>Answer and rationale</summary>
 
@@ -184,12 +184,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**15. Agentic Architecture & Orchestration.** How should an agentic system handle a step whose result it cannot verify?
+**15. Developer productivity agent: Agentic Architecture & Orchestration.** An agent provisioning cloud resources reaches a step whose result it cannot check: the billing API returns no confirmation that a quota increase was applied, and the next step assumes that it was. The team has to decide what the agent does at that point. How should it handle a step whose result it cannot verify?
 
-- A. Surface the unverifiable step for human confirmation before acting on it
-- B. Proceed, since the model is usually right
-- C. Retry the step until two runs agree
-- D. Log the step and continue
+- A. Surface the unverifiable step for human confirmation before acting on it, since an unchecked result is where judgment is needed.
+- B. Proceed, since the model is usually right and stopping at every uncertain step would make the agent too slow to be useful.
+- C. Retry the step until two runs agree, treating agreement between attempts as evidence that the result is correct.
+- D. Log the step and continue, so the run completes and the uncertainty is available afterwards for someone to review.
 
 <details><summary>Answer and rationale</summary>
 
@@ -210,12 +210,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**17. Agentic Architecture & Orchestration.** What most improves the debuggability of an agentic system in production?
+**17. Claude Code in CI: Agentic Architecture & Orchestration.** A headless Claude Code job in CI failed on one pull request last week and has not failed since. The team has the job's exit status and the diff it finally produced, and no way to tell which step went wrong. They are choosing among four changes before the next failure. Which most improves the job's debuggability in production?
 
-- A. Reducing the number of tools
-- B. Using a single model for every step
-- C. Recording the inputs, tool calls, and outputs of each step as a trace
-- D. Increasing the step limit
+- A. Reducing the number of tools the job may call, so that there are fewer paths a given run can take through the work.
+- B. Using a single model for every step, so that the run's behavior stays consistent from one step to the next.
+- C. Recording the inputs, tool calls, and outputs of each step as a trace, so that a run can be reconstructed after it has finished.
+- D. Increasing the step limit, so that a run cut short before its conclusion has the room it needs to reach one.
 
 <details><summary>Answer and rationale</summary>
 
@@ -223,12 +223,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**18. Claude Code Configuration & Workflows.** Where should conventions that apply to everyone working in a repository be recorded?
+**18. Claude Code for development: Claude Code Configuration & Workflows.** A repository has conventions that apply to everyone who works in it: where tests live, how errors are wrapped, and which dependencies may be added. Each developer has told Claude Code these rules in their own words, and code review keeps surfacing the differences between them. Where should the conventions be recorded?
 
-- A. In each developer's personal settings
-- B. In the pull request template
-- C. In a pinned chat message
-- D. In a CLAUDE.md committed to the repository
+- A. In each developer's personal settings, so that the rules travel with the person who took the trouble to configure them.
+- B. In the pull request template, so that they are in front of the author at the moment the work is submitted for review.
+- C. In a pinned chat message, so that the team can find them quickly and revise them without any process overhead.
+- D. In a CLAUDE.md committed to the repository, so that they are versioned, reviewable, and read as working context by everyone.
 
 <details><summary>Answer and rationale</summary>
 
@@ -236,12 +236,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**19. Claude Code Configuration & Workflows.** What distinguishes work suited to headless mode?
+**19. Claude Code in CI: Claude Code Configuration & Workflows.** A team is deciding which of its tasks to move into a headless Claude Code job. The job will run on every pull request with nobody watching it, and its result will be reported to the author as a pass or a failure with no one available to interpret it. What distinguishes work that suits headless mode?
 
-- A. It is well defined and repeatable, so it can run unattended in automation
-- B. It is complex and needs close supervision
-- C. It requires many tools
-- D. It produces a long output
+- A. It is well defined and repeatable, so it can run unattended and its result needs no interpretation by the person who receives it.
+- B. It is complex and needs close supervision, which is precisely why automating it saves the most human attention per run.
+- C. It requires many tools, so the work benefits from the broad tool access a headless run can be granted without review.
+- D. It produces a long output, which is easier to read in a CI log than in the scroll of an interactive session.
 
 <details><summary>Answer and rationale</summary>
 
@@ -262,12 +262,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**21. Claude Code Configuration & Workflows.** What is the correct use of a hook in a Claude Code workflow?
+**21. Claude Code for development: Claude Code Configuration & Workflows.** A team requires that a generated database migration is checked against the live schema before it can be committed. An instruction in project memory asks the model to run that check, and it usually does. The team wants the check to happen whether or not the model decides to run it. What is the correct use of a hook here?
 
-- A. To hold instructions the model should follow
-- B. To store project context
-- C. To enforce a deterministic action at a defined point, independently of the model
-- D. To define which model is used
+- A. To hold the instructions the model should follow whenever it works on migrations anywhere in this repository.
+- B. To store the project context a migration task needs, so that the live schema is available to the model as it works.
+- C. To enforce a deterministic action at a defined point, independently of what the model chooses to do on any given run.
+- D. To define which model is used for migration work, so that the check is carried out by one capable of doing it well.
 
 <details><summary>Answer and rationale</summary>
 
@@ -314,12 +314,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**25. Prompt Engineering & Structured Output.** What should a schema define for a field the source document may not contain?
+**25. Structured data extraction: Prompt Engineering & Structured Output.** Invoices in your pipeline sometimes carry no purchase-order number, because some suppliers never issue one. The schema has no way to say so, and downstream reconciliation treats those invoices identically to the ones where extraction failed outright. What should the schema define for a field the source document may not contain?
 
-- A. Nothing, since the model will omit it
-- B. A default value that looks plausible
-- C. An explicit representation for absence, so a missing value is distinguishable from an unfilled one
-- D. A free-text field for notes
+- A. Nothing, since the model will simply omit the field when the document does not contain any value to put in it.
+- B. A default value that looks plausible, so that every record comes out complete and can be matched by the steps downstream.
+- C. An explicit representation for absence, so that a missing value is distinguishable from one that was never filled in.
+- D. A free-text field for notes, so that the extractor can explain in words why the value could not be found in the document.
 
 <details><summary>Answer and rationale</summary>
 
@@ -327,12 +327,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**26. Prompt Engineering & Structured Output.** Which practice most improves consistency across a long-running structured extraction job?
+**26. Structured data extraction: Prompt Engineering & Structured Output.** An extraction job has run nightly for three months. Results from March and from June disagree on documents of the same kind, and nobody can establish whether the prompt, the schema, or the model version changed in between, because none of the three was recorded with the output. Which practice most improves consistency across a long-running job?
 
-- A. Randomizing the order of documents
-- B. Increasing the output token limit
-- C. Running each document twice
-- D. Fixing the prompt, the schema, and the model version, and recording them with the output
+- A. Randomizing the order in which documents are processed, so that no systematic bias can build up over the course of a run.
+- B. Increasing the output token limit, so that a record is never truncated partway through being written out.
+- C. Running each document twice and comparing the results, so that a disagreement between the two attempts becomes visible.
+- D. Fixing the prompt, the schema, and the model version, and recording them with the output, so that results stay comparable.
 
 <details><summary>Answer and rationale</summary>
 
@@ -353,12 +353,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**28. Tool Design & MCP Integration.** What is the strongest indicator that a tool surface needs redesign?
+**28. Developer productivity agent: Tool Design & MCP Integration.** An agent that manages build pipelines has fourteen tools, returns JSON from all of them, and reaches three different backing services. Its logs show it regularly calling restart_build when the user asked for the build's logs, and then answering from whatever that returned. What is the strongest indicator that the tool surface needs redesign?
 
-- A. It contains more than ten tools
-- B. The model regularly selects a tool that cannot accomplish the request
-- C. The tools return JSON
-- D. The tools are implemented across several services
+- A. It contains more than ten tools, which is past the number a model can choose between with any reliability.
+- B. The model regularly selects a tool that cannot accomplish the request, which means the descriptions do not separate them.
+- C. The tools return JSON, so the model has to parse a structure before it can tell whether the call it made succeeded.
+- D. The tools are implemented across several services, so their behavior varies in ways the model has no way to see.
 
 <details><summary>Answer and rationale</summary>
 
@@ -366,12 +366,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**29. Tool Design & MCP Integration.** How should a tool that performs an irreversible action be designed?
+**29. Support resolution agent: Tool Design & MCP Integration.** Your support agent is being given a tool that closes a customer's account, which cannot be undone. The team wants assurance that it can only ever be called for the customer in the conversation being handled, and only when the operator is entitled to close accounts at all. How should the tool be designed?
 
-- A. With a description warning the model to be careful
-- B. So that it requires more parameters
-- C. So that authorization and confirmation are enforced outside the model
-- D. So that it is declared last
+- A. With a description warning the model to be careful, and to call the tool only when closing the account is clearly what was intended.
+- B. So that it requires more parameters, which makes closing an account a deliberate act rather than a casual one.
+- C. So that authorization and confirmation are enforced outside the model, in the layer that actually executes the call.
+- D. So that it is declared last among the tools, leaving the model to reach the safer alternatives before it arrives at this one.
 
 <details><summary>Answer and rationale</summary>
 
@@ -392,12 +392,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**31. Tool Design & MCP Integration.** What belongs in a tool's description?
+**31. Claude Code for development: Tool Design & MCP Integration.** A team is writing the description for a tool that opens a pull request. The drafts on the table variously name the language it is implemented in, the service level it is held to, and the team that owns it. The description's only reader is the model deciding whether to call it. What belongs in it?
 
-- A. What the tool does, when to use it, and what its parameters mean
-- B. The implementation language and framework
-- C. The service level agreement
-- D. The name of the team that owns it
+- A. What the tool does, when to use it, and what its parameters mean, since those are the things the model's choice actually turns on.
+- B. The implementation language and framework, so that the model knows what kind of system it is calling into when it does.
+- C. The service level agreement, so that the model can judge whether the call will return inside the time budget it has.
+- D. The name of the team that owns it, so that the model can direct a failure to the people who are responsible for fixing it.
 
 <details><summary>Answer and rationale</summary>
 
@@ -418,12 +418,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**33. Context Management & Reliability.** What is the right way to carry state across a compaction boundary?
+**33. Multi-agent research: Context Management & Reliability.** A research run has been going for an hour and is approaching a compaction boundary. Two constraints were set at the start: one jurisdiction is out of scope, and only primary sources may be cited. The team needs both to hold afterwards, and neither is restated anywhere later in the run. What is the right way to carry that state across the boundary?
 
-- A. Rely on the model to remember what mattered
-- B. Increase the context window so compaction is never needed
-- C. Write the decisions and constraints that must persist into an explicit summary that is carried forward
-- D. Restart the task after compaction
+- A. Rely on the model to remember what mattered, since both constraints were stated clearly at the very beginning of the run.
+- B. Increase the context window so that compaction is never reached and the constraints are never put at risk in the first place.
+- C. Write the decisions and constraints that must persist into an explicit summary that is carried forward past the boundary.
+- D. Restart the task after compaction, so that the run begins again with both of the constraints freshly in context.
 
 <details><summary>Answer and rationale</summary>
 
@@ -431,12 +431,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**34. Context Management & Reliability.** Which measure most improves reliability for a workflow that must not silently produce wrong output?
+**34. Structured data extraction: Context Management & Reliability.** A pipeline extracts dosage figures from clinical documents and writes them into a system clinicians read directly. A wrong figure that happens to look well formed is the outcome the team most needs to prevent, and nothing in the pipeline today distinguishes a confident wrong answer from a correct one. Which measure most improves reliability against silent error?
 
-- A. A larger model
-- B. A longer prompt
-- C. More examples in the prompt
-- D. A validation step that can reject output and trigger a defined fallback
+- A. A larger model, which is wrong less often across the whole range of documents the pipeline is given to read.
+- B. A longer prompt that spells out the extraction rules in more detail than the current one manages to do.
+- C. More examples in the prompt, so that the model has closer precedents for the documents it is actually being asked about.
+- D. A validation step that can reject output and trigger a defined fallback, so that a bad record is caught and handled rather than written.
 
 <details><summary>Answer and rationale</summary>
 
@@ -444,12 +444,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**35. Context Management & Reliability.** What should be measured to know whether a production agentic system is healthy?
+**35. Claude Code in CI: Context Management & Reliability.** A headless agent has run in CI for a month. The dashboard shows tokens consumed, mean response time, and tool calls per run, all of them stable. The team still cannot say whether the agent is doing its job, because two of last week's runs reported success on work a reviewer then rejected. What should be measured to know whether it is healthy?
 
-- A. Task success against a defined criterion, plus the rate and shape of failures
-- B. Total tokens consumed
-- C. Average response time
-- D. The number of tool calls per run
+- A. Task success against a defined criterion, plus the rate and the shape of the failures that occur when it does not succeed.
+- B. Total tokens consumed, which is the clearest available signal of how much work the agent is getting through per run.
+- C. Average response time, since a healthy agent completes the runs it is given inside a reasonably predictable window.
+- D. The number of tool calls per run, which shows whether the agent is taking an efficient path through the work it is given.
 
 <details><summary>Answer and rationale</summary>
 
