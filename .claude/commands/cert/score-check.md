@@ -9,7 +9,7 @@ Interpret the results in `$ARGUMENTS` and give a decision, not just a summary.
 
 Accept any of these: a real Pearson score report with its scaled score and percent-correct by domain, results from `/cert:mock` or `/cert:diagnostic` earlier in this session, or informal self-assessment. Ask for the certification if it was not named. If only an overall number was given, ask whether a per-domain breakdown exists, since the decision depends on where the marks were lost, not only how many.
 
-## Analyse
+## Analyze
 
 1. Read the certification's `README.md` for domain weights and `mock-exam-1.md` for the readiness bands.
 2. For each domain, compute the gap between the score and a passing standard, then weight that gap by the domain's share of the exam. Rank by the weighted gap: a weak domain worth 33% of the paper matters far more than a weak domain worth 3%.

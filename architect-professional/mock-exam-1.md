@@ -29,19 +29,19 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Merge tools into a few multi-mode tools
 - D. Replace the agent with a larger model
 
-**4.** Which evaluation design best fits a summarization feature where quality is subjective?
+**4.** A summarization feature is going to production. Quality is subjective: two reviewers often disagree about which of two summaries is better, and there are no reference summaries for most of the inputs. The team needs an evaluation it can run on every change. Which design best fits?
 
-- A. Exact match against reference summaries
-- B. A rubric covering the failure modes that matter, applied by model graders and periodically audited by humans on a labeled set
-- C. Average output length compared to references
-- D. User thumbs-up counts alone
+- A. Exact match against reference summaries, scoring a summary as correct only when it matches one of them.
+- B. A rubric covering the failure modes that matter, applied by model graders and periodically audited by humans on a labeled set.
+- C. Average output length compared with the references, on the basis that length tracks how complete a summary is.
+- D. User thumbs-up counts alone, collected from the feature itself once it is in front of real people.
 
-**5.** Before a prompt change reaches all users, what is the disciplined sequence?
+**5.** A prompt change is expected to improve a classifier's handling of ambiguous cases. The team has a regression set, live traffic it can split, and metrics agreed in advance. Someone suggests simply shipping it and watching for complaints. What is the disciplined sequence before it reaches all users?
 
-- A. Ship it and monitor complaints
-- B. Team vote followed by rollout
-- C. Regression evaluation, then a controlled A/B against the current prompt on predefined metrics, then rollout
-- D. Rollout with a feedback form
+- A. Ship it and monitor complaints, which is the fastest way to learn how the change behaves on real traffic.
+- B. A team vote on the change, followed by rollout once there is agreement that it reads better than the current one.
+- C. Regression evaluation, then a controlled A/B against the current prompt on predefined metrics, then rollout.
+- D. Rollout accompanied by a feedback form, so that users can report anything which seems wrong to them.
 
 **6.** A hospital system requires that protected health information never reach the model provider, while clinicians need free-text search. Which design satisfies both?
 
@@ -50,12 +50,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Restricting the feature to structured queries only
 - D. A de-identification layer that removes or tokenizes PHI before the call, with local re-association and auditing
 
-**7.** Which is the correct application of human-in-the-loop review at scale?
+**7.** A claims system processes forty thousand cases a month. Reviewing all of them is not affordable, and the team holds both a confidence signal per case and the payout value at stake. Proposals include reviewing everything, a random tenth, or only what customers complain about. What is the correct application of human review at scale?
 
-- A. Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through
-- B. Review every output regardless of risk
-- C. Review a fixed 10% sample chosen at random
-- D. Review only what users complain about
+- A. Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through.
+- B. Review every output regardless of risk, so that nothing reaches a customer without a person having read it first.
+- C. Review a fixed ten percent sample chosen at random, which gives an unbiased estimate of the system's quality.
+- D. Review only what users complain about, which concentrates the effort where harm has actually been reported.
 
 **8.** An executive sponsor demands a single accuracy number for a system whose performance varies sharply by document type. What does a competent architect present?
 
@@ -71,12 +71,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Data minimization, purpose limitation, and the ability to delete personal data on request
 - D. The number of model providers
 
-**10.** Which is the correct reason to prefer a workflow over an agent for a document intake process?
+**10.** A document intake process always runs the same four steps in the same order: classify, extract, validate, route. Each step's output is checkable and the path never varies from one document to the next. An architect is asked why a workflow is preferred over an agent here. Which is the correct reason?
 
-- A. Workflows are always more accurate
-- B. Agents cannot process documents
-- C. Workflows use less context
-- D. The processing path is known in advance, so deterministic orchestration is cheaper, testable, and auditable
+- A. Workflows are always more accurate than agents on document work of this particular kind.
+- B. Agents cannot process documents, which makes them unsuitable for an intake pipeline from the outset.
+- C. Workflows use less context, and that is what makes them cheaper to run at the volumes involved here.
+- D. The processing path is known in advance, so deterministic orchestration is cheaper, testable, and auditable.
 
 **11.** An application sends an identical 12,000-token policy preamble on every request. Which optimization addresses both latency and cost?
 
@@ -85,19 +85,19 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Summarizing the preamble with the model at request time
 - D. Moving the preamble into a few-shot block
 
-**12.** What belongs in an architecture decision record for a Claude system?
+**12.** A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?
 
-- A. The final design only
-- B. The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice
-- C. The team members involved
-- D. The implementation timeline
+- A. The final design only, since that is what anyone reading the record later will actually need to work from.
+- B. The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.
+- C. The team members involved, so that later questions about it can be directed to the right people.
+- D. The implementation timeline, so that the record doubles as the plan for delivering the work it describes.
 
-**13.** Observability for a production agent should capture which of the following to make incidents diagnosable?
+**13.** An agent in production failed once last month and has not reproduced the fault since. The team has its final outputs, aggregate latency charts, and a feedback widget. None of those explains which tool call or retrieved document led the agent astray. What should observability capture to make incidents diagnosable?
 
-- A. Final outputs only
-- B. Aggregate latency metrics only
-- C. Traces of tool calls, retrieved context, and decision points alongside outputs
-- D. User feedback only
+- A. Final outputs only, read closely for the point at which the agent's reasoning first went wrong.
+- B. Aggregate latency metrics only, which show the moment the system's behavior departed from its normal range.
+- C. Traces of tool calls, retrieved context, and decision points alongside the outputs themselves.
+- D. User feedback only, since the people affected by a failure are best placed to describe what went wrong.
 
 **14.** A partner team wants to adopt your Claude Code setup. What makes adoption durable rather than a one-time handoff?
 
@@ -106,12 +106,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Individual coaching sessions
 - D. Version-controlled shared configuration, common skills and commands, and an onboarding path that new engineers follow
 
-**15.** Which change best reduces risk in an agent that can both read and modify production records?
+**15.** An agent can both read and modify production customer records. At present one credential grants both, every modification is logged for later review, and the system prompt asks the model to be careful. A wrong write has already reached a customer. Which change best reduces the risk?
 
-- A. Separating read and write capabilities, granting write access only where the role requires it, and gating writes behind explicit approval
-- B. Logging modifications for later review
-- C. Requiring a longer system prompt about caution
-- D. Running the agent during business hours only
+- A. Separating read and write capabilities, granting write access only where the role requires it, and gating writes behind explicit approval.
+- B. Logging modifications for later review, so that any wrong write can be found and corrected after the fact.
+- C. Requiring a longer system prompt about caution, setting out when a modification is and is not appropriate.
+- D. Running the agent during business hours only, so that somebody is always available at the time it acts.
 
 ---
 

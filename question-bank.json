@@ -1512,12 +1512,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Applications and Integration",
-   "question": "Which signal best indicates that a failed request should not be retried?",
+   "question": "A client retries every failed request three times with backoff. Its logs show one request that took unusually long, one that had already failed once, one rejected for a malformed tool definition, and one made while the account was near its spending limit. Which signal best indicates a request should not be retried?",
    "options": {
-    "A": "The response took longer than usual",
-    "B": "The error indicates a malformed request rather than a transient condition",
-    "C": "The same request failed once before",
-    "D": "The account is near its spending limit"
+    "A": "The response took longer than usual, which suggests the service was struggling at the moment the call was made.",
+    "B": "The error indicates a malformed request rather than a transient condition, so repeating it unchanged cannot succeed.",
+    "C": "The same request failed once before, which makes a second failure rather more likely than a first one was.",
+    "D": "The account is near its spending limit, so further attempts risk pushing it past the threshold that was set."
    },
    "answer": "B",
    "rationale": "A client error means the request itself is wrong, and repeating it unchanged cannot succeed. Latency (A) and a single prior failure (C) are consistent with transient faults, and a spending limit (D) is an operational matter rather than a property of the request."
@@ -1557,12 +1557,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Model Selection and Optimization",
-   "question": "Which task most clearly justifies the most capable model available?",
+   "question": "Four tasks are on a team's list: deciding a multi-step migration plan across several interacting systems, extracting a date from a short well-formed string, converting a list into title case, and detecting whether a message is in English. Which most clearly justifies the most capable model available?",
    "options": {
-    "A": "Deciding a multi-step migration plan across several interacting systems",
-    "B": "Extracting a date from a short, well-formed string",
-    "C": "Converting a list into title case",
-    "D": "Detecting whether a message is in English"
+    "A": "Deciding a multi-step migration plan across several interacting systems, where each choice constrains the ones that follow.",
+    "B": "Extracting a date from a short, well-formed string whose format is already known and does not vary.",
+    "C": "Converting a list into title case, applying the same transformation to every entry that it contains.",
+    "D": "Detecting whether a message is in English, which is a single judgment made once per message received."
    },
    "answer": "A",
    "rationale": "Deep, multi-step reasoning over interacting constraints is where capability differences show. The other three are mechanical or single-signal tasks that a small model handles at a fraction of the cost."
@@ -1587,12 +1587,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Model Selection and Optimization",
-   "question": "What is the correct way to decide between two models for a specific task?",
+   "question": "A team must choose between two models for classifying inbound email. One leads the published benchmarks, the other was released more recently, and the larger of them would consume most of the feature's budget. The team also holds a labeled sample of its own mail. What is the correct way to decide?",
    "options": {
-    "A": "Choose the one with the better published benchmark scores",
-    "B": "Choose the newer model, since it supersedes the older one",
-    "C": "Measure both against a representative sample of the real task and its quality bar",
-    "D": "Choose the larger model and reduce cost elsewhere"
+    "A": "Choose the one with the better published benchmark scores, since those are the broadest evidence available to the team.",
+    "B": "Choose the newer model, on the basis that a later release supersedes the one that came before it.",
+    "C": "Measure both against a representative sample of the real task and the quality bar it actually has to meet.",
+    "D": "Choose the larger model and reduce cost elsewhere in the system in order to pay for the difference."
    },
    "answer": "C",
    "rationale": "Model choice is empirical and task-specific, which is what a representative evaluation establishes. Benchmarks (A) may not reflect the task, recency (B) is not a measurement, and defaulting to size (D) decides before evidence."
@@ -1617,12 +1617,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Agents and Workflows",
-   "question": "What most reliably distinguishes a task that genuinely needs an agent?",
+   "question": "A team is deciding whether a task needs an agent or a fixed workflow. The task is long, calls five different tools, must return structured output, and at each point the right next step depends on what the previous step turned up. What most reliably distinguishes a task that genuinely needs an agent?",
    "options": {
-    "A": "The steps required cannot be known until intermediate results are seen",
-    "B": "The task is long",
-    "C": "The task involves several different tools",
-    "D": "The output must be structured"
+    "A": "The steps required cannot be known until the intermediate results have actually been seen.",
+    "B": "The task is long, taking more steps than any single call to the model could reasonably cover on its own.",
+    "C": "The task involves several different tools, each of which is needed at some point during the work.",
+    "D": "The output must be structured, conforming to a shape that the consumer downstream depends upon."
    },
    "answer": "A",
    "rationale": "Agents earn their cost where the path must be discovered during execution. Length (B), tool count (C), and structured output (D) are all satisfied by a fixed workflow."
@@ -1647,12 +1647,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Agents and Workflows",
-   "question": "What is the primary reason to give an agent a hard step limit?",
+   "question": "An agent occasionally fails to converge and keeps calling tools until its context is exhausted, having spent twenty times the tokens of a normal run by that point. The team adds a hard step limit, and finds that successful runs finish well inside it. What is the primary reason to impose the limit?",
    "options": {
-    "A": "To reduce the cost of a successful run",
-    "B": "To make the agent respond faster",
-    "C": "To bound the damage and expense when the agent fails to converge",
-    "D": "To simplify the prompt"
+    "A": "To reduce the cost of a successful run, which is where the bulk of the spend accumulates over time.",
+    "B": "To make the agent respond faster, by stopping it from taking an unnecessarily long path to its answer.",
+    "C": "To bound the damage and expense when the agent fails to converge at all.",
+    "D": "To simplify the prompt, which then no longer has to describe the conditions under which the agent should stop."
    },
    "answer": "C",
    "rationale": "A step ceiling is a safety bound for the non-terminating case, which is the failure mode that matters. Successful runs (A) usually finish well inside the limit, and neither speed (B) nor prompt clarity (D) is what the limit governs."
@@ -1662,12 +1662,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Prompt and Context Engineering",
-   "question": "Which change most improves reliability when a prompt must follow several constraints at once?",
+   "question": "A prompt must satisfy four constraints at once: a word limit, a fixed section order, no direct quotation, and a required disclaimer. The model honors any three of them and drops the fourth, varying which one it drops. Emphasis and repetition have both been tried. Which change most improves reliability?",
    "options": {
-    "A": "Adding emphasis to the most important constraint",
-    "B": "Repeating the constraints at the end of the prompt",
-    "C": "Raising the temperature so the model explores more options",
-    "D": "Giving the model an example of a compliant output"
+    "A": "Adding emphasis to the most important constraint, so that it is less likely to be the one that gets dropped.",
+    "B": "Repeating the constraints at the end of the prompt, so they are the last thing read before generation begins.",
+    "C": "Raising the temperature so that the model explores more options before it settles on the answer it returns.",
+    "D": "Giving the model an example of a compliant output, so the constraints and the way they interact are shown."
    },
    "answer": "D",
    "rationale": "A worked example makes the constraints concrete and demonstrates their interaction, which prose cannot. Emphasis (A) and repetition (B) restate without clarifying, and higher temperature (C) increases variance, which is the opposite of reliability."
@@ -1677,12 +1677,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Prompt and Context Engineering",
-   "question": "Where should stable, reusable instructions about role and behavior be placed?",
+   "question": "A team is deciding where to put instructions about the assistant's role and tone, which should hold on every exchange for the life of the integration. The proposals on the table are the first user message, the final message, every user message, and the system prompt. Where should they be placed?",
    "options": {
-    "A": "In the system prompt, so they apply consistently across the exchange",
-    "B": "In the first user message of every conversation",
-    "C": "In the final message, so they are freshest",
-    "D": "Repeated in every user message"
+    "A": "In the system prompt, so that they apply consistently across the whole exchange.",
+    "B": "In the first user message of every conversation, so they are established before anything else gets asked.",
+    "C": "In the final message, so that they are the freshest content present when the model generates its reply.",
+    "D": "Repeated in every user message, so that there is no turn on which they could possibly be missed."
    },
    "answer": "A",
    "rationale": "The system prompt is the designated place for persistent framing and keeps it separate from turn-specific content. Placing it in user turns (B, C, D) mixes configuration with input and invites drift."
@@ -1707,12 +1707,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Tools and MCP",
-   "question": "What most determines whether a model calls a tool correctly?",
+   "question": "An agent has nine tools, all of which return JSON, declared in alphabetical order. It calls the wrong one on roughly one request in eight, then answers from whatever that call returned. The team is deciding what to change first. What most determines whether a model calls a tool correctly?",
    "options": {
-    "A": "The number of tools available",
-    "B": "The order the tools are declared in",
-    "C": "How clearly the tool's description and parameters state what it does and when to use it",
-    "D": "Whether the tool returns JSON"
+    "A": "The number of tools available, since each one added makes the choice between them harder to get right.",
+    "B": "The order the tools are declared in, since the model works through them in the order they are presented.",
+    "C": "How clearly the tool's description and parameters state what it does and when it should be used.",
+    "D": "Whether the tool returns JSON, since a structured result is easier for the model to act upon afterwards."
    },
    "answer": "C",
    "rationale": "A tool description is the model's only guide to selection and use, so it is where correctness is won or lost. Tool count (A) and declaration order (B) matter far less, and the return format (D) affects consumption rather than selection."
@@ -1737,12 +1737,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Tools and MCP",
-   "question": "What is the correct handling when a tool call returns an error?",
+   "question": "A tool call fails because the agent passed a date outside the range the backing service holds any data for. The run has four steps still to go, and the team is deciding what the loop should do with the error it just received. What is the correct handling when a tool call returns an error?",
    "options": {
-    "A": "Return the error to the model as a tool result so it can adapt",
-    "B": "Return the raw error to the end user",
-    "C": "Retry the identical call until it succeeds",
-    "D": "Abandon the run"
+    "A": "Return the error to the model as a tool result, so that it can adapt its arguments or choose another path.",
+    "B": "Return the raw error to the end user, who can then decide for themselves how they would like to proceed.",
+    "C": "Retry the identical call until it succeeds, since the service may recover in the interval between attempts.",
+    "D": "Abandon the run, since an error means the agent can no longer be relied on to finish the work correctly."
    },
    "answer": "A",
    "rationale": "Feeding the error back keeps the model in the loop and lets it correct its arguments or choose another path. Raw errors (B) leak internals, blind retries (C) repeat the fault, and abandoning (D) discards recoverable runs."
@@ -1767,12 +1767,12 @@
    "exam": "developer-foundations",
    "source": "practice",
    "domain": "Security and Safety",
-   "question": "What is the appropriate way to give an integration access to a database?",
+   "question": "An integration needs to read order status and update a delivery address. The options being weighed are full database credentials, read and write access with a prompt telling the model not to write anything else, a tool exposing just those two operations scoped to the customer in hand, and an unscoped query tool. What is the appropriate way to grant access?",
    "options": {
-    "A": "Provide full credentials so the model can handle any request",
-    "B": "Provide read and write access but instruct the model to avoid writes",
-    "C": "Expose only the specific operations the task requires, scoped to what it may touch",
-    "D": "Provide access through a tool with no schema so it stays flexible"
+    "A": "Provide full credentials, so that the model can handle any request that comes up without needing a change.",
+    "B": "Provide read and write access, with an instruction telling the model to avoid any write it was not asked to make.",
+    "C": "Expose only the specific operations the task requires, scoped to what it is permitted to touch.",
+    "D": "Provide access through a tool with no schema, so that it stays flexible as the requirements change over time."
    },
    "answer": "C",
    "rationale": "Least privilege bounds the consequences of any mistake or manipulation, and it is enforced outside the prompt. Full credentials (A) and instruction-based restraint (B) rely on behavior rather than control, and an unscoped tool (D) removes the boundary."
@@ -1947,12 +1947,12 @@
    "exam": "developer-foundations",
    "source": "mock-1",
    "domain": "Applications and Integration",
-   "question": "Which change makes a repeated 10,000-token system prompt cheaper and faster without losing content?",
+   "question": "A document service sends the same ten-thousand-token system prompt and tool definitions with every request, followed by the user's question. Input tokens dominate the bill and time to first token is slow. The team wants the cost down without dropping any of the prompt's content. Which change achieves that?",
    "options": {
-    "A": "Moving the prompt to the end of the request",
-    "B": "Compressing the prompt text with abbreviations",
-    "C": "Placing the stable prompt first and enabling prompt caching so the prefix is reused",
-    "D": "Sending the prompt only on the first request of a session"
+    "A": "Moving the prompt to the end of the request, after the user's question, so that the question is the first thing read.",
+    "B": "Compressing the prompt text with abbreviations and shorthand, so the same instructions occupy materially fewer tokens.",
+    "C": "Placing the stable prompt first and enabling prompt caching, so the unchanged prefix is reused from one request to the next.",
+    "D": "Sending the prompt only on the first request of a session, and relying on the conversation itself to carry it forward."
    },
    "answer": "C",
    "rationale": "Caching reuses a stable prefix, cutting time-to-first-token and per-request cost. Position matters: stable content first"
@@ -1992,12 +1992,12 @@
    "exam": "developer-foundations",
    "source": "mock-1",
    "domain": "Agents and Workflows",
-   "question": "Which is the correct use of a subagent in an agent system?",
+   "question": "An agent researching a company reads forty regulatory filings, and the extraction chatter from those reads fills the parent context before the synthesis step has even begun. An engineer proposes delegating the reading to a subagent. Which is the correct use of a subagent here?",
    "options": {
-    "A": "To run the same prompt twice for consensus",
-    "B": "To isolate a self-contained subtask so its verbose intermediate context does not fill the parent's window",
-    "C": "To bypass rate limits",
-    "D": "To provide a fallback if the main model is unavailable"
+    "A": "To run the same prompt twice and compare the results, so that a consensus answer can be taken from the two of them.",
+    "B": "To isolate a self-contained subtask so that its verbose intermediate context does not fill the parent's window.",
+    "C": "To bypass rate limits, since the work is then spread across more than one concurrent request to the service.",
+    "D": "To provide a fallback if the main model is unavailable, so that the run can complete on a second model instead."
    },
    "answer": "B",
    "rationale": "Subagents delegate and isolate context; that isolation is their main architectural value"
@@ -2037,12 +2037,12 @@
    "exam": "developer-foundations",
    "source": "mock-1",
    "domain": "Tools and MCP",
-   "question": "Which describes the correct relationship between an MCP server and the applications that use it?",
+   "question": "A platform team is introducing MCP so that three internal applications can share one set of tools for querying the customer data warehouse. They are deciding how the server should relate to those applications and who maintains it. Which describes the correct relationship?",
    "options": {
-    "A": "The server exposes tools and resources that multiple clients connect to, maintained independently of any one application",
-    "B": "Each application embeds its own copy of the server code",
-    "C": "The server replaces the Messages API",
-    "D": "The server must run in the same process as the model"
+    "A": "The server exposes tools and resources that multiple clients connect to, maintained independently of any one application.",
+    "B": "Each application embeds its own copy of the server code, so the tools ship with whichever application happens to use them.",
+    "C": "The server replaces the Messages API, taking over the request path between the application and the model itself.",
+    "D": "The server must run in the same process as the model, so that a tool call is resolved without crossing a process boundary."
    },
    "answer": "A",
    "rationale": "An MCP server is a reusable, independently maintained capability that multiple clients share"
@@ -2067,12 +2067,12 @@
    "exam": "developer-foundations",
    "source": "mock-1",
    "domain": "Prompt and Context Engineering",
-   "question": "When is few-shot prompting the right tool?",
+   "question": "A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?",
    "options": {
-    "A": "When the model needs more factual knowledge",
-    "B": "When latency must be reduced",
-    "C": "When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior",
-    "D": "When the context window is too small"
+    "A": "When the model needs more factual knowledge than its training gave it about the domain the task sits in.",
+    "B": "When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.",
+    "C": "When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.",
+    "D": "When the context window is too small for the task, since examples compress what would otherwise have to be explained."
    },
    "answer": "C",
    "rationale": "Few-shot examples fix format and edge-case behavior far better than more instructions"
@@ -2097,12 +2097,12 @@
    "exam": "developer-foundations",
    "source": "mock-1",
    "domain": "Applications and Integration",
-   "question": "Which statement about the Message Batches API is correct?",
+   "question": "A team must classify two million archived documents. Nothing downstream reads any of the results until the whole set is finished, and cost per document is the binding constraint on the project. They are evaluating the Message Batches API. Which statement about it is correct?",
    "options": {
-    "A": "It processes large asynchronous workloads at reduced cost within a processing window, correlating requests by custom_id",
-    "B": "It supports multi-turn tool calling within a batch",
-    "C": "It guarantees sub-second latency",
-    "D": "It requires a dedicated endpoint per request"
+    "A": "It processes large asynchronous workloads at reduced cost within a processing window, correlating requests by custom_id.",
+    "B": "It supports multi-turn tool calling within a batch, so an agent loop can run to completion inside a single submission.",
+    "C": "It guarantees sub-second latency, which is what makes it suitable for requests a person is waiting on directly.",
+    "D": "It requires a dedicated endpoint per request, so each document in the set is submitted to an address of its own."
    },
    "answer": "A",
    "rationale": "Reduced cost, asynchronous window, custom_id correlation, and no multi-turn tool calling inside a batch"
@@ -2172,12 +2172,12 @@
    "exam": "developer-foundations",
    "source": "mock-2",
    "domain": "Applications and Integration",
-   "question": "What does a stop reason indicating the maximum token limit tell you?",
+   "question": "A support integration shows answers that occasionally end mid-sentence with no error raised anywhere in the logs. The handler is changed to read the stop reason, and on the affected responses it reports that the maximum token limit was reached. What does that tell the team?",
    "options": {
-    "A": "The input was too long",
-    "B": "The request was malformed",
-    "C": "The model refused the request",
-    "D": "The output was cut off before the model finished"
+    "A": "The input was too long, and the request should be retried with less context attached to it than before.",
+    "B": "The request was malformed, and a parameter will have to be corrected before it is submitted a second time.",
+    "C": "The model refused the request, and what was displayed is the refusal rather than the content that was asked for.",
+    "D": "The output was cut off before the model finished, so what was shown is incomplete rather than incorrect."
    },
    "answer": "D",
    "rationale": "That stop reason reports that generation hit the output ceiling. An oversized input (A) fails before generation, and neither a malformed request (B) nor a refusal (C) produces this reason"
@@ -2202,12 +2202,12 @@
    "exam": "developer-foundations",
    "source": "mock-2",
    "domain": "Applications and Integration",
-   "question": "Which condition warrants a retry with backoff rather than surfacing an error?",
+   "question": "An integration logs four kinds of failure: an invalid parameter, a rate limit response, a transient server error, and one answer a reviewer disagreed with. The team is deciding which of them the client should retry by itself. Which condition warrants a retry with backoff rather than surfacing an error?",
    "options": {
-    "A": "The request contained an invalid parameter",
-    "B": "The service returned a rate limit or a transient server error",
-    "C": "The model returned an answer you disagree with",
-    "D": "The response exceeded the expected length"
+    "A": "The request contained an invalid parameter, which the service will reject the same way on every attempt made.",
+    "B": "The service returned a rate limit or a transient server error, which a later attempt can reasonably be expected to succeed on.",
+    "C": "The model returned an answer the reviewer disagrees with, which a second attempt might well improve upon.",
+    "D": "The response exceeded the length the caller expected, which suggests the model misread what was being asked of it."
    },
    "answer": "B",
    "rationale": "Rate limits and transient server errors are the recoverable class. An invalid parameter (A) will fail identically, and disagreement (C) or length (D) are not transport failures"
@@ -2277,12 +2277,12 @@
    "exam": "developer-foundations",
    "source": "mock-2",
    "domain": "Agents and Workflows",
-   "question": "What should terminate an agent loop?",
+   "question": "An agent loop in production sometimes stops with the task half done and sometimes runs until it has exhausted its context window. The team is writing down what should end a run, and wants the same rule to cover both cases. What should terminate the loop?",
    "options": {
-    "A": "A fixed wall-clock timeout only",
-    "B": "The model deciding it is finished",
-    "C": "An explicit success condition, with a step ceiling as a backstop",
-    "D": "Running out of context"
+    "A": "A fixed wall-clock timeout only, so that no run can occupy a worker for longer than the slot it was given.",
+    "B": "The model deciding that it is finished, since it has the fullest view of whether the work has actually been completed.",
+    "C": "An explicit success condition, with a step ceiling as a backstop for the runs that never manage to reach it.",
+    "D": "Running out of context, which is the natural point beyond which a run can make no further progress anyway."
    },
    "answer": "C",
    "rationale": "A defined success condition ends the loop correctly, and the ceiling bounds the failure case. A timeout alone (A) does not recognize success, the model's own judgment (B) is not a guarantee, and exhausting context (D) is a failure rather than a termination"
@@ -2292,12 +2292,12 @@
    "exam": "developer-foundations",
    "source": "mock-2",
    "domain": "Prompt and Context Engineering",
-   "question": "Where should a stable instruction that must apply to every turn be placed?",
+   "question": "An instruction that must apply on every turn of a conversation running to dozens of turns is currently appended to the latest user message. It is followed on some turns and quietly dropped on others, with no pattern the team can find. Where should a stable instruction of this kind be placed?",
    "options": {
-    "A": "At the end of the latest user message",
-    "B": "In the system prompt",
-    "C": "Repeated in each user message",
-    "D": "In a tool description"
+    "A": "At the end of the latest user message, which is the text closest to the point the model generates its answer from.",
+    "B": "In the system prompt, which applies to the conversation as a whole rather than to any single turn within it.",
+    "C": "Repeated in each user message, so that the instruction is never far from whatever is being asked at the time.",
+    "D": "In a tool description, so that the instruction travels with the capability it is intended to constrain."
    },
    "answer": "B",
    "rationale": "The system prompt is designed for persistent framing across the exchange. Placing it in user turns (A, C) mixes configuration with input, and tool descriptions (D) govern tool selection"
@@ -2307,12 +2307,12 @@
    "exam": "developer-foundations",
    "source": "mock-2",
    "domain": "Prompt and Context Engineering",
-   "question": "Which change most improves output that is correct but inconsistently formatted?",
+   "question": "An extraction prompt returns the right values but presents them differently on each call: sometimes a JSON object, sometimes a bulleted list, sometimes prose with the values embedded in it. The content is correct every time. Which change most improves the consistency of the format?",
    "options": {
-    "A": "Providing an example of the exact output required",
-    "B": "Raising the temperature",
-    "C": "Asking for the output to be neat",
-    "D": "Using a larger model"
+    "A": "Providing an example of the exact output required, so that the target shape is demonstrated rather than described.",
+    "B": "Raising the temperature, so that the model explores more phrasings and settles on whichever of them reads best.",
+    "C": "Asking for the output to be neat, so that the model applies more care to how it lays the values out.",
+    "D": "Using a larger model, which follows formatting instructions more closely than a smaller one is able to."
    },
    "answer": "A",
    "rationale": "An example defines the target unambiguously, which is what formatting consistency needs. Higher temperature (B) increases variance, a vague adjective (C) does not specify, and a larger model (D) does not know your format"
@@ -2322,12 +2322,12 @@
    "exam": "developer-foundations",
    "source": "mock-2",
    "domain": "Tools and MCP",
-   "question": "What is the most important property of a tool description?",
+   "question": "A team is reviewing the description for a tool that cancels a subscription. The drafts variously keep it as short as possible, name the language it is implemented in, and restate the function name. Its only reader is the model deciding whether and how to call it. What is the most important property of the description?",
    "options": {
-    "A": "It states what the tool does, when to use it, and what each parameter means",
-    "B": "It is short",
-    "C": "It lists the implementation language",
-    "D": "It matches the function name exactly"
+    "A": "It states what the tool does, when to use it, and what each of its parameters means.",
+    "B": "It is short, so that it occupies as little of the context window as the tool surface can manage.",
+    "C": "It lists the implementation language, so that the model knows what kind of system it is calling into.",
+    "D": "It matches the function name exactly, so that the name and the description cannot drift apart over time."
    },
    "answer": "A",
    "rationale": "The description is the model's only basis for choosing and calling the tool correctly. Brevity (B) is secondary to clarity, and implementation detail (C) and naming (D) do not guide selection"
@@ -2382,12 +2382,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Applications and Integration",
-   "question": "What is the purpose of correlating a request identifier through an integration?",
+   "question": "An integration handles thousands of concurrent requests and logs each response as it arrives. When a customer reports a wrong answer, nobody can establish which request produced it, because the logs record responses without anything tying them back. The team adds a correlating identifier. What is its purpose?",
    "options": {
-    "A": "It lets a specific response be traced back to the request that produced it",
-    "B": "It reduces token cost",
-    "C": "It improves model accuracy",
-    "D": "It is required by the API"
+    "A": "It lets a specific response be traced back to the request that produced it.",
+    "B": "It reduces token cost, since the identifier stands in for context that would otherwise have to be resent.",
+    "C": "It improves model accuracy, since the model can use the identifier to keep concurrent requests distinct.",
+    "D": "It is required by the API, which rejects any request that arrives without one attached to it."
    },
    "answer": "A",
    "rationale": "Correlation exists for traceability, which is what debugging asynchronous or batched work depends on. It does not affect cost (B) or accuracy (C), and it is a design practice rather than a requirement (D)"
@@ -2412,12 +2412,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Applications and Integration",
-   "question": "Which is the strongest reason to put a queue between an application and the model?",
+   "question": "A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?",
    "options": {
-    "A": "It makes responses more accurate",
-    "B": "It absorbs bursts so load stays within rate limits without dropping work",
-    "C": "It reduces the token count",
-    "D": "It removes the need for retries"
+    "A": "It makes responses more accurate, since each request is then handled at a moment when the service has capacity.",
+    "B": "It absorbs bursts so that load stays within the rate limits without any work being dropped.",
+    "C": "It reduces the token count, since requests can be combined with one another while they wait to be sent.",
+    "D": "It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually."
    },
    "answer": "B",
    "rationale": "A queue smooths demand against a rate-limited dependency. It does not change accuracy (A) or token counts (C), and retries remain necessary (D)"
@@ -2442,12 +2442,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Model Selection and Optimization",
-   "question": "What is the practical consequence of choosing a model with a much larger context window than the task needs?",
+   "question": "A team selects a model whose context window is many times larger than its longest prompt, on the reasoning that headroom cannot hurt. The task itself is a short classification over a few hundred tokens, run at high volume. What is the practical consequence of that choice?",
    "options": {
-    "A": "Better accuracy on every task",
-    "B": "Fewer rate limit errors",
-    "C": "More reliable structured output",
-    "D": "Cost and latency that the task does not require"
+    "A": "Better accuracy on every task, since the model with the larger window is more capable across the board.",
+    "B": "Fewer rate limit errors, since a larger window admits more work within each request that is made.",
+    "C": "More reliable structured output, since the model has room to lay its answer out carefully before returning it.",
+    "D": "Cost and latency that the task does not require."
    },
    "answer": "D",
    "rationale": "Unused capacity is paid for in cost and time. A larger window does not itself improve accuracy (A), reduce rate limiting (B), or make structure more reliable (C)"
@@ -2457,12 +2457,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Model Selection and Optimization",
-   "question": "How should a team decide when to move a task to a smaller model?",
+   "question": "A team is under pressure to cut spend on a summarization feature. Volume has tripled this quarter, users have begun complaining about latency, and the budget for the feature is already exceeded. Someone proposes switching to a smaller model straight away. How should the team decide when to move the task?",
    "options": {
-    "A": "When measurement shows the smaller model meets the task's stated quality bar",
-    "B": "When the budget is exceeded",
-    "C": "When the task becomes high volume",
-    "D": "When latency becomes a complaint"
+    "A": "When measurement shows the smaller model meets the task's stated quality bar.",
+    "B": "When the budget is exceeded, since cost is the constraint that is actually forcing the change to be considered.",
+    "C": "When the task becomes high volume, since volume is what makes a per-call saving add up to anything material.",
+    "D": "When latency becomes a common complaint, since the people using it are the ones who decide whether it is fast enough."
    },
    "answer": "A",
    "rationale": "The decision is evidence-led against a defined bar. Budget (B), volume (C), and latency (D) create pressure to look, but they do not establish that quality holds"
@@ -2487,12 +2487,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Agents and Workflows",
-   "question": "What distinguishes a workflow from an agent in practice?",
+   "question": "Two designs are proposed for the same document pipeline. In the first, four steps always run in the same order and each step's output is checked before the next begins. In the second, the model decides at each point which of eight tools to call next. What distinguishes a workflow from an agent in practice?",
    "options": {
-    "A": "Workflows are shorter",
-    "B": "Agents cannot use tools",
-    "C": "Workflows cannot call the model",
-    "D": "In a workflow the control flow is fixed in advance; in an agent the model chooses the next step"
+    "A": "Workflows are shorter, completing in fewer steps than an agent would take over the same piece of work.",
+    "B": "Agents cannot use tools, and must rely on whatever the model can do within a single call to it.",
+    "C": "Workflows cannot call the model, and are limited to deterministic code running between their steps.",
+    "D": "In a workflow the control flow is fixed in advance; in an agent the model chooses the next step."
    },
    "answer": "D",
    "rationale": "Who decides the next step is the distinction that matters. Length (A) is incidental, agents do use tools (B), and workflows do call the model (C)"
@@ -2517,12 +2517,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Prompt and Context Engineering",
-   "question": "What is the effect of placing the most important instruction in the middle of a very long prompt?",
+   "question": "A prompt runs to thirty thousand tokens: a long corpus, then the key constraint, then more corpus, then the question. The same constraint is obeyed reliably in the team's short test prompts and missed in the long ones. What is the effect of placing the most important instruction in the middle of a prompt this long?",
    "options": {
-    "A": "None, position is irrelevant",
-    "B": "It is more likely to be overlooked than if it were at a boundary",
-    "C": "It is followed more closely",
-    "D": "It causes an error"
+    "A": "None, since position within a prompt has no bearing on how closely an instruction ends up being followed.",
+    "B": "It is more likely to be overlooked than it would be at either boundary of the prompt.",
+    "C": "It is followed more closely, since the material around it gives the instruction context to be applied against.",
+    "D": "It causes an error, since an instruction is expected either before or after the material that it governs."
    },
    "answer": "B",
    "rationale": "Material at the edges of a long input is attended to more reliably than material buried in the middle. Position is not neutral (A) or advantageous here (C), and it does not error (D)"
@@ -2532,12 +2532,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Tools and MCP",
-   "question": "When should a tool return an identifier rather than the full object?",
+   "question": "A tool returns a customer record of several thousand tokens. In the traces, the model uses only the record's id, which it passes straight into a second tool call; the rest of the record is never referred to again. When should a tool return an identifier rather than the full object?",
    "options": {
-    "A": "When the object is large and the model only needs it to make a subsequent call",
-    "B": "Never, the model needs the full object",
-    "C": "Always, to reduce cost",
-    "D": "Only for write operations"
+    "A": "When the object is large and the model only needs it in order to make a subsequent call.",
+    "B": "Never, since the model needs the full object in order to reason about what it is working with.",
+    "C": "Always, since returning less is the cheapest available option in every situation the tool might meet.",
+    "D": "Only for write operations, where the object is being changed rather than simply read back."
    },
    "answer": "A",
    "rationale": "Returning a handle keeps context free when the payload is only needed for a later call. Always returning everything (B) or nothing (C) ignores the task, and the rule is not about writes (D)"
@@ -2577,12 +2577,12 @@
    "exam": "developer-foundations",
    "source": "mock-3",
    "domain": "Eval, Testing, and Debugging",
-   "question": "What does a regression suite protect against that a one-off evaluation does not?",
+   "question": "A prompt change fixes the handling of multi-product tickets, and the team confirms the fix on twenty examples of exactly that case. Two weeks later it emerges that single-product tickets, which had always worked, have been misrouted ever since the change went in. What does a regression suite protect against that a one-off evaluation does not?",
    "options": {
-    "A": "Slow responses",
-    "B": "Rate limits",
-    "C": "A change that improves the target behavior while quietly breaking another",
-    "D": "Cost increases"
+    "A": "Slow responses, by establishing a latency baseline that the system is held to from then onwards.",
+    "B": "Rate limits, by bounding how many calls the evaluation itself is permitted to make in a run.",
+    "C": "A change that improves the target behavior while quietly breaking another.",
+    "D": "Cost increases, by measuring tokens per call across the whole suite every time that it is run."
    },
    "answer": "C",
    "rationale": "Regressions are silent by definition and are caught by continuously testing what must not break. Latency (A), limits (B), and cost (D) are operational signals rather than correctness"
@@ -5070,12 +5070,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are \"good.\" What makes evaluation tractable?",
+   "question": "Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are good. Two reviewers rank the same ten summaries differently, there is no single reference text per clause, and counsel has little time to give. What makes the evaluation tractable?",
    "options": {
-    "A": "Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review",
-    "B": "Ship and count complaints",
-    "C": "Exact string match against one reference summary per clause",
-    "D": "Grade outputs by length"
+    "A": "Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review.",
+    "B": "Ship it and count the complaints that come back, which is the only measure reflecting how it is really used.",
+    "C": "Exact string match against one reference summary per clause, scored as either correct or incorrect.",
+    "D": "Grade outputs by length, on the basis that a fuller summary has covered more of the clause it describes."
    },
    "answer": "A",
    "rationale": "Subjective quality becomes measurable through rubrics, labeled sets, and mixed methodology with humans anchoring the judgment. Complaint-counting (B) measures too late, exact match (C) fails every valid paraphrase, and length (D) measures nothing."
@@ -5205,12 +5205,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Integration",
-   "question": "What is the most important consideration when a solution must run across two clouds?",
+   "question": "A solution must run on two clouds, because one region's data cannot leave it. The two platforms expose different model versions and different tool support, and the team holds a single evaluation suite written against the first of them. What is the most important consideration?",
    "options": {
-    "A": "Using identical prompts in both",
-    "B": "Establishing which behaviors must be identical and evaluating for those on each platform",
-    "C": "Choosing the cheaper platform for both",
-    "D": "Deploying to whichever region is nearest"
+    "A": "Using identical prompts in both, so that the two deployments cannot diverge in the way they are driven.",
+    "B": "Establishing which behaviors must be identical and evaluating for those on each platform.",
+    "C": "Choosing the cheaper platform for both, so that the second region does not raise the cost of a request.",
+    "D": "Deploying to whichever region is nearest the users, so that latency stays comparable across the two."
    },
    "answer": "B",
    "rationale": "Cross-platform equivalence is a requirement to be defined and then verified, not assumed. Identical prompts (A) do not guarantee identical behavior, and cost (C) and proximity (D) do not address consistency."
@@ -5265,12 +5265,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Solution Design and Architecture",
-   "question": "What is the clearest sign that a solution has been over-engineered?",
+   "question": "A review of a delivered solution finds a router between two models, an evaluation suite, a human approval step, a caching layer nothing reads from, and a second retrieval path that no requirement mentions. The team asks which of these indicates over-engineering. What is the clearest sign?",
    "options": {
-    "A": "It uses more than one model",
-    "B": "Components exist that no stated requirement depends on",
-    "C": "It has an evaluation suite",
-    "D": "It includes a human approval step"
+    "A": "It uses more than one model, which doubles the surface that has to be evaluated and then maintained.",
+    "B": "Components exist that no stated requirement depends on.",
+    "C": "It has an evaluation suite, which adds work to every change anybody makes to the system afterwards.",
+    "D": "It includes a human approval step, which reintroduces the delay that automation was meant to remove."
    },
    "answer": "B",
    "rationale": "Unjustified components are the definition of over-engineering and are the parts that will rot. Multiple models (A), evaluation (C), and approval steps (D) are all defensible when a requirement calls for them."
@@ -5280,12 +5280,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "What must exist before a solution can be said to be ready for production?",
+   "question": "A steering group is asked to approve a solution for production. The sponsor was impressed by the demonstration, engineering is comfortable with it, and the cost estimate is signed off. Asked what accuracy it reaches on real cases, nobody in the room has a figure. What must exist first?",
    "options": {
-    "A": "A demonstration that impressed stakeholders",
-    "B": "Agreement from the engineering team",
-    "C": "A defined success criterion and measured performance against representative data",
-    "D": "A completed cost estimate"
+    "A": "A demonstration that impressed stakeholders, which showed the system handling a real case from end to end.",
+    "B": "Agreement from the engineering team, who are closest to how the system actually behaves in practice.",
+    "C": "A defined success criterion and measured performance against representative data.",
+    "D": "A completed cost estimate, which establishes that the solution can be afforded at the volume expected."
    },
    "answer": "C",
    "rationale": "Readiness is a measured claim against a stated bar, which is what distinguishes it from an impression. Demonstrations (A), consensus (B), and cost (D) do not establish whether the system works."
@@ -5325,12 +5325,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "What should trigger re-evaluation of a deployed solution?",
+   "question": "A deployed solution was evaluated once, at launch. Since then the model version has changed, the prompt has been edited twice, and the mix of incoming documents has shifted toward a new product line. No incident has been reported and costs are flat. What should trigger re-evaluation?",
    "options": {
-    "A": "Only a reported incident",
-    "B": "A change to the model, the prompt, the data distribution, or the requirement",
-    "C": "A fixed annual schedule",
-    "D": "A change in cost"
+    "A": "Only a reported incident, since that is the point at which a problem is known to exist at all.",
+    "B": "A change to the model, the prompt, the data distribution, or the requirement.",
+    "C": "A fixed annual schedule, which guarantees the solution is re-checked at a predictable and planned interval.",
+    "D": "A change in cost, which is the clearest available signal that something about the system has moved."
    },
    "answer": "B",
    "rationale": "Any change to the things that determine behavior invalidates prior measurement. Waiting for incidents (A) detects late, a fixed schedule (C) is unrelated to actual change, and cost (D) does not affect correctness."
@@ -5340,12 +5340,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "How should an architect treat a request to log full prompts and responses for audit?",
+   "question": "An architect receives a request from internal audit to retain full prompts and responses for seven years. The prompts carry patient identifiers, the retention period was copied from another system's policy, and nobody has asked what questions the audit needs to answer. How should it be treated?",
    "options": {
-    "A": "Implement it, since audit requirements take precedence",
-    "B": "Refuse, since logging creates risk",
-    "C": "Establish what the audit actually requires, since prompts and responses may contain personal or confidential data",
-    "D": "Log responses only"
+    "A": "Implement it as specified, since audit requirements take precedence over the other design concerns here.",
+    "B": "Refuse, since retaining prompts and responses for seven years creates risk out of proportion to the benefit.",
+    "C": "Establish what the audit actually requires, since prompts and responses may contain personal or confidential data.",
+    "D": "Log responses only, which keeps a record of what the system said without storing the identifiers at all."
    },
    "answer": "C",
    "rationale": "Audit and data protection are both real constraints, and the design must satisfy the audit purpose without retaining more than is warranted. Blanket implementation (A) and blanket refusal (B) ignore one side, and a partial rule (D) is arbitrary without knowing the requirement."
@@ -5355,12 +5355,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "What is the correct treatment of content retrieved from an untrusted source before it reaches the model?",
+   "question": "A support agent retrieves customer-supplied attachments and web pages, then acts on what it reads using tools that can issue refunds. The proposals for making this safe are scanning for known attack strings, instructing the model to ignore embedded instructions, and requiring TLS. What is the correct treatment of that retrieved content?",
    "options": {
-    "A": "It is safe once scanned for known attack strings",
-    "B": "It is safe if the model is instructed to disregard instructions within it",
-    "C": "It is safe if it comes over an encrypted channel",
-    "D": "It is untrusted data throughout, and the model's authority must be bounded regardless of its content"
+    "A": "It is safe once scanned for known attack strings, since that removes the payloads actually seen in practice.",
+    "B": "It is safe if the model is instructed to disregard any instructions that are contained within it.",
+    "C": "It is safe if it arrives over an encrypted channel, which prevents tampering while it is in transit.",
+    "D": "It is untrusted data throughout, and the model's authority must be bounded regardless of its content."
    },
    "answer": "D",
    "rationale": "The durable control is that the model cannot exceed its permissions whatever the content persuades it to attempt. String scanning (A) and prompt instructions (B) are bypassable, and transport security (C) says nothing about the content."
@@ -5370,12 +5370,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "Who is accountable for a wrong decision produced by an automated Claude workflow?",
+   "question": "An automated workflow sets a customer's renewal price, gets it wrong, and the customer takes the matter to the ombudsman. A vendor supplied the model, a contractor wrote the prompt, and the deploying company configured the workflow and ran it unsupervised. Who is accountable for the decision?",
    "options": {
-    "A": "The organization that deployed the workflow",
-    "B": "The model provider",
-    "C": "The engineer who wrote the prompt",
-    "D": "Nobody, since the output was automated"
+    "A": "The organization that deployed the workflow.",
+    "B": "The model provider, whose model generated the price that was then quoted to the customer.",
+    "C": "The engineer who wrote the prompt, since the prompt is what produced the behavior in question.",
+    "D": "Nobody, since the output was produced automatically rather than decided on by any person."
    },
    "answer": "A",
    "rationale": "Deploying an automated decision means owning its outcomes, which is why the boundaries of automation are an architectural decision. The provider (B) supplies a capability, individual authorship (C) does not transfer organizational responsibility, and automation does not remove accountability (D)."
@@ -5415,27 +5415,27 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Stakeholder Communication and Lifecycle Management",
-   "question": "What most reduces the risk that a delivered solution decays after handover?",
+   "question": "A solution is delivered with complete documentation, a six-month warranty, and training for every user. Eighteen months on, the data has shifted, nobody has re-run the evaluation, and no one is named as responsible for it. What most reduces the risk that it decays after handover?",
    "options": {
-    "A": "Full documentation at delivery",
-    "B": "A longer warranty period",
-    "C": "Training every user",
-    "D": "A named owner with a defined routine for evaluation, monitoring, and update"
+    "A": "Full documentation at delivery, which records how the system works for whoever happens to inherit it.",
+    "B": "A longer warranty period, so that defects found after handover remain the builder's responsibility to fix.",
+    "C": "Training every user, so the people relying on the system understand what it can and cannot do for them.",
+    "D": "A named owner with a defined routine for evaluation, monitoring, and update."
    },
    "answer": "D",
-   "rationale": "Decay is prevented by ongoing ownership and a routine, not by artefacts produced once. Documentation (A) and training (C) age, and a warranty (B) covers defects rather than drift."
+   "rationale": "Decay is prevented by ongoing ownership and a routine, not by artifacts produced once. Documentation (A) and training (C) age, and a warranty (B) covers defects rather than drift."
   },
   {
    "id": "architect-professional-practice-30",
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Claude Models, Prompting, and Context Engineering",
-   "question": "How should an architect choose a model for a solution with several different tasks?",
+   "question": "A contact-center solution has a routing step at very high volume, a sentiment check, a long call-transcript summary, and an escalation recommendation. The team would like one decision covering all four, to keep operations simple. How should the architect choose a model?",
    "options": {
-    "A": "Match each task to the smallest model that meets its requirement, and evaluate the choices",
-    "B": "One model for everything, for simplicity",
-    "C": "The largest model for everything, for safety",
-    "D": "The newest model for everything"
+    "A": "Match each task to the smallest model that meets its requirement, and evaluate the choices made.",
+    "B": "One model for everything, for the simplicity of a single configuration to run and to monitor.",
+    "C": "The largest model for everything, so that no task is ever constrained by the capability behind it.",
+    "D": "The newest model for everything, since the most recent release is the most capable one available."
    },
    "answer": "A",
    "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimize for convenience rather than fit."
@@ -5445,12 +5445,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Claude Models, Prompting, and Context Engineering",
-   "question": "What is the correct treatment of the context window in a production design?",
+   "question": "A production retrieval design pulls twenty passages, prepends a four-thousand-token instruction block, and carries a conversation history that grows throughout the day. Answers degrade as the day goes on. The proposal is to retrieve more passages and move to a larger window. What is the correct treatment of the context window?",
    "options": {
-    "A": "A capacity to fill as fully as possible",
-    "B": "A budget to allocate deliberately between instructions, retrieved material, and working state",
-    "C": "A limit that only matters for long documents",
-    "D": "A setting to raise when quality drops"
+    "A": "A capacity to fill as fully as possible, since anything left unused is simply headroom going to waste.",
+    "B": "A budget to allocate deliberately between instructions, retrieved material, and working state.",
+    "C": "A limit that only matters for long documents, which are the only inputs large enough to reach it.",
+    "D": "A setting to raise whenever quality drops, since more room allows more context to be supplied at once."
    },
    "answer": "B",
    "rationale": "Context is a scarce resource whose allocation determines quality, so it is designed rather than consumed. Filling it (A) invites dilution, it matters well beyond long documents (C), and enlarging it (D) does not fix an allocation problem."
@@ -5464,7 +5464,7 @@
    "options": {
     "A": "Appoint one team to own all prompting",
     "B": "Freeze the prompts",
-    "C": "Version the prompts as artefacts with defined ownership, review, and evaluation on change",
+    "C": "Version the prompts as artifacts with defined ownership, review, and evaluation on change",
     "D": "Move all prompts into the system prompt"
    },
    "answer": "C",
@@ -5490,12 +5490,12 @@
    "exam": "architect-professional",
    "source": "practice",
    "domain": "Developer Productivity and Operational Enablement",
-   "question": "What is the most useful measure of whether a developer enablement program is working?",
+   "question": "A developer enablement program reports four hundred people trained, ninety-two percent license utilization, and two million tool calls last quarter. The engineering director asks whether review turnaround and defect escape rate have moved, and nobody has looked. What is the most useful measure of whether the program is working?",
    "options": {
-    "A": "Change in the outcomes the tooling was adopted to improve",
-    "B": "The number of people trained",
-    "C": "License utilization",
-    "D": "The volume of tool calls"
+    "A": "Change in the outcomes the tooling was adopted to improve.",
+    "B": "The number of people trained, which shows how far the program has reached across the organization.",
+    "C": "License utilization, which shows that what the organization paid for is actually being used.",
+    "D": "The volume of tool calls, which shows how heavily the tooling is exercised from day to day."
    },
    "answer": "A",
    "rationale": "Enablement is justified by the outcome it moves, which is what should be measured. Attendance (B), utilization (C), and activity (D) measure uptake rather than benefit."
@@ -5565,12 +5565,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "Which evaluation design best fits a summarization feature where quality is subjective?",
+   "question": "A summarization feature is going to production. Quality is subjective: two reviewers often disagree about which of two summaries is better, and there are no reference summaries for most of the inputs. The team needs an evaluation it can run on every change. Which design best fits?",
    "options": {
-    "A": "Exact match against reference summaries",
-    "B": "A rubric covering the failure modes that matter, applied by model graders and periodically audited by humans on a labeled set",
-    "C": "Average output length compared to references",
-    "D": "User thumbs-up counts alone"
+    "A": "Exact match against reference summaries, scoring a summary as correct only when it matches one of them.",
+    "B": "A rubric covering the failure modes that matter, applied by model graders and periodically audited by humans on a labeled set.",
+    "C": "Average output length compared with the references, on the basis that length tracks how complete a summary is.",
+    "D": "User thumbs-up counts alone, collected from the feature itself once it is in front of real people."
    },
    "answer": "B",
    "rationale": "Subjective quality becomes measurable through rubrics, labeled sets, and mixed methodology"
@@ -5580,12 +5580,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "Before a prompt change reaches all users, what is the disciplined sequence?",
+   "question": "A prompt change is expected to improve a classifier's handling of ambiguous cases. The team has a regression set, live traffic it can split, and metrics agreed in advance. Someone suggests simply shipping it and watching for complaints. What is the disciplined sequence before it reaches all users?",
    "options": {
-    "A": "Ship it and monitor complaints",
-    "B": "Team vote followed by rollout",
-    "C": "Regression evaluation, then a controlled A/B against the current prompt on predefined metrics, then rollout",
-    "D": "Rollout with a feedback form"
+    "A": "Ship it and monitor complaints, which is the fastest way to learn how the change behaves on real traffic.",
+    "B": "A team vote on the change, followed by rollout once there is agreement that it reads better than the current one.",
+    "C": "Regression evaluation, then a controlled A/B against the current prompt on predefined metrics, then rollout.",
+    "D": "Rollout accompanied by a feedback form, so that users can report anything which seems wrong to them."
    },
    "answer": "C",
    "rationale": "Prompt changes are production changes: regression first, then a controlled comparison"
@@ -5610,12 +5610,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "Which is the correct application of human-in-the-loop review at scale?",
+   "question": "A claims system processes forty thousand cases a month. Reviewing all of them is not affordable, and the team holds both a confidence signal per case and the payout value at stake. Proposals include reviewing everything, a random tenth, or only what customers complain about. What is the correct application of human review at scale?",
    "options": {
-    "A": "Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through",
-    "B": "Review every output regardless of risk",
-    "C": "Review a fixed 10% sample chosen at random",
-    "D": "Review only what users complain about"
+    "A": "Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through.",
+    "B": "Review every output regardless of risk, so that nothing reaches a customer without a person having read it first.",
+    "C": "Review a fixed ten percent sample chosen at random, which gives an unbiased estimate of the system's quality.",
+    "D": "Review only what users complain about, which concentrates the effort where harm has actually been reported."
    },
    "answer": "A",
    "rationale": "Confidence and consequence routing makes human review affordable and effective"
@@ -5655,12 +5655,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Solution Design and Architecture",
-   "question": "Which is the correct reason to prefer a workflow over an agent for a document intake process?",
+   "question": "A document intake process always runs the same four steps in the same order: classify, extract, validate, route. Each step's output is checkable and the path never varies from one document to the next. An architect is asked why a workflow is preferred over an agent here. Which is the correct reason?",
    "options": {
-    "A": "Workflows are always more accurate",
-    "B": "Agents cannot process documents",
-    "C": "Workflows use less context",
-    "D": "The processing path is known in advance, so deterministic orchestration is cheaper, testable, and auditable"
+    "A": "Workflows are always more accurate than agents on document work of this particular kind.",
+    "B": "Agents cannot process documents, which makes them unsuitable for an intake pipeline from the outset.",
+    "C": "Workflows use less context, and that is what makes them cheaper to run at the volumes involved here.",
+    "D": "The processing path is known in advance, so deterministic orchestration is cheaper, testable, and auditable."
    },
    "answer": "D",
    "rationale": "Known path, deterministic orchestration; autonomy earns its complexity only when the path is not known"
@@ -5685,12 +5685,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Stakeholder Communication and Lifecycle Management",
-   "question": "What belongs in an architecture decision record for a Claude system?",
+   "question": "A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?",
    "options": {
-    "A": "The final design only",
-    "B": "The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice",
-    "C": "The team members involved",
-    "D": "The implementation timeline"
+    "A": "The final design only, since that is what anyone reading the record later will actually need to work from.",
+    "B": "The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.",
+    "C": "The team members involved, so that later questions about it can be directed to the right people.",
+    "D": "The implementation timeline, so that the record doubles as the plan for delivering the work it describes."
    },
    "answer": "B",
    "rationale": "A decision record captures alternatives and tradeoffs, not just the outcome"
@@ -5700,12 +5700,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "Observability for a production agent should capture which of the following to make incidents diagnosable?",
+   "question": "An agent in production failed once last month and has not reproduced the fault since. The team has its final outputs, aggregate latency charts, and a feedback widget. None of those explains which tool call or retrieved document led the agent astray. What should observability capture to make incidents diagnosable?",
    "options": {
-    "A": "Final outputs only",
-    "B": "Aggregate latency metrics only",
-    "C": "Traces of tool calls, retrieved context, and decision points alongside outputs",
-    "D": "User feedback only"
+    "A": "Final outputs only, read closely for the point at which the agent's reasoning first went wrong.",
+    "B": "Aggregate latency metrics only, which show the moment the system's behavior departed from its normal range.",
+    "C": "Traces of tool calls, retrieved context, and decision points alongside the outputs themselves.",
+    "D": "User feedback only, since the people affected by a failure are best placed to describe what went wrong."
    },
    "answer": "C",
    "rationale": "Without traces of tool calls and retrieved context, failures cannot be localized to a layer"
@@ -5730,12 +5730,12 @@
    "exam": "architect-professional",
    "source": "mock-1",
    "domain": "Integration",
-   "question": "Which change best reduces risk in an agent that can both read and modify production records?",
+   "question": "An agent can both read and modify production customer records. At present one credential grants both, every modification is logged for later review, and the system prompt asks the model to be careful. A wrong write has already reached a customer. Which change best reduces the risk?",
    "options": {
-    "A": "Separating read and write capabilities, granting write access only where the role requires it, and gating writes behind explicit approval",
-    "B": "Logging modifications for later review",
-    "C": "Requiring a longer system prompt about caution",
-    "D": "Running the agent during business hours only"
+    "A": "Separating read and write capabilities, granting write access only where the role requires it, and gating writes behind explicit approval.",
+    "B": "Logging modifications for later review, so that any wrong write can be found and corrected after the fact.",
+    "C": "Requiring a longer system prompt about caution, setting out when a modification is and is not appropriate.",
+    "D": "Running the agent during business hours only, so that somebody is always available at the time it acts."
    },
    "answer": "A",
    "rationale": "Least privilege plus approval gates on writes reduces the surface rather than monitoring it"
@@ -5775,12 +5775,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Integration",
-   "question": "What is the main architectural benefit of routing all model traffic through one internal service?",
+   "question": "Six teams each call the model directly, with their own key, retry logic, and logging format. A security review asks who can see which prompts, and nobody can answer in one place. An architect proposes routing all model traffic through a single internal service. What is the main architectural benefit?",
    "options": {
-    "A": "Lower token prices",
-    "B": "It removes the need for evaluation",
-    "C": "It guarantees lower latency",
-    "D": "Authentication, rate limiting, logging, and routing are applied consistently in one place"
+    "A": "Lower token prices, since the traffic then arrives as one large account rather than as six smaller ones.",
+    "B": "It removes the need for evaluation, since one service can be tested once on behalf of all six teams at once.",
+    "C": "It guarantees lower latency, since the shared service sits closer to the model than the individual teams do.",
+    "D": "Authentication, rate limiting, logging, and routing are applied consistently in one place."
    },
    "answer": "D",
    "rationale": "A single integration point is where cross-cutting concerns are enforced and changed once. It does not change unit price (A), remove evaluation (B), or reduce latency (C)"
@@ -5820,12 +5820,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Solution Design and Architecture",
-   "question": "Where should the boundary of automation be drawn in a solution that makes customer-affecting decisions?",
+   "question": "A solution decides whether to decline a customer's insurance claim. The model performs well in testing, the budget would stretch to automating the decision outright, and the client has asked for it to be fully automatic. Where should the boundary of automation be drawn?",
    "options": {
-    "A": "Wherever the model performs well in testing",
-    "B": "As far as the budget allows",
-    "C": "At whatever the client requests",
-    "D": "Where accountability for the decision sits, keeping those decisions with a person"
+    "A": "Wherever the model performs well in testing, since measured performance is the best evidence the team has.",
+    "B": "As far as the budget allows, since the saving is the reason the project was commissioned in the first place.",
+    "C": "At whatever the client requests, since they own the process and carry its commercial risk themselves.",
+    "D": "Where accountability for the decision sits, keeping those decisions with a person."
    },
    "answer": "D",
    "rationale": "Accountability determines what may be automated at all, and that boundary is an architectural decision. Test performance (A), budget (B), and unexamined requests (C) do not address responsibility"
@@ -5835,12 +5835,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "What must exist before a solution is declared production-ready?",
+   "question": "A team wants to declare a solution production-ready. It has demonstrated well to stakeholders, the engineering team has signed off, and the cost model is complete. Nobody has yet written down what good enough means, or measured the solution against it. What must exist first?",
    "options": {
-    "A": "A defined success criterion and measured performance against representative data",
-    "B": "A successful demonstration",
-    "C": "Sign-off from the engineering team",
-    "D": "A completed cost model"
+    "A": "A defined success criterion and measured performance against representative data.",
+    "B": "A successful demonstration, which shows the solution working end to end on a realistic case.",
+    "C": "Sign-off from the engineering team, who understand the system better than anybody else involved does.",
+    "D": "A completed cost model, which establishes that the solution is affordable to run at the volumes expected."
    },
    "answer": "A",
    "rationale": "Readiness is a measured claim against a stated bar. A demonstration (B), consensus (C), and cost (D) do not establish whether it works"
@@ -5865,12 +5865,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "How should a request to log every prompt and response for audit be handled?",
+   "question": "Compliance asks that every prompt and response be logged for audit. The prompts contain customer records, and nobody on the team yet knows what retention, access control, or scope the audit actually calls for. How should the request be handled?",
    "options": {
-    "A": "Implement it, since audit takes precedence",
-    "B": "Decline, because logging creates risk",
-    "C": "Log responses but not prompts",
-    "D": "Establish what the audit requires, because prompts and responses may contain personal or confidential data"
+    "A": "Implement it as asked, since an audit requirement takes precedence over the other considerations in play.",
+    "B": "Decline, because logging prompts and responses concentrates sensitive material in a single store.",
+    "C": "Log responses but not prompts, since the prompts are where the customer records actually appear.",
+    "D": "Establish what the audit requires, because prompts and responses may contain personal or confidential data."
    },
    "answer": "D",
    "rationale": "Audit and data protection are both real, and the design must serve the audit purpose without retaining more than warranted. Blanket action (A) or refusal (B) ignores one side, and an arbitrary split (C) is unjustified"
@@ -5880,12 +5880,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "Who is accountable when an automated Claude workflow produces a harmful decision?",
+   "question": "An automated workflow declines a loan application incorrectly, and the customer complains to the regulator. The prompt was written by one engineer, the model is a vendor's, and no person reviewed the decision before it was issued. Who is accountable for the outcome?",
    "options": {
-    "A": "The model provider",
-    "B": "The engineer who wrote the prompt",
-    "C": "The organization that deployed it",
-    "D": "No one, because the decision was automated"
+    "A": "The model provider, whose model produced the output on which the decision was ultimately based.",
+    "B": "The engineer who wrote the prompt, since the prompt is what determined how the model behaved here.",
+    "C": "The organization that deployed it.",
+    "D": "No one, because the decision was taken automatically rather than by any particular person."
    },
    "answer": "C",
    "rationale": "Deploying an automated decision means owning its outcomes. The provider (A) supplies a capability, individual authorship (B) does not transfer organizational responsibility, and automation does not remove accountability (D)"
@@ -5925,12 +5925,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Claude Models, Prompting, and Context Engineering",
-   "question": "How should a model be chosen for a solution containing several distinct tasks?",
+   "question": "A solution contains four distinct tasks: a short classification, a long-document summary, a single-field extraction, and a multi-step plan. The team is deciding what model each should use, and the proposals run from one model everywhere to the largest available everywhere. How should the choice be made?",
    "options": {
-    "A": "Match each task to the smallest model meeting its requirement, and evaluate the choices",
-    "B": "One model everywhere, for simplicity",
-    "C": "The largest model everywhere, for safety",
-    "D": "The newest model everywhere"
+    "A": "Match each task to the smallest model meeting its requirement, and evaluate the choices that result.",
+    "B": "One model everywhere, for the simplicity of having a single thing to configure, monitor, and reason about.",
+    "C": "The largest model everywhere, so that no task is ever limited by the capability available to it.",
+    "D": "The newest model everywhere, since the most recent release is the natural starting point for new work."
    },
    "answer": "A",
    "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimize for convenience rather than fit"
@@ -5940,12 +5940,12 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Claude Models, Prompting, and Context Engineering",
-   "question": "How should the context window be treated in a production design?",
+   "question": "A production design has a long system prompt, retrieved documents of varying length, and an agent's accumulating working state, all competing for the same window. Someone suggests simply moving to a model with a larger window whenever quality drops. How should the context window be treated?",
    "options": {
-    "A": "As capacity to fill as completely as possible",
-    "B": "As a budget allocated deliberately between instructions, retrieved material, and working state",
-    "C": "As a concern only for long documents",
-    "D": "As a setting to increase whenever quality drops"
+    "A": "As capacity to fill as completely as possible, since an unused window is headroom going to waste.",
+    "B": "As a budget allocated deliberately between instructions, retrieved material, and working state.",
+    "C": "As a concern only for long documents, which are the only inputs large enough to put it under strain.",
+    "D": "As a setting to increase whenever quality drops, since more room allows more context to be supplied."
    },
    "answer": "B",
    "rationale": "Context is scarce and its allocation drives quality, so it is designed. Filling it (A) dilutes, it matters beyond long documents (C), and enlarging it (D) does not fix allocation"
@@ -5985,12 +5985,12 @@
    "exam": "architect-professional",
    "source": "mock-3",
    "domain": "Integration",
-   "question": "What is the main risk of building directly against a single cloud's model service with no abstraction?",
+   "question": "An application calls one cloud provider's model service directly from a dozen places in its codebase, each passing provider-specific request shapes and parsing provider-specific responses. A second region later requires a different provider. What is the main risk of having built it this way?",
    "options": {
-    "A": "Moving later becomes expensive, because the coupling reaches into application code",
-    "B": "Higher token cost",
-    "C": "Lower accuracy",
-    "D": "Slower responses"
+    "A": "Moving later becomes expensive, because the coupling reaches into the application code itself.",
+    "B": "Higher token cost, since calls made without an abstraction cannot be batched together before sending.",
+    "C": "Lower accuracy, since provider-specific request shapes constrain the way prompts can be written.",
+    "D": "Slower responses, since every call site establishes its own connection to the service independently."
    },
    "answer": "A",
    "rationale": "Coupling determines the cost of change, which is the architectural concern. Cost (B), accuracy (C), and latency (D) are not consequences of the coupling itself"
@@ -6060,12 +6060,12 @@
    "exam": "architect-professional",
    "source": "mock-3",
    "domain": "Governance, Safety, and Risk Management",
-   "question": "How should a solution handle the case where the model is confident and wrong?",
+   "question": "A pricing agent states a discount tier with complete assurance and is wrong about one case in fifty. Asking it to double-check returns the same answer, and a second model agrees with the first about as often as the first is right. How should a solution handle a model that is confident and wrong?",
    "options": {
-    "A": "Design so that consequential outputs are verified against something independent of the model",
-    "B": "Trust the confidence signal",
-    "C": "Ask the model to double-check",
-    "D": "Use two models and take the agreement"
+    "A": "Design so that consequential outputs are verified against something independent of the model.",
+    "B": "Trust the confidence signal, which is the model's own assessment of how far its answer can be relied on.",
+    "C": "Ask the model to double-check, giving it a second opportunity to notice the error for itself.",
+    "D": "Use two models and take the answer they agree on, since agreement between them is evidence of correctness."
    },
    "answer": "A",
    "rationale": "Independence is what catches confident error. Confidence (B) is not evidence, self-checking (C) is not independent, and two models can agree and both be wrong (D)"
@@ -6090,12 +6090,12 @@
    "exam": "architect-professional",
    "source": "mock-3",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "What should happen when a model version is updated beneath a production solution?",
+   "question": "The model behind a production classifier is updated to a new version. The options on the table are to assume compatibility, to watch more closely for a week, to roll back automatically if complaints rise, or to re-run the evaluation suite first. What should happen before the change reaches production traffic?",
    "options": {
-    "A": "Nothing, versions are compatible",
-    "B": "Increase monitoring for a week",
-    "C": "Roll back automatically if complaints rise",
-    "D": "Re-run the evaluation suite before the change reaches production traffic"
+    "A": "Nothing, since versions are compatible and the interface has not changed in any respect that matters.",
+    "B": "Increase monitoring for a week, so that any regression shows up in the metrics reasonably quickly.",
+    "C": "Roll back automatically if complaints rise, which limits how long any regression is able to persist.",
+    "D": "Re-run the evaluation suite before the change reaches production traffic."
    },
    "answer": "D",
    "rationale": "A change to the thing that determines behavior invalidates prior measurement. Assuming compatibility (A) is unsafe, and monitoring (B) or reacting to complaints (C) detects after users are affected"
@@ -6120,15 +6120,15 @@
    "exam": "architect-professional",
    "source": "mock-3",
    "domain": "Stakeholder Communication and Lifecycle Management",
-   "question": "What should be handed over with a solution so it survives its first year?",
+   "question": "A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?",
    "options": {
-    "A": "The source code",
-    "B": "The evaluation suite, the criteria, the owner, and the routine for re-checking",
-    "C": "A recorded demonstration",
-    "D": "A list of prompts used"
+    "A": "The source code, which is the complete and authoritative description of what the system actually does.",
+    "B": "The evaluation suite, the criteria, the owner, and the routine for re-checking.",
+    "C": "A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.",
+    "D": "A list of the prompts used, so that the operating team can see exactly how the model is being driven."
    },
    "answer": "B",
-   "rationale": "Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artefacts without the means to verify them"
+   "rationale": "Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them"
   },
   {
    "id": "architect-professional-mock3-12",
@@ -6150,12 +6150,12 @@
    "exam": "architect-professional",
    "source": "mock-3",
    "domain": "Claude Models, Prompting, and Context Engineering",
-   "question": "How should prompts that determine production behavior be managed?",
+   "question": "Prompts determine how a production system behaves. At present they live in a shared document that anyone can edit, changes are made in place whenever somebody notices a problem, and nobody can say which version was live last month. How should prompts of this kind be managed?",
    "options": {
-    "A": "Versioned, owned, reviewed, and evaluated on change, like code",
-    "B": "Edited in place when someone notices a problem",
-    "C": "Kept in a shared document for easy editing",
-    "D": "Frozen after launch"
+    "A": "Versioned, owned, reviewed, and evaluated on change, like code.",
+    "B": "Edited in place when someone notices a problem, so that fixes reach production without any delay.",
+    "C": "Kept in a shared document for easy editing, so that non-engineers are able to improve them directly.",
+    "D": "Frozen after launch, so that the behavior stakeholders accepted cannot drift away from them afterwards."
    },
    "answer": "A",
    "rationale": "Anything that determines production behavior needs the lifecycle of code. Ad hoc edits (B) and open documents (C) invite unreviewed change, and freezing (D) blocks improvement"
@@ -6180,12 +6180,12 @@
    "exam": "architect-professional",
    "source": "mock-3",
    "domain": "Developer Productivity and Operational Enablement",
-   "question": "What most often blocks a team from getting good results from Claude Code on an existing codebase?",
+   "question": "A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?",
    "options": {
-    "A": "The size of the repository",
-    "B": "The programming language",
-    "C": "The absence of committed context describing the conventions and structure",
-    "D": "The number of contributors"
+    "A": "The size of the repository, which exceeds what can be held in view at any one time.",
+    "B": "The programming language, since some languages are far better represented than others are.",
+    "C": "The absence of committed context describing the conventions and structure.",
+    "D": "The number of contributors, whose differing styles leave no single pattern there to follow."
    },
    "answer": "C",
    "rationale": "Missing project context is the usual cause, and it is the one the team can fix. Size (A), language (B), and contributor count (D) do not by themselves prevent good results"

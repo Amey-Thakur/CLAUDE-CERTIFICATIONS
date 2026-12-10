@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 #: Stems, not whole words, so "organise", "organised" and "organisation" are
 #: all caught by one entry. For British forms outside the -ise family.
 WORDS = ("behaviour organis catalogue licence utilis recognis memoris programme "
+         "artefact "
          "labelled centre practise prioritis colour whilst amongst modelling "
          "customis defence offence").split()
 
@@ -50,6 +51,15 @@ FAMILY = re.compile(r"\b[A-Za-z]{3,}?is(?:ations?|e|ed|es|ing|ers?)\b")
 #: and colour, which hid the fact that the rest of the family, honour, favour,
 #: rigour, endeavour and a dozen more, had nothing watching it at all.
 FAMILY_OUR = re.compile(r"\b[A-Za-z]{2,}our(?:s|ed|ing|able|ably)?\b")
+
+#: The -yse verbs, which neither rule above can see: the stem list never named
+#: one, and "analyse" contains no "is" for the -ise family to match. Found
+#: analyse in a slash command and artefact in three pieces of published study
+#: content, all of which had gone unwatched since the repository began.
+#: "analyses" is deliberately absent, because it is also the correct American
+#: plural of "analysis"; a guard that reports a right spelling as wrong is
+#: worse than no guard at all. Geyser is the one American word the shape hits.
+FAMILY_YSE = re.compile(r"\b(?!geysers?\b)[A-Za-z]{2,}ys(?:e|ed|ing|ers?)\b")
 
 #: Words American English spells with an s. Extend this when a real word is
 #: reported; do not loosen FAMILY.
@@ -68,7 +78,7 @@ incised merchandise noise noises overpromise overpromised overpromises
 overpromising paradise poise poised praise praised praises praising precise
 premise premises prise prised promise promised promises promising raise
 raised raiser raises raising revise revised revises revising rise risen
-rises riser risers supervise supervised supervises supervising surmise
+rises riser risers supervise supervised supervises supervising unsupervised surmise
 surmised surprise surprised surprises surprising televise televised
 treatise treatises underpromise underpromising wise wiser wises
 amour amours contour contoured contouring contours detour detoured detours
@@ -115,7 +125,7 @@ def main():
             # place once: two lines for one word reads like two problems.
             seen = set()
             for m in list(STEMS.finditer(line)) + [
-                    m for rx in (FAMILY, FAMILY_OUR)
+                    m for rx in (FAMILY, FAMILY_OUR, FAMILY_YSE)
                     for m in rx.finditer(line)
                     if not american(m.group(0))]:
                 at = (m.start(), m.group(0))
@@ -132,7 +142,7 @@ def main():
               "AMERICAN in this script.")
         return 1
     print(f"  spelling is uniform: {len(WORDS)} watched stems and the whole "
-          f"-ise and -our families, across {files} files")
+          f"-ise, -our and -yse families, across {files} files")
     return 0
 
 

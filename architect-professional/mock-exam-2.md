@@ -25,12 +25,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Use Bedrock for feature parity
 - D. Let each team decide
 
-**3.** What is the main architectural benefit of routing all model traffic through one internal service?
+**3.** Six teams each call the model directly, with their own key, retry logic, and logging format. A security review asks who can see which prompts, and nobody can answer in one place. An architect proposes routing all model traffic through a single internal service. What is the main architectural benefit?
 
-- A. Lower token prices
-- B. It removes the need for evaluation
-- C. It guarantees lower latency
-- D. Authentication, rate limiting, logging, and routing are applied consistently in one place
+- A. Lower token prices, since the traffic then arrives as one large account rather than as six smaller ones.
+- B. It removes the need for evaluation, since one service can be tested once on behalf of all six teams at once.
+- C. It guarantees lower latency, since the shared service sits closer to the model than the individual teams do.
+- D. Authentication, rate limiting, logging, and routing are applied consistently in one place.
 
 **4.** Two designs both satisfy the requirement; one is materially simpler. What decides?
 
@@ -46,19 +46,19 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Acceptable with a documented residual risk
 - D. Acceptable if a larger model is used
 
-**6.** Where should the boundary of automation be drawn in a solution that makes customer-affecting decisions?
+**6.** A solution decides whether to decline a customer's insurance claim. The model performs well in testing, the budget would stretch to automating the decision outright, and the client has asked for it to be fully automatic. Where should the boundary of automation be drawn?
 
-- A. Wherever the model performs well in testing
-- B. As far as the budget allows
-- C. At whatever the client requests
-- D. Where accountability for the decision sits, keeping those decisions with a person
+- A. Wherever the model performs well in testing, since measured performance is the best evidence the team has.
+- B. As far as the budget allows, since the saving is the reason the project was commissioned in the first place.
+- C. At whatever the client requests, since they own the process and carry its commercial risk themselves.
+- D. Where accountability for the decision sits, keeping those decisions with a person.
 
-**7.** What must exist before a solution is declared production-ready?
+**7.** A team wants to declare a solution production-ready. It has demonstrated well to stakeholders, the engineering team has signed off, and the cost model is complete. Nobody has yet written down what good enough means, or measured the solution against it. What must exist first?
 
-- A. A defined success criterion and measured performance against representative data
-- B. A successful demonstration
-- C. Sign-off from the engineering team
-- D. A completed cost model
+- A. A defined success criterion and measured performance against representative data.
+- B. A successful demonstration, which shows the solution working end to end on a realistic case.
+- C. Sign-off from the engineering team, who understand the system better than anybody else involved does.
+- D. A completed cost model, which establishes that the solution is affordable to run at the volumes expected.
 
 **8.** An evaluation set contains only cases the system already handles. What is the effect?
 
@@ -67,19 +67,19 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. It overstates performance and conceals the failures that matter
 - D. It matters only in regulated contexts
 
-**9.** How should a request to log every prompt and response for audit be handled?
+**9.** Compliance asks that every prompt and response be logged for audit. The prompts contain customer records, and nobody on the team yet knows what retention, access control, or scope the audit actually calls for. How should the request be handled?
 
-- A. Implement it, since audit takes precedence
-- B. Decline, because logging creates risk
-- C. Log responses but not prompts
-- D. Establish what the audit requires, because prompts and responses may contain personal or confidential data
+- A. Implement it as asked, since an audit requirement takes precedence over the other considerations in play.
+- B. Decline, because logging prompts and responses concentrates sensitive material in a single store.
+- C. Log responses but not prompts, since the prompts are where the customer records actually appear.
+- D. Establish what the audit requires, because prompts and responses may contain personal or confidential data.
 
-**10.** Who is accountable when an automated Claude workflow produces a harmful decision?
+**10.** An automated workflow declines a loan application incorrectly, and the customer complains to the regulator. The prompt was written by one engineer, the model is a vendor's, and no person reviewed the decision before it was issued. Who is accountable for the outcome?
 
-- A. The model provider
-- B. The engineer who wrote the prompt
-- C. The organization that deployed it
-- D. No one, because the decision was automated
+- A. The model provider, whose model produced the output on which the decision was ultimately based.
+- B. The engineer who wrote the prompt, since the prompt is what determined how the model behaved here.
+- C. The organization that deployed it.
+- D. No one, because the decision was taken automatically rather than by any particular person.
 
 **11.** A sponsor asks for one number that shows whether the solution is working. What is the right response?
 
@@ -95,19 +95,19 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Whether a larger model is needed
 - D. The training rollout plan
 
-**13.** How should a model be chosen for a solution containing several distinct tasks?
+**13.** A solution contains four distinct tasks: a short classification, a long-document summary, a single-field extraction, and a multi-step plan. The team is deciding what model each should use, and the proposals run from one model everywhere to the largest available everywhere. How should the choice be made?
 
-- A. Match each task to the smallest model meeting its requirement, and evaluate the choices
-- B. One model everywhere, for simplicity
-- C. The largest model everywhere, for safety
-- D. The newest model everywhere
+- A. Match each task to the smallest model meeting its requirement, and evaluate the choices that result.
+- B. One model everywhere, for the simplicity of having a single thing to configure, monitor, and reason about.
+- C. The largest model everywhere, so that no task is ever limited by the capability available to it.
+- D. The newest model everywhere, since the most recent release is the natural starting point for new work.
 
-**14.** How should the context window be treated in a production design?
+**14.** A production design has a long system prompt, retrieved documents of varying length, and an agent's accumulating working state, all competing for the same window. Someone suggests simply moving to a model with a larger window whenever quality drops. How should the context window be treated?
 
-- A. As capacity to fill as completely as possible
-- B. As a budget allocated deliberately between instructions, retrieved material, and working state
-- C. As a concern only for long documents
-- D. As a setting to increase whenever quality drops
+- A. As capacity to fill as completely as possible, since an unused window is headroom going to waste.
+- B. As a budget allocated deliberately between instructions, retrieved material, and working state.
+- C. As a concern only for long documents, which are the only inputs large enough to put it under strain.
+- D. As a setting to increase whenever quality drops, since more room allows more context to be supplied.
 
 **15.** An organization wants consistent Claude Code practice across dozens of repositories. What is most durable?
 

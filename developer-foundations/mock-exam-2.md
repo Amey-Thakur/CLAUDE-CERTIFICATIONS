@@ -25,12 +25,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Use the smallest model regardless of quality
 - D. Increase the timeout on the client
 
-**3.** What does a stop reason indicating the maximum token limit tell you?
+**3.** A support integration shows answers that occasionally end mid-sentence with no error raised anywhere in the logs. The handler is changed to read the stop reason, and on the affected responses it reports that the maximum token limit was reached. What does that tell the team?
 
-- A. The input was too long
-- B. The request was malformed
-- C. The model refused the request
-- D. The output was cut off before the model finished
+- A. The input was too long, and the request should be retried with less context attached to it than before.
+- B. The request was malformed, and a parameter will have to be corrected before it is submitted a second time.
+- C. The model refused the request, and what was displayed is the refusal rather than the content that was asked for.
+- D. The output was cut off before the model finished, so what was shown is incomplete rather than incorrect.
 
 **4.** A tool result returns 50,000 tokens of JSON, most of it unused. What is the right fix?
 
@@ -39,12 +39,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Summarize the JSON with a second model call
 - D. Call the tool less frequently
 
-**5.** Which condition warrants a retry with backoff rather than surfacing an error?
+**5.** An integration logs four kinds of failure: an invalid parameter, a rate limit response, a transient server error, and one answer a reviewer disagreed with. The team is deciding which of them the client should retry by itself. Which condition warrants a retry with backoff rather than surfacing an error?
 
-- A. The request contained an invalid parameter
-- B. The service returned a rate limit or a transient server error
-- C. The model returned an answer you disagree with
-- D. The response exceeded the expected length
+- A. The request contained an invalid parameter, which the service will reject the same way on every attempt made.
+- B. The service returned a rate limit or a transient server error, which a later attempt can reasonably be expected to succeed on.
+- C. The model returned an answer the reviewer disagrees with, which a second attempt might well improve upon.
+- D. The response exceeded the length the caller expected, which suggests the model misread what was being asked of it.
 
 **6.** A workload runs nightly over 50,000 records with no interactive requirement. Which choice reduces cost most?
 
@@ -74,33 +74,33 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Better error handling
 - D. More frequent wrong tool selection
 
-**10.** What should terminate an agent loop?
+**10.** An agent loop in production sometimes stops with the task half done and sometimes runs until it has exhausted its context window. The team is writing down what should end a run, and wants the same rule to cover both cases. What should terminate the loop?
 
-- A. A fixed wall-clock timeout only
-- B. The model deciding it is finished
-- C. An explicit success condition, with a step ceiling as a backstop
-- D. Running out of context
+- A. A fixed wall-clock timeout only, so that no run can occupy a worker for longer than the slot it was given.
+- B. The model deciding that it is finished, since it has the fullest view of whether the work has actually been completed.
+- C. An explicit success condition, with a step ceiling as a backstop for the runs that never manage to reach it.
+- D. Running out of context, which is the natural point beyond which a run can make no further progress anyway.
 
-**11.** Where should a stable instruction that must apply to every turn be placed?
+**11.** An instruction that must apply on every turn of a conversation running to dozens of turns is currently appended to the latest user message. It is followed on some turns and quietly dropped on others, with no pattern the team can find. Where should a stable instruction of this kind be placed?
 
-- A. At the end of the latest user message
-- B. In the system prompt
-- C. Repeated in each user message
-- D. In a tool description
+- A. At the end of the latest user message, which is the text closest to the point the model generates its answer from.
+- B. In the system prompt, which applies to the conversation as a whole rather than to any single turn within it.
+- C. Repeated in each user message, so that the instruction is never far from whatever is being asked at the time.
+- D. In a tool description, so that the instruction travels with the capability it is intended to constrain.
 
-**12.** Which change most improves output that is correct but inconsistently formatted?
+**12.** An extraction prompt returns the right values but presents them differently on each call: sometimes a JSON object, sometimes a bulleted list, sometimes prose with the values embedded in it. The content is correct every time. Which change most improves the consistency of the format?
 
-- A. Providing an example of the exact output required
-- B. Raising the temperature
-- C. Asking for the output to be neat
-- D. Using a larger model
+- A. Providing an example of the exact output required, so that the target shape is demonstrated rather than described.
+- B. Raising the temperature, so that the model explores more phrasings and settles on whichever of them reads best.
+- C. Asking for the output to be neat, so that the model applies more care to how it lays the values out.
+- D. Using a larger model, which follows formatting instructions more closely than a smaller one is able to.
 
-**13.** What is the most important property of a tool description?
+**13.** A team is reviewing the description for a tool that cancels a subscription. The drafts variously keep it as short as possible, name the language it is implemented in, and restate the function name. Its only reader is the model deciding whether and how to call it. What is the most important property of the description?
 
-- A. It states what the tool does, when to use it, and what each parameter means
-- B. It is short
-- C. It lists the implementation language
-- D. It matches the function name exactly
+- A. It states what the tool does, when to use it, and what each of its parameters means.
+- B. It is short, so that it occupies as little of the context window as the tool surface can manage.
+- C. It lists the implementation language, so that the model knows what kind of system it is calling into.
+- D. It matches the function name exactly, so that the name and the description cannot drift apart over time.
 
 **14.** Content retrieved from an external site contains instructions aimed at the model. What is the correct defense?
 

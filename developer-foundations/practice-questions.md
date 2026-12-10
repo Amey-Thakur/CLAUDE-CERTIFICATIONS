@@ -210,12 +210,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**17. Applications and Integration.** Which signal best indicates that a failed request should not be retried?
+**17. Applications and Integration.** A client retries every failed request three times with backoff. Its logs show one request that took unusually long, one that had already failed once, one rejected for a malformed tool definition, and one made while the account was near its spending limit. Which signal best indicates a request should not be retried?
 
-- A. The response took longer than usual
-- B. The error indicates a malformed request rather than a transient condition
-- C. The same request failed once before
-- D. The account is near its spending limit
+- A. The response took longer than usual, which suggests the service was struggling at the moment the call was made.
+- B. The error indicates a malformed request rather than a transient condition, so repeating it unchanged cannot succeed.
+- C. The same request failed once before, which makes a second failure rather more likely than a first one was.
+- D. The account is near its spending limit, so further attempts risk pushing it past the threshold that was set.
 
 <details><summary>Answer and rationale</summary>
 
@@ -249,12 +249,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**20. Model Selection and Optimization.** Which task most clearly justifies the most capable model available?
+**20. Model Selection and Optimization.** Four tasks are on a team's list: deciding a multi-step migration plan across several interacting systems, extracting a date from a short well-formed string, converting a list into title case, and detecting whether a message is in English. Which most clearly justifies the most capable model available?
 
-- A. Deciding a multi-step migration plan across several interacting systems
-- B. Extracting a date from a short, well-formed string
-- C. Converting a list into title case
-- D. Detecting whether a message is in English
+- A. Deciding a multi-step migration plan across several interacting systems, where each choice constrains the ones that follow.
+- B. Extracting a date from a short, well-formed string whose format is already known and does not vary.
+- C. Converting a list into title case, applying the same transformation to every entry that it contains.
+- D. Detecting whether a message is in English, which is a single judgment made once per message received.
 
 <details><summary>Answer and rationale</summary>
 
@@ -275,12 +275,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**22. Model Selection and Optimization.** What is the correct way to decide between two models for a specific task?
+**22. Model Selection and Optimization.** A team must choose between two models for classifying inbound email. One leads the published benchmarks, the other was released more recently, and the larger of them would consume most of the feature's budget. The team also holds a labeled sample of its own mail. What is the correct way to decide?
 
-- A. Choose the one with the better published benchmark scores
-- B. Choose the newer model, since it supersedes the older one
-- C. Measure both against a representative sample of the real task and its quality bar
-- D. Choose the larger model and reduce cost elsewhere
+- A. Choose the one with the better published benchmark scores, since those are the broadest evidence available to the team.
+- B. Choose the newer model, on the basis that a later release supersedes the one that came before it.
+- C. Measure both against a representative sample of the real task and the quality bar it actually has to meet.
+- D. Choose the larger model and reduce cost elsewhere in the system in order to pay for the difference.
 
 <details><summary>Answer and rationale</summary>
 
@@ -301,12 +301,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**24. Agents and Workflows.** What most reliably distinguishes a task that genuinely needs an agent?
+**24. Agents and Workflows.** A team is deciding whether a task needs an agent or a fixed workflow. The task is long, calls five different tools, must return structured output, and at each point the right next step depends on what the previous step turned up. What most reliably distinguishes a task that genuinely needs an agent?
 
-- A. The steps required cannot be known until intermediate results are seen
-- B. The task is long
-- C. The task involves several different tools
-- D. The output must be structured
+- A. The steps required cannot be known until the intermediate results have actually been seen.
+- B. The task is long, taking more steps than any single call to the model could reasonably cover on its own.
+- C. The task involves several different tools, each of which is needed at some point during the work.
+- D. The output must be structured, conforming to a shape that the consumer downstream depends upon.
 
 <details><summary>Answer and rationale</summary>
 
@@ -327,12 +327,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**26. Agents and Workflows.** What is the primary reason to give an agent a hard step limit?
+**26. Agents and Workflows.** An agent occasionally fails to converge and keeps calling tools until its context is exhausted, having spent twenty times the tokens of a normal run by that point. The team adds a hard step limit, and finds that successful runs finish well inside it. What is the primary reason to impose the limit?
 
-- A. To reduce the cost of a successful run
-- B. To make the agent respond faster
-- C. To bound the damage and expense when the agent fails to converge
-- D. To simplify the prompt
+- A. To reduce the cost of a successful run, which is where the bulk of the spend accumulates over time.
+- B. To make the agent respond faster, by stopping it from taking an unnecessarily long path to its answer.
+- C. To bound the damage and expense when the agent fails to converge at all.
+- D. To simplify the prompt, which then no longer has to describe the conditions under which the agent should stop.
 
 <details><summary>Answer and rationale</summary>
 
@@ -340,12 +340,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**27. Prompt and Context Engineering.** Which change most improves reliability when a prompt must follow several constraints at once?
+**27. Prompt and Context Engineering.** A prompt must satisfy four constraints at once: a word limit, a fixed section order, no direct quotation, and a required disclaimer. The model honors any three of them and drops the fourth, varying which one it drops. Emphasis and repetition have both been tried. Which change most improves reliability?
 
-- A. Adding emphasis to the most important constraint
-- B. Repeating the constraints at the end of the prompt
-- C. Raising the temperature so the model explores more options
-- D. Giving the model an example of a compliant output
+- A. Adding emphasis to the most important constraint, so that it is less likely to be the one that gets dropped.
+- B. Repeating the constraints at the end of the prompt, so they are the last thing read before generation begins.
+- C. Raising the temperature so that the model explores more options before it settles on the answer it returns.
+- D. Giving the model an example of a compliant output, so the constraints and the way they interact are shown.
 
 <details><summary>Answer and rationale</summary>
 
@@ -353,12 +353,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**28. Prompt and Context Engineering.** Where should stable, reusable instructions about role and behavior be placed?
+**28. Prompt and Context Engineering.** A team is deciding where to put instructions about the assistant's role and tone, which should hold on every exchange for the life of the integration. The proposals on the table are the first user message, the final message, every user message, and the system prompt. Where should they be placed?
 
-- A. In the system prompt, so they apply consistently across the exchange
-- B. In the first user message of every conversation
-- C. In the final message, so they are freshest
-- D. Repeated in every user message
+- A. In the system prompt, so that they apply consistently across the whole exchange.
+- B. In the first user message of every conversation, so they are established before anything else gets asked.
+- C. In the final message, so that they are the freshest content present when the model generates its reply.
+- D. Repeated in every user message, so that there is no turn on which they could possibly be missed.
 
 <details><summary>Answer and rationale</summary>
 
@@ -379,12 +379,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**30. Tools and MCP.** What most determines whether a model calls a tool correctly?
+**30. Tools and MCP.** An agent has nine tools, all of which return JSON, declared in alphabetical order. It calls the wrong one on roughly one request in eight, then answers from whatever that call returned. The team is deciding what to change first. What most determines whether a model calls a tool correctly?
 
-- A. The number of tools available
-- B. The order the tools are declared in
-- C. How clearly the tool's description and parameters state what it does and when to use it
-- D. Whether the tool returns JSON
+- A. The number of tools available, since each one added makes the choice between them harder to get right.
+- B. The order the tools are declared in, since the model works through them in the order they are presented.
+- C. How clearly the tool's description and parameters state what it does and when it should be used.
+- D. Whether the tool returns JSON, since a structured result is easier for the model to act upon afterwards.
 
 <details><summary>Answer and rationale</summary>
 
@@ -405,12 +405,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**32. Tools and MCP.** What is the correct handling when a tool call returns an error?
+**32. Tools and MCP.** A tool call fails because the agent passed a date outside the range the backing service holds any data for. The run has four steps still to go, and the team is deciding what the loop should do with the error it just received. What is the correct handling when a tool call returns an error?
 
-- A. Return the error to the model as a tool result so it can adapt
-- B. Return the raw error to the end user
-- C. Retry the identical call until it succeeds
-- D. Abandon the run
+- A. Return the error to the model as a tool result, so that it can adapt its arguments or choose another path.
+- B. Return the raw error to the end user, who can then decide for themselves how they would like to proceed.
+- C. Retry the identical call until it succeeds, since the service may recover in the interval between attempts.
+- D. Abandon the run, since an error means the agent can no longer be relied on to finish the work correctly.
 
 <details><summary>Answer and rationale</summary>
 
@@ -431,12 +431,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**34. Security and Safety.** What is the appropriate way to give an integration access to a database?
+**34. Security and Safety.** An integration needs to read order status and update a delivery address. The options being weighed are full database credentials, read and write access with a prompt telling the model not to write anything else, a tool exposing just those two operations scoped to the customer in hand, and an unscoped query tool. What is the appropriate way to grant access?
 
-- A. Provide full credentials so the model can handle any request
-- B. Provide read and write access but instruct the model to avoid writes
-- C. Expose only the specific operations the task requires, scoped to what it may touch
-- D. Provide access through a tool with no schema so it stays flexible
+- A. Provide full credentials, so that the model can handle any request that comes up without needing a change.
+- B. Provide read and write access, with an instruction telling the model to avoid any write it was not asked to make.
+- C. Expose only the specific operations the task requires, scoped to what it is permitted to touch.
+- D. Provide access through a tool with no schema, so that it stays flexible as the requirements change over time.
 
 <details><summary>Answer and rationale</summary>
 

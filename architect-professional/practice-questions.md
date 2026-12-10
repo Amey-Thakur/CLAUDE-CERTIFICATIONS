@@ -67,12 +67,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**6. Evaluation, Testing, and Optimization.** Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are "good." What makes evaluation tractable?
+**6. Evaluation, Testing, and Optimization.** Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are good. Two reviewers rank the same ten summaries differently, there is no single reference text per clause, and counsel has little time to give. What makes the evaluation tractable?
 
-- A. Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review
-- B. Ship and count complaints
-- C. Exact string match against one reference summary per clause
-- D. Grade outputs by length
+- A. Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review.
+- B. Ship it and count the complaints that come back, which is the only measure reflecting how it is really used.
+- C. Exact string match against one reference summary per clause, scored as either correct or incorrect.
+- D. Grade outputs by length, on the basis that a fuller summary has covered more of the clause it describes.
 
 <details><summary>Answer and rationale</summary>
 
@@ -184,12 +184,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**15. Integration.** What is the most important consideration when a solution must run across two clouds?
+**15. Integration.** A solution must run on two clouds, because one region's data cannot leave it. The two platforms expose different model versions and different tool support, and the team holds a single evaluation suite written against the first of them. What is the most important consideration?
 
-- A. Using identical prompts in both
-- B. Establishing which behaviors must be identical and evaluating for those on each platform
-- C. Choosing the cheaper platform for both
-- D. Deploying to whichever region is nearest
+- A. Using identical prompts in both, so that the two deployments cannot diverge in the way they are driven.
+- B. Establishing which behaviors must be identical and evaluating for those on each platform.
+- C. Choosing the cheaper platform for both, so that the second region does not raise the cost of a request.
+- D. Deploying to whichever region is nearest the users, so that latency stays comparable across the two.
 
 <details><summary>Answer and rationale</summary>
 
@@ -236,12 +236,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**19. Solution Design and Architecture.** What is the clearest sign that a solution has been over-engineered?
+**19. Solution Design and Architecture.** A review of a delivered solution finds a router between two models, an evaluation suite, a human approval step, a caching layer nothing reads from, and a second retrieval path that no requirement mentions. The team asks which of these indicates over-engineering. What is the clearest sign?
 
-- A. It uses more than one model
-- B. Components exist that no stated requirement depends on
-- C. It has an evaluation suite
-- D. It includes a human approval step
+- A. It uses more than one model, which doubles the surface that has to be evaluated and then maintained.
+- B. Components exist that no stated requirement depends on.
+- C. It has an evaluation suite, which adds work to every change anybody makes to the system afterwards.
+- D. It includes a human approval step, which reintroduces the delay that automation was meant to remove.
 
 <details><summary>Answer and rationale</summary>
 
@@ -249,12 +249,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**20. Evaluation, Testing, and Optimization.** What must exist before a solution can be said to be ready for production?
+**20. Evaluation, Testing, and Optimization.** A steering group is asked to approve a solution for production. The sponsor was impressed by the demonstration, engineering is comfortable with it, and the cost estimate is signed off. Asked what accuracy it reaches on real cases, nobody in the room has a figure. What must exist first?
 
-- A. A demonstration that impressed stakeholders
-- B. Agreement from the engineering team
-- C. A defined success criterion and measured performance against representative data
-- D. A completed cost estimate
+- A. A demonstration that impressed stakeholders, which showed the system handling a real case from end to end.
+- B. Agreement from the engineering team, who are closest to how the system actually behaves in practice.
+- C. A defined success criterion and measured performance against representative data.
+- D. A completed cost estimate, which establishes that the solution can be afforded at the volume expected.
 
 <details><summary>Answer and rationale</summary>
 
@@ -288,12 +288,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**23. Evaluation, Testing, and Optimization.** What should trigger re-evaluation of a deployed solution?
+**23. Evaluation, Testing, and Optimization.** A deployed solution was evaluated once, at launch. Since then the model version has changed, the prompt has been edited twice, and the mix of incoming documents has shifted toward a new product line. No incident has been reported and costs are flat. What should trigger re-evaluation?
 
-- A. Only a reported incident
-- B. A change to the model, the prompt, the data distribution, or the requirement
-- C. A fixed annual schedule
-- D. A change in cost
+- A. Only a reported incident, since that is the point at which a problem is known to exist at all.
+- B. A change to the model, the prompt, the data distribution, or the requirement.
+- C. A fixed annual schedule, which guarantees the solution is re-checked at a predictable and planned interval.
+- D. A change in cost, which is the clearest available signal that something about the system has moved.
 
 <details><summary>Answer and rationale</summary>
 
@@ -301,12 +301,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**24. Governance, Safety, and Risk Management.** How should an architect treat a request to log full prompts and responses for audit?
+**24. Governance, Safety, and Risk Management.** An architect receives a request from internal audit to retain full prompts and responses for seven years. The prompts carry patient identifiers, the retention period was copied from another system's policy, and nobody has asked what questions the audit needs to answer. How should it be treated?
 
-- A. Implement it, since audit requirements take precedence
-- B. Refuse, since logging creates risk
-- C. Establish what the audit actually requires, since prompts and responses may contain personal or confidential data
-- D. Log responses only
+- A. Implement it as specified, since audit requirements take precedence over the other design concerns here.
+- B. Refuse, since retaining prompts and responses for seven years creates risk out of proportion to the benefit.
+- C. Establish what the audit actually requires, since prompts and responses may contain personal or confidential data.
+- D. Log responses only, which keeps a record of what the system said without storing the identifiers at all.
 
 <details><summary>Answer and rationale</summary>
 
@@ -314,12 +314,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**25. Governance, Safety, and Risk Management.** What is the correct treatment of content retrieved from an untrusted source before it reaches the model?
+**25. Governance, Safety, and Risk Management.** A support agent retrieves customer-supplied attachments and web pages, then acts on what it reads using tools that can issue refunds. The proposals for making this safe are scanning for known attack strings, instructing the model to ignore embedded instructions, and requiring TLS. What is the correct treatment of that retrieved content?
 
-- A. It is safe once scanned for known attack strings
-- B. It is safe if the model is instructed to disregard instructions within it
-- C. It is safe if it comes over an encrypted channel
-- D. It is untrusted data throughout, and the model's authority must be bounded regardless of its content
+- A. It is safe once scanned for known attack strings, since that removes the payloads actually seen in practice.
+- B. It is safe if the model is instructed to disregard any instructions that are contained within it.
+- C. It is safe if it arrives over an encrypted channel, which prevents tampering while it is in transit.
+- D. It is untrusted data throughout, and the model's authority must be bounded regardless of its content.
 
 <details><summary>Answer and rationale</summary>
 
@@ -327,12 +327,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**26. Governance, Safety, and Risk Management.** Who is accountable for a wrong decision produced by an automated Claude workflow?
+**26. Governance, Safety, and Risk Management.** An automated workflow sets a customer's renewal price, gets it wrong, and the customer takes the matter to the ombudsman. A vendor supplied the model, a contractor wrote the prompt, and the deploying company configured the workflow and ran it unsupervised. Who is accountable for the decision?
 
-- A. The organization that deployed the workflow
-- B. The model provider
-- C. The engineer who wrote the prompt
-- D. Nobody, since the output was automated
+- A. The organization that deployed the workflow.
+- B. The model provider, whose model generated the price that was then quoted to the customer.
+- C. The engineer who wrote the prompt, since the prompt is what produced the behavior in question.
+- D. Nobody, since the output was produced automatically rather than decided on by any person.
 
 <details><summary>Answer and rationale</summary>
 
@@ -366,25 +366,25 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**29. Stakeholder Communication and Lifecycle Management.** What most reduces the risk that a delivered solution decays after handover?
+**29. Stakeholder Communication and Lifecycle Management.** A solution is delivered with complete documentation, a six-month warranty, and training for every user. Eighteen months on, the data has shifted, nobody has re-run the evaluation, and no one is named as responsible for it. What most reduces the risk that it decays after handover?
 
-- A. Full documentation at delivery
-- B. A longer warranty period
-- C. Training every user
-- D. A named owner with a defined routine for evaluation, monitoring, and update
+- A. Full documentation at delivery, which records how the system works for whoever happens to inherit it.
+- B. A longer warranty period, so that defects found after handover remain the builder's responsibility to fix.
+- C. Training every user, so the people relying on the system understand what it can and cannot do for them.
+- D. A named owner with a defined routine for evaluation, monitoring, and update.
 
 <details><summary>Answer and rationale</summary>
 
-**D.** Decay is prevented by ongoing ownership and a routine, not by artefacts produced once. Documentation (A) and training (C) age, and a warranty (B) covers defects rather than drift.
+**D.** Decay is prevented by ongoing ownership and a routine, not by artifacts produced once. Documentation (A) and training (C) age, and a warranty (B) covers defects rather than drift.
 
 </details>
 
-**30. Claude Models, Prompting, and Context Engineering.** How should an architect choose a model for a solution with several different tasks?
+**30. Claude Models, Prompting, and Context Engineering.** A contact-center solution has a routing step at very high volume, a sentiment check, a long call-transcript summary, and an escalation recommendation. The team would like one decision covering all four, to keep operations simple. How should the architect choose a model?
 
-- A. Match each task to the smallest model that meets its requirement, and evaluate the choices
-- B. One model for everything, for simplicity
-- C. The largest model for everything, for safety
-- D. The newest model for everything
+- A. Match each task to the smallest model that meets its requirement, and evaluate the choices made.
+- B. One model for everything, for the simplicity of a single configuration to run and to monitor.
+- C. The largest model for everything, so that no task is ever constrained by the capability behind it.
+- D. The newest model for everything, since the most recent release is the most capable one available.
 
 <details><summary>Answer and rationale</summary>
 
@@ -392,12 +392,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**31. Claude Models, Prompting, and Context Engineering.** What is the correct treatment of the context window in a production design?
+**31. Claude Models, Prompting, and Context Engineering.** A production retrieval design pulls twenty passages, prepends a four-thousand-token instruction block, and carries a conversation history that grows throughout the day. Answers degrade as the day goes on. The proposal is to retrieve more passages and move to a larger window. What is the correct treatment of the context window?
 
-- A. A capacity to fill as fully as possible
-- B. A budget to allocate deliberately between instructions, retrieved material, and working state
-- C. A limit that only matters for long documents
-- D. A setting to raise when quality drops
+- A. A capacity to fill as fully as possible, since anything left unused is simply headroom going to waste.
+- B. A budget to allocate deliberately between instructions, retrieved material, and working state.
+- C. A limit that only matters for long documents, which are the only inputs large enough to reach it.
+- D. A setting to raise whenever quality drops, since more room allows more context to be supplied at once.
 
 <details><summary>Answer and rationale</summary>
 
@@ -409,7 +409,7 @@ Thirty-five original practice questions written for this repository against the 
 
 - A. Appoint one team to own all prompting
 - B. Freeze the prompts
-- C. Version the prompts as artefacts with defined ownership, review, and evaluation on change
+- C. Version the prompts as artifacts with defined ownership, review, and evaluation on change
 - D. Move all prompts into the system prompt
 
 <details><summary>Answer and rationale</summary>
@@ -431,12 +431,12 @@ Thirty-five original practice questions written for this repository against the 
 
 </details>
 
-**34. Developer Productivity and Operational Enablement.** What is the most useful measure of whether a developer enablement program is working?
+**34. Developer Productivity and Operational Enablement.** A developer enablement program reports four hundred people trained, ninety-two percent license utilization, and two million tool calls last quarter. The engineering director asks whether review turnaround and defect escape rate have moved, and nobody has looked. What is the most useful measure of whether the program is working?
 
-- A. Change in the outcomes the tooling was adopted to improve
-- B. The number of people trained
-- C. License utilization
-- D. The volume of tool calls
+- A. Change in the outcomes the tooling was adopted to improve.
+- B. The number of people trained, which shows how far the program has reached across the organization.
+- C. License utilization, which shows that what the organization paid for is actually being used.
+- D. The volume of tool calls, which shows how heavily the tooling is exercised from day to day.
 
 <details><summary>Answer and rationale</summary>
 

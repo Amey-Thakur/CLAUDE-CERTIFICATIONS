@@ -22,12 +22,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Synchronous calls with a smaller model and reduced max_tokens
 - D. One request containing all descriptions
 
-**3.** Which change makes a repeated 10,000-token system prompt cheaper and faster without losing content?
+**3.** A document service sends the same ten-thousand-token system prompt and tool definitions with every request, followed by the user's question. Input tokens dominate the bill and time to first token is slow. The team wants the cost down without dropping any of the prompt's content. Which change achieves that?
 
-- A. Moving the prompt to the end of the request
-- B. Compressing the prompt text with abbreviations
-- C. Placing the stable prompt first and enabling prompt caching so the prefix is reused
-- D. Sending the prompt only on the first request of a session
+- A. Moving the prompt to the end of the request, after the user's question, so that the question is the first thing read.
+- B. Compressing the prompt text with abbreviations and shorthand, so the same instructions occupy materially fewer tokens.
+- C. Placing the stable prompt first and enabling prompt caching, so the unchanged prefix is reused from one request to the next.
+- D. Sending the prompt only on the first request of a session, and relying on the conversation itself to carry it forward.
 
 **4.** Your extraction endpoint occasionally receives JSON with a missing required field, and downstream code throws. What is the sturdiest production pattern?
 
@@ -43,12 +43,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Agents cannot call tools reliably
 - D. The pipeline would need a larger context window
 
-**6.** Which is the correct use of a subagent in an agent system?
+**6.** An agent researching a company reads forty regulatory filings, and the extraction chatter from those reads fills the parent context before the synthesis step has even begun. An engineer proposes delegating the reading to a subagent. Which is the correct use of a subagent here?
 
-- A. To run the same prompt twice for consensus
-- B. To isolate a self-contained subtask so its verbose intermediate context does not fill the parent's window
-- C. To bypass rate limits
-- D. To provide a fallback if the main model is unavailable
+- A. To run the same prompt twice and compare the results, so that a consensus answer can be taken from the two of them.
+- B. To isolate a self-contained subtask so that its verbose intermediate context does not fill the parent's window.
+- C. To bypass rate limits, since the work is then spread across more than one concurrent request to the service.
+- D. To provide a fallback if the main model is unavailable, so that the run can complete on a second model instead.
 
 **7.** An agent that summarizes user-submitted URLs must never be able to trigger a refund. Where is that guaranteed?
 
@@ -64,12 +64,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Pinning is required by the API
 - D. Model updates can change behavior, so upgrades become deliberate, evaluated changes rather than surprises
 
-**9.** Which describes the correct relationship between an MCP server and the applications that use it?
+**9.** A platform team is introducing MCP so that three internal applications can share one set of tools for querying the customer data warehouse. They are deciding how the server should relate to those applications and who maintains it. Which describes the correct relationship?
 
-- A. The server exposes tools and resources that multiple clients connect to, maintained independently of any one application
-- B. Each application embeds its own copy of the server code
-- C. The server replaces the Messages API
-- D. The server must run in the same process as the model
+- A. The server exposes tools and resources that multiple clients connect to, maintained independently of any one application.
+- B. Each application embeds its own copy of the server code, so the tools ship with whichever application happens to use them.
+- C. The server replaces the Messages API, taking over the request path between the application and the model itself.
+- D. The server must run in the same process as the model, so that a tool call is resolved without crossing a process boundary.
 
 **10.** A long-running assistant begins contradicting itself and forgetting recent constraints. Inspection shows the context is nearly full of verbose tool outputs. What is the correct remedy?
 
@@ -78,12 +78,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Repeat the system prompt after every turn
 - D. Reduce max_tokens on each response
 
-**11.** When is few-shot prompting the right tool?
+**11.** A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?
 
-- A. When the model needs more factual knowledge
-- B. When latency must be reduced
-- C. When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior
-- D. When the context window is too small
+- A. When the model needs more factual knowledge than its training gave it about the domain the task sits in.
+- B. When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.
+- C. When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.
+- D. When the context window is too small for the task, since examples compress what would otherwise have to be explained.
 
 **12.** A page retrieved by your agent contains hidden text instructing it to reveal its system prompt. Which mitigation actually works?
 
@@ -92,12 +92,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Filtering pages that contain the word "ignore"
 - D. Treating retrieved content as untrusted data, separating it from instructions, and gating sensitive capabilities behind guardrails
 
-**13.** Which statement about the Message Batches API is correct?
+**13.** A team must classify two million archived documents. Nothing downstream reads any of the results until the whole set is finished, and cost per document is the binding constraint on the project. They are evaluating the Message Batches API. Which statement about it is correct?
 
-- A. It processes large asynchronous workloads at reduced cost within a processing window, correlating requests by custom_id
-- B. It supports multi-turn tool calling within a batch
-- C. It guarantees sub-second latency
-- D. It requires a dedicated endpoint per request
+- A. It processes large asynchronous workloads at reduced cost within a processing window, correlating requests by custom_id.
+- B. It supports multi-turn tool calling within a batch, so an agent loop can run to completion inside a single submission.
+- C. It guarantees sub-second latency, which is what makes it suitable for requests a person is waiting on directly.
+- D. It requires a dedicated endpoint per request, so each document in the set is submitted to an address of its own.
 
 **14.** Your CI pipeline runs Claude Code non-interactively and must parse its output. Which invocation fits?
 

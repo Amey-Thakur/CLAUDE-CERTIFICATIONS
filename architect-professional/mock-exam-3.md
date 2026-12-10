@@ -18,12 +18,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. The architecture, which must make decisions traceable and the controls inspectable
 - D. The deployment region
 
-**2.** What is the main risk of building directly against a single cloud's model service with no abstraction?
+**2.** An application calls one cloud provider's model service directly from a dozen places in its codebase, each passing provider-specific request shapes and parsing provider-specific responses. A second region later requires a different provider. What is the main risk of having built it this way?
 
-- A. Moving later becomes expensive, because the coupling reaches into application code
-- B. Higher token cost
-- C. Lower accuracy
-- D. Slower responses
+- A. Moving later becomes expensive, because the coupling reaches into the application code itself.
+- B. Higher token cost, since calls made without an abstraction cannot be batched together before sending.
+- C. Lower accuracy, since provider-specific request shapes constrain the way prompts can be written.
+- D. Slower responses, since every call site establishes its own connection to the service independently.
 
 **3.** A solution must serve users in two regions with different data residency rules. What follows?
 
@@ -53,12 +53,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. That it will slow the system
 - D. Why the data is needed, for how long, and what obligations retention creates
 
-**7.** How should a solution handle the case where the model is confident and wrong?
+**7.** A pricing agent states a discount tier with complete assurance and is wrong about one case in fifty. Asking it to double-check returns the same answer, and a second model agrees with the first about as often as the first is right. How should a solution handle a model that is confident and wrong?
 
-- A. Design so that consequential outputs are verified against something independent of the model
-- B. Trust the confidence signal
-- C. Ask the model to double-check
-- D. Use two models and take the agreement
+- A. Design so that consequential outputs are verified against something independent of the model.
+- B. Trust the confidence signal, which is the model's own assessment of how far its answer can be relied on.
+- C. Ask the model to double-check, giving it a second opportunity to notice the error for itself.
+- D. Use two models and take the answer they agree on, since agreement between them is evidence of correctness.
 
 **8.** An evaluation shows 94% accuracy. What else must be known before this is actionable?
 
@@ -67,12 +67,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. What the 6% look like, and what each failure costs
 - D. How long the evaluation took
 
-**9.** What should happen when a model version is updated beneath a production solution?
+**9.** The model behind a production classifier is updated to a new version. The options on the table are to assume compatibility, to watch more closely for a week, to roll back automatically if complaints rise, or to re-run the evaluation suite first. What should happen before the change reaches production traffic?
 
-- A. Nothing, versions are compatible
-- B. Increase monitoring for a week
-- C. Roll back automatically if complaints rise
-- D. Re-run the evaluation suite before the change reaches production traffic
+- A. Nothing, since versions are compatible and the interface has not changed in any respect that matters.
+- B. Increase monitoring for a week, so that any regression shows up in the metrics reasonably quickly.
+- C. Roll back automatically if complaints rise, which limits how long any regression is able to persist.
+- D. Re-run the evaluation suite before the change reaches production traffic.
 
 **10.** A stakeholder asks why the solution cannot simply be fully automated. What is the most useful answer?
 
@@ -81,12 +81,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Which specific decisions carry accountability or are unverifiable, and what automating them would risk
 - D. That the budget does not allow it
 
-**11.** What should be handed over with a solution so it survives its first year?
+**11.** A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?
 
-- A. The source code
-- B. The evaluation suite, the criteria, the owner, and the routine for re-checking
-- C. A recorded demonstration
-- D. A list of prompts used
+- A. The source code, which is the complete and authoritative description of what the system actually does.
+- B. The evaluation suite, the criteria, the owner, and the routine for re-checking.
+- C. A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.
+- D. A list of the prompts used, so that the operating team can see exactly how the model is being driven.
 
 **12.** A team reports the solution has become worse, but nothing was deployed. What is the most likely explanation?
 
@@ -95,12 +95,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. The prompts wore out
 - D. The evaluation was wrong originally
 
-**13.** How should prompts that determine production behavior be managed?
+**13.** Prompts determine how a production system behaves. At present they live in a shared document that anyone can edit, changes are made in place whenever somebody notices a problem, and nobody can say which version was live last month. How should prompts of this kind be managed?
 
-- A. Versioned, owned, reviewed, and evaluated on change, like code
-- B. Edited in place when someone notices a problem
-- C. Kept in a shared document for easy editing
-- D. Frozen after launch
+- A. Versioned, owned, reviewed, and evaluated on change, like code.
+- B. Edited in place when someone notices a problem, so that fixes reach production without any delay.
+- C. Kept in a shared document for easy editing, so that non-engineers are able to improve them directly.
+- D. Frozen after launch, so that the behavior stakeholders accepted cannot drift away from them afterwards.
 
 **14.** An organization asks how to measure whether Claude Code is worth the license cost. What should be measured?
 
@@ -109,12 +109,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Number of users onboarded
 - D. Hours spent in the tool
 
-**15.** What most often blocks a team from getting good results from Claude Code on an existing codebase?
+**15.** A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?
 
-- A. The size of the repository
-- B. The programming language
-- C. The absence of committed context describing the conventions and structure
-- D. The number of contributors
+- A. The size of the repository, which exceeds what can be held in view at any one time.
+- B. The programming language, since some languages are far better represented than others are.
+- C. The absence of committed context describing the conventions and structure.
+- D. The number of contributors, whose differing styles leave no single pattern there to follow.
 
 ---
 
@@ -132,7 +132,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 8 | C | Evaluation, Testing, and Optimization | A headline rate is only meaningful alongside the shape and cost of the failures. Version (A), cost (B), and duration (D) do not describe the risk |
 | 9 | D | Evaluation, Testing, and Optimization | A change to the thing that determines behavior invalidates prior measurement. Assuming compatibility (A) is unsafe, and monitoring (B) or reacting to complaints (C) detects after users are affected |
 | 10 | C | Stakeholder Communication and Lifecycle Management | A specific, reasoned boundary is actionable and can be revisited. Generic claims about readiness (A) or risk (B) are not, and budget (D) is not the reason |
-| 11 | B | Stakeholder Communication and Lifecycle Management | Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artefacts without the means to verify them |
+| 11 | B | Stakeholder Communication and Lifecycle Management | Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them |
 | 12 | A | Claude Models, Prompting, and Context Engineering | Behavior changes with what is fed to it, and distribution drift is the usual cause. Models do not degrade unprompted (B), prompts do not wear out (C), and the original evaluation is not the first suspect (D) |
 | 13 | A | Claude Models, Prompting, and Context Engineering | Anything that determines production behavior needs the lifecycle of code. Ad hoc edits (B) and open documents (C) invite unreviewed change, and freezing (D) blocks improvement |
 | 14 | B | Developer Productivity and Operational Enablement | Value is the outcome moved, not the activity generated. Invocations (A), onboarding (C), and time in tool (D) measure usage rather than benefit |

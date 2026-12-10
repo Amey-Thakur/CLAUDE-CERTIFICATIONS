@@ -18,12 +18,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. A credential that expired, was rotated, or lost its permissions
 - D. The model was deprecated
 
-**2.** What is the purpose of correlating a request identifier through an integration?
+**2.** An integration handles thousands of concurrent requests and logs each response as it arrives. When a customer reports a wrong answer, nobody can establish which request produced it, because the logs record responses without anything tying them back. The team adds a correlating identifier. What is its purpose?
 
-- A. It lets a specific response be traced back to the request that produced it
-- B. It reduces token cost
-- C. It improves model accuracy
-- D. It is required by the API
+- A. It lets a specific response be traced back to the request that produced it.
+- B. It reduces token cost, since the identifier stands in for context that would otherwise have to be resent.
+- C. It improves model accuracy, since the model can use the identifier to keep concurrent requests distinct.
+- D. It is required by the API, which rejects any request that arrives without one attached to it.
 
 **3.** An integration must handle a response that stops early because the model called a tool. What does the application do next?
 
@@ -32,12 +32,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Increase the output token limit
 - D. Execute the tool and return its result so the model can continue
 
-**4.** Which is the strongest reason to put a queue between an application and the model?
+**4.** A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?
 
-- A. It makes responses more accurate
-- B. It absorbs bursts so load stays within rate limits without dropping work
-- C. It reduces the token count
-- D. It removes the need for retries
+- A. It makes responses more accurate, since each request is then handled at a moment when the service has capacity.
+- B. It absorbs bursts so that load stays within the rate limits without any work being dropped.
+- C. It reduces the token count, since requests can be combined with one another while they wait to be sent.
+- D. It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually.
 
 **5.** A response arrives well-formed but semantically wrong for the input. Where should investigation start?
 
@@ -46,19 +46,19 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. The rate limit configuration
 - D. The output token limit
 
-**6.** What is the practical consequence of choosing a model with a much larger context window than the task needs?
+**6.** A team selects a model whose context window is many times larger than its longest prompt, on the reasoning that headroom cannot hurt. The task itself is a short classification over a few hundred tokens, run at high volume. What is the practical consequence of that choice?
 
-- A. Better accuracy on every task
-- B. Fewer rate limit errors
-- C. More reliable structured output
-- D. Cost and latency that the task does not require
+- A. Better accuracy on every task, since the model with the larger window is more capable across the board.
+- B. Fewer rate limit errors, since a larger window admits more work within each request that is made.
+- C. More reliable structured output, since the model has room to lay its answer out carefully before returning it.
+- D. Cost and latency that the task does not require.
 
-**7.** How should a team decide when to move a task to a smaller model?
+**7.** A team is under pressure to cut spend on a summarization feature. Volume has tripled this quarter, users have begun complaining about latency, and the budget for the feature is already exceeded. Someone proposes switching to a smaller model straight away. How should the team decide when to move the task?
 
-- A. When measurement shows the smaller model meets the task's stated quality bar
-- B. When the budget is exceeded
-- C. When the task becomes high volume
-- D. When latency becomes a complaint
+- A. When measurement shows the smaller model meets the task's stated quality bar.
+- B. When the budget is exceeded, since cost is the constraint that is actually forcing the change to be considered.
+- C. When the task becomes high volume, since volume is what makes a per-call saving add up to anything material.
+- D. When latency becomes a common complaint, since the people using it are the ones who decide whether it is fast enough.
 
 **8.** A long-running agent needs to keep a decision it made twenty steps ago. What is the correct mechanism?
 
@@ -67,12 +67,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Write it into an explicit state that is carried forward regardless of compaction
 - D. Restart the agent periodically
 
-**9.** What distinguishes a workflow from an agent in practice?
+**9.** Two designs are proposed for the same document pipeline. In the first, four steps always run in the same order and each step's output is checked before the next begins. In the second, the model decides at each point which of eight tools to call next. What distinguishes a workflow from an agent in practice?
 
-- A. Workflows are shorter
-- B. Agents cannot use tools
-- C. Workflows cannot call the model
-- D. In a workflow the control flow is fixed in advance; in an agent the model chooses the next step
+- A. Workflows are shorter, completing in fewer steps than an agent would take over the same piece of work.
+- B. Agents cannot use tools, and must rely on whatever the model can do within a single call to it.
+- C. Workflows cannot call the model, and are limited to deterministic code running between their steps.
+- D. In a workflow the control flow is fixed in advance; in an agent the model chooses the next step.
 
 **10.** A prompt contains an instruction that contradicts an example in the same prompt. What is the likely outcome?
 
@@ -81,19 +81,19 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Behavior becomes unpredictable between the two
 - D. The request is rejected
 
-**11.** What is the effect of placing the most important instruction in the middle of a very long prompt?
+**11.** A prompt runs to thirty thousand tokens: a long corpus, then the key constraint, then more corpus, then the question. The same constraint is obeyed reliably in the team's short test prompts and missed in the long ones. What is the effect of placing the most important instruction in the middle of a prompt this long?
 
-- A. None, position is irrelevant
-- B. It is more likely to be overlooked than if it were at a boundary
-- C. It is followed more closely
-- D. It causes an error
+- A. None, since position within a prompt has no bearing on how closely an instruction ends up being followed.
+- B. It is more likely to be overlooked than it would be at either boundary of the prompt.
+- C. It is followed more closely, since the material around it gives the instruction context to be applied against.
+- D. It causes an error, since an instruction is expected either before or after the material that it governs.
 
-**12.** When should a tool return an identifier rather than the full object?
+**12.** A tool returns a customer record of several thousand tokens. In the traces, the model uses only the record's id, which it passes straight into a second tool call; the rest of the record is never referred to again. When should a tool return an identifier rather than the full object?
 
-- A. When the object is large and the model only needs it to make a subsequent call
-- B. Never, the model needs the full object
-- C. Always, to reduce cost
-- D. Only for write operations
+- A. When the object is large and the model only needs it in order to make a subsequent call.
+- B. Never, since the model needs the full object in order to reason about what it is working with.
+- C. Always, since returning less is the cheapest available option in every situation the tool might meet.
+- D. Only for write operations, where the object is being changed rather than simply read back.
 
 **13.** An MCP server is added and the agent's success rate falls. What should be checked first?
 
@@ -109,12 +109,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Ask the model not to produce markup
 - D. Use a larger model
 
-**15.** What does a regression suite protect against that a one-off evaluation does not?
+**15.** A prompt change fixes the handling of multi-product tickets, and the team confirms the fix on twenty examples of exactly that case. Two weeks later it emerges that single-product tickets, which had always worked, have been misrouted ever since the change went in. What does a regression suite protect against that a one-off evaluation does not?
 
-- A. Slow responses
-- B. Rate limits
-- C. A change that improves the target behavior while quietly breaking another
-- D. Cost increases
+- A. Slow responses, by establishing a latency baseline that the system is held to from then onwards.
+- B. Rate limits, by bounding how many calls the evaluation itself is permitted to make in a run.
+- C. A change that improves the target behavior while quietly breaking another.
+- D. Cost increases, by measuring tokens per call across the whole suite every time that it is run.
 
 ---
 
