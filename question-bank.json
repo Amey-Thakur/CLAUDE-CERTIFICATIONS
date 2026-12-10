@@ -4580,7 +4580,7 @@
     "A": "The final output the agent returned, read closely for internal inconsistencies that would indicate where its reasoning first went astray.",
     "B": "A per-step trace recording each step's inputs, the tool calls it made and the outputs it received, so the run can be reconstructed step by step.",
     "C": "The total token count for the run, compared against the agent's historical average to establish whether it took an unusually long path.",
-    "D": "The model version the run executed on, checked against the release notes for behaviour changes that could explain the wrong decision."
+    "D": "The model version the run executed on, checked against the release notes for behavior changes that could explain the wrong decision."
    },
    "answer": "B",
    "rationale": "A per-step trace reconstructs a nondeterministic run, which is what diagnosis needs. The final output (A), token totals (C), and version (D) do not show where it diverged"
@@ -4745,7 +4745,7 @@
     "A": "Nothing further is required, because the model retains the constraints that matter to the task and discards only incidental detail.",
     "B": "The context window must be enlarged, so that the session reaches its end without ever hitting a compaction boundary.",
     "C": "The decisions and constraints that must persist are written into an explicit carried-forward summary, because compaction is lossy by design.",
-    "D": "The run must restart from the beginning, since a session that has been compacted can no longer be trusted to honour its earlier turns."
+    "D": "The run must restart from the beginning, since a session that has been compacted can no longer be trusted to honor its earlier turns."
    },
    "answer": "C",
    "rationale": "Compaction is lossy, so persistence must be deliberate. Relying on recall (A) is unreliable, a larger window (B) only moves the boundary, and restarting (D) discards the work"
