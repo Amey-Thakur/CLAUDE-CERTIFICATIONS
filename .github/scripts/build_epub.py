@@ -342,24 +342,55 @@ def main():
             print(f"  no EPUB for: {', '.join(missing)}")
             print("  run: python .github/scripts/build_epub.py")
             return 1
-        # Rebuilt and compared rather than hashed against the manifest, because
-        # unlike the images and the companion these need no browser and no
-        # font the runner lacks: the bytes are reproducible anywhere, so the
-        # check can ask the stronger question of whether the committed file is
-        # what the current sources produce.
-        drift = []
+        # Rebuilt and compared rather than hashed against the manifest,
+        # because unlike the images and the companion these need no browser
+        # and no font the runner lacks.
+        #
+        # The comparison is entry by entry, not byte by byte over the whole
+        # archive. A zip's bytes depend on the zlib that wrote them, so a
+        # whole-file comparison fails across platforms for reasons that have
+        # nothing to do with the content, and says nothing about which part
+        # moved. This reports the entry and the first differing line, so a
+        # failure on a runner is diagnosable from its log alone.
+        import difflib
+
+        def entries(path):
+            with zipfile.ZipFile(path) as z:
+                return {n: z.read(n) for n in z.namelist()}
+
+        drift = {}
         for slug in ORDER:
             path = OUT / f"{slug}-study-guide.epub"
-            before = path.read_bytes()
+            before_bytes = path.read_bytes()
+            before = entries(path)
             build_one(slug)
-            after = path.read_bytes()
-            if before != after:
-                drift.append(slug)
-                path.write_bytes(before)
+            after = entries(path)
+            path.write_bytes(before_bytes)
+            problems = []
+            for name in sorted(set(before) | set(after)):
+                if name not in before:
+                    problems.append((name, "only in the rebuild", []))
+                elif name not in after:
+                    problems.append((name, "only in the committed file", []))
+                elif before[name] != after[name]:
+                    detail = []
+                    if name.endswith((".xhtml", ".opf", ".css")):
+                        a = before[name].decode("utf-8", "replace").splitlines()
+                        b = after[name].decode("utf-8", "replace").splitlines()
+                        detail = [line for line in difflib.unified_diff(
+                            a, b, "committed", "rebuilt", n=0, lineterm="")][:8]
+                    problems.append((name, "contents differ", detail))
+            if problems:
+                drift[slug] = problems
+
         if drift:
             print("  these EPUBs are not what their sources now produce:")
-            for slug in drift:
+            for slug, problems in drift.items():
                 print(f"    {slug}-study-guide.epub")
+                for name, what, detail in problems:
+                    print(f"      {name}: {what}")
+                    for line in detail:
+                        print(f"        {line}")
             print("\n  Rebuild and commit them:")
             print("    python .github/scripts/build_epub.py")
             return 1
