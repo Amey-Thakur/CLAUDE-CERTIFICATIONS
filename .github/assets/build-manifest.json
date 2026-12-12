@@ -84,7 +84,7 @@
     "question-bank.json": "37e346e3292fca3d"
   },
   "epub": {
-    ".github/scripts/build_epub.py": "3cf77553c7e8dc4a",
+    ".github/scripts/build_epub.py": "c184cac7b323f768",
     "architect-foundations/README.md": "ac4c2266907bc13c",
     "architect-foundations/cheat-sheet.md": "da062f520b2ba78a",
     "architect-foundations/exam-guide.pdf": "d4b17b38f6e82efb",
