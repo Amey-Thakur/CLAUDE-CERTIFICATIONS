@@ -18,6 +18,11 @@ cp flashcards.tsv site-src/assets/flashcards.tsv
 cp .github/assets/*.png .github/assets/*.svg .github/assets/*.jpg site-src/assets/
 cp .github/assets/*.gif site-src/assets/
 cp claude-certifications-companion.pdf site-src/assets/
+# The offline editions, served from the site as well as from the
+# repository, so a phone browser can reach them without GitHub.
+mkdir -p site-src/downloads
+cp downloads/*.epub site-src/downloads/
+cp PASSED.md site-src/passed.md
 rm -f site-src/assets/logos/README.md
 cp .github/pages/extra.css site-src/stylesheets/extra.css
 cp .github/pages/index.md site-src/index.md

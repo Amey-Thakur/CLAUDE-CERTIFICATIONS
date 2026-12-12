@@ -125,4 +125,5 @@ nav:
       - Flashcards: guide/flashcards.md
       - Share this: guide/share.md
       - Maintenance guide: guide/maintenance.md
+  - Passed: passed.md
   - Certificates: certificates/README.md

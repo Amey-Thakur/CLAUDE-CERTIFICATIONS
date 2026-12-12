@@ -110,6 +110,14 @@ jobs:
       # rendering needs Chrome and the runner has no reason to have it.
       - name: The study GIFs were built from the current sources
         run: python .github/scripts/build_gifs.py --check
+      # The EPUB editions need no browser and no font the runner lacks, so
+      # unlike the images this can ask the stronger question: it rebuilds all
+      # five books and fails if the committed bytes differ. A guide edited
+      # without rebuilding the book is the failure it exists to catch.
+      - name: The EPUB editions match their sources
+        run: |
+          pip install --quiet markdown==3.10.2 pymupdf
+          python .github/scripts/build_epub.py --check
       # Three programs draw the artwork. This is the only thing that
       # checks they brand and source it the same way.
       - name: Every generated card is branded and sourced alike

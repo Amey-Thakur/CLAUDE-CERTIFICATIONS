@@ -9,7 +9,7 @@
 Official exam guides, blueprints, policies, courses, and study notes,
 collected and organized so you can spend your time studying, not searching.
 
-[Website](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/) · [Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Credentials](#credentials-behind-this-guide) · [Discussions](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions)
+[Website](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/) · [Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Downloads](#downloads) · [Credentials](#credentials-behind-this-guide) · [Discussions](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions)
 
 **[Download the companion (PDF)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")** · the whole guide in one printable file
 
@@ -123,6 +123,37 @@ Clone the repository and open Claude Code inside it, and the built-in
 Every fact, domain weight, rule, and glossary term in this repository, as a deck of 183 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
 
 <a href=".github/assets/flashcard-front.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-front.png" alt="A flashcard asking which domain carries the most weight on the Developer Foundations exam" width="49%"></a> <a href=".github/assets/flashcard-back.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-back.png" alt="The same flashcard turned over, showing applications and integration at 33 percent of the paper" width="49%"></a>
+
+---
+
+## Downloads
+
+Everything here reads on GitHub and on the website, both of which want a screen
+and a connection. These are for the train, the waiting room, and the hour before
+the exam.
+
+Each book carries that exam's study guide, study notes, cheat sheet, practice
+questions and all three mock exams, in that order, with a contents page your
+reader can navigate. EPUB opens on a phone, a Kindle, a Kobo, Apple Books, and
+Google Play Books.
+
+| Exam | Offline edition |
+| --- | --- |
+| Associate - Foundations, CCAO-F | [EPUB](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/downloads/associate-foundations-study-guide.epub "The Associate Foundations study guide as an EPUB") |
+| Developer - Foundations, CCDV-F | [EPUB](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/downloads/developer-foundations-study-guide.epub "The Developer Foundations study guide as an EPUB") |
+| Developer - Professional, CCDV-P | [EPUB](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/downloads/developer-professional-study-guide.epub "The Developer Professional study guide as an EPUB") |
+| Architect - Foundations, CCAR-F | [EPUB](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/downloads/architect-foundations-study-guide.epub "The Architect Foundations study guide as an EPUB") |
+| Architect - Professional, CCAR-P | [EPUB](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/downloads/architect-professional-study-guide.epub "The Architect Professional study guide as an EPUB") |
+
+Want all five exams in one file instead? The
+**[printable companion](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")**
+is the whole repository as a single PDF, set for paper rather than for a screen.
+
+The books are built from the same markdown as the website, by
+[build_epub.py](.github/scripts/build_epub.py), and continuous integration
+rebuilds all five on every change and fails if the committed files are not what
+the current sources produce. A guide cannot be corrected without its book being
+corrected with it.
 
 ---
 
@@ -301,6 +332,7 @@ This is here so you can check the material rather than trust it. Every claim in 
 | [associate-foundations](associate-foundations/) · [developer-foundations](developer-foundations/) · [developer-professional](developer-professional/) · [architect-foundations](architect-foundations/) · [architect-professional](architect-professional/) | One folder per certification: study guide, official exam guide PDF, study notes, practice questions |
 | [guide](guide/) | Program-wide pages: learning paths, study strategy, official resources, practice, the exam simulator, registration, policies, both FAQ pages, and glossary, plus the official policy PDFs and their [provenance](guide/official-sources.md) |
 | [certificates](certificates/) | The maintainer's 22 Claude Academy course certificates, with previews and verification links |
+| [downloads](downloads/) | The five offline EPUB editions, one per exam, rebuilt and checked on every change |
 | [.github](.github/) | Repository housekeeping: CI, templates, logo assets, and the [script](.github/scripts/update_resources.py) that keeps mirrored PDFs current |
 
 ---
@@ -308,6 +340,8 @@ This is here so you can check the material rather than trust it. Every claim in 
 ## Questions and community
 
 Ask questions, share how your exam went, and compare preparation notes in [Discussions](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions). Found a broken link or an outdated fact? [Open an issue](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/issues/new/choose).
+
+Passed using this material? Add your line to **[PASSED.md](PASSED.md)**, which is the one page here that is not written by the person who made the rest of it. No exam content, please; the agreement you signed covers the questions.
 
 > [!IMPORTANT]
 > Every candidate accepts a non-disclosure agreement covering exam questions, answer options, and scenarios. It forbids publishing or posting that content anywhere, which includes forums like this one. Never post or request real exam content here. Blueprints, official sample questions, and the practice material in this repository are all fair game.
@@ -333,6 +367,6 @@ Contributions that keep facts current are welcome; see [CONTRIBUTING.md](.github
 Repository text is <a href="LICENSE">MIT licensed</a>; mirrored documents and logo artwork keep their own provenance
 (<a href="guide/official-sources.md">sources</a>, <a href=".github/assets/logos/README.md">logos</a>).</sub>
 
-<sub>Facts last verified against the official sources on 2026-12-09.</sub>
+<sub>Facts last verified against the official sources on 2026-12-12.</sub>
 
 </div>

@@ -1,0 +1,59 @@
+name: I passed
+description: Add yourself to PASSED.md after sitting an exam
+title: "Passed: "
+labels: [passed]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Congratulations. Four fields and you are on [PASSED.md](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/PASSED.md).
+
+        **Please do not post exam content.** The certification agreement you signed covers the questions, and nothing here is worth breaking it. Saying that a domain was heavier than these notes suggested is fine and useful; reproducing a question is not.
+  - type: input
+    id: who
+    attributes:
+      label: Name or handle
+      description: However you want to appear on the page. A GitHub handle is fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: exam
+    attributes:
+      label: Which exam
+      options:
+        - Associate - Foundations (CCAO-F)
+        - Developer - Foundations (CCDV-F)
+        - Developer - Professional (CCDV-P)
+        - Architect - Foundations (CCAR-F)
+        - Architect - Professional (CCAR-P)
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Roughly when
+      description: Month and year is enough.
+      placeholder: December 2026
+    validations:
+      required: true
+  - type: textarea
+    id: advice
+    attributes:
+      label: Anything you would tell the next candidate
+      description: What you wish you had studied harder, what this repository got wrong or underweighted, how close the mock exams felt. No exam content.
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score (optional)
+      description: Leave blank if you would rather not. A band such as "comfortably over" is fine.
+    validations:
+      required: false
+  - type: checkboxes
+    id: nda
+    attributes:
+      label: Confirmation
+      options:
+        - label: Nothing in this issue reproduces exam content.
+          required: true
