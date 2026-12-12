@@ -23,6 +23,11 @@ cp claude-certifications-companion.pdf site-src/assets/
 mkdir -p site-src/downloads
 cp downloads/*.epub site-src/downloads/
 cp PASSED.md site-src/passed.md
+# PASSED.md sits at the repository root, so its footer points at README.md,
+# which on the site is index.md. The rewrite is confined to this one file:
+# every exam page also links "README.md" and means its own folder's guide,
+# and rewriting those would break all five.
+sed -i 's|(README.md)|(index.md)|g' site-src/passed.md
 rm -f site-src/assets/logos/README.md
 cp .github/pages/extra.css site-src/stylesheets/extra.css
 cp .github/pages/index.md site-src/index.md
