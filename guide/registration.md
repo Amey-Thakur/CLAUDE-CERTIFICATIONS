@@ -148,4 +148,4 @@ flowchart TD
 
 ---
 
-Facts last verified against the official sources on 2026-12-12. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-15. [Repository index](../README.md)

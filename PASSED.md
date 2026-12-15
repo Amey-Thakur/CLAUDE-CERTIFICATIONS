@@ -20,4 +20,4 @@ Entries arrive as issues from the form and are copied here by hand, so that noth
 
 ---
 
-Facts last verified against the official sources on 2026-12-12. [Repository index](README.md)
+Facts last verified against the official sources on 2026-12-15. [Repository index](README.md)
