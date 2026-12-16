@@ -150,4 +150,4 @@ page has done its job.
 
 ---
 
-Facts last verified against the official sources on 2026-12-15. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-16. [Repository index](../README.md)
