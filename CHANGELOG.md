@@ -19,6 +19,43 @@ To be told when a new one lands, watch this repository for releases. An
 exam guide can be reissued without notice, and that is the only
 notification here that reaches you before you sit the paper.
 
+## [v1.21.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.21.0) - 2026-12-16
+
+This release adds a Japanese edition of the program summary, a page that turns a
+mock exam score into the next thing to read, this changelog, and a security
+contact. Two defects that had been quietly discarding content are fixed, and the
+offline editions are now attached to every release and checked against the
+repository, which is why the editions on v1.20.0 had gone stale.
+
+- [Study by domain](guide/by-domain.md) maps every domain of all five blueprints
+  to its weight, the number of questions written for it, and the study notes that
+  cover it, heaviest first, so a score report points at a specific section.
+- A [Japanese page](ja/README.md) covers the exams, the fees, the official
+  Japanese guides, and how to sit a paper in Japanese. It is a separate page, not
+  a mixed one: the study material stays in English, and both editions link each
+  other and declare hreflang.
+- Offline editions no longer open by offering the reader the book they are
+  already holding. They carry the revision note instead, which is the part a
+  reader studying from a downloaded copy needs.
+- Releases now attach the five EPUB editions as well as the companion, verify
+  that every download URL resolves, and fail if an attached file differs from the
+  one in the repository.
+- A security contact is published at
+  [.well-known/security.txt](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/.github/pages/site-root/.well-known/security.txt),
+  checked for an unexpired date on every push.
+- The architect professional study notes gained the domain they were missing.
+  Six of seven sections were present and summed to 87 percent; nothing in the
+  file mentioned Claude models, prompting, and context engineering, which the
+  guide weights at 13 percent.
+- Two defects fixed. The site assembler's rewrites used unescaped dots, so the
+  pattern for `(../README.md)` also matched `(ja/README.md)` and rewrote the link
+  to the Japanese edition; and the Pages artifact was built by an action whose
+  tar excludes every dot-prefixed entry, which discarded the security contact
+  while the build log said it had been copied and the workflow stayed green.
+- The checks now hold every exam page's blueprint to the official guide as an
+  ordered sequence of names and weights across all four shapes it is published
+  in, rather than confirming each percentage appears somewhere.
+
 ## [v1.20.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.20.0) - 2026-12-12
 
 Offline editions, a page the maintainer does not write, and two guards that close a defect class.

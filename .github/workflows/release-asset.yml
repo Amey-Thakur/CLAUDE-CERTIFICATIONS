@@ -2,6 +2,11 @@
 # resolves if the newest release actually carries the file. It did not, and the
 # link check failed for it. Attaching the PDF on every tag keeps that URL true
 # without anyone remembering to upload it.
+#
+# The EPUB editions are attached here for the same reason. They were uploaded by
+# hand for v1.20.0, and every one of them went stale the next time an exam page
+# changed: the release served an older book than the repository held, and nothing
+# reported it, because a release asset is never rebuilt by the checks.
 name: release asset
 
 on:
@@ -14,23 +19,51 @@ permissions:
 
 jobs:
   attach:
-    name: Attach the companion PDF to the release
+    name: Attach the companion and the EPUB editions to the release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Upload the companion
+      - name: Upload the companion and the offline editions
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
           tag="${TAG:-$(gh release view --json tagName --jq .tagName)}"
-          gh release upload "$tag" claude-certifications-companion.pdf --clobber
+          gh release upload "$tag" claude-certifications-companion.pdf \
+            downloads/*.epub --clobber
           gh release view "$tag" --json assets --jq '.assets[].name'
 
-      - name: Fail if the download URL does not resolve
+      - name: Fail if a download URL does not resolve
         run: |
-          url=https://github.com/${{ github.repository }}/releases/latest/download/claude-certifications-companion.pdf
-          code=$(curl -sIL -o /dev/null -w '%{http_code}' "$url")
-          echo "$url -> $code"
-          test "$code" = "200"
+          base=https://github.com/${{ github.repository }}/releases/latest/download
+          fail=0
+          for name in claude-certifications-companion.pdf \
+            $(cd downloads && ls *.epub); do
+            code=$(curl -sIL -o /dev/null -w '%{http_code}' "$base/$name")
+            echo "$base/$name -> $code"
+            test "$code" = "200" || fail=1
+          done
+          test "$fail" = "0"
+
+      # A release asset is a copy. Nothing rebuilds it, so the only way to know
+      # it still matches the repository is to compare the bytes.
+      - name: Fail if an attached file differs from the one in the repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tag="${TAG:-$(gh release view --json tagName --jq .tagName)}"
+          mkdir -p /tmp/released
+          gh release download "$tag" --dir /tmp/released --clobber
+          fail=0
+          for path in claude-certifications-companion.pdf downloads/*.epub; do
+            name=$(basename "$path")
+            if ! cmp -s "$path" "/tmp/released/$name"; then
+              echo "DIFFERS  $name"
+              fail=1
+            else
+              echo "matches  $name"
+            fi
+          done
+          test "$fail" = "0"
