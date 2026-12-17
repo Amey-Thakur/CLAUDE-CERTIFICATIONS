@@ -19,6 +19,36 @@ To be told when a new one lands, watch this repository for releases. An
 exam guide can be reissued without notice, and that is the only
 notification here that reaches you before you sit the paper.
 
+## [v1.22.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.22.0) - 2026-12-16
+
+Every practice paper here is now dealt to its exam's published blueprint exactly,
+domain for domain, so sitting one spreads your time the way the real paper
+spreads its marks. The question bank grew to support it.
+
+- All fifteen mock exams match their blueprint precisely: in each one, every
+  domain holds the number of items its published weight earns at that length.
+  The same apportionment deals the [full-length simulator](guide/exam-simulator.md),
+  so a 70-item sitting is spread the way the real 70 items are.
+- The bank holds 510 original questions, up from 486. Thirty were written for
+  this release, and six older items that restated questions already in the set
+  were retired.
+- Every exam now holds at least thirty percent more questions in each domain
+  than a full paper needs, so repeat sittings draw genuinely different papers
+  rather than reshuffling one set.
+- The new questions reach objectives the bank had not covered: cache-safe
+  mid-conversation instruction changes, session forking, progressive tool
+  discovery, containment for agent-written code, suites that mix deterministic
+  assertions with model-graded checks, and under-acting as a named failure mode.
+- Within an exam, no two questions restate the same decision, so working the
+  [practice set](guide/practice.md) and then sitting a mock puts new material in
+  front of you each time.
+- [The README](README.md), the site, and the companion PDF now state what each
+  paper matches: its exam's own item count and 120-minute clock, its blueprint
+  mix, and a time budget computed from that exam's pace.
+- Two build guards changed. A mock's mix is held to the blueprint exactly rather
+  than to a tolerance, and a new check refuses any two questions in an exam that
+  restate the same decision. Each was proved by breaking the file it reads.
+
 ## [v1.21.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.21.0) - 2026-12-16
 
 This release adds a Japanese edition of the program summary, a page that turns a
