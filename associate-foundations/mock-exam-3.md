@@ -7,7 +7,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Flag anything you are unsure of and return to it. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Flag anything you are unsure of and return to it. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -106,21 +106,19 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Whether it was created recently, since the most recent material is the most likely to still be relevant.
 - D. Whether it is confidential, since a Project keeps sensitive material together in one controlled place.
 
-**14.** A previously reliable prompt now returns shorter answers than before. What is worth checking first?
+**14.** During a conversation about a sensitive HR matter, details were shared that should not persist. What is the right response?
 
-- A. Whether the model is deprecated
-- B. Whether the input or the instructions changed, including anything added to the project
-- C. Whether the network is slow
-- D. Whether the account has hit a limit
+- A. Nothing, since the conversation will eventually be archived
+- B. Treat what persists as the issue: remove the stored details and keep sensitive matters out of a surface that retains them
+- C. Ask Claude to forget the information
+- D. Rename the conversation so it is harder to find
 
-**15.** Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?
+**15.** A two-step process hands Claude's drafted findings to a second team, who turn them into client slides. The second team keeps sending work back. What should be settled first?
 
-- A. Which model did you use
-- B. How long was the conversation
-- C. What exactly did you ask, and what did it reply
-- D. Have you tried again
-
----
+- A. The model used for the drafting step
+- B. What the handoff must contain for the second team to work from it without going back to the source
+- C. How quickly the first step runs
+- D. Whether both steps can be merged into one prompt
 
 ## Answer key
 
@@ -139,8 +137,8 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 11 | B | Capability, Model, and Context Selection | Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive (A) misses that, and neither team size (C) nor cost (D) defines the case |
 | 12 | A | Configuration and Knowledge Management | Superseded material remains retrievable and contradicts the current version. Storage (B) and speed (C) are minor, and the project does not refuse (D) |
 | 13 | A | Configuration and Knowledge Management | Recurrence across conversations is what distinguishes shared knowledge from prompt content. Length (B), recency (C), and sensitivity (D) are unrelated to that test |
-| 14 | B | Configuration and Knowledge Management | A behavioral change points to a change in inputs or configuration. Deprecation (A), network (C), and limits (D) produce errors rather than shorter answers |
-| 15 | C | Output Evaluation and Quality Control | The exact exchange is what makes the claim examinable. Model (A), length (B), and retrying (D) may matter later but none of them establishes what happened |
+| 14 | B | Responsible Use, Data Protection, and Governance | Retention is a property of the surface, not of an instruction; the fix is removing the stored data and choosing where such work happens |
+| 15 | B | Workflow Design and Integration | Rework at a boundary is a specification problem: the two steps need an agreed definition of what a complete handoff is |
 
 ## Interpreting your score
 

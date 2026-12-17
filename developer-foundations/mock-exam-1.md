@@ -4,7 +4,7 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -82,19 +82,19 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Repeat the system prompt after every turn
 - D. Reduce max_tokens on each response
 
-**11.** A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?
+**11.** An interactive assistant must answer within two seconds. Enabling extended thinking improves answer quality but pushes typical responses past that budget. What is the appropriate response?
 
-- A. When the model needs more factual knowledge than its training gave it about the domain the task sits in.
-- B. When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.
-- C. When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.
-- D. When the context window is too small for the task, since examples compress what would otherwise have to be explained.
+- A. Keep thinking on and accept the latency, since quality matters more
+- B. Separate the traffic: keep the fast path without it, and route only the requests that genuinely need deliberation to a slower path the interface accounts for
+- C. Turn thinking off everywhere and accept the quality loss
+- D. Reduce the output limit so responses finish sooner
 
-**12.** A page retrieved by your agent contains hidden text instructing it to reveal its system prompt. Which mitigation actually works?
+**12.** A summarization feature must never state anything the source document does not support. What makes that requirement testable?
 
-- A. Asking the model in the system prompt to ignore such instructions
-- B. Raising temperature so behavior is less predictable
-- C. Filtering pages that contain the word "ignore"
-- D. Treating retrieved content as untrusted data, separating it from instructions, and gating sensitive capabilities behind guardrails
+- A. A rating of overall summary quality from one to five
+- B. A check, run on every case, that asks whether each claim in the summary is supported by the source, scored against human-labeled examples
+- C. Measuring how close the summary length is to the target
+- D. Asking the model to confirm it did not add anything
 
 **13.** A team must classify two million archived documents. Nothing downstream reads any of the results until the whole set is finished, and cost per document is the binding constraint on the project. They are evaluating the Message Batches API. Which statement about it is correct?
 
@@ -133,8 +133,8 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 | 8 | D | Model Selection and Optimization | Pinning makes model behavior a controlled dependency so upgrades pass through evaluation |
 | 9 | A | Tools and MCP | An MCP server is a reusable, independently maintained capability that multiple clients share |
 | 10 | B | Prompt and Context Engineering | Context drift and bloat are managed by pruning, compaction, and isolation |
-| 11 | C | Prompt and Context Engineering | Few-shot examples fix format and edge-case behavior far better than more instructions |
-| 12 | D | Security and Safety | Injection defense is structural: separate untrusted content and apply least privilege to consequential tools |
+| 11 | B | Model Selection and Optimization | A single latency budget applied to a mixed workload forces a false choice; the requests differ, so the paths should |
+| 12 | B | Eval, Testing, and Debugging | The requirement names a specific property, so the metric has to measure that property per claim and be calibrated against labels rather than self-reported |
 | 13 | A | Applications and Integration | Reduced cost, asynchronous window, custom_id correlation, and no multi-turn tool calling inside a batch |
 | 14 | B | Claude Code | Headless CI use means non-interactive invocation with structured, schema-validated output |
 | 15 | C | Eval, Testing, and Debugging | Traces localize the fault to the integration layer: correct reasoning over wrong inputs is a retrieval defect |

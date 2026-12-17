@@ -77,6 +77,39 @@ def answer_key(path):
     return out
 
 
+def near_duplicates(questions, threshold=0.55):
+    """Pairs within one exam whose stems are substantially the same question.
+
+    A candidate who works the practice set and then sits a mock should not
+    meet the same decision twice in different words. Five such pairs existed
+    before this check, each a mock item restating a practice item closely
+    enough to add nothing. Scoped per exam, because the same underlying idea
+    tested at Foundations and at Professional level is two fair questions.
+    """
+    import itertools
+    from collections import defaultdict
+
+    def words(stem):
+        return set(re.sub(r"[^a-z ]", "", stem.lower()).split())
+
+    by_exam = defaultdict(list)
+    for q in questions:
+        by_exam[q["exam"]].append(q)
+
+    out = []
+    for exam, group in sorted(by_exam.items()):
+        for a, b in itertools.combinations(group, 2):
+            wa, wb = words(a["question"]), words(b["question"])
+            if not wa or not wb:
+                continue
+            overlap = len(wa & wb) / len(wa | wb)
+            if overlap >= threshold:
+                out.append(f"{exam}: [{a['source']}] and [{b['source']}] are "
+                           f"{overlap:.0%} the same question -- "
+                           f"{a['question'][:70]}")
+    return out
+
+
 def main():
     problems, checked = [], 0
     build_output = ("site-src/", "_site/")
@@ -129,6 +162,8 @@ def main():
         problems.append(
             f"question-bank.json holds {len(bank['questions'])} questions but the "
             f"markdown has {checked}; run build_question_bank.py")
+
+    problems += near_duplicates(bank["questions"])
 
     for p in problems:
         print(f"  FAIL  {p}")

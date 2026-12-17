@@ -1,6 +1,6 @@
 # Practice questions: Associate – Foundations
 
-Forty-nine original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style: scenario-based, one best answer, distractors that fail the stated constraint. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Fifty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style: scenario-based, one best answer, distractors that fail the stated constraint. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 **1. Output Evaluation and Quality Control.** Claude summarizes a vendor contract for you and states that the termination clause requires 60 days' notice, citing section 14.2. You are about to send the summary to your legal team. What should you do first?
 
@@ -636,6 +636,84 @@ Forty-nine original practice questions written for this repository against the p
 <details><summary>Answer and rationale</summary>
 
 **B.** Deliberation pays where there are steps that can go wrong and intermediate conclusions to get right. A mechanical transformation has neither, so additional reasoning adds latency and expense without changing the answer. Treating both generously (A) or both minimally (C) applies one setting to two different problems. Reaching for more capability on the reformatting (D) is the same mistake in a different currency.
+
+</details>
+
+**50. Output Evaluation and Quality Control.** A support team sends Claude-assisted replies to customers. One recent reply stated a warranty period that was wrong, read perfectly well, and was sent after a quick check of its tone. The team wants a practice that would have caught it before it went out. Which best reduces the risk of sharing an inaccurate output with a customer?
+
+- A. Reading the output for tone before sending, so that anything reading oddly is caught and looked at a second time.
+- B. Sending it with a note that AI assisted in the drafting, so the customer knows what weight to give it.
+- C. Verifying the claims that would cause harm if wrong, then having a second person review anything customer-facing.
+- D. Using the largest available model, which is wrong less often on factual questions of the kind customers ask.
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Verification of consequential claims plus human review for customer-facing material. Model size is not a control.
+
+</details>
+
+**51. Configuration and Knowledge Management.** Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?
+
+- A. Whether the new documents are diluting or contradicting the sources the answers should use
+- B. Whether the model changed
+- C. Whether colleagues are using different browsers
+- D. Whether the prompt should be longer
+
+<details><summary>Answer and rationale</summary>
+
+**A.** Diagnose the change that coincided with the regression before rewriting anything.
+
+</details>
+
+**52. Output Evaluation and Quality Control.** A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?
+
+- A. Assume the user made an error
+- B. Obtain the exact prompt, inputs, and configuration they used
+- C. Increase the model size for everyone
+- D. Add a warning to the interface
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report (A) discards the signal, and a model change (C) or a warning (D) acts before the cause is known.
+
+</details>
+
+**53. Capability, Model, and Context Selection.** Output quality varies between runs of an identical prompt on identical input. What does this indicate?
+
+- A. The system is broken
+- B. The temperature must be zero for all tasks
+- C. Some variation is expected, and the task needs constraints tight enough that the variation does not matter
+- D. The input must be shortened
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage (A) misreads normal behavior, a universal temperature rule (B) is too blunt, and input length (D) is unrelated.
+
+</details>
+
+**54. Output Evaluation and Quality Control.** Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?
+
+- A. Which model did you use
+- B. How long was the conversation
+- C. What exactly did you ask, and what did it reply
+- D. Have you tried again
+
+<details><summary>Answer and rationale</summary>
+
+**C.** The exact exchange is what makes the claim examinable. Model (A), length (B), and retrying (D) may matter later but none of them establishes what happened.
+
+</details>
+
+**55. Configuration and Knowledge Management.** A previously reliable prompt now returns shorter answers than before. What is worth checking first?
+
+- A. Whether the model is deprecated
+- B. Whether the input or the instructions changed, including anything added to the project
+- C. Whether the network is slow
+- D. Whether the account has hit a limit
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A behavioral change points to a change in inputs or configuration. Deprecation (A), network (C), and limits (D) produce errors rather than shorter answers.
 
 </details>
 

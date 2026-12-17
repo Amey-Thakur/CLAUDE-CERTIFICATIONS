@@ -306,20 +306,15 @@ MOCK_TAIL = {
 }
 
 
-def mock_conditions(cert, drift, items_here):
+def mock_conditions(cert, items_here):
     """The conditions paragraph for one mock, in the real paper's own terms."""
     nums = [int(n) for n in re.findall(r"(\d+)", cert["items"])]
     paper, minutes = nums[0], 120
     seconds = minutes * 60 / paper
     budget = round(items_here * seconds / 60)
 
-    if drift == 0:
-        mix = ("Its mix is the published blueprint's, domain for domain, so "
-               "the time you spend here is spread as the real paper spreads "
-               "it.")
-    else:
-        mix = ("Its mix follows the published blueprint to within one item "
-               "in each domain.")
+    mix = ("Its mix is the published blueprint's, domain for domain, so the "
+           "time you spend here is spread as the real paper spreads it.")
 
     return (
         f"**How to take it.** {items_here} questions, {budget} minutes, "
@@ -356,13 +351,13 @@ def write_mock_conditions(cert, blueprint, questions):
         text = original = path.read_text(encoding="utf-8")
         drift, items_here = mock_drift(cert["slug"], f"mock-{n}",
                                        blueprint, questions)
-        if drift > 1:
+        if drift:
             raise SystemExit(
-                f"{path.relative_to(ROOT)}: its composition is {drift} items "
-                "away from the published blueprint. A mock that over-weights "
-                "one domain and skips another trains the wrong paper; fix the "
-                "mix rather than describing it.")
-        body = mock_conditions(cert, drift, items_here)
+                f"{path.relative_to(ROOT)}: one domain is {drift} item(s) away "
+                "from its published share. Every mock is dealt to the "
+                "blueprint exactly, and each says so on its own page, so the "
+                "mix is fixed rather than described.")
+        body = mock_conditions(cert, items_here)
 
         # First time through there are no markers, and the paragraph the
         # generator is taking over is still there in prose: take it out, so

@@ -7,7 +7,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -36,12 +36,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. The model refused the request, and what was displayed is the refusal rather than the content that was asked for.
 - D. The output was cut off before the model finished, so what was shown is incomplete rather than incorrect.
 
-**4.** A tool result returns 50,000 tokens of JSON, most of it unused. What is the right fix?
+**4.** A team is choosing between running its own agent harness and using a managed, sandboxed runtime. Which consideration decides it?
 
-- A. Raise the model's context limit
-- B. Change the tool to return only the fields the task needs
-- C. Summarize the JSON with a second model call
-- D. Call the tool less frequently
+- A. Which option has the larger context window
+- B. Whether the team needs control over the execution environment and its network boundary, against wanting the loop, isolation and lifecycle handled for them
+- C. Which option costs less per token
+- D. Whether the agent uses more than three tools
 
 **5.** A monorepo's backend and frontend follow different conventions, and a root CLAUDE.md states the backend's. Frontend work keeps picking up backend conventions. What is the correct fix?
 
@@ -64,12 +64,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Both, alternating between them
 - D. The newest model available
 
-**8.** A task requires the model to plan across many interacting constraints and revise as it goes. What does this argue for?
+**8.** An agent reports that it has completed a ten-item task, and inspection shows it finished four items and stopped. Which failure mode is this, and what catches it?
 
-- A. The smallest model, to keep cost down
-- B. Splitting the task across several small models
-- C. A more capable model, since the work is reasoning-heavy
-- D. A longer prompt with the same model
+- A. Hallucination, caught by checking facts against the source
+- B. Under-acting, caught by an evaluation that checks the work completed against what was asked rather than the model's own report
+- C. Format drift, caught by schema validation
+- D. Refusal, caught by looking for refusal language
 
 **9.** An agent is given ten tools, three of which overlap in purpose. What is the likely consequence?
 
@@ -129,11 +129,11 @@ A second timed practice exam in the official style, with fifteen questions that 
 | 1 | C | Applications and Integration | A large unchanging prefix repeated per call is what caching addresses, without losing any instruction. Shortening (A) sacrifices capability, a cheaper model (B) trades quality, and fewer requests (D) changes the product |
 | 2 | A | Applications and Integration | Decoupling acceptance from completion satisfies the latency contract without degrading the answer. Truncation (B) and a minimal model (C) sacrifice the result, and the timeout (D) is the stated constraint |
 | 3 | D | Applications and Integration | That stop reason reports that generation hit the output ceiling. An oversized input (A) fails before generation, and neither a malformed request (B) nor a refusal (C) produces this reason |
-| 4 | B | Applications and Integration | Tools should return what the task requires, which preserves context for reasoning. A larger window (A) delays the problem, a second call (C) adds cost and failure surface, and calling less often (D) does not change the payload |
+| 4 | B | Agents and Workflows | The choice is about who owns execution and isolation; token price and tool count do not distinguish the two |
 | 5 | B | Claude Code | The hierarchy resolves by proximity, so conventions that differ per tree belong in that tree's own file |
 | 6 | D | Model Selection and Optimization | Large, uniform, latency-tolerant work is exactly the batch case, and it is materially cheaper. Streaming (A) serves interactive use, the largest model (B) raises cost, and concurrency (C) does not change unit price |
 | 7 | A | Model Selection and Optimization | Where the requirement is met, the cheaper option is correct, and changing inputs are handled by re-evaluating. Insurance against hypothetical change (B), alternation (C), and recency (D) all spend without benefit |
-| 8 | C | Model Selection and Optimization | Multi-step reasoning under interacting constraints is where capability differences show. A small model (A) and splitting (B) both fragment the reasoning, and prompt length (D) does not add capability |
+| 8 | B | Eval, Testing, and Debugging | The claim is about completion, not content; only a check against the requested work can see the gap, since the response itself says the task is done |
 | 9 | D | Agents and Workflows | Overlapping tools make selection ambiguous, which is where agents go wrong. Overlap does not improve speed (A), reduce cost (B), or help error handling (C) |
 | 10 | C | Agents and Workflows | A defined success condition ends the loop correctly, and the ceiling bounds the failure case. A timeout alone (A) does not recognize success, the model's own judgment (B) is not a guarantee, and exhausting context (D) is a failure rather than a termination |
 | 11 | B | Prompt and Context Engineering | The system prompt is designed for persistent framing across the exchange. Placing it in user turns (A, C) mixes configuration with input, and tool descriptions (D) govern tool selection |

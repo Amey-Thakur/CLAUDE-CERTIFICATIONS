@@ -7,7 +7,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -36,12 +36,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Increase the output token limit
 - D. Execute the tool and return its result so the model can continue
 
-**4.** A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?
+**4.** A regulated process requires that every step taken on a case can be attributed and replayed afterwards. What does that imply for the design?
 
-- A. It makes responses more accurate, since each request is then handled at a moment when the service has capacity.
-- B. It absorbs bursts so that load stays within the rate limits without any work being dropped.
-- C. It reduces the token count, since requests can be combined with one another while they wait to be sent.
-- D. It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually.
+- A. An autonomous agent, with its transcript kept
+- B. Explicit steps with recorded inputs and outputs at each one, so the path through the process is determined and reconstructable rather than chosen at runtime
+- C. A larger model, for more reliable decisions
+- D. A human approving the final output
 
 **5.** A release pipeline must run Claude Code non-interactively and fail the build on a policy violation it reports. Which operating mode and output arrangement fits?
 
@@ -99,12 +99,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Always, since returning less is the cheapest available option in every situation the tool might meet.
 - D. Only for write operations, where the object is being changed rather than simply read back.
 
-**13.** An MCP server is added and the agent's success rate falls. What should be checked first?
+**13.** A team keeps a set of twenty examples that the system handles correctly and runs them before each release. What is missing for this to function as a golden set?
 
-- A. Whether the new tools overlap with existing ones and have distinguishable descriptions
-- B. The server's uptime
-- C. The model version
-- D. The network latency
+- A. More examples of the same kind
+- B. The cases it currently fails and the ones that previously regressed, with the expected output recorded for each
+- C. A faster way to run them
+- D. A score for each example
 
 **14.** A model output will be rendered directly into a web page. What must the application do?
 
@@ -129,7 +129,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 1 | C | Applications and Integration | Authentication failures point at the credential rather than the payload. A transient fault (A) presents differently, and neither prompt length (B) nor deprecation (D) produces an auth error |
 | 2 | A | Applications and Integration | Correlation exists for traceability, which is what debugging asynchronous or batched work depends on. It does not affect cost (B) or accuracy (C), and it is a design practice rather than a requirement (D) |
 | 3 | D | Applications and Integration | A tool-use stop is a handoff, and the loop continues once the result is returned. Retrying (A) repeats the request, returning partial text (B) discards the work, and the token limit (C) is unrelated |
-| 4 | B | Applications and Integration | A queue smooths demand against a rate-limited dependency. It does not change accuracy (A) or token counts (C), and retries remain necessary (D) |
+| 4 | B | Agents and Workflows | Replayability is a property of a determined sequence with recorded boundaries; a transcript of a path chosen at runtime records what happened but not a repeatable process |
 | 5 | B | Claude Code | Automation needs a non-interactive invocation and machine-readable output; a transcript a person reads is not a build gate |
 | 6 | D | Model Selection and Optimization | Unused capacity is paid for in cost and time. A larger window does not itself improve accuracy (A), reduce rate limiting (B), or make structure more reliable (C) |
 | 7 | A | Model Selection and Optimization | The decision is evidence-led against a defined bar. Budget (B), volume (C), and latency (D) create pressure to look, but they do not establish that quality holds |
@@ -138,7 +138,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 10 | C | Prompt and Context Engineering | Contradictory signals produce inconsistent behavior rather than a defined precedence. Neither the instruction (A) nor the example (B) reliably wins, and the request is not rejected (D) |
 | 11 | B | Prompt and Context Engineering | Material at the edges of a long input is attended to more reliably than material buried in the middle. Position is not neutral (A) or advantageous here (C), and it does not error (D) |
 | 12 | A | Tools and MCP | Returning a handle keeps context free when the payload is only needed for a later call. Always returning everything (B) or nothing (C) ignores the task, and the rule is not about writes (D) |
-| 13 | A | Tools and MCP | A new tool surface most often degrades selection through overlap and unclear descriptions. Uptime (B) and latency (D) present as errors or slowness, and the model did not change (C) |
+| 13 | B | Eval, Testing, and Debugging | A set of passing examples confirms what already works; the cases that fail and that have regressed are what a release gate exists to catch |
 | 14 | B | Security and Safety | Anything rendered into a page is escaped regardless of source, since output can be influenced by input. Assuming safety (A) and instructing the model (C) are not controls, and model size (D) is irrelevant |
 | 15 | C | Eval, Testing, and Debugging | Regressions are silent by definition and are caught by continuously testing what must not break. Latency (A), limits (B), and cost (D) are operational signals rather than correctness |
 

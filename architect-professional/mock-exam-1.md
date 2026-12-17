@@ -4,7 +4,7 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -68,12 +68,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. A refusal to quantify
 - D. An average weighted to look favorable
 
-**9.** Your design must satisfy GDPR for EU customer data. Which requirement most directly shapes the architecture?
+**9.** Reviewers correct about one output in six, and their corrections are made in a downstream tool and never reach the solution. What is missing from the architecture?
 
-- A. Response latency targets
-- B. The choice of programming language
-- C. Data minimization, purpose limitation, and the ability to delete personal data on request
-- D. The number of model providers
+- A. A better model for the generation step
+- B. A feedback path that captures each correction against the case that produced it, so corrections become evaluation data and prompt or retrieval evidence
+- C. More reviewers, to keep pace with the volume
+- D. A report of how many outputs were corrected
 
 **10.** A document intake process always runs the same four steps in the same order: classify, extract, validate, route. Each step's output is checkable and the path never varies from one document to the next. An architect is asked why a workflow is preferred over an agent here. Which is the correct reason?
 
@@ -89,12 +89,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Summarizing the preamble with the model at request time
 - D. Moving the preamble into a few-shot block
 
-**12.** A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?
+**12.** Four teams each need the same document-formatting procedure applied identically, and each currently keeps its own copy of the instructions. What is the appropriate mechanism?
 
-- A. The final design only, since that is what anyone reading the record later will actually need to work from.
-- B. The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.
-- C. The team members involved, so that later questions about it can be directed to the right people.
-- D. The implementation timeline, so that the record doubles as the plan for delivering the work it describes.
+- A. A longer shared system prompt containing the procedure
+- B. Package the procedure once as a Skill the teams invoke, so there is a single versioned definition rather than four copies
+- C. A document describing the procedure for each team to paste in
+- D. A template file in a shared drive
 
 **13.** An agent in production failed once last month and has not reproduced the fault since. The team has its final outputs, aggregate latency charts, and a feedback widget. None of those explains which tool call or retrieved document led the agent astray. What should observability capture to make incidents diagnosable?
 
@@ -131,10 +131,10 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 | 6 | D | Governance, Safety, and Risk Management | Compliance boundaries are enforced architecturally before data crosses, and audited |
 | 7 | A | Governance, Safety, and Risk Management | Confidence and consequence routing makes human review affordable and effective |
 | 8 | B | Stakeholder Communication and Lifecycle Management | Honest segmentation plus method and end-to-end outcome is what earns and keeps trust |
-| 9 | C | Governance, Safety, and Risk Management | GDPR drives minimization, purpose limitation, and erasure, all of which shape design |
+| 9 | B | Solution Design and Architecture | Corrections are the highest-quality labeled signal the system will ever get; an architecture that discards them cannot improve from its own operation |
 | 10 | D | Solution Design and Architecture | Known path, deterministic orchestration; autonomy earns its complexity only when the path is not known |
 | 11 | A | Claude Models, Prompting, and Context Engineering | A stable cached prefix cuts time-to-first-token and per-request cost together |
-| 12 | B | Stakeholder Communication and Lifecycle Management | A decision record captures alternatives and tradeoffs, not just the outcome |
+| 12 | B | Claude Models, Prompting, and Context Engineering | A repeatable procedure that must not vary between users is what a Skill is for; copies diverge, and a longer system prompt carries it on every request whether needed or not |
 | 13 | C | Evaluation, Testing, and Optimization | Without traces of tool calls and retrieved context, failures cannot be localized to a layer |
 | 14 | D | Developer Productivity and Operational Enablement | Shared, versioned configuration with an onboarding path is what makes adoption stick |
 | 15 | A | Integration | Least privilege plus approval gates on writes reduces the surface rather than monitoring it |

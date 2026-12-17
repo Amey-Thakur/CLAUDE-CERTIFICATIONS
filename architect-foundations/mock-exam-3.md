@@ -7,7 +7,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 30 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 60 items in 120 minutes, which is 120 seconds an item. Its mix follows the published blueprint to within one item in each domain. The real exam presents 4 scenarios drawn from the published 6; this mock samples across all of them. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 30 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 60 items in 120 minutes, which is 120 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. The real exam presents 4 scenarios drawn from the published 6; this mock samples across all of them. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -113,14 +113,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. It makes the prompt shorter, because a stated criterion replaces the instructions that would otherwise describe when to stop.
 - D. It is required by the platform, which will not run an agent loop that has no terminating condition declared on it.
 
-**15.** A reliability requirement says wrong output must never reach the user unnoticed. What does the design need?
+**15.** An operator wants to try two different remediation plans from the same point in a long-running agent session, and compare where each ends up, without running the first forty minutes again. What does the architecture need to support?
 
-- A. A more capable model
-- B. More examples in the prompt
-- C. A detection step with a defined action when it fires
-- D. A longer context window
-
----
+- A. Two agents started from the beginning with different prompts
+- B. Forking the session: branching from a saved state so each branch continues from the same history independently
+- C. Undoing the agent's last few steps and retrying
+- D. A longer context window so both plans fit in one session
 
 ## Answer key
 
@@ -140,7 +138,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 12 | A | Tool Design & MCP Integration | Authority that is not needed should not be granted. Retaining it for possible future use (B), documenting (C), or renaming (D) all leave the capability reachable |
 | 13 | A | Context Management & Reliability | Repetition and self-contradiction are the behavioral signature of lost state. Duration (B) and cost (C) rise for many reasons, and a tool error (D) is unrelated |
 | 14 | B | Context Management & Reliability | Termination and measurement both depend on a definition of done. Cost (A), prompt length (C), and platform requirements (D) are not the reason |
-| 15 | C | Context Management & Reliability | Preventing silent error requires detection plus a response. Capability (A), examples (B), and context (D) improve the average case without catching the bad one |
+| 15 | B | Agentic Architecture & Orchestration | Comparing alternatives from a shared history is what forking a saved session state provides; restarting discards the work and undoing cannot give you both branches |
 
 ## Interpreting your score
 

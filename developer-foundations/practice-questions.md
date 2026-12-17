@@ -1,6 +1,6 @@
 # Practice questions: Developer – Foundations
 
-Fifty-seven original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Applications and Integration dominates. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Sixty-three original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Applications and Integration dominates. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 **1. Applications and Integration.** Your service sends the same 6,000-token system prompt and policy text on every request, followed by a short user message. Latency and cost are both climbing. Which change most directly improves both?
 
@@ -740,6 +740,84 @@ Fifty-seven original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **B.** A well-formed but wrong answer points at what the model was told, not how it was delivered. Transport (A), limits (C), and output caps (D) produce failures of delivery rather than of meaning.
+
+</details>
+
+**58. Prompt and Context Engineering.** A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?
+
+- A. When the model needs more factual knowledge than its training gave it about the domain the task sits in.
+- B. When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.
+- C. When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.
+- D. When the context window is too small for the task, since examples compress what would otherwise have to be explained.
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Few-shot examples fix format and edge-case behavior far better than more instructions.
+
+</details>
+
+**59. Security and Safety.** A page retrieved by your agent contains hidden text instructing it to reveal its system prompt. Which mitigation actually works?
+
+- A. Asking the model in the system prompt to ignore such instructions
+- B. Raising temperature so behavior is less predictable
+- C. Filtering pages that contain the word "ignore"
+- D. Treating retrieved content as untrusted data, separating it from instructions, and gating sensitive capabilities behind guardrails
+
+<details><summary>Answer and rationale</summary>
+
+**D.** Injection defense is structural: separate untrusted content and apply least privilege to consequential tools.
+
+</details>
+
+**60. Applications and Integration.** A tool result returns 50,000 tokens of JSON, most of it unused. What is the right fix?
+
+- A. Raise the model's context limit
+- B. Change the tool to return only the fields the task needs
+- C. Summarize the JSON with a second model call
+- D. Call the tool less frequently
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Tools should return what the task requires, which preserves context for reasoning. A larger window (A) delays the problem, a second call (C) adds cost and failure surface, and calling less often (D) does not change the payload.
+
+</details>
+
+**61. Model Selection and Optimization.** A task requires the model to plan across many interacting constraints and revise as it goes. What does this argue for?
+
+- A. The smallest model, to keep cost down
+- B. Splitting the task across several small models
+- C. A more capable model, since the work is reasoning-heavy
+- D. A longer prompt with the same model
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Multi-step reasoning under interacting constraints is where capability differences show. A small model (A) and splitting (B) both fragment the reasoning, and prompt length (D) does not add capability.
+
+</details>
+
+**62. Applications and Integration.** A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?
+
+- A. It makes responses more accurate, since each request is then handled at a moment when the service has capacity.
+- B. It absorbs bursts so that load stays within the rate limits without any work being dropped.
+- C. It reduces the token count, since requests can be combined with one another while they wait to be sent.
+- D. It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually.
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A queue smooths demand against a rate-limited dependency. It does not change accuracy (A) or token counts (C), and retries remain necessary (D).
+
+</details>
+
+**63. Tools and MCP.** An MCP server is added and the agent's success rate falls. What should be checked first?
+
+- A. Whether the new tools overlap with existing ones and have distinguishable descriptions
+- B. The server's uptime
+- C. The model version
+- D. The network latency
+
+<details><summary>Answer and rationale</summary>
+
+**A.** A new tool surface most often degrades selection through overlap and unclear descriptions. Uptime (B) and latency (D) present as errors or slowness, and the model did not change (C).
 
 </details>
 

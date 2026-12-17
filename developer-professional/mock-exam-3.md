@@ -4,7 +4,7 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -40,19 +40,19 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 - C. Remove streaming
 - D. Increase concurrency
 
-**5.** A nightly agent runs unattended against a goal and occasionally takes an action nobody expected. What should be added before it runs again?
+**5.** A release gate must cover two things: that responses always validate against a schema, and that their explanations are sound. How should the suite be built?
 
-- A. A longer prompt explaining expectations
-- B. Checkpointing, escalation and notification design, with a bounded set of permitted actions
-- C. A larger model
-- D. A daily summary email
+- A. A model-graded score covering both, since one number is easier to gate on
+- B. Deterministic assertions for the schema, which is checkable exactly, and a calibrated model-graded check for soundness, each gated on its own
+- C. Human review of every case before release
+- D. Deterministic assertions only, treating soundness as untestable
 
-**6.** Your cache hit rate dropped from 85% to 12% after a release. Spend rose accordingly. What most likely changed?
+**6.** An agent writes and runs code to analyze files that customers upload. What makes that capability safe to operate?
 
-- A. Traffic doubled
-- B. Something variable moved into the cached prefix, so the prefix is no longer stable
-- C. The provider disabled caching
-- D. The model version changed
+- A. Reviewing the generated code before each run
+- B. Executing it in an isolated environment with no credentials and no network reach beyond what the task needs, so what the code can do is bounded whatever it contains
+- C. Instructing the model to write only analysis code
+- D. Scanning the generated code for dangerous function names
 
 **7.** An evaluation judge and your reviewers agree 60% of the time. What should you do with the judge?
 
@@ -125,8 +125,8 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 | 2 | B | Agent Fleet Operations for Software Delivery | Organization-wide adoption needs managed settings, MCP allowlists, telemetry and a sharing quality bar. A shared key is the opposite of agent identity |
 | 3 | B | Production Integration, Reliability, and Knowledge Grounding | Grounding practice is citation, uncertainty declaration, and measured groundedness. Temperature and volume do not make an answer supported |
 | 4 | B | Cost and Latency Optimization at Scale | Latency engineering starts from the profile and the distinction between first token and total. Picking a smaller model first trades quality blindly |
-| 5 | B | Agent Fleet Operations for Software Delivery | Unattended operation needs checkpointing, escalation, notification and bounded permissions. A longer prompt is not a boundary |
-| 6 | B | Cost and Latency Optimization at Scale | Cache hits depend on a stable prefix. A variable moved early in the prompt invalidates every subsequent hit |
+| 5 | B | Evaluation Engineering and Quality Assurance | A property that can be checked exactly should not be handed to a judge, and a judgment call cannot be asserted; collapsing them into one score hides which failed |
+| 6 | B | Runtime Guardrails and Production Security | The code is written from untrusted input, so the control is the boundary it runs inside; instructions and name scanning both depend on predicting what will be generated |
 | 7 | B | Evaluation Engineering and Quality Assurance | Inter-rater agreement is how judge quality is measured. At 60% the judge is not calibrated, and its scores cannot gate anything |
 | 8 | B | Advanced Debugging and Incident Response | A refusal is a failure class; a behavior change with no code change points at a version boundary, and the case belongs in the regression suite |
 | 9 | B | Production Integration, Reliability, and Knowledge Grounding | Cross-platform fallbacks must respect per-platform feature parity, or failover silently changes behavior |

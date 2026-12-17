@@ -2,7 +2,7 @@
  "exams": {
   "associate-foundations": {
    "title": "Claude Certified Associate - Foundations",
-   "count": 94,
+   "count": 100,
    "items": 70,
    "scored": 60,
    "domains": [
@@ -16,13 +16,13 @@
      "name": "Workflow Design and Integration",
      "weight": 18,
      "onPaper": 13,
-     "inBank": 17
+     "inBank": 19
     },
     {
      "name": "Responsible Use, Data Protection, and Governance",
      "weight": 17,
      "onPaper": 12,
-     "inBank": 16
+     "inBank": 19
     },
     {
      "name": "Task Definition and Prompting",
@@ -34,7 +34,7 @@
      "name": "Capability, Model, and Context Selection",
      "weight": 15,
      "onPaper": 10,
-     "inBank": 13
+     "inBank": 14
     },
     {
      "name": "Configuration and Knowledge Management",
@@ -46,7 +46,7 @@
   },
   "developer-foundations": {
    "title": "Claude Certified Developer - Foundations",
-   "count": 102,
+   "count": 108,
    "items": 70,
    "scored": 60,
    "domains": [
@@ -60,7 +60,7 @@
      "name": "Agents and Workflows",
      "weight": 17,
      "onPaper": 12,
-     "inBank": 16
+     "inBank": 18
     },
     {
      "name": "Prompt and Context Engineering",
@@ -72,13 +72,13 @@
      "name": "Model Selection and Optimization",
      "weight": 12,
      "onPaper": 8,
-     "inBank": 11
+     "inBank": 12
     },
     {
      "name": "Eval, Testing, and Debugging",
      "weight": 10,
      "onPaper": 7,
-     "inBank": 10
+     "inBank": 13
     },
     {
      "name": "Tools and MCP",
@@ -102,7 +102,7 @@
   },
   "developer-professional": {
    "title": "Claude Certified Developer - Professional",
-   "count": 98,
+   "count": 104,
    "items": 70,
    "scored": 60,
    "domains": [
@@ -110,31 +110,31 @@
      "name": "Production Integration, Reliability, and Knowledge Grounding",
      "weight": 20,
      "onPaper": 14,
-     "inBank": 20
+     "inBank": 21
     },
     {
      "name": "Advanced Agent Architecture and Orchestration",
      "weight": 17,
      "onPaper": 12,
-     "inBank": 17
+     "inBank": 19
     },
     {
      "name": "Observability and Production Monitoring",
      "weight": 12,
      "onPaper": 8,
-     "inBank": 11
+     "inBank": 12
     },
     {
      "name": "Evaluation Engineering and Quality Assurance",
      "weight": 12,
      "onPaper": 8,
-     "inBank": 11
+     "inBank": 12
     },
     {
      "name": "Runtime Guardrails and Production Security",
      "weight": 11,
      "onPaper": 8,
-     "inBank": 11
+     "inBank": 12
     },
     {
      "name": "Advanced Debugging and Incident Response",
@@ -158,7 +158,7 @@
   },
   "architect-foundations": {
    "title": "Claude Certified Architect - Foundations",
-   "count": 94,
+   "count": 95,
    "items": 60,
    "scored": 60,
    "domains": [
@@ -166,7 +166,7 @@
      "name": "Agentic Architecture & Orchestration",
      "weight": 27,
      "onPaper": 16,
-     "inBank": 28
+     "inBank": 29
     },
     {
      "name": "Claude Code Configuration & Workflows",
@@ -196,7 +196,7 @@
   },
   "architect-professional": {
    "title": "Claude Certified Architect - Professional",
-   "count": 98,
+   "count": 103,
    "items": 70,
    "scored": 60,
    "domains": [
@@ -210,13 +210,13 @@
      "name": "Solution Design and Architecture",
      "weight": 18,
      "onPaper": 13,
-     "inBank": 17
+     "inBank": 19
     },
     {
      "name": "Evaluation, Testing, and Optimization",
      "weight": 17,
      "onPaper": 12,
-     "inBank": 16
+     "inBank": 18
     },
     {
      "name": "Governance, Safety, and Risk Management",
@@ -228,7 +228,7 @@
      "name": "Claude Models, Prompting, and Context Engineering",
      "weight": 13,
      "onPaper": 9,
-     "inBank": 12
+     "inBank": 13
     },
     {
      "name": "Developer Productivity and Operational Enablement",
@@ -982,6 +982,96 @@
    "rationale": "Deliberation pays where there are steps that can go wrong and intermediate conclusions to get right. A mechanical transformation has neither, so additional reasoning adds latency and expense without changing the answer. Treating both generously (A) or both minimally (C) applies one setting to two different problems. Reaching for more capability on the reformatting (D) is the same mistake in a different currency."
   },
   {
+   "id": "associate-foundations-practice-50",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Output Evaluation and Quality Control",
+   "question": "A support team sends Claude-assisted replies to customers. One recent reply stated a warranty period that was wrong, read perfectly well, and was sent after a quick check of its tone. The team wants a practice that would have caught it before it went out. Which best reduces the risk of sharing an inaccurate output with a customer?",
+   "options": {
+    "A": "Reading the output for tone before sending, so that anything reading oddly is caught and looked at a second time.",
+    "B": "Sending it with a note that AI assisted in the drafting, so the customer knows what weight to give it.",
+    "C": "Verifying the claims that would cause harm if wrong, then having a second person review anything customer-facing.",
+    "D": "Using the largest available model, which is wrong less often on factual questions of the kind customers ask."
+   },
+   "answer": "C",
+   "rationale": "Verification of consequential claims plus human review for customer-facing material. Model size is not a control."
+  },
+  {
+   "id": "associate-foundations-practice-51",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Configuration and Knowledge Management",
+   "question": "Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?",
+   "options": {
+    "A": "Whether the new documents are diluting or contradicting the sources the answers should use",
+    "B": "Whether the model changed",
+    "C": "Whether colleagues are using different browsers",
+    "D": "Whether the prompt should be longer"
+   },
+   "answer": "A",
+   "rationale": "Diagnose the change that coincided with the regression before rewriting anything."
+  },
+  {
+   "id": "associate-foundations-practice-52",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Output Evaluation and Quality Control",
+   "question": "A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?",
+   "options": {
+    "A": "Assume the user made an error",
+    "B": "Obtain the exact prompt, inputs, and configuration they used",
+    "C": "Increase the model size for everyone",
+    "D": "Add a warning to the interface"
+   },
+   "answer": "B",
+   "rationale": "Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report (A) discards the signal, and a model change (C) or a warning (D) acts before the cause is known."
+  },
+  {
+   "id": "associate-foundations-practice-53",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Capability, Model, and Context Selection",
+   "question": "Output quality varies between runs of an identical prompt on identical input. What does this indicate?",
+   "options": {
+    "A": "The system is broken",
+    "B": "The temperature must be zero for all tasks",
+    "C": "Some variation is expected, and the task needs constraints tight enough that the variation does not matter",
+    "D": "The input must be shortened"
+   },
+   "answer": "C",
+   "rationale": "Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage (A) misreads normal behavior, a universal temperature rule (B) is too blunt, and input length (D) is unrelated."
+  },
+  {
+   "id": "associate-foundations-practice-54",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Output Evaluation and Quality Control",
+   "question": "Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?",
+   "options": {
+    "A": "Which model did you use",
+    "B": "How long was the conversation",
+    "C": "What exactly did you ask, and what did it reply",
+    "D": "Have you tried again"
+   },
+   "answer": "C",
+   "rationale": "The exact exchange is what makes the claim examinable. Model (A), length (B), and retrying (D) may matter later but none of them establishes what happened."
+  },
+  {
+   "id": "associate-foundations-practice-55",
+   "exam": "associate-foundations",
+   "source": "practice",
+   "domain": "Configuration and Knowledge Management",
+   "question": "A previously reliable prompt now returns shorter answers than before. What is worth checking first?",
+   "options": {
+    "A": "Whether the model is deprecated",
+    "B": "Whether the input or the instructions changed, including anything added to the project",
+    "C": "Whether the network is slow",
+    "D": "Whether the account has hit a limit"
+   },
+   "answer": "B",
+   "rationale": "A behavioral change points to a change in inputs or configuration. Deprecation (A), network (C), and limits (D) produce errors rather than shorter answers."
+  },
+  {
    "id": "associate-foundations-mock1-1",
    "exam": "associate-foundations",
    "source": "mock-1",
@@ -1135,16 +1225,16 @@
    "id": "associate-foundations-mock1-11",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Configuration and Knowledge Management",
-   "question": "Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?",
+   "domain": "Capability, Model, and Context Selection",
+   "question": "You need exact totals and a month-by-month variance from a 40,000-row sales export, and the figures will go into a board paper. Which approach fits?",
    "options": {
-    "A": "Whether the new documents are diluting or contradicting the sources the answers should use",
-    "B": "Whether the model changed",
-    "C": "Whether colleagues are using different browsers",
-    "D": "Whether the prompt should be longer"
+    "A": "Paste a sample of the rows and ask for the totals",
+    "B": "Upload the file and have the analysis run as executed code, so the arithmetic is computed rather than inferred",
+    "C": "Ask for an estimate and note that it is approximate",
+    "D": "Split the file into ten prompts and add the answers up"
    },
-   "answer": "A",
-   "rationale": "Diagnose the change that coincided with the regression before rewriting anything"
+   "answer": "B",
+   "rationale": "Exact arithmetic over a large file is what code execution is for; reading rows and inferring totals is the one thing a language model should not be trusted to do here"
   },
   {
    "id": "associate-foundations-mock1-12",
@@ -1165,16 +1255,16 @@
    "id": "associate-foundations-mock1-13",
    "exam": "associate-foundations",
    "source": "mock-1",
-   "domain": "Output Evaluation and Quality Control",
-   "question": "A support team sends Claude-assisted replies to customers. One recent reply stated a warranty period that was wrong, read perfectly well, and was sent after a quick check of its tone. The team wants a practice that would have caught it before it went out. Which best reduces the risk of sharing an inaccurate output with a customer?",
+   "domain": "Responsible Use, Data Protection, and Governance",
+   "question": "A Project used by the whole department is to be given the team's shared drive as a knowledge source. That drive also holds individual performance reviews. What should happen before the connection is made?",
    "options": {
-    "A": "Reading the output for tone before sending, so that anything reading oddly is caught and looked at a second time.",
-    "B": "Sending it with a note that AI assisted in the drafting, so the customer knows what weight to give it.",
-    "C": "Verifying the claims that would cause harm if wrong, then having a second person review anything customer-facing.",
-    "D": "Using the largest available model, which is wrong less often on factual questions of the kind customers ask."
+    "A": "Connect it and instruct Claude in the Project not to refer to performance reviews",
+    "B": "Narrow the connection to the folders the work needs, because everyone who can use the Project can reach whatever it is connected to",
+    "C": "Connect it and rely on members not asking about reviews",
+    "D": "Connect it, then remove any review that appears in an answer"
    },
-   "answer": "C",
-   "rationale": "Verification of consequential claims plus human review for customer-facing material. Model size is not a control"
+   "answer": "B",
+   "rationale": "A knowledge source is reachable by every member of the Project, so the control is what you connect, not what you ask the model to avoid"
   },
   {
    "id": "associate-foundations-mock1-14",
@@ -1405,31 +1495,31 @@
    "id": "associate-foundations-mock2-14",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Output Evaluation and Quality Control",
-   "question": "A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?",
+   "domain": "Workflow Design and Integration",
+   "question": "A market assessment is due: it needs current external sources, a cost comparison computed from an internal spreadsheet, and a recommendation leadership can act on. How should the work be sequenced?",
    "options": {
-    "A": "Assume the user made an error",
-    "B": "Obtain the exact prompt, inputs, and configuration they used",
-    "C": "Increase the model size for everyone",
-    "D": "Add a warning to the interface"
+    "A": "Ask for the whole assessment in one request and revise what comes back",
+    "B": "Research with sources cited first, then compute the comparison from the file, then build the recommendation on both, checking each stage before the next",
+    "C": "Write the recommendation first, then find sources that support it",
+    "D": "Compute the comparison, then ask for a recommendation without the external research"
    },
    "answer": "B",
-   "rationale": "Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report (A) discards the signal, and a model change (C) or a warning (D) acts before the cause is known"
+   "rationale": "Each stage is the input to the next and is checkable on its own; a recommendation written before its evidence cannot be audited against it"
   },
   {
    "id": "associate-foundations-mock2-15",
    "exam": "associate-foundations",
    "source": "mock-2",
-   "domain": "Capability, Model, and Context Selection",
-   "question": "Output quality varies between runs of an identical prompt on identical input. What does this indicate?",
+   "domain": "Responsible Use, Data Protection, and Governance",
+   "question": "Four pieces of work are waiting. Which one should not be delegated to Claude at all, even with review?",
    "options": {
-    "A": "The system is broken",
-    "B": "The temperature must be zero for all tasks",
-    "C": "Some variation is expected, and the task needs constraints tight enough that the variation does not matter",
-    "D": "The input must be shortened"
+    "A": "Summarizing a long policy document for internal circulation",
+    "B": "Deciding which of two employees is selected for redundancy",
+    "C": "Drafting a first version of a customer apology",
+    "D": "Reformatting a report into the house template"
    },
-   "answer": "C",
-   "rationale": "Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage (A) misreads normal behavior, a universal temperature rule (B) is too blunt, and input length (D) is unrelated"
+   "answer": "B",
+   "rationale": "A decision affecting a person's employment is one the organization must own itself; the others are drafting and formatting tasks a reviewer can check"
   },
   {
    "id": "associate-foundations-mock3-1",
@@ -1630,31 +1720,31 @@
    "id": "associate-foundations-mock3-14",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Configuration and Knowledge Management",
-   "question": "A previously reliable prompt now returns shorter answers than before. What is worth checking first?",
+   "domain": "Responsible Use, Data Protection, and Governance",
+   "question": "During a conversation about a sensitive HR matter, details were shared that should not persist. What is the right response?",
    "options": {
-    "A": "Whether the model is deprecated",
-    "B": "Whether the input or the instructions changed, including anything added to the project",
-    "C": "Whether the network is slow",
-    "D": "Whether the account has hit a limit"
+    "A": "Nothing, since the conversation will eventually be archived",
+    "B": "Treat what persists as the issue: remove the stored details and keep sensitive matters out of a surface that retains them",
+    "C": "Ask Claude to forget the information",
+    "D": "Rename the conversation so it is harder to find"
    },
    "answer": "B",
-   "rationale": "A behavioral change points to a change in inputs or configuration. Deprecation (A), network (C), and limits (D) produce errors rather than shorter answers"
+   "rationale": "Retention is a property of the surface, not of an instruction; the fix is removing the stored data and choosing where such work happens"
   },
   {
    "id": "associate-foundations-mock3-15",
    "exam": "associate-foundations",
    "source": "mock-3",
-   "domain": "Output Evaluation and Quality Control",
-   "question": "Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?",
+   "domain": "Workflow Design and Integration",
+   "question": "A two-step process hands Claude's drafted findings to a second team, who turn them into client slides. The second team keeps sending work back. What should be settled first?",
    "options": {
-    "A": "Which model did you use",
-    "B": "How long was the conversation",
-    "C": "What exactly did you ask, and what did it reply",
-    "D": "Have you tried again"
+    "A": "The model used for the drafting step",
+    "B": "What the handoff must contain for the second team to work from it without going back to the source",
+    "C": "How quickly the first step runs",
+    "D": "Whether both steps can be merged into one prompt"
    },
-   "answer": "C",
-   "rationale": "The exact exchange is what makes the claim examinable. Model (A), length (B), and retrying (D) may matter later but none of them establishes what happened"
+   "answer": "B",
+   "rationale": "Rework at a boundary is a specification problem: the two steps need an agreed definition of what a complete handoff is"
   },
   {
    "id": "developer-foundations-practice-1",
@@ -2512,6 +2602,96 @@
    "rationale": "A well-formed but wrong answer points at what the model was told, not how it was delivered. Transport (A), limits (C), and output caps (D) produce failures of delivery rather than of meaning."
   },
   {
+   "id": "developer-foundations-practice-58",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Prompt and Context Engineering",
+   "question": "A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?",
+   "options": {
+    "A": "When the model needs more factual knowledge than its training gave it about the domain the task sits in.",
+    "B": "When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.",
+    "C": "When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.",
+    "D": "When the context window is too small for the task, since examples compress what would otherwise have to be explained."
+   },
+   "answer": "C",
+   "rationale": "Few-shot examples fix format and edge-case behavior far better than more instructions."
+  },
+  {
+   "id": "developer-foundations-practice-59",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Security and Safety",
+   "question": "A page retrieved by your agent contains hidden text instructing it to reveal its system prompt. Which mitigation actually works?",
+   "options": {
+    "A": "Asking the model in the system prompt to ignore such instructions",
+    "B": "Raising temperature so behavior is less predictable",
+    "C": "Filtering pages that contain the word \"ignore\"",
+    "D": "Treating retrieved content as untrusted data, separating it from instructions, and gating sensitive capabilities behind guardrails"
+   },
+   "answer": "D",
+   "rationale": "Injection defense is structural: separate untrusted content and apply least privilege to consequential tools."
+  },
+  {
+   "id": "developer-foundations-practice-60",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Applications and Integration",
+   "question": "A tool result returns 50,000 tokens of JSON, most of it unused. What is the right fix?",
+   "options": {
+    "A": "Raise the model's context limit",
+    "B": "Change the tool to return only the fields the task needs",
+    "C": "Summarize the JSON with a second model call",
+    "D": "Call the tool less frequently"
+   },
+   "answer": "B",
+   "rationale": "Tools should return what the task requires, which preserves context for reasoning. A larger window (A) delays the problem, a second call (C) adds cost and failure surface, and calling less often (D) does not change the payload."
+  },
+  {
+   "id": "developer-foundations-practice-61",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Model Selection and Optimization",
+   "question": "A task requires the model to plan across many interacting constraints and revise as it goes. What does this argue for?",
+   "options": {
+    "A": "The smallest model, to keep cost down",
+    "B": "Splitting the task across several small models",
+    "C": "A more capable model, since the work is reasoning-heavy",
+    "D": "A longer prompt with the same model"
+   },
+   "answer": "C",
+   "rationale": "Multi-step reasoning under interacting constraints is where capability differences show. A small model (A) and splitting (B) both fragment the reasoning, and prompt length (D) does not add capability."
+  },
+  {
+   "id": "developer-foundations-practice-62",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Applications and Integration",
+   "question": "A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?",
+   "options": {
+    "A": "It makes responses more accurate, since each request is then handled at a moment when the service has capacity.",
+    "B": "It absorbs bursts so that load stays within the rate limits without any work being dropped.",
+    "C": "It reduces the token count, since requests can be combined with one another while they wait to be sent.",
+    "D": "It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually."
+   },
+   "answer": "B",
+   "rationale": "A queue smooths demand against a rate-limited dependency. It does not change accuracy (A) or token counts (C), and retries remain necessary (D)."
+  },
+  {
+   "id": "developer-foundations-practice-63",
+   "exam": "developer-foundations",
+   "source": "practice",
+   "domain": "Tools and MCP",
+   "question": "An MCP server is added and the agent's success rate falls. What should be checked first?",
+   "options": {
+    "A": "Whether the new tools overlap with existing ones and have distinguishable descriptions",
+    "B": "The server's uptime",
+    "C": "The model version",
+    "D": "The network latency"
+   },
+   "answer": "A",
+   "rationale": "A new tool surface most often degrades selection through overlap and unclear descriptions. Uptime (B) and latency (D) present as errors or slowness, and the model did not change (C)."
+  },
+  {
    "id": "developer-foundations-mock1-1",
    "exam": "developer-foundations",
    "source": "mock-1",
@@ -2665,31 +2845,31 @@
    "id": "developer-foundations-mock1-11",
    "exam": "developer-foundations",
    "source": "mock-1",
-   "domain": "Prompt and Context Engineering",
-   "question": "A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?",
+   "domain": "Model Selection and Optimization",
+   "question": "An interactive assistant must answer within two seconds. Enabling extended thinking improves answer quality but pushes typical responses past that budget. What is the appropriate response?",
    "options": {
-    "A": "When the model needs more factual knowledge than its training gave it about the domain the task sits in.",
-    "B": "When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.",
-    "C": "When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.",
-    "D": "When the context window is too small for the task, since examples compress what would otherwise have to be explained."
+    "A": "Keep thinking on and accept the latency, since quality matters more",
+    "B": "Separate the traffic: keep the fast path without it, and route only the requests that genuinely need deliberation to a slower path the interface accounts for",
+    "C": "Turn thinking off everywhere and accept the quality loss",
+    "D": "Reduce the output limit so responses finish sooner"
    },
-   "answer": "C",
-   "rationale": "Few-shot examples fix format and edge-case behavior far better than more instructions"
+   "answer": "B",
+   "rationale": "A single latency budget applied to a mixed workload forces a false choice; the requests differ, so the paths should"
   },
   {
    "id": "developer-foundations-mock1-12",
    "exam": "developer-foundations",
    "source": "mock-1",
-   "domain": "Security and Safety",
-   "question": "A page retrieved by your agent contains hidden text instructing it to reveal its system prompt. Which mitigation actually works?",
+   "domain": "Eval, Testing, and Debugging",
+   "question": "A summarization feature must never state anything the source document does not support. What makes that requirement testable?",
    "options": {
-    "A": "Asking the model in the system prompt to ignore such instructions",
-    "B": "Raising temperature so behavior is less predictable",
-    "C": "Filtering pages that contain the word \"ignore\"",
-    "D": "Treating retrieved content as untrusted data, separating it from instructions, and gating sensitive capabilities behind guardrails"
+    "A": "A rating of overall summary quality from one to five",
+    "B": "A check, run on every case, that asks whether each claim in the summary is supported by the source, scored against human-labeled examples",
+    "C": "Measuring how close the summary length is to the target",
+    "D": "Asking the model to confirm it did not add anything"
    },
-   "answer": "D",
-   "rationale": "Injection defense is structural: separate untrusted content and apply least privilege to consequential tools"
+   "answer": "B",
+   "rationale": "The requirement names a specific property, so the metric has to measure that property per claim and be calibrated against labels rather than self-reported"
   },
   {
    "id": "developer-foundations-mock1-13",
@@ -2785,16 +2965,16 @@
    "id": "developer-foundations-mock2-4",
    "exam": "developer-foundations",
    "source": "mock-2",
-   "domain": "Applications and Integration",
-   "question": "A tool result returns 50,000 tokens of JSON, most of it unused. What is the right fix?",
+   "domain": "Agents and Workflows",
+   "question": "A team is choosing between running its own agent harness and using a managed, sandboxed runtime. Which consideration decides it?",
    "options": {
-    "A": "Raise the model's context limit",
-    "B": "Change the tool to return only the fields the task needs",
-    "C": "Summarize the JSON with a second model call",
-    "D": "Call the tool less frequently"
+    "A": "Which option has the larger context window",
+    "B": "Whether the team needs control over the execution environment and its network boundary, against wanting the loop, isolation and lifecycle handled for them",
+    "C": "Which option costs less per token",
+    "D": "Whether the agent uses more than three tools"
    },
    "answer": "B",
-   "rationale": "Tools should return what the task requires, which preserves context for reasoning. A larger window (A) delays the problem, a second call (C) adds cost and failure surface, and calling less often (D) does not change the payload"
+   "rationale": "The choice is about who owns execution and isolation; token price and tool count do not distinguish the two"
   },
   {
    "id": "developer-foundations-mock2-5",
@@ -2845,16 +3025,16 @@
    "id": "developer-foundations-mock2-8",
    "exam": "developer-foundations",
    "source": "mock-2",
-   "domain": "Model Selection and Optimization",
-   "question": "A task requires the model to plan across many interacting constraints and revise as it goes. What does this argue for?",
+   "domain": "Eval, Testing, and Debugging",
+   "question": "An agent reports that it has completed a ten-item task, and inspection shows it finished four items and stopped. Which failure mode is this, and what catches it?",
    "options": {
-    "A": "The smallest model, to keep cost down",
-    "B": "Splitting the task across several small models",
-    "C": "A more capable model, since the work is reasoning-heavy",
-    "D": "A longer prompt with the same model"
+    "A": "Hallucination, caught by checking facts against the source",
+    "B": "Under-acting, caught by an evaluation that checks the work completed against what was asked rather than the model's own report",
+    "C": "Format drift, caught by schema validation",
+    "D": "Refusal, caught by looking for refusal language"
    },
-   "answer": "C",
-   "rationale": "Multi-step reasoning under interacting constraints is where capability differences show. A small model (A) and splitting (B) both fragment the reasoning, and prompt length (D) does not add capability"
+   "answer": "B",
+   "rationale": "The claim is about completion, not content; only a check against the requested work can see the gap, since the response itself says the task is done"
   },
   {
    "id": "developer-foundations-mock2-9",
@@ -3010,16 +3190,16 @@
    "id": "developer-foundations-mock3-4",
    "exam": "developer-foundations",
    "source": "mock-3",
-   "domain": "Applications and Integration",
-   "question": "A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?",
+   "domain": "Agents and Workflows",
+   "question": "A regulated process requires that every step taken on a case can be attributed and replayed afterwards. What does that imply for the design?",
    "options": {
-    "A": "It makes responses more accurate, since each request is then handled at a moment when the service has capacity.",
-    "B": "It absorbs bursts so that load stays within the rate limits without any work being dropped.",
-    "C": "It reduces the token count, since requests can be combined with one another while they wait to be sent.",
-    "D": "It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually."
+    "A": "An autonomous agent, with its transcript kept",
+    "B": "Explicit steps with recorded inputs and outputs at each one, so the path through the process is determined and reconstructable rather than chosen at runtime",
+    "C": "A larger model, for more reliable decisions",
+    "D": "A human approving the final output"
    },
    "answer": "B",
-   "rationale": "A queue smooths demand against a rate-limited dependency. It does not change accuracy (A) or token counts (C), and retries remain necessary (D)"
+   "rationale": "Replayability is a property of a determined sequence with recorded boundaries; a transcript of a path chosen at runtime records what happened but not a repeatable process"
   },
   {
    "id": "developer-foundations-mock3-5",
@@ -3145,16 +3325,16 @@
    "id": "developer-foundations-mock3-13",
    "exam": "developer-foundations",
    "source": "mock-3",
-   "domain": "Tools and MCP",
-   "question": "An MCP server is added and the agent's success rate falls. What should be checked first?",
+   "domain": "Eval, Testing, and Debugging",
+   "question": "A team keeps a set of twenty examples that the system handles correctly and runs them before each release. What is missing for this to function as a golden set?",
    "options": {
-    "A": "Whether the new tools overlap with existing ones and have distinguishable descriptions",
-    "B": "The server's uptime",
-    "C": "The model version",
-    "D": "The network latency"
+    "A": "More examples of the same kind",
+    "B": "The cases it currently fails and the ones that previously regressed, with the expected output recorded for each",
+    "C": "A faster way to run them",
+    "D": "A score for each example"
    },
-   "answer": "A",
-   "rationale": "A new tool surface most often degrades selection through overlap and unclear descriptions. Uptime (B) and latency (D) present as errors or slowness, and the model did not change (C)"
+   "answer": "B",
+   "rationale": "A set of passing examples confirms what already works; the cases that fail and that have regressed are what a release gate exists to catch"
   },
   {
    "id": "developer-foundations-mock3-14",
@@ -3982,6 +4162,96 @@
    "rationale": "Independently green CI is exactly the fleet failure mode: correctness in isolation, conflict in aggregate."
   },
   {
+   "id": "developer-professional-practice-54",
+   "exam": "developer-professional",
+   "source": "practice",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "After a prompt change passes CI, production quality drops for one customer segment only. What does this most likely reveal?",
+   "options": {
+    "A": "The prompt change was wrong for everyone",
+    "B": "The evaluation suite lacks coverage of that segment's cases",
+    "C": "The CI runner is misconfigured",
+    "D": "The customer segment is using an older client"
+   },
+   "answer": "B",
+   "rationale": "A gate that passed while production regressed for one segment is a coverage gap in the suite, not a CI fault."
+  },
+  {
+   "id": "developer-professional-practice-55",
+   "exam": "developer-professional",
+   "source": "practice",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Your service meets its p95 latency target, but the first visible output takes four seconds. Users call it unresponsive. What do you change?",
+   "options": {
+    "A": "Reduce the model's max_tokens",
+    "B": "Stream the response and, if the delay is upstream, shorten or cache the prefix that precedes generation",
+    "C": "Move to batch processing",
+    "D": "Add more application servers"
+   },
+   "answer": "B",
+   "rationale": "The complaint is time-to-first-token, distinct from total latency. Streaming addresses it, and a shorter or cached prefix addresses its cause."
+  },
+  {
+   "id": "developer-professional-practice-56",
+   "exam": "developer-professional",
+   "source": "practice",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "An evaluation shows a 2% improvement. Your sample is 50 cases. What is the correct conclusion?",
+   "options": {
+    "A": "Ship it; 2% is 2%",
+    "B": "The result is within noise at that sample size; increase the sample or treat it as inconclusive",
+    "C": "Revert, since 2% is too small to matter",
+    "D": "Re-run until the number is larger"
+   },
+   "answer": "B",
+   "rationale": "A small sample cannot resolve a small difference. Re-running until the number looks good is the failure mode to avoid."
+  },
+  {
+   "id": "developer-professional-practice-57",
+   "exam": "developer-professional",
+   "source": "practice",
+   "domain": "Advanced Debugging and Incident Response",
+   "question": "A production agent mis-routed three hundred support tickets over a weekend because a tool began returning stale data. The team has written a postmortem, held a review, and apologized to the affected customers. The same class of fault could recur next month and nothing in place would catch it any sooner. What converts the incident into prevention?",
+   "options": {
+    "A": "A postmortem document recording what happened, why it happened, and what the team concluded from working through it.",
+    "B": "Regression evaluations covering the failure, plus monitoring that would have caught it earlier than a weekend of mis-routing did.",
+    "C": "A team meeting to walk through the timeline, so that everyone involved shares the same understanding of what occurred.",
+    "D": "An apology to the affected customers, which begins to restore the trust the incident cost the team with them."
+   },
+   "answer": "B",
+   "rationale": "The named output of an incident is regression coverage and monitoring. A document alone does not prevent recurrence."
+  },
+  {
+   "id": "developer-professional-practice-58",
+   "exam": "developer-professional",
+   "source": "practice",
+   "domain": "Agent Fleet Operations for Software Delivery",
+   "question": "A nightly agent runs unattended against a goal and occasionally takes an action nobody expected. What should be added before it runs again?",
+   "options": {
+    "A": "A longer prompt explaining expectations",
+    "B": "Checkpointing, escalation and notification design, with a bounded set of permitted actions",
+    "C": "A larger model",
+    "D": "A daily summary email"
+   },
+   "answer": "B",
+   "rationale": "Unattended operation needs checkpointing, escalation, notification and bounded permissions. A longer prompt is not a boundary."
+  },
+  {
+   "id": "developer-professional-practice-59",
+   "exam": "developer-professional",
+   "source": "practice",
+   "domain": "Cost and Latency Optimization at Scale",
+   "question": "Your cache hit rate dropped from 85% to 12% after a release. Spend rose accordingly. What most likely changed?",
+   "options": {
+    "A": "Traffic doubled",
+    "B": "Something variable moved into the cached prefix, so the prefix is no longer stable",
+    "C": "The provider disabled caching",
+    "D": "The model version changed"
+   },
+   "answer": "B",
+   "rationale": "Cache hits depend on a stable prefix. A variable moved early in the prompt invalidates every subsequent hit."
+  },
+  {
    "id": "developer-professional-mock1-1",
    "exam": "developer-professional",
    "source": "mock-1",
@@ -4180,31 +4450,31 @@
    "id": "developer-professional-mock1-14",
    "exam": "developer-professional",
    "source": "mock-1",
-   "domain": "Cost and Latency Optimization at Scale",
-   "question": "Your service meets its p95 latency target, but the first visible output takes four seconds. Users call it unresponsive. What do you change?",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "In a supervisor-and-worker design, one worker's task turns out to need its own parallel sub-tasks. Before giving that worker workers of its own, what should be weighed?",
    "options": {
-    "A": "Reduce the model's max_tokens",
-    "B": "Stream the response and, if the delay is upstream, shorten or cache the prefix that precedes generation",
-    "C": "Move to batch processing",
-    "D": "Add more application servers"
+    "A": "Nothing; depth is free because each level is isolated",
+    "B": "That each level adds a handoff where context is summarized and latency and cost compound, so depth is justified only when the sub-tasks are genuinely independent",
+    "C": "Whether the supervisor has enough context window",
+    "D": "Whether the workers use the same model"
    },
    "answer": "B",
-   "rationale": "The complaint is time-to-first-token, distinct from total latency. Streaming addresses it, and a shorter or cached prefix addresses its cause"
+   "rationale": "Hierarchy buys isolation at the price of lossy handoffs and compounding cost, so the question is whether the decomposition is real rather than whether it is possible"
   },
   {
    "id": "developer-professional-mock1-15",
    "exam": "developer-professional",
    "source": "mock-1",
-   "domain": "Evaluation Engineering and Quality Assurance",
-   "question": "After a prompt change passes CI, production quality drops for one customer segment only. What does this most likely reveal?",
+   "domain": "Production Integration, Reliability, and Knowledge Grounding",
+   "question": "Users ask questions that require following references between documents rather than matching wording, and a similarity-based retrieval layer answers them poorly. What does this call for?",
    "options": {
-    "A": "The prompt change was wrong for everyone",
-    "B": "The evaluation suite lacks coverage of that segment's cases",
-    "C": "The CI runner is misconfigured",
-    "D": "The customer segment is using an older client"
+    "A": "A larger number of retrieved chunks per query",
+    "B": "Letting the model search iteratively, issuing follow-up queries and reading what it finds, rather than retrieving once on the original wording",
+    "C": "A larger embedding model",
+    "D": "Longer chunks"
    },
    "answer": "B",
-   "rationale": "A gate that passed while production regressed for one segment is a coverage gap in the suite, not a CI fault"
+   "rationale": "One-shot similarity retrieval answers questions whose answer resembles the question; questions requiring navigation need search the model can direct over several steps"
   },
   {
    "id": "developer-professional-mock2-1",
@@ -4346,15 +4616,15 @@
    "exam": "developer-professional",
    "source": "mock-2",
    "domain": "Advanced Agent Architecture and Orchestration",
-   "question": "A long-running agent must survive a process restart and a model version change mid-task without redoing completed work. What does that require of its design?",
+   "question": "An operator needs to change an agent's standing instructions part-way through a long conversation without discarding the prompt cache that makes each turn affordable. Where should the change go?",
    "options": {
-    "A": "A larger context window so the whole task fits in one request",
-    "B": "Durable execution: state and completed steps recorded outside the process, so a new process resumes from the last checkpoint",
-    "C": "Pinning the model version indefinitely",
-    "D": "Retrying the task from the start on any interruption"
+    "A": "Rewritten into the system prompt, since that is where standing instructions belong",
+    "B": "Appended after the cached prefix, so the cached portion is untouched and only what follows it is new",
+    "C": "Applied by restarting the conversation with the new instructions",
+    "D": "Inserted before the earliest cached content so it takes precedence"
    },
    "answer": "B",
-   "rationale": "Durability is checkpointed state outside the process; pinning a version defers the problem and restarting discards the work"
+   "rationale": "A cache is keyed on an unchanged prefix, so edits made ahead of it invalidate everything after; appending keeps the prefix and its saving intact"
   },
   {
    "id": "developer-professional-mock2-11",
@@ -4375,16 +4645,16 @@
    "id": "developer-professional-mock2-12",
    "exam": "developer-professional",
    "source": "mock-2",
-   "domain": "Evaluation Engineering and Quality Assurance",
-   "question": "An evaluation shows a 2% improvement. Your sample is 50 cases. What is the correct conclusion?",
+   "domain": "Advanced Agent Architecture and Orchestration",
+   "question": "A supervisor dispatches an unbounded number of workers depending on what it finds, and a single request occasionally costs a hundred times the median. What is the right control?",
    "options": {
-    "A": "Ship it; 2% is 2%",
-    "B": "The result is within noise at that sample size; increase the sample or treat it as inconclusive",
-    "C": "Revert, since 2% is too small to matter",
-    "D": "Re-run until the number is larger"
+    "A": "A smaller model for the workers",
+    "B": "A budget for the whole request, in workers and in tokens, that the supervisor spends against and that stops dispatch when exhausted",
+    "C": "A per-worker timeout",
+    "D": "An alert when a request becomes expensive"
    },
    "answer": "B",
-   "rationale": "A small sample cannot resolve a small difference. Re-running until the number looks good is the failure mode to avoid"
+   "rationale": "The variance comes from fan-out the supervisor decides at runtime, so the bound has to sit on the request as a whole rather than on any one worker"
   },
   {
    "id": "developer-professional-mock2-13",
@@ -4420,16 +4690,16 @@
    "id": "developer-professional-mock2-15",
    "exam": "developer-professional",
    "source": "mock-2",
-   "domain": "Advanced Debugging and Incident Response",
-   "question": "A production agent mis-routed three hundred support tickets over a weekend because a tool began returning stale data. The team has written a postmortem, held a review, and apologized to the affected customers. The same class of fault could recur next month and nothing in place would catch it any sooner. What converts the incident into prevention?",
+   "domain": "Observability and Production Monitoring",
+   "question": "Prompt caching is configured and the prompt is unchanged, yet per-request cost matches the uncached figure. Which instrumentation settles what is happening?",
    "options": {
-    "A": "A postmortem document recording what happened, why it happened, and what the team concluded from working through it.",
-    "B": "Regression evaluations covering the failure, plus monitoring that would have caught it earlier than a weekend of mis-routing did.",
-    "C": "A team meeting to walk through the timeline, so that everyone involved shares the same understanding of what occurred.",
-    "D": "An apology to the affected customers, which begins to restore the trust the incident cost the team with them."
+    "A": "End-to-end latency per request",
+    "B": "The cache read and write token counts reported with each response, compared against what the prefix should be reusing",
+    "C": "The error rate by status code",
+    "D": "Total spend by day"
    },
    "answer": "B",
-   "rationale": "The named output of an incident is regression coverage and monitoring. A document alone does not prevent recurrence"
+   "rationale": "Cache behavior is reported per response in its own token counts; cost and latency show the symptom without saying whether the prefix is being matched at all"
   },
   {
    "id": "developer-professional-mock3-1",
@@ -4495,31 +4765,31 @@
    "id": "developer-professional-mock3-5",
    "exam": "developer-professional",
    "source": "mock-3",
-   "domain": "Agent Fleet Operations for Software Delivery",
-   "question": "A nightly agent runs unattended against a goal and occasionally takes an action nobody expected. What should be added before it runs again?",
+   "domain": "Evaluation Engineering and Quality Assurance",
+   "question": "A release gate must cover two things: that responses always validate against a schema, and that their explanations are sound. How should the suite be built?",
    "options": {
-    "A": "A longer prompt explaining expectations",
-    "B": "Checkpointing, escalation and notification design, with a bounded set of permitted actions",
-    "C": "A larger model",
-    "D": "A daily summary email"
+    "A": "A model-graded score covering both, since one number is easier to gate on",
+    "B": "Deterministic assertions for the schema, which is checkable exactly, and a calibrated model-graded check for soundness, each gated on its own",
+    "C": "Human review of every case before release",
+    "D": "Deterministic assertions only, treating soundness as untestable"
    },
    "answer": "B",
-   "rationale": "Unattended operation needs checkpointing, escalation, notification and bounded permissions. A longer prompt is not a boundary"
+   "rationale": "A property that can be checked exactly should not be handed to a judge, and a judgment call cannot be asserted; collapsing them into one score hides which failed"
   },
   {
    "id": "developer-professional-mock3-6",
    "exam": "developer-professional",
    "source": "mock-3",
-   "domain": "Cost and Latency Optimization at Scale",
-   "question": "Your cache hit rate dropped from 85% to 12% after a release. Spend rose accordingly. What most likely changed?",
+   "domain": "Runtime Guardrails and Production Security",
+   "question": "An agent writes and runs code to analyze files that customers upload. What makes that capability safe to operate?",
    "options": {
-    "A": "Traffic doubled",
-    "B": "Something variable moved into the cached prefix, so the prefix is no longer stable",
-    "C": "The provider disabled caching",
-    "D": "The model version changed"
+    "A": "Reviewing the generated code before each run",
+    "B": "Executing it in an isolated environment with no credentials and no network reach beyond what the task needs, so what the code can do is bounded whatever it contains",
+    "C": "Instructing the model to write only analysis code",
+    "D": "Scanning the generated code for dangerous function names"
    },
    "answer": "B",
-   "rationale": "Cache hits depend on a stable prefix. A variable moved early in the prompt invalidates every subsequent hit"
+   "rationale": "The code is written from untrusted input, so the control is the boundary it runs inside; instructions and name scanning both depend on predicting what will be generated"
   },
   {
    "id": "developer-professional-mock3-7",
@@ -5425,6 +5695,21 @@
    "rationale": "Measuring only validated records is a biased sample; calibration needs coverage of all documents."
   },
   {
+   "id": "architect-foundations-practice-50",
+   "exam": "architect-foundations",
+   "source": "practice",
+   "domain": "Context Management & Reliability",
+   "question": "A reliability requirement says wrong output must never reach the user unnoticed. What does the design need?",
+   "options": {
+    "A": "A more capable model",
+    "B": "More examples in the prompt",
+    "C": "A detection step with a defined action when it fires",
+    "D": "A longer context window"
+   },
+   "answer": "C",
+   "rationale": "Preventing silent error requires detection plus a response. Capability (A), examples (B), and context (D) improve the average case without catching the bad one."
+  },
+  {
    "id": "architect-foundations-mock1-1",
    "exam": "architect-foundations",
    "source": "mock-1",
@@ -5849,15 +6134,15 @@
    "exam": "architect-foundations",
    "source": "mock-2",
    "domain": "Context Management & Reliability",
-   "question": "Quality degrades steadily through a long agentic run. What is the most likely cause?",
+   "question": "An agent must answer a question about a repository of nine thousand files. Reading the tree into context is not possible. What does the design do instead?",
    "options": {
-    "A": "The model version changed mid-run",
-    "B": "Accumulated context has diluted the material that matters",
-    "C": "The temperature is too low",
-    "D": "The tools have become slower"
+    "A": "Raise the context limit and read as much of the tree as fits",
+    "B": "Search and read selectively, pulling in only the files a step actually needs and discarding them once their finding is recorded",
+    "C": "Summarize every file once and keep all the summaries in context",
+    "D": "Split the repository across nine agents"
    },
    "answer": "B",
-   "rationale": "Progressive degradation over a long run is the signature of context accumulation. Versions do not change mid-run (A), low temperature (C) reduces variety rather than quality, and tool latency (D) does not affect correctness"
+   "rationale": "Exploration at this size is a retrieval problem: the agent reads what the current step needs and keeps the finding rather than the file"
   },
   {
    "id": "architect-foundations-mock2-15",
@@ -6088,16 +6373,16 @@
    "id": "architect-foundations-mock3-15",
    "exam": "architect-foundations",
    "source": "mock-3",
-   "domain": "Context Management & Reliability",
-   "question": "A reliability requirement says wrong output must never reach the user unnoticed. What does the design need?",
+   "domain": "Agentic Architecture & Orchestration",
+   "question": "An operator wants to try two different remediation plans from the same point in a long-running agent session, and compare where each ends up, without running the first forty minutes again. What does the architecture need to support?",
    "options": {
-    "A": "A more capable model",
-    "B": "More examples in the prompt",
-    "C": "A detection step with a defined action when it fires",
-    "D": "A longer context window"
+    "A": "Two agents started from the beginning with different prompts",
+    "B": "Forking the session: branching from a saved state so each branch continues from the same history independently",
+    "C": "Undoing the agent's last few steps and retrying",
+    "D": "A longer context window so both plans fit in one session"
    },
-   "answer": "C",
-   "rationale": "Preventing silent error requires detection plus a response. Capability (A), examples (B), and context (D) improve the average case without catching the bad one"
+   "answer": "B",
+   "rationale": "Comparing alternatives from a shared history is what forking a saved session state provides; restarting discards the work and undoing cannot give you both branches"
   },
   {
    "id": "architect-professional-practice-1",
@@ -6895,6 +7180,81 @@
    "rationale": "Separating the contract from the prompt is what lets the prompt evolve: consumers depend on a validated schema, and a change that would break it fails before it ships rather than downstream. Restricting changes to major releases (A) slows improvement without making the shape safe. A tolerant parser (C) accepts malformed output and passes the ambiguity on. Notification (D) transfers the problem to six teams."
   },
   {
+   "id": "architect-professional-practice-54",
+   "exam": "architect-professional",
+   "source": "practice",
+   "domain": "Governance, Safety, and Risk Management",
+   "question": "Your design must satisfy GDPR for EU customer data. Which requirement most directly shapes the architecture?",
+   "options": {
+    "A": "Response latency targets",
+    "B": "The choice of programming language",
+    "C": "Data minimization, purpose limitation, and the ability to delete personal data on request",
+    "D": "The number of model providers"
+   },
+   "answer": "C",
+   "rationale": "GDPR drives minimization, purpose limitation, and erasure, all of which shape design."
+  },
+  {
+   "id": "architect-professional-practice-55",
+   "exam": "architect-professional",
+   "source": "practice",
+   "domain": "Stakeholder Communication and Lifecycle Management",
+   "question": "A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?",
+   "options": {
+    "A": "The final design only, since that is what anyone reading the record later will actually need to work from.",
+    "B": "The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.",
+    "C": "The team members involved, so that later questions about it can be directed to the right people.",
+    "D": "The implementation timeline, so that the record doubles as the plan for delivering the work it describes."
+   },
+   "answer": "B",
+   "rationale": "A decision record captures alternatives and tradeoffs, not just the outcome."
+  },
+  {
+   "id": "architect-professional-practice-56",
+   "exam": "architect-professional",
+   "source": "practice",
+   "domain": "Stakeholder Communication and Lifecycle Management",
+   "question": "A ten-user pilot is about to expand to two thousand users. What should the architect raise first?",
+   "options": {
+    "A": "Which assumptions held at ten users and may not hold at two thousand",
+    "B": "License cost",
+    "C": "Whether a larger model is needed",
+    "D": "The training rollout plan"
+   },
+   "answer": "A",
+   "rationale": "Scale invalidates assumptions about inputs, support, and edge cases, and surfacing those is the architect's contribution. Cost (B), model size (C), and training (D) follow from knowing what breaks."
+  },
+  {
+   "id": "architect-professional-practice-57",
+   "exam": "architect-professional",
+   "source": "practice",
+   "domain": "Developer Productivity and Operational Enablement",
+   "question": "A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?",
+   "options": {
+    "A": "The size of the repository, which exceeds what can be held in view at any one time.",
+    "B": "The programming language, since some languages are far better represented than others are.",
+    "C": "The absence of committed context describing the conventions and structure.",
+    "D": "The number of contributors, whose differing styles leave no single pattern there to follow."
+   },
+   "answer": "C",
+   "rationale": "Missing project context is the usual cause, and it is the one the team can fix. Size (A), language (B), and contributor count (D) do not by themselves prevent good results."
+  },
+  {
+   "id": "architect-professional-practice-58",
+   "exam": "architect-professional",
+   "source": "practice",
+   "domain": "Stakeholder Communication and Lifecycle Management",
+   "question": "A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?",
+   "options": {
+    "A": "The source code, which is the complete and authoritative description of what the system actually does.",
+    "B": "The evaluation suite, the criteria, the owner, and the routine for re-checking.",
+    "C": "A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.",
+    "D": "A list of the prompts used, so that the operating team can see exactly how the model is being driven."
+   },
+   "answer": "B",
+   "rationale": "Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them."
+  },
+  {
    "id": "architect-professional-mock1-1",
    "exam": "architect-professional",
    "source": "mock-1",
@@ -7018,16 +7378,16 @@
    "id": "architect-professional-mock1-9",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Governance, Safety, and Risk Management",
-   "question": "Your design must satisfy GDPR for EU customer data. Which requirement most directly shapes the architecture?",
+   "domain": "Solution Design and Architecture",
+   "question": "Reviewers correct about one output in six, and their corrections are made in a downstream tool and never reach the solution. What is missing from the architecture?",
    "options": {
-    "A": "Response latency targets",
-    "B": "The choice of programming language",
-    "C": "Data minimization, purpose limitation, and the ability to delete personal data on request",
-    "D": "The number of model providers"
+    "A": "A better model for the generation step",
+    "B": "A feedback path that captures each correction against the case that produced it, so corrections become evaluation data and prompt or retrieval evidence",
+    "C": "More reviewers, to keep pace with the volume",
+    "D": "A report of how many outputs were corrected"
    },
-   "answer": "C",
-   "rationale": "GDPR drives minimization, purpose limitation, and erasure, all of which shape design"
+   "answer": "B",
+   "rationale": "Corrections are the highest-quality labeled signal the system will ever get; an architecture that discards them cannot improve from its own operation"
   },
   {
    "id": "architect-professional-mock1-10",
@@ -7063,16 +7423,16 @@
    "id": "architect-professional-mock1-12",
    "exam": "architect-professional",
    "source": "mock-1",
-   "domain": "Stakeholder Communication and Lifecycle Management",
-   "question": "A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?",
+   "domain": "Claude Models, Prompting, and Context Engineering",
+   "question": "Four teams each need the same document-formatting procedure applied identically, and each currently keeps its own copy of the instructions. What is the appropriate mechanism?",
    "options": {
-    "A": "The final design only, since that is what anyone reading the record later will actually need to work from.",
-    "B": "The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.",
-    "C": "The team members involved, so that later questions about it can be directed to the right people.",
-    "D": "The implementation timeline, so that the record doubles as the plan for delivering the work it describes."
+    "A": "A longer shared system prompt containing the procedure",
+    "B": "Package the procedure once as a Skill the teams invoke, so there is a single versioned definition rather than four copies",
+    "C": "A document describing the procedure for each team to paste in",
+    "D": "A template file in a shared drive"
    },
    "answer": "B",
-   "rationale": "A decision record captures alternatives and tradeoffs, not just the outcome"
+   "rationale": "A repeatable procedure that must not vary between users is what a Skill is for; copies diverge, and a longer system prompt carries it on every request whether needed or not"
   },
   {
    "id": "architect-professional-mock1-13",
@@ -7139,15 +7499,15 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Integration",
-   "question": "An enterprise standardized on Google Cloud wants identity and audit handled by existing controls. What follows?",
+   "question": "An agent needs access to roughly two hundred internal operations. Declaring them all leaves little context for the task itself. What is the appropriate integration design?",
    "options": {
-    "A": "Deploy through Vertex AI so the platform's identity, billing, and audit apply",
-    "B": "Use the Claude API and rebuild the controls",
-    "C": "Use Bedrock for feature parity",
-    "D": "Let each team decide"
+    "A": "Declare all two hundred and accept the context cost",
+    "B": "Expose a small set of entry points that let the agent discover and then call what it needs, so the catalog is reachable without being resident",
+    "C": "Choose the fifty most useful and drop the rest",
+    "D": "Split the agent into twenty agents of ten operations each"
    },
-   "answer": "A",
-   "rationale": "Aligning with the governed platform makes existing controls apply without duplication. Rebuilding (B) drifts, a different cloud (C) creates a second control plane, and per-team choice (D) removes governance"
+   "answer": "B",
+   "rationale": "Progressive discovery keeps a large catalog available while only what is in use occupies context; pruning the catalog removes capability and sharding it multiplies coordination"
   },
   {
    "id": "architect-professional-mock2-3",
@@ -7184,15 +7544,15 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Solution Design and Architecture",
-   "question": "A required compliance control depends on the model behaving correctly. What is the correct judgment?",
+   "question": "A customer-facing solution depends on Claude for its primary function, and the business states that an outage must not stop the service entirely. What belongs in the design?",
    "options": {
-    "A": "Acceptable if measured accuracy is very high",
-    "B": "Not acceptable: a required control must be enforced deterministically outside the model",
-    "C": "Acceptable with a documented residual risk",
-    "D": "Acceptable if a larger model is used"
+    "A": "A second provider configured identically",
+    "B": "A defined reduced mode: which functions continue without the model, what users are told, and how work that arrives meanwhile is held and resumed",
+    "C": "An alert to the on-call engineer",
+    "D": "Retries with a longer backoff"
    },
    "answer": "B",
-   "rationale": "A control that must hold needs a guarantee, which probabilistic behavior cannot supply. High accuracy (A), documentation (C), and model size (D) do not convert a tendency into a guarantee"
+   "rationale": "Continuity is a product decision expressed in the architecture: what still works, what the user sees, and what happens to work in flight"
   },
   {
    "id": "architect-professional-mock2-6",
@@ -7229,15 +7589,15 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Evaluation, Testing, and Optimization",
-   "question": "An evaluation set contains only cases the system already handles. What is the effect?",
+   "question": "Output quality is poor on a subset of cases. How do you establish whether the prompt, the retrieved evidence, or the model choice is responsible?",
    "options": {
-    "A": "It provides a reliable quality measure",
-    "B": "It is fine if it is large",
-    "C": "It overstates performance and conceals the failures that matter",
-    "D": "It matters only in regulated contexts"
+    "A": "Change the model first, since that is the quickest thing to try",
+    "B": "Isolate each: give the same cases the evidence by hand, run the same prompt on a stronger model, and compare against the original, so one variable moves at a time",
+    "C": "Rewrite the prompt and see whether the subset improves",
+    "D": "Add the failing cases to the evaluation set and move on"
    },
-   "answer": "C",
-   "rationale": "An unrepresentative sample measures the wrong distribution, and size does not correct bias. It is not reliable (A), scale does not fix it (B), and the problem is general (D)"
+   "answer": "B",
+   "rationale": "Three candidate causes need three controlled comparisons; changing one thing and observing the outcome cannot distinguish which of the others also contributed"
   },
   {
    "id": "architect-professional-mock2-9",
@@ -7288,16 +7648,16 @@
    "id": "architect-professional-mock2-12",
    "exam": "architect-professional",
    "source": "mock-2",
-   "domain": "Stakeholder Communication and Lifecycle Management",
-   "question": "A ten-user pilot is about to expand to two thousand users. What should the architect raise first?",
+   "domain": "Evaluation, Testing, and Optimization",
+   "question": "A proposed change raises accuracy by four points. What else must the evaluation report before the change can be approved for production?",
    "options": {
-    "A": "Which assumptions held at ten users and may not hold at two thousand",
-    "B": "License cost",
-    "C": "Whether a larger model is needed",
-    "D": "The training rollout plan"
+    "A": "How long the evaluation took to run",
+    "B": "What the change did to latency, cost, and the safety and security behaviors the solution is required to hold",
+    "C": "The number of cases in the set",
+    "D": "Which team proposed the change"
    },
-   "answer": "A",
-   "rationale": "Scale invalidates assumptions about inputs, support, and edge cases, and surfacing those is the architect's contribution. Cost (B), model size (C), and training (D) follow from knowing what breaks"
+   "answer": "B",
+   "rationale": "Accuracy is one dimension of several the solution is accountable for, and a change that buys it by spending latency, cost or a safety property is not an improvement"
   },
   {
    "id": "architect-professional-mock2-13",
@@ -7334,15 +7694,15 @@
    "exam": "architect-professional",
    "source": "mock-2",
    "domain": "Developer Productivity and Operational Enablement",
-   "question": "An organization wants consistent Claude Code practice across dozens of repositories. What is most durable?",
+   "question": "Leadership asks whether the AI tooling rolled out to engineering has helped. What evidence answers that honestly?",
    "options": {
-    "A": "A policy document circulated once",
-    "B": "A single training session",
-    "C": "Committed project memory and shared skills in each repository, reviewed like code",
-    "D": "Requiring approval for every use"
+    "A": "The number of engineers who have it enabled",
+    "B": "Outcome measures the team already tracks, such as time from opening to merge and change failure rate, compared before and after and read alongside how the tooling is actually used",
+    "C": "The number of requests sent to the model each week",
+    "D": "A survey asking engineers whether they like it"
    },
-   "answer": "C",
-   "rationale": "Conventions persist when they live in the repository and are reviewed with the work. Policies (A) and training (B) fade, and per-use approval (D) adds friction without conveying practice"
+   "answer": "B",
+   "rationale": "Adoption and volume measure uptake, not benefit; the question is whether the work got better, which only outcome measures already in use can answer"
   },
   {
    "id": "architect-professional-mock3-1",
@@ -7498,16 +7858,16 @@
    "id": "architect-professional-mock3-11",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Stakeholder Communication and Lifecycle Management",
-   "question": "A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?",
+   "domain": "Evaluation, Testing, and Optimization",
+   "question": "A team will decide between two prompts using live traffic. What makes the result of that comparison trustworthy?",
    "options": {
-    "A": "The source code, which is the complete and authoritative description of what the system actually does.",
-    "B": "The evaluation suite, the criteria, the owner, and the routine for re-checking.",
-    "C": "A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.",
-    "D": "A list of the prompts used, so that the operating team can see exactly how the model is being driven."
+    "A": "Running the new prompt for a week and comparing against the previous week",
+    "B": "Random assignment between the two, a metric and duration fixed before the test starts, and enough traffic for the difference to be distinguishable from noise",
+    "C": "Choosing whichever prompt the team prefers after reading samples",
+    "D": "Running both and picking the one with the higher score on the first day"
    },
    "answer": "B",
-   "rationale": "Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them"
+   "rationale": "Comparing consecutive periods confounds the change with everything else that moved; a result is only attributable with concurrent random assignment and a metric chosen in advance"
   },
   {
    "id": "architect-professional-mock3-12",
@@ -7558,16 +7918,16 @@
    "id": "architect-professional-mock3-15",
    "exam": "architect-professional",
    "source": "mock-3",
-   "domain": "Developer Productivity and Operational Enablement",
-   "question": "A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?",
+   "domain": "Solution Design and Architecture",
+   "question": "A requirement is a single call that retrieves from a knowledge base, calls two tools, and returns an answer, with no iteration and no planning. Which pattern fits?",
    "options": {
-    "A": "The size of the repository, which exceeds what can be held in view at any one time.",
-    "B": "The programming language, since some languages are far better represented than others are.",
-    "C": "The absence of committed context describing the conventions and structure.",
-    "D": "The number of contributors, whose differing styles leave no single pattern there to follow."
+    "A": "An autonomous agent, so it can decide how to answer",
+    "B": "An augmented single call: the model with retrieval and tools available, invoked once, with no loop to supervise",
+    "C": "A multi-agent system with a supervisor",
+    "D": "A fixed workflow of three sequential model calls"
    },
-   "answer": "C",
-   "rationale": "Missing project context is the usual cause, and it is the one the team can fix. Size (A), language (B), and contributor count (D) do not by themselves prevent good results"
+   "answer": "B",
+   "rationale": "Retrieval and tools do not by themselves require a loop; where there is nothing to iterate on, the loop is cost and failure surface with no return"
   }
  ]
 }

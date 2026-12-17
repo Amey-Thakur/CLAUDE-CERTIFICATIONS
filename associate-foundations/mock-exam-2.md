@@ -7,7 +7,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Flag anything you are unsure of and return to it. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Flag anything you are unsure of and return to it. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -106,21 +106,19 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Write the longest possible instruction, so that every eventuality the task runs into has been covered somewhere in advance.
 - D. Add documents as questions come up, without review, so that the knowledge grows to match the demand actually seen.
 
-**14.** A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?
+**14.** A market assessment is due: it needs current external sources, a cost comparison computed from an internal spreadsheet, and a recommendation leadership can act on. How should the work be sequenced?
 
-- A. Assume the user made an error
-- B. Obtain the exact prompt, inputs, and configuration they used
-- C. Increase the model size for everyone
-- D. Add a warning to the interface
+- A. Ask for the whole assessment in one request and revise what comes back
+- B. Research with sources cited first, then compute the comparison from the file, then build the recommendation on both, checking each stage before the next
+- C. Write the recommendation first, then find sources that support it
+- D. Compute the comparison, then ask for a recommendation without the external research
 
-**15.** Output quality varies between runs of an identical prompt on identical input. What does this indicate?
+**15.** Four pieces of work are waiting. Which one should not be delegated to Claude at all, even with review?
 
-- A. The system is broken
-- B. The temperature must be zero for all tasks
-- C. Some variation is expected, and the task needs constraints tight enough that the variation does not matter
-- D. The input must be shortened
-
----
+- A. Summarizing a long policy document for internal circulation
+- B. Deciding which of two employees is selected for redundancy
+- C. Drafting a first version of a customer apology
+- D. Reformatting a report into the house template
 
 ## Answer key
 
@@ -139,8 +137,8 @@ A second timed practice exam in the official style, with fifteen questions that 
 | 11 | B | Capability, Model, and Context Selection | Benchmarks indicate general capability and cannot stand in for measurement on the actual task. Treating them as predictive (A) or irrelevant (C) are both wrong, and they do not set price (D) |
 | 12 | A | Configuration and Knowledge Management | Duplicated knowledge diverges as each copy is maintained separately, producing inconsistent answers. Storage (B) and speed (C) are minor, and projects do not leak into one another (D) |
 | 13 | A | Configuration and Knowledge Management | A deliberate, minimal base keeps retrieval sharp and is maintainable. Uploading everything (B) and accumulating without review (D) both dilute, and instruction length (C) is not the question |
-| 14 | B | Output Evaluation and Quality Control | Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report (A) discards the signal, and a model change (C) or a warning (D) acts before the cause is known |
-| 15 | C | Capability, Model, and Context Selection | Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage (A) misreads normal behavior, a universal temperature rule (B) is too blunt, and input length (D) is unrelated |
+| 14 | B | Workflow Design and Integration | Each stage is the input to the next and is checkable on its own; a recommendation written before its evidence cannot be audited against it |
+| 15 | B | Responsible Use, Data Protection, and Governance | A decision affecting a person's employment is one the organization must own itself; the others are drafting and formatting tasks a reviewer can check |
 
 ## Interpreting your score
 

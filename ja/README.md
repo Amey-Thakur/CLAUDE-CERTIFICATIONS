@@ -78,7 +78,7 @@ Associate – Foundations、Developer – Foundations、Architect – Profession
 | --- | --- |
 | [科目別の学習ガイド](../README.md#the-certifications) | 出題範囲、配点比率、学習ノート、チートシート |
 | [領域別の学習案内](../guide/by-domain.md) | 出題領域ごとの配点、該当する問題数、対応する学習ノート |
-| [練習エンジン](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/quiz.html) | 486問から出題順を入れ替えて出題 |
+| [練習エンジン](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/quiz.html) | 510問から出題順を入れ替えて出題 |
 | [試験シミュレーター](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html) | 本番と同じ問題数、120分のカウントダウン、領域別の得点表示 |
 | [オフライン版](../README.md#downloads) | 科目ごとのEPUB、および全5科目をまとめた印刷用PDF |
 

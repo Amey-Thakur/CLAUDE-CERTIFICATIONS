@@ -1,6 +1,6 @@
 # Practice questions: Architect – Foundations
 
-Forty-nine original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), framed inside the [six published scenarios](README.md#the-six-exam-scenarios) the way the real exam frames its items. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. For unlimited practice, use [Practice with Claude](../guide/practice.md) or the repository's built-in exam coach skill.
+Fifty original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), framed inside the [six published scenarios](README.md#the-six-exam-scenarios) the way the real exam frames its items. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. For unlimited practice, use [Practice with Claude](../guide/practice.md) or the repository's built-in exam coach skill.
 
 **1. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** Your support agent resolves most tickets but sometimes loops indefinitely, re-calling lookup_order on the same order. What is the correct structural fix?
 
@@ -632,6 +632,19 @@ Forty-nine original practice questions written for this repository against the p
 <details><summary>Answer and rationale</summary>
 
 **D.** Measuring only validated records is a biased sample; calibration needs coverage of all documents.
+
+</details>
+
+**50. Context Management & Reliability.** A reliability requirement says wrong output must never reach the user unnoticed. What does the design need?
+
+- A. A more capable model
+- B. More examples in the prompt
+- C. A detection step with a defined action when it fires
+- D. A longer context window
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Preventing silent error requires detection plus a response. Capability (A), examples (B), and context (D) improve the average case without catching the bad one.
 
 </details>
 

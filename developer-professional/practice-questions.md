@@ -1,6 +1,6 @@
 # Practice questions: Developer – Professional
 
-Fifty-three original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Production Integration and Advanced Agent Architecture appear most. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Fifty-nine original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Production Integration and Advanced Agent Architecture appear most. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 Three timed mock exams accompany these: [mock exam 1](mock-exam-1.md), [2](mock-exam-2.md) and [3](mock-exam-3.md), fifteen questions each with domains hidden.
 
@@ -690,6 +690,84 @@ Three timed mock exams accompany these: [mock exam 1](mock-exam-1.md), [2](mock-
 <details><summary>Answer and rationale</summary>
 
 **B.** Independently green CI is exactly the fleet failure mode: correctness in isolation, conflict in aggregate.
+
+</details>
+
+**54. Evaluation Engineering and Quality Assurance.** After a prompt change passes CI, production quality drops for one customer segment only. What does this most likely reveal?
+
+- A. The prompt change was wrong for everyone
+- B. The evaluation suite lacks coverage of that segment's cases
+- C. The CI runner is misconfigured
+- D. The customer segment is using an older client
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A gate that passed while production regressed for one segment is a coverage gap in the suite, not a CI fault.
+
+</details>
+
+**55. Cost and Latency Optimization at Scale.** Your service meets its p95 latency target, but the first visible output takes four seconds. Users call it unresponsive. What do you change?
+
+- A. Reduce the model's max_tokens
+- B. Stream the response and, if the delay is upstream, shorten or cache the prefix that precedes generation
+- C. Move to batch processing
+- D. Add more application servers
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The complaint is time-to-first-token, distinct from total latency. Streaming addresses it, and a shorter or cached prefix addresses its cause.
+
+</details>
+
+**56. Evaluation Engineering and Quality Assurance.** An evaluation shows a 2% improvement. Your sample is 50 cases. What is the correct conclusion?
+
+- A. Ship it; 2% is 2%
+- B. The result is within noise at that sample size; increase the sample or treat it as inconclusive
+- C. Revert, since 2% is too small to matter
+- D. Re-run until the number is larger
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A small sample cannot resolve a small difference. Re-running until the number looks good is the failure mode to avoid.
+
+</details>
+
+**57. Advanced Debugging and Incident Response.** A production agent mis-routed three hundred support tickets over a weekend because a tool began returning stale data. The team has written a postmortem, held a review, and apologized to the affected customers. The same class of fault could recur next month and nothing in place would catch it any sooner. What converts the incident into prevention?
+
+- A. A postmortem document recording what happened, why it happened, and what the team concluded from working through it.
+- B. Regression evaluations covering the failure, plus monitoring that would have caught it earlier than a weekend of mis-routing did.
+- C. A team meeting to walk through the timeline, so that everyone involved shares the same understanding of what occurred.
+- D. An apology to the affected customers, which begins to restore the trust the incident cost the team with them.
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The named output of an incident is regression coverage and monitoring. A document alone does not prevent recurrence.
+
+</details>
+
+**58. Agent Fleet Operations for Software Delivery.** A nightly agent runs unattended against a goal and occasionally takes an action nobody expected. What should be added before it runs again?
+
+- A. A longer prompt explaining expectations
+- B. Checkpointing, escalation and notification design, with a bounded set of permitted actions
+- C. A larger model
+- D. A daily summary email
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Unattended operation needs checkpointing, escalation, notification and bounded permissions. A longer prompt is not a boundary.
+
+</details>
+
+**59. Cost and Latency Optimization at Scale.** Your cache hit rate dropped from 85% to 12% after a release. Spend rose accordingly. What most likely changed?
+
+- A. Traffic doubled
+- B. Something variable moved into the cached prefix, so the prefix is no longer stable
+- C. The provider disabled caching
+- D. The model version changed
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Cache hits depend on a stable prefix. A variable moved early in the prompt invalidates every subsequent hit.
 
 </details>
 

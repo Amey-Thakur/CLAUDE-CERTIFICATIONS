@@ -7,7 +7,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -85,12 +85,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Which specific decisions carry accountability or are unverifiable, and what automating them would risk
 - D. That the budget does not allow it
 
-**11.** A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?
+**11.** A team will decide between two prompts using live traffic. What makes the result of that comparison trustworthy?
 
-- A. The source code, which is the complete and authoritative description of what the system actually does.
-- B. The evaluation suite, the criteria, the owner, and the routine for re-checking.
-- C. A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.
-- D. A list of the prompts used, so that the operating team can see exactly how the model is being driven.
+- A. Running the new prompt for a week and comparing against the previous week
+- B. Random assignment between the two, a metric and duration fixed before the test starts, and enough traffic for the difference to be distinguishable from noise
+- C. Choosing whichever prompt the team prefers after reading samples
+- D. Running both and picking the one with the higher score on the first day
 
 **12.** A team reports the solution has become worse, but nothing was deployed. What is the most likely explanation?
 
@@ -113,14 +113,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. Number of users onboarded
 - D. Hours spent in the tool
 
-**15.** A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?
+**15.** A requirement is a single call that retrieves from a knowledge base, calls two tools, and returns an answer, with no iteration and no planning. Which pattern fits?
 
-- A. The size of the repository, which exceeds what can be held in view at any one time.
-- B. The programming language, since some languages are far better represented than others are.
-- C. The absence of committed context describing the conventions and structure.
-- D. The number of contributors, whose differing styles leave no single pattern there to follow.
-
----
+- A. An autonomous agent, so it can decide how to answer
+- B. An augmented single call: the model with retrieval and tools available, invoked once, with no loop to supervise
+- C. A multi-agent system with a supervisor
+- D. A fixed workflow of three sequential model calls
 
 ## Answer key
 
@@ -136,11 +134,11 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 8 | C | Evaluation, Testing, and Optimization | A headline rate is only meaningful alongside the shape and cost of the failures. Version (A), cost (B), and duration (D) do not describe the risk |
 | 9 | D | Evaluation, Testing, and Optimization | A change to the thing that determines behavior invalidates prior measurement. Assuming compatibility (A) is unsafe, and monitoring (B) or reacting to complaints (C) detects after users are affected |
 | 10 | C | Stakeholder Communication and Lifecycle Management | A specific, reasoned boundary is actionable and can be revisited. Generic claims about readiness (A) or risk (B) are not, and budget (D) is not the reason |
-| 11 | B | Stakeholder Communication and Lifecycle Management | Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them |
+| 11 | B | Evaluation, Testing, and Optimization | Comparing consecutive periods confounds the change with everything else that moved; a result is only attributable with concurrent random assignment and a metric chosen in advance |
 | 12 | A | Claude Models, Prompting, and Context Engineering | Behavior changes with what is fed to it, and distribution drift is the usual cause. Models do not degrade unprompted (B), prompts do not wear out (C), and the original evaluation is not the first suspect (D) |
 | 13 | A | Claude Models, Prompting, and Context Engineering | Anything that determines production behavior needs the lifecycle of code. Ad hoc edits (B) and open documents (C) invite unreviewed change, and freezing (D) blocks improvement |
 | 14 | B | Developer Productivity and Operational Enablement | Value is the outcome moved, not the activity generated. Invocations (A), onboarding (C), and time in tool (D) measure usage rather than benefit |
-| 15 | C | Developer Productivity and Operational Enablement | Missing project context is the usual cause, and it is the one the team can fix. Size (A), language (B), and contributor count (D) do not by themselves prevent good results |
+| 15 | B | Solution Design and Architecture | Retrieval and tools do not by themselves require a loop; where there is nothing to iterate on, the loop is cost and failure surface with no return |
 
 ## Interpreting your score
 

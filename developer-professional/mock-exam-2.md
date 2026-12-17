@@ -4,7 +4,7 @@ A second timed practice exam in the official style, with no questions shared wit
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -75,12 +75,12 @@ A second timed practice exam in the official style, with no questions shared wit
 - C. The rate limit
 - D. The reranker's score threshold only
 
-**10.** A long-running agent must survive a process restart and a model version change mid-task without redoing completed work. What does that require of its design?
+**10.** An operator needs to change an agent's standing instructions part-way through a long conversation without discarding the prompt cache that makes each turn affordable. Where should the change go?
 
-- A. A larger context window so the whole task fits in one request
-- B. Durable execution: state and completed steps recorded outside the process, so a new process resumes from the last checkpoint
-- C. Pinning the model version indefinitely
-- D. Retrying the task from the start on any interruption
+- A. Rewritten into the system prompt, since that is where standing instructions belong
+- B. Appended after the cached prefix, so the cached portion is untouched and only what follows it is new
+- C. Applied by restarting the conversation with the new instructions
+- D. Inserted before the earliest cached content so it takes precedence
 
 **11.** A long-running agent must survive a deployment that restarts its process mid-task. What property makes that safe?
 
@@ -89,12 +89,12 @@ A second timed practice exam in the official style, with no questions shared wit
 - C. A longer request timeout
 - D. Running the agent on a dedicated host
 
-**12.** An evaluation shows a 2% improvement. Your sample is 50 cases. What is the correct conclusion?
+**12.** A supervisor dispatches an unbounded number of workers depending on what it finds, and a single request occasionally costs a hundred times the median. What is the right control?
 
-- A. Ship it; 2% is 2%
-- B. The result is within noise at that sample size; increase the sample or treat it as inconclusive
-- C. Revert, since 2% is too small to matter
-- D. Re-run until the number is larger
+- A. A smaller model for the workers
+- B. A budget for the whole request, in workers and in tokens, that the supervisor spends against and that stops dispatch when exhausted
+- C. A per-worker timeout
+- D. An alert when a request becomes expensive
 
 **13.** Your agent can browse the web and read a private customer database. Security asks what single change most reduces exfiltration risk.
 
@@ -110,14 +110,12 @@ A second timed practice exam in the official style, with no questions shared wit
 - C. Network congestion affecting all traffic
 - D. The context window is too small
 
-**15.** A production agent mis-routed three hundred support tickets over a weekend because a tool began returning stale data. The team has written a postmortem, held a review, and apologized to the affected customers. The same class of fault could recur next month and nothing in place would catch it any sooner. What converts the incident into prevention?
+**15.** Prompt caching is configured and the prompt is unchanged, yet per-request cost matches the uncached figure. Which instrumentation settles what is happening?
 
-- A. A postmortem document recording what happened, why it happened, and what the team concluded from working through it.
-- B. Regression evaluations covering the failure, plus monitoring that would have caught it earlier than a weekend of mis-routing did.
-- C. A team meeting to walk through the timeline, so that everyone involved shares the same understanding of what occurred.
-- D. An apology to the affected customers, which begins to restore the trust the incident cost the team with them.
-
----
+- A. End-to-end latency per request
+- B. The cache read and write token counts reported with each response, compared against what the prefix should be reusing
+- C. The error rate by status code
+- D. Total spend by day
 
 ## Answer key
 
@@ -132,12 +130,12 @@ A second timed practice exam in the official style, with no questions shared wit
 | 7 | B | Runtime Guardrails and Production Security | Agent identity, least privilege, and audit logging of security-relevant actions are what make behavior provable after the fact |
 | 8 | B | Agent Fleet Operations for Software Delivery | Fan-out needs decomposition by ownership and isolation; merge strategy is part of the design, not an afterthought |
 | 9 | B | Production Integration, Reliability, and Knowledge Grounding | Correct retrieval with a lost qualifier is a chunking and grounding failure, diagnosed by stage rather than blamed on search |
-| 10 | B | Advanced Agent Architecture and Orchestration | Durability is checkpointed state outside the process; pinning a version defers the problem and restarting discards the work |
+| 10 | B | Advanced Agent Architecture and Orchestration | A cache is keyed on an unchanged prefix, so edits made ahead of it invalidate everything after; appending keeps the prefix and its saving intact |
 | 11 | B | Advanced Agent Architecture and Orchestration | Durable execution means checkpointing and resumability. A retry restarts the whole task; a longer timeout does not survive a restart |
-| 12 | B | Evaluation Engineering and Quality Assurance | A small sample cannot resolve a small difference. Re-running until the number looks good is the failure mode to avoid |
+| 12 | B | Advanced Agent Architecture and Orchestration | The variance comes from fan-out the supervisor decides at runtime, so the bound has to sit on the request as a whole rather than on any one worker |
 | 13 | B | Runtime Guardrails and Production Security | Private data, untrusted input and an egress path is the dangerous combination; breaking it structurally beats instructing against it |
 | 14 | B | Observability and Production Monitoring | A tail concentrated in one cohort is found by segmenting, not by averages, and is addressed where that cohort's work is done |
-| 15 | B | Advanced Debugging and Incident Response | The named output of an incident is regression coverage and monitoring. A document alone does not prevent recurrence |
+| 15 | B | Observability and Production Monitoring | Cache behavior is reported per response in its own token counts; cost and latency show the symptom without saying whether the prefix is being matched at all |
 
 ---
 

@@ -4,7 +4,7 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -103,21 +103,19 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Scanning uploads for the word "ignore"
 - D. Asking the model to rate each document's trustworthiness
 
-**14.** Your service meets its p95 latency target, but the first visible output takes four seconds. Users call it unresponsive. What do you change?
+**14.** In a supervisor-and-worker design, one worker's task turns out to need its own parallel sub-tasks. Before giving that worker workers of its own, what should be weighed?
 
-- A. Reduce the model's max_tokens
-- B. Stream the response and, if the delay is upstream, shorten or cache the prefix that precedes generation
-- C. Move to batch processing
-- D. Add more application servers
+- A. Nothing; depth is free because each level is isolated
+- B. That each level adds a handoff where context is summarized and latency and cost compound, so depth is justified only when the sub-tasks are genuinely independent
+- C. Whether the supervisor has enough context window
+- D. Whether the workers use the same model
 
-**15.** After a prompt change passes CI, production quality drops for one customer segment only. What does this most likely reveal?
+**15.** Users ask questions that require following references between documents rather than matching wording, and a similarity-based retrieval layer answers them poorly. What does this call for?
 
-- A. The prompt change was wrong for everyone
-- B. The evaluation suite lacks coverage of that segment's cases
-- C. The CI runner is misconfigured
-- D. The customer segment is using an older client
-
----
+- A. A larger number of retrieved chunks per query
+- B. Letting the model search iteratively, issuing follow-up queries and reading what it finds, rather than retrieving once on the original wording
+- C. A larger embedding model
+- D. Longer chunks
 
 ## Answer key
 
@@ -136,8 +134,8 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 | 11 | B | Evaluation Engineering and Quality Assurance | A systematic preference by position is a named judge failure. Randomize and measure against human labels before trusting any score |
 | 12 | B | Observability and Production Monitoring | Shape and metadata are diagnostic without content, which is what zero-data-retention permits. Truncations and hashes still store content |
 | 13 | B | Runtime Guardrails and Production Security | Injection is defeated by capability, not by instruction. If the agent can only summarize, injected instructions have nothing to reach |
-| 14 | B | Cost and Latency Optimization at Scale | The complaint is time-to-first-token, distinct from total latency. Streaming addresses it, and a shorter or cached prefix addresses its cause |
-| 15 | B | Evaluation Engineering and Quality Assurance | A gate that passed while production regressed for one segment is a coverage gap in the suite, not a CI fault |
+| 14 | B | Advanced Agent Architecture and Orchestration | Hierarchy buys isolation at the price of lossy handoffs and compounding cost, so the question is whether the decomposition is real rather than whether it is possible |
+| 15 | B | Production Integration, Reliability, and Knowledge Grounding | One-shot similarity retrieval answers questions whose answer resembles the question; questions requiring navigation need search the model can direct over several steps |
 
 ---
 

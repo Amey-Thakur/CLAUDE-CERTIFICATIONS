@@ -1,6 +1,6 @@
 # Practice questions: Architect – Professional
 
-Fifty-three original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Fifty-eight original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 **1. Integration.** An internal agent for account managers can read CRM records, draft emails, update opportunities, and delete contacts. Account managers only ever read records and draft emails through it. Under least privilege, what is the right change?
 
@@ -688,6 +688,71 @@ Fifty-three original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **B.** Separating the contract from the prompt is what lets the prompt evolve: consumers depend on a validated schema, and a change that would break it fails before it ships rather than downstream. Restricting changes to major releases (A) slows improvement without making the shape safe. A tolerant parser (C) accepts malformed output and passes the ambiguity on. Notification (D) transfers the problem to six teams.
+
+</details>
+
+**54. Governance, Safety, and Risk Management.** Your design must satisfy GDPR for EU customer data. Which requirement most directly shapes the architecture?
+
+- A. Response latency targets
+- B. The choice of programming language
+- C. Data minimization, purpose limitation, and the ability to delete personal data on request
+- D. The number of model providers
+
+<details><summary>Answer and rationale</summary>
+
+**C.** GDPR drives minimization, purpose limitation, and erasure, all of which shape design.
+
+</details>
+
+**55. Stakeholder Communication and Lifecycle Management.** A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?
+
+- A. The final design only, since that is what anyone reading the record later will actually need to work from.
+- B. The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.
+- C. The team members involved, so that later questions about it can be directed to the right people.
+- D. The implementation timeline, so that the record doubles as the plan for delivering the work it describes.
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A decision record captures alternatives and tradeoffs, not just the outcome.
+
+</details>
+
+**56. Stakeholder Communication and Lifecycle Management.** A ten-user pilot is about to expand to two thousand users. What should the architect raise first?
+
+- A. Which assumptions held at ten users and may not hold at two thousand
+- B. License cost
+- C. Whether a larger model is needed
+- D. The training rollout plan
+
+<details><summary>Answer and rationale</summary>
+
+**A.** Scale invalidates assumptions about inputs, support, and edge cases, and surfacing those is the architect's contribution. Cost (B), model size (C), and training (D) follow from knowing what breaks.
+
+</details>
+
+**57. Developer Productivity and Operational Enablement.** A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?
+
+- A. The size of the repository, which exceeds what can be held in view at any one time.
+- B. The programming language, since some languages are far better represented than others are.
+- C. The absence of committed context describing the conventions and structure.
+- D. The number of contributors, whose differing styles leave no single pattern there to follow.
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Missing project context is the usual cause, and it is the one the team can fix. Size (A), language (B), and contributor count (D) do not by themselves prevent good results.
+
+</details>
+
+**58. Stakeholder Communication and Lifecycle Management.** A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?
+
+- A. The source code, which is the complete and authoritative description of what the system actually does.
+- B. The evaluation suite, the criteria, the owner, and the routine for re-checking.
+- C. A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.
+- D. A list of the prompts used, so that the operating team can see exactly how the model is being driven.
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them.
 
 </details>
 

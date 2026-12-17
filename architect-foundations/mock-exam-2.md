@@ -106,12 +106,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. It uses too many tokens
 - D. It cannot return structured output
 
-**14.** Quality degrades steadily through a long agentic run. What is the most likely cause?
+**14.** An agent must answer a question about a repository of nine thousand files. Reading the tree into context is not possible. What does the design do instead?
 
-- A. The model version changed mid-run
-- B. Accumulated context has diluted the material that matters
-- C. The temperature is too low
-- D. The tools have become slower
+- A. Raise the context limit and read as much of the tree as fits
+- B. Search and read selectively, pulling in only the files a step actually needs and discarding them once their finding is recorded
+- C. Summarize every file once and keep all the summaries in context
+- D. Split the repository across nine agents
 
 **15.** A long-running agent session crosses a compaction boundary. Before it, the user had ruled out one vendor on legal grounds and capped the budget. After it, the agent recommends the excluded vendor and exceeds the cap, having retained the general shape of the task but not those two constraints. What must happen for state like this to survive compaction?
 
@@ -139,7 +139,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 | 11 | B | Tool Design & MCP Integration | Repeated wrong selection indicates the tools are not distinguishable from their descriptions, which is a design fault. Tool count (A) and implementation topology (C) are not faults, and payload size (D) is a separate problem |
 | 12 | A | Tool Design & MCP Integration | Destructive capability is bounded by the surrounding system, since a description is a request rather than a control. Extra parameters (C) and ordering (D) do not limit authority |
 | 13 | A | Tool Design & MCP Integration | A single unrestricted tool removes the ability to scope what the model may reach. Speed (B) and tokens (C) are secondary, and structured output (D) is achievable either way |
-| 14 | B | Context Management & Reliability | Progressive degradation over a long run is the signature of context accumulation. Versions do not change mid-run (A), low temperature (C) reduces variety rather than quality, and tool latency (D) does not affect correctness |
+| 14 | B | Context Management & Reliability | Exploration at this size is a retrieval problem: the agent reads what the current step needs and keeps the finding rather than the file |
 | 15 | C | Context Management & Reliability | Compaction is lossy, so persistence must be deliberate. Relying on recall (A) is unreliable, a larger window (B) only moves the boundary, and restarting (D) discards the work |
 
 ## Interpreting your score

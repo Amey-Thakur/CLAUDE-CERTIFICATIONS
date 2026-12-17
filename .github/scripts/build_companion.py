@@ -474,50 +474,52 @@ def practice_papers_page(label):
     bank = json.loads((ROOT / "question-bank.json").read_text(encoding="utf-8"))
     total = len(bank["questions"])
     mocks = sum(1 for q in bank["questions"] if q["source"].startswith("mock-"))
-    papers = sorted({meta["items"] for meta in bank["exams"].values()})
-    lengths = " or ".join(str(n) for n in papers)
+    lengths = " or ".join(str(n) for n in
+                          sorted({m["items"] for m in bank["exams"].values()}))
 
-    items = [
-        ("The simulator is the full paper, not a sample",
-         f"One sitting at the real item count, {lengths} items depending on the "
-         "exam, against a 120-minute deadline that a reload cannot reset. It "
-         "ends with a scaled score and a percent-correct breakdown by domain, "
-         "which is the shape of the report the real exam gives you."),
-        ("It is dealt to the published blueprint",
-         "Items are apportioned across the domains by their published weights, "
-         "then drawn within each domain and shuffled. A sitting therefore has "
-         "the real paper's shape as well as its length, which is what makes "
-         "the per-domain breakdown worth reading as study guidance."),
-        ("The mocks are drills, and they state their own pace",
-         f"Fifteen papers of fifteen items, {mocks} questions in all, three for "
-         "each certification. Each carries a time budget computed from its own "
-         "exam's pace rather than a round number, because 15 items is 26 "
-         "minutes on a 70-item paper and 30 on a 60-item one."),
-        ("Their mix is checked, not asserted",
-         "Every mock states how its composition compares with the blueprint, "
-         "and the build fails if any paper drifts more than one item in a "
-         "domain. One paper had published no question at all from the domain "
-         "worth 27% of its exam."),
-        ("None of it is exam content",
-         f"All {total} questions are written for this repository against the "
-         "published objectives. They rehearse the same decisions; they are not "
-         "the exam's items, and nobody should want them to be."),
+    matched = [
+        ("Length",
+         f"Your exam's own item count, {lengths} items, against the same "
+         "120-minute clock, with its unscored items simulated"),
+        ("Mix",
+         "Items apportioned across the domains by their published weights, so "
+         "the paper has the real one's shape as well as its length"),
+        ("Pace",
+         "Each mock's budget computed from its own exam: 26 minutes for 15 "
+         "items on a 70-item paper, 30 on a 60-item one"),
     ]
-    left = "".join(f'<p style="margin-bottom:3.5mm"><strong style="color:#1f1e1b">{h}.</strong> '
-                   f'<span class="muted">{b}</span></p>' for h, b in items[:3])
-    right = "".join(f'<p style="margin-bottom:3.5mm"><strong style="color:#1f1e1b">{h}.</strong> '
-                    f'<span class="muted">{b}</span></p>' for h, b in items[3:])
+    rows = "".join(
+        f'<tr><td style="width:26mm;padding:2.6mm 0;vertical-align:top">'
+        f'<strong style="color:#1f1e1b">{k}</strong></td>'
+        f'<td class="muted" style="padding:2.6mm 0 2.6mm 4mm">{v}</td></tr>'
+        for k, v in matched)
+
+    gets = [
+        ("A full sitting, not a sample",
+         "Ends with a scaled score and a percent-correct breakdown by domain, "
+         "the shape of report the real exam gives you."),
+        ("A breakdown worth acting on",
+         "Because the mix matches, its proportions are the ones the real score "
+         "report uses."),
+        (f"{mocks} mock questions, {total} in all",
+         "Three timed mocks per certification, each stating how its mix "
+         "compares with its blueprint."),
+        ("Original throughout",
+         "Every question carries a rationale for the right answer and for each "
+         "wrong one. None of it is exam content."),
+    ]
+    cards = "".join(
+        f'<p style="margin-bottom:3.2mm"><strong style="color:#1f1e1b">{h}.</strong> '
+        f'<span class="muted">{b}</span></p>' for h, b in gets)
+
     return page(f'''<h3>Practice that behaves like the exam</h3>
       <h1 style="font-size:25pt">Sitting a paper before you sit the paper</h1>
-      <p class="lead muted" style="max-width:220mm">A practice paper is only
-      useful if sitting it tells you what the real one will. Length, mix and
-      pace all have to match, and all three are checked by programs rather
-      than by intent.</p>
-      <div class="cols grow" style="margin-top:3mm;font-size:9.5pt">
-        <div class="col">{left}</div>
-        <div class="col">{right}</div>
-      </div>
-      <p class="muted" style="margin-top:2mm;font-size:9pt">The simulator, the
+      <p class="lead muted" style="max-width:220mm">Sitting one should tell you
+      what the real paper will. Three things are matched to the published exam
+      guides and checked on every build.</p>
+      <table class="blueprint" style="margin-top:1mm"><tbody>{rows}</tbody></table>
+      <div style="margin-top:4mm;font-size:9.5pt">{cards}</div>
+      <p class="muted" style="margin-top:1mm;font-size:9pt">The simulator, the
       practice engine and all fifteen mock exams are free and need no account,
       at {link(SITE, SITE_URL)}</p>''', label)
 

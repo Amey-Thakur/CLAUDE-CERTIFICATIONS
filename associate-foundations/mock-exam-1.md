@@ -4,7 +4,7 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 
 <!-- mock-conditions:start -->
 
-**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Flag anything you are unsure of and return to it. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. Answer every question, since unanswered items score zero. Flag anything you are unsure of and return to it. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
 
 <!-- mock-conditions:end -->
 
@@ -82,12 +82,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. A prompt injection attack
 - D. Omission, which requires reading the source rather than only reviewing the output
 
-**11.** Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?
+**11.** You need exact totals and a month-by-month variance from a 40,000-row sales export, and the figures will go into a board paper. Which approach fits?
 
-- A. Whether the new documents are diluting or contradicting the sources the answers should use
-- B. Whether the model changed
-- C. Whether colleagues are using different browsers
-- D. Whether the prompt should be longer
+- A. Paste a sample of the rows and ask for the totals
+- B. Upload the file and have the analysis run as executed code, so the arithmetic is computed rather than inferred
+- C. Ask for an estimate and note that it is approximate
+- D. Split the file into ten prompts and add the answers up
 
 **12.** Someone is deciding which of four tasks justifies setting up a Project with persistent instructions and knowledge rather than using a one-off chat. The four are looking up a synonym, checking a single fact, rewriting one email, and producing a monthly report. For which is a Project clearly the better choice?
 
@@ -96,12 +96,12 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 - C. Checking a single fact, where attached knowledge gives the answer a source that can be pointed to afterwards.
 - D. Rewriting one email, where instructions about tone would save describing the house style over again each time.
 
-**13.** A support team sends Claude-assisted replies to customers. One recent reply stated a warranty period that was wrong, read perfectly well, and was sent after a quick check of its tone. The team wants a practice that would have caught it before it went out. Which best reduces the risk of sharing an inaccurate output with a customer?
+**13.** A Project used by the whole department is to be given the team's shared drive as a knowledge source. That drive also holds individual performance reviews. What should happen before the connection is made?
 
-- A. Reading the output for tone before sending, so that anything reading oddly is caught and looked at a second time.
-- B. Sending it with a note that AI assisted in the drafting, so the customer knows what weight to give it.
-- C. Verifying the claims that would cause harm if wrong, then having a second person review anything customer-facing.
-- D. Using the largest available model, which is wrong less often on factual questions of the kind customers ask.
+- A. Connect it and instruct Claude in the Project not to refer to performance reviews
+- B. Narrow the connection to the folders the work needs, because everyone who can use the Project can reach whatever it is connected to
+- C. Connect it and rely on members not asking about reviews
+- D. Connect it, then remove any review that appears in an answer
 
 **14.** You want Claude to help redesign a slow approval process rather than just speed up its current steps. Which prompt direction fits that goal?
 
@@ -133,9 +133,9 @@ A timed practice exam in the official style. Unlike the [practice questions](pra
 | 8 | B | Workflow Design and Integration | The valued skill is a realistic division of labor with a review step, not a yes or a no |
 | 9 | C | Configuration and Knowledge Management | Durable, shared conventions belong in instructions; per-message specifics belong in the prompt |
 | 10 | D | Output Evaluation and Quality Control | Omission is as damaging as fabrication and is only visible if you read the source, not just the output |
-| 11 | A | Configuration and Knowledge Management | Diagnose the change that coincided with the regression before rewriting anything |
+| 11 | B | Capability, Model, and Context Selection | Exact arithmetic over a large file is what code execution is for; reading rows and inferring totals is the one thing a language model should not be trusted to do here |
 | 12 | B | Workflow Design and Integration | Repeated work with stable context and structure is exactly what Projects are for |
-| 13 | C | Output Evaluation and Quality Control | Verification of consequential claims plus human review for customer-facing material. Model size is not a control |
+| 13 | B | Responsible Use, Data Protection, and Governance | A knowledge source is reachable by every member of the Project, so the control is what you connect, not what you ask the model to avoid |
 | 14 | D | Workflow Design and Integration | Process redesign requires giving Claude the current steps, the pain points, and asking for alternatives with tradeoffs |
 | 15 | A | Responsible Use, Data Protection, and Governance | System integrations belong to the Developer and Architect scope; recognizing that boundary is an Associate competency |
 
