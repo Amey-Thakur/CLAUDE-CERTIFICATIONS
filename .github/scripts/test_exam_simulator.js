@@ -317,6 +317,57 @@ const check = (name, cond, detail) => {
         dealt.items.filter(i => i.unscored).length === 10,
         `got ${dealt.items.filter(i => i.unscored).length}`);
 
+  console.log("\n6. Every paper is dealt to the published blueprint");
+  // The draw used to shuffle the whole pool and take the first N, which deals
+  // the pool's proportions rather than the blueprint's. This deals a real
+  // paper for each exam and counts it domain by domain against the share
+  // published with the bank. An exam whose pool cannot fill a domain's share
+  // would be topped up from the rest, so a drift here is either a content gap
+  // or a regression in dealPaper.
+  for (const slug of Object.keys(BANK.exams)) {
+    const want = BANK.exams[slug].domains;
+    if (!want || !want.length) { check(`${slug} publishes a blueprint`, false); continue; }
+
+    delete store["claude-cert-exam-v2"];
+    NOW = Date.UTC(2026, 11, 7) + 86400000;        // post-revision, the live paper
+    PERF = 0;
+    const r = run();
+    await settle();
+
+    const pick = r.nodes().find(n => n.tagName === "select");
+    if (!pick) { check(`${slug}: the picker exists`, false); continue; }
+    pick.value = slug;
+    if (pick._h.change) pick._h.change({});
+    await settle();
+
+    r.nodes().filter(n => n.type === "checkbox").forEach(b => {
+      b.checked = true; if (b._h.change) b._h.change({});
+    });
+    const ci = named(r.nodes(), "Check in");
+    if (!ci) { check(`${slug}: check-in is reachable`, false); continue; }
+    ci.click();
+    await settle();
+    tickAll(r.nodes());
+    named(r.nodes(), "I accept. Start the exam").click();
+    await settle();
+
+    const paper = JSON.parse(store["claude-cert-exam-v2"]);
+    const domainOf = {};
+    BANK.questions.forEach(q => { domainOf[q.id] = q.domain; });
+    const got = {};
+    paper.items.forEach(i => {
+      const d = domainOf[i.id];
+      got[d] = (got[d] || 0) + 1;
+    });
+
+    const drift = want.reduce((n, d) => n + Math.abs((got[d.name] || 0) - d.onPaper), 0);
+    const detail = want.map(d => `${d.name.split(" ")[0]} ${got[d.name] || 0}/${d.onPaper}`).join(", ");
+    check(`${slug}: dealt to the blueprint`, drift === 0, detail);
+    check(`${slug}: and to the published length`,
+          paper.items.length === BANK.exams[slug].items,
+          `got ${paper.items.length}, want ${BANK.exams[slug].items}`);
+  }
+
   console.log(fails ? `\n${fails} failure(s)` : "\nall checks passed");
   process.exit(fails ? 1 : 0);
 })();

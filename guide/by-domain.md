@@ -13,12 +13,12 @@ CCAO-F, 70 items, 60 scored. [Study guide](../associate-foundations/README.md) �
 | Domain | Weight | Questions here | Study notes |
 | --- | :---: | :---: | --- |
 | Output Evaluation and Quality Control | 20% | 20 | [That section](../associate-foundations/notes.md#output-evaluation-and-quality-control-20) |
-| Workflow Design and Integration | 18% | 14 | [That section](../associate-foundations/notes.md#workflow-design-and-integration-18) |
-| Responsible Use, Data Protection, and Governance | 17% | 14 | [That section](../associate-foundations/notes.md#responsible-use-data-protection-and-governance-17) |
-| Task Definition and Prompting | 15% | 12 | [That section](../associate-foundations/notes.md#task-definition-and-prompting-15) |
-| Capability, Model, and Context Selection | 15% | 10 | [That section](../associate-foundations/notes.md#capability-model-and-context-selection-15) |
+| Workflow Design and Integration | 18% | 17 | [That section](../associate-foundations/notes.md#workflow-design-and-integration-18) |
+| Responsible Use, Data Protection, and Governance | 17% | 16 | [That section](../associate-foundations/notes.md#responsible-use-data-protection-and-governance-17) |
+| Task Definition and Prompting | 15% | 15 | [That section](../associate-foundations/notes.md#task-definition-and-prompting-15) |
+| Capability, Model, and Context Selection | 15% | 13 | [That section](../associate-foundations/notes.md#capability-model-and-context-selection-15) |
 | Configuration and Knowledge Management | 15% | 13 | [That section](../associate-foundations/notes.md#configuration-and-knowledge-management-15) |
-| **Total** | **100%** | **83** | |
+| **Total** | **100%** | **94** | |
 
 ## Developer – Foundations
 
@@ -27,14 +27,14 @@ CCDV-F, 70 items, 60 scored. [Study guide](../developer-foundations/README.md) �
 | Domain | Weight | Questions here | Study notes |
 | --- | :---: | :---: | --- |
 | Applications and Integration | 20% | 24 | [That section](../developer-foundations/notes.md#applications-and-integration-20) |
-| Agents and Workflows | 17% | 13 | [That section](../developer-foundations/notes.md#agents-and-workflows-17) |
-| Prompt and Context Engineering | 15% | 11 | [That section](../developer-foundations/notes.md#prompt-and-context-engineering-15) |
+| Agents and Workflows | 17% | 16 | [That section](../developer-foundations/notes.md#agents-and-workflows-17) |
+| Prompt and Context Engineering | 15% | 13 | [That section](../developer-foundations/notes.md#prompt-and-context-engineering-15) |
 | Model Selection and Optimization | 12% | 11 | [That section](../developer-foundations/notes.md#model-selection-and-optimization-12) |
-| Eval, Testing, and Debugging | 10% | 8 | [That section](../developer-foundations/notes.md#eval-testing-and-debugging-10) |
-| Tools and MCP | 10% | 8 | [That section](../developer-foundations/notes.md#tools-and-mcp-10) |
-| Claude Code | 8% | 6 | [That section](../developer-foundations/notes.md#claude-code-8) |
-| Security and Safety | 8% | 7 | [That section](../developer-foundations/notes.md#security-and-safety-8) |
-| **Total** | **100%** | **88** | |
+| Eval, Testing, and Debugging | 10% | 10 | [That section](../developer-foundations/notes.md#eval-testing-and-debugging-10) |
+| Tools and MCP | 10% | 10 | [That section](../developer-foundations/notes.md#tools-and-mcp-10) |
+| Claude Code | 8% | 10 | [That section](../developer-foundations/notes.md#claude-code-8) |
+| Security and Safety | 8% | 8 | [That section](../developer-foundations/notes.md#security-and-safety-8) |
+| **Total** | **100%** | **102** | |
 
 ## Developer – Professional
 
@@ -42,15 +42,15 @@ CCDV-P, 70 items, 60 scored. [Study guide](../developer-professional/README.md) 
 
 | Domain | Weight | Questions here | Study notes |
 | --- | :---: | :---: | --- |
-| Production Integration, Reliability, and Knowledge Grounding | 20% | 12 | [Study notes](../developer-professional/notes.md) |
-| Advanced Agent Architecture and Orchestration | 17% | 10 | [Study notes](../developer-professional/notes.md) |
-| Observability and Production Monitoring | 12% | 8 | [Study notes](../developer-professional/notes.md) |
-| Evaluation Engineering and Quality Assurance | 12% | 10 | [Study notes](../developer-professional/notes.md) |
-| Runtime Guardrails and Production Security | 11% | 8 | [Study notes](../developer-professional/notes.md) |
-| Advanced Debugging and Incident Response | 10% | 7 | [Study notes](../developer-professional/notes.md) |
-| Agent Fleet Operations for Software Delivery | 10% | 7 | [Study notes](../developer-professional/notes.md) |
+| Production Integration, Reliability, and Knowledge Grounding | 20% | 20 | [Study notes](../developer-professional/notes.md) |
+| Advanced Agent Architecture and Orchestration | 17% | 17 | [Study notes](../developer-professional/notes.md) |
+| Observability and Production Monitoring | 12% | 11 | [Study notes](../developer-professional/notes.md) |
+| Evaluation Engineering and Quality Assurance | 12% | 11 | [Study notes](../developer-professional/notes.md) |
+| Runtime Guardrails and Production Security | 11% | 11 | [Study notes](../developer-professional/notes.md) |
+| Advanced Debugging and Incident Response | 10% | 10 | [Study notes](../developer-professional/notes.md) |
+| Agent Fleet Operations for Software Delivery | 10% | 10 | [Study notes](../developer-professional/notes.md) |
 | Cost and Latency Optimization at Scale | 8% | 8 | [Study notes](../developer-professional/notes.md) |
-| **Total** | **100%** | **70** | |
+| **Total** | **100%** | **98** | |
 
 The notes for this paper are not arranged by domain. They are arranged around the distinctions the objectives keep returning to, which cut across several domains at once.
 
@@ -60,12 +60,12 @@ CCAR-F, 60 items. [Study guide](../architect-foundations/README.md) · [Study no
 
 | Domain | Weight | Questions here | Study notes |
 | --- | :---: | :---: | --- |
-| Agentic Architecture & Orchestration | 27% | 24 | [Study notes](../architect-foundations/notes.md) |
+| Agentic Architecture & Orchestration | 27% | 28 | [Study notes](../architect-foundations/notes.md) |
 | Claude Code Configuration & Workflows | 20% | 17 | [Study notes](../architect-foundations/notes.md) |
 | Prompt Engineering & Structured Output | 20% | 16 | [Study notes](../architect-foundations/notes.md) |
-| Tool Design & MCP Integration | 18% | 14 | [Study notes](../architect-foundations/notes.md) |
+| Tool Design & MCP Integration | 18% | 16 | [Study notes](../architect-foundations/notes.md) |
 | Context Management & Reliability | 15% | 17 | [Study notes](../architect-foundations/notes.md) |
-| **Total** | **100%** | **88** | |
+| **Total** | **100%** | **94** | |
 
 The notes for this paper are not arranged by domain. Architect – Foundations is examined through six published production scenarios, and its notes follow those instead.
 
@@ -75,14 +75,14 @@ CCAR-P, 70 items, 60 scored. [Study guide](../architect-professional/README.md) 
 
 | Domain | Weight | Questions here | Study notes |
 | --- | :---: | :---: | --- |
-| Integration | 21% | 17 | [That section](../architect-professional/notes.md#integration-21) |
-| Solution Design and Architecture | 18% | 13 | [That section](../architect-professional/notes.md#solution-design-and-architecture-18) |
-| Evaluation, Testing, and Optimization | 17% | 13 | [That section](../architect-professional/notes.md#evaluation-testing-and-optimization-17) |
-| Governance, Safety, and Risk Management | 16% | 11 | [That section](../architect-professional/notes.md#governance-safety-and-risk-management-16) |
-| Claude Models, Prompting, and Context Engineering | 13% | 8 | [That section](../architect-professional/notes.md#claude-models-prompting-and-context-engineering-13) |
+| Integration | 21% | 20 | [That section](../architect-professional/notes.md#integration-21) |
+| Solution Design and Architecture | 18% | 17 | [That section](../architect-professional/notes.md#solution-design-and-architecture-18) |
+| Evaluation, Testing, and Optimization | 17% | 16 | [That section](../architect-professional/notes.md#evaluation-testing-and-optimization-17) |
+| Governance, Safety, and Risk Management | 16% | 15 | [That section](../architect-professional/notes.md#governance-safety-and-risk-management-16) |
+| Claude Models, Prompting, and Context Engineering | 13% | 12 | [That section](../architect-professional/notes.md#claude-models-prompting-and-context-engineering-13) |
 | Developer Productivity and Operational Enablement | 8% | 8 | [That section](../architect-professional/notes.md#developer-productivity-and-operational-enablement-8) |
 | Stakeholder Communication and Lifecycle Management | 7% | 10 | [That section](../architect-professional/notes.md#stakeholder-communication-and-lifecycle-management-7) |
-| **Total** | **100%** | **80** | |
+| **Total** | **100%** | **98** | |
 
 ## How to use this after a mock exam
 

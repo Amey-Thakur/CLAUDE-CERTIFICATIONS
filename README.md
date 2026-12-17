@@ -102,14 +102,40 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 - [Study strategy](guide/study-strategy.md), for a working plan rather than a reading list
 - [The five exams compared](guide/exam-comparison.md), every figure for all five papers side by side
 - [The 29 official courses](guide/courses.md), with [per-course notes](guide/course-notes.md) and [official resources](guide/resources.md)
-- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 409 original questions
-- [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, a 120-minute countdown, flag and review, and a score report with a scaled score and percent correct by domain
+- [The practice engine](guide/quiz.md): shuffled, timed and scored, drawn from 486 original questions
+- [The exam simulator](guide/exam-simulator.md): one full-length sitting at the real item count, dealt to the published blueprint domain by domain, with a 120-minute countdown, flag and review, and a score report with a scaled score and a per-domain breakdown
 
 <a href=".github/assets/exam-simulator-report.png" title="View the sample score report at full size"><img src=".github/assets/exam-simulator-report.png" alt="Sample score report from the Claude certification exam simulator: 56 of 60 scored items correct on Developer Foundations, a scaled score of 940 against the 720 pass line, with correct over asked and percent correct for each of the eight domains, weakest first" width="100%"></a>
 
 - [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 
 - [Study by domain](guide/by-domain.md): every domain of every paper, its weight, how many questions here are written against it, and where its notes are
+
+### What makes these papers worth sitting
+
+A practice paper is only useful if sitting it tells you what the real one
+will. Three things here are held to the published guides by programs rather
+than by intent, and each was wrong before the program existed:
+
+- **The mix.** The simulator deals every paper to the blueprint, domain by
+  domain, using largest-remainder apportionment over the published weights.
+  It used to shuffle the whole bank and take the first N, which deals the
+  bank's proportions instead: Architect - Foundations publishes 27% for its
+  heaviest domain and single sittings dealt it anywhere from 10 to 22 items
+  of 60. The length was right and the shape was not.
+- **The pace.** Each mock states a time budget computed from its own paper's
+  item count. All fifteen used to say 30 minutes, which is the real pace of
+  one paper only. The other four are 70 items in the same 120 minutes, so
+  twelve of the fifteen trained a pace that runs about twenty minutes over
+  on the day.
+- **The per-domain report.** The breakdown the simulator gives you is only
+  study guidance if its proportions are the ones the real score report will
+  use. That now holds by construction.
+
+Each mock states its own composition against the blueprint, and the build
+fails if any paper drifts more than one item in a domain, or if the bank
+cannot fill a domain's share. The guards were proved by breaking what they
+read, not by reasoning about them.
 
 ### 3. Book and sit
 

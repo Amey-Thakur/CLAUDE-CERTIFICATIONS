@@ -77,7 +77,12 @@ jobs:
             guide/by-domain.md ja/README.md \
             associate-foundations/README.md developer-foundations/README.md \
             developer-professional/README.md architect-foundations/README.md \
-            architect-professional/README.md
+            architect-professional/README.md \
+            associate-foundations/mock-exam-*.md \
+            developer-foundations/mock-exam-*.md \
+            developer-professional/mock-exam-*.md \
+            architect-foundations/mock-exam-*.md \
+            architect-professional/mock-exam-*.md
       # The same badges are shown in three galleries. They are written from one
       # list rather than kept in step by hand, which is what let a badge be
       # added to two of the three and missed in the other.

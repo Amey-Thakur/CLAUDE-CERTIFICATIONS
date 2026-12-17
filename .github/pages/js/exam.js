@@ -725,6 +725,52 @@
     mount.appendChild(card);
   }
 
+  /* ------------------------------------------------------------ the paper */
+  /* The draw was shuffle the whole pool and take the first N, which deals the
+     pool's proportions and not the blueprint's. Measured on the bank before
+     this changed: Architect - Foundations publishes 27% for its heaviest
+     domain and single sittings dealt it anywhere from 10 to 22 items of 60,
+     and Developer - Foundations over-weighted one domain by five items every
+     time. The length was right and the shape was not, on a page whose whole
+     claim is that it matches the real paper, and the per-domain breakdown on
+     the score report is only usable as study guidance if the proportions are
+     the ones the real report will use.
+
+     The share per domain is computed in build_question_bank.py and published
+     with the bank, so the page and the checks read one source. */
+  function dealPaper(slug, pool, items) {
+    var blueprint = BANK.exams[slug] && BANK.exams[slug].domains;
+    if (!blueprint || !blueprint.length) return shuffle(pool.slice()).slice(0, items);
+
+    var byDomain = {};
+    pool.forEach(function (q) {
+      (byDomain[q.domain] = byDomain[q.domain] || []).push(q);
+    });
+
+    var picked = [], missing = 0;
+    blueprint.forEach(function (d) {
+      var available = shuffle((byDomain[d.name] || []).slice());
+      var want = d.onPaper;
+      if (available.length < want) missing += want - available.length;
+      picked = picked.concat(available.slice(0, want));
+    });
+
+    /* A bank that cannot fill a domain's share is a content gap, not a reason
+       to deal a short paper: top up from whatever is left so the candidate
+       still sits the right number of items. check_question_domains.py fails
+       the build when this happens, so it should not reach a reader. */
+    if (missing > 0 || picked.length < items) {
+      var taken = {};
+      picked.forEach(function (q) { taken[q.id] = true; });
+      shuffle(pool.filter(function (q) { return !taken[q.id]; }))
+        .slice(0, items - picked.length)
+        .forEach(function (q) { picked.push(q); });
+    }
+
+    /* Dealt by domain, sat in a mixed order, as the real paper is. */
+    return shuffle(picked).slice(0, items);
+  }
+
   /* ------------------------------------------------------------- agreement */
   /* The real appointment spends time here before the exam clock starts, which
      is why seat time exceeds testing time. Modeled rather than skipped. */
@@ -732,7 +778,7 @@
   function startAgreement(slug, who, useCam) {
     var e = EXAMS[slug];
     var pool = BANK.questions.filter(function (q) { return q.exam === slug; });
-    var picked = shuffle(pool.slice()).slice(0, e.items);
+    var picked = dealPaper(slug, pool, e.items);
 
     var unscored = {};
     if (e.scored < e.items) {

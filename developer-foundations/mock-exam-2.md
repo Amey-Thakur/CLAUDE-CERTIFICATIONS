@@ -2,10 +2,14 @@
 
 A second timed practice exam in the official style, with fifteen questions that appear nowhere else in this repository. Take it after [mock exam 1](mock-exam-1.md) and the [practice questions](practice-questions.md), when you want a fresh measure rather than a review. Original questions written against the public [blueprint](README.md#skills-measured); not items from the live exam, which is covered by a non-disclosure agreement.
 
-**How to take it.** 15 questions, 30 minutes, closed book: no notes, no documentation, no Claude. Several questions turn on cost and latency trade-offs, which carry real weight on this paper. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
-
 > [!TIP]
 > Stuck on a question afterwards? The [prompts for studying with Claude](../guide/prompts.md) include one for working through a question you got wrong, and one for drilling a whole domain.
+
+<!-- mock-conditions:start -->
+
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+
+<!-- mock-conditions:end -->
 
 ---
 
@@ -39,12 +43,12 @@ A second timed practice exam in the official style, with fifteen questions that 
 - C. Summarize the JSON with a second model call
 - D. Call the tool less frequently
 
-**5.** An integration logs four kinds of failure: an invalid parameter, a rate limit response, a transient server error, and one answer a reviewer disagreed with. The team is deciding which of them the client should retry by itself. Which condition warrants a retry with backoff rather than surfacing an error?
+**5.** A monorepo's backend and frontend follow different conventions, and a root CLAUDE.md states the backend's. Frontend work keeps picking up backend conventions. What is the correct fix?
 
-- A. The request contained an invalid parameter, which the service will reject the same way on every attempt made.
-- B. The service returned a rate limit or a transient server error, which a later attempt can reasonably be expected to succeed on.
-- C. The model returned an answer the reviewer disagrees with, which a second attempt might well improve upon.
-- D. The response exceeded the length the caller expected, which suggests the model misread what was being asked of it.
+- A. Repeat the frontend conventions at the end of the root file, since later instructions win
+- B. Place a CLAUDE.md in each subdirectory, so the nearer file applies to work in that tree
+- C. Ask each engineer to state the conventions in the prompt
+- D. Remove the root file and rely on the model inferring conventions from the code
 
 **6.** A workload runs nightly over 50,000 records with no interactive requirement. Which choice reduces cost most?
 
@@ -126,7 +130,7 @@ A second timed practice exam in the official style, with fifteen questions that 
 | 2 | A | Applications and Integration | Decoupling acceptance from completion satisfies the latency contract without degrading the answer. Truncation (B) and a minimal model (C) sacrifice the result, and the timeout (D) is the stated constraint |
 | 3 | D | Applications and Integration | That stop reason reports that generation hit the output ceiling. An oversized input (A) fails before generation, and neither a malformed request (B) nor a refusal (C) produces this reason |
 | 4 | B | Applications and Integration | Tools should return what the task requires, which preserves context for reasoning. A larger window (A) delays the problem, a second call (C) adds cost and failure surface, and calling less often (D) does not change the payload |
-| 5 | B | Applications and Integration | Rate limits and transient server errors are the recoverable class. An invalid parameter (A) will fail identically, and disagreement (C) or length (D) are not transport failures |
+| 5 | B | Claude Code | The hierarchy resolves by proximity, so conventions that differ per tree belong in that tree's own file |
 | 6 | D | Model Selection and Optimization | Large, uniform, latency-tolerant work is exactly the batch case, and it is materially cheaper. Streaming (A) serves interactive use, the largest model (B) raises cost, and concurrency (C) does not change unit price |
 | 7 | A | Model Selection and Optimization | Where the requirement is met, the cheaper option is correct, and changing inputs are handled by re-evaluating. Insurance against hypothetical change (B), alternation (C), and recency (D) all spend without benefit |
 | 8 | C | Model Selection and Optimization | Multi-step reasoning under interacting constraints is where capability differences show. A small model (A) and splitting (B) both fragment the reasoning, and prompt length (D) does not add capability |

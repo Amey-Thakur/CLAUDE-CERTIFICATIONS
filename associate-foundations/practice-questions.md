@@ -1,6 +1,6 @@
 # Practice questions: Associate – Foundations
 
-Thirty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style: scenario-based, one best answer, distractors that fail the stated constraint. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Forty-nine original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style: scenario-based, one best answer, distractors that fail the stated constraint. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 **1. Output Evaluation and Quality Control.** Claude summarizes a vendor contract for you and states that the termination clause requires 60 days' notice, citing section 14.2. You are about to send the summary to your legal team. What should you do first?
 
@@ -493,6 +493,149 @@ Thirty-five original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **B.** The policy said the right thing and two people did not know it reached their drafts, which is a failure of communication rather than of drafting, and rewriting the text (A) does not reach anyone who had not read it. The distinction matters because the two call for different work: a policy gap is closed by changing the rule, a training gap by making the rule known where the decision is made. Dropping the requirement (C) treats a compliance rate as evidence the control is unnecessary. Misconduct (D) does not fit people acting on an understanding nobody corrected.
+
+</details>
+
+**39. Workflow Design and Integration.** A workflow drafts supplier letters and sends them automatically. Most are fine; a few each month are wrong in ways the recipient notices. The team wants to keep the automation. Where does a check belong?
+
+- A. After sending, reviewing a sample each week
+- B. Before sending, on the cases the workflow can identify as unusual, with the rest going straight out
+- C. Before sending, on every letter
+- D. In the prompt, instructing Claude to be careful with unusual cases
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The value of the automation is that routine work does not wait for a person, and the risk sits in the minority of cases that differ. Routing only those for review keeps the speed and puts attention where the errors are. A weekly sample (A) finds mistakes after the recipient has them. Reviewing everything (C) removes the benefit the team wants to keep. An instruction (D) asks the model to police the failure it is having.
+
+</details>
+
+**40. Workflow Design and Integration.** A manager claims a new Claude-assisted process saves the team a day a week. Nobody measured the old process. What should be done before the claim is repeated?
+
+- A. Survey the team on how much time they feel they save
+- B. Establish what the task actually took and what it takes now, on comparable work, before stating a saving
+- C. Count the number of Claude requests the team makes
+- D. Compare the output quality before and after
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A saving is a difference, and without a measured starting point there is no difference to report, only an impression. Measuring comparable work on both sides is what turns the claim into something that survives a question from finance. A survey (A) records impressions, which are systematically generous about new tools. Request volume (C) measures usage. Quality (D) matters and is a different claim.
+
+</details>
+
+**41. Workflow Design and Integration.** The documents feeding a workflow arrive from six teams in six formats, and the step that reads them fails unpredictably. What is the most effective place to intervene?
+
+- A. Make the prompt more tolerant of variation
+- B. Normalize the input to a known shape before the model sees it, and reject what cannot be normalized
+- C. Retry the step when it fails
+- D. Use a more capable model for that step
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The instability comes from the inputs, so the cheapest reliable fix is upstream: convert to one shape and fail loudly on what does not convert, so the failure is visible and attributable instead of random. A more tolerant prompt (A) absorbs some variation and hides the rest as quiet errors. A retry (C) repeats the same input. A better model (D) raises the cost of coping with a problem that should not reach it.
+
+</details>
+
+**42. Responsible Use, Data Protection, and Governance.** Your team keeps every Claude-assisted draft and the prompt behind it, indefinitely, "in case we need it". What should the governance position be?
+
+- A. Keep everything, since storage is cheap
+- B. Retain for a defined period tied to why the record is needed, then dispose of it, and say so in the policy
+- C. Keep only the final approved output
+- D. Keep prompts but not outputs
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Retention is a decision that has to be justified by a purpose and bounded by it, because material kept without a reason is material to be disclosed, breached or misread later. Keeping everything (A) treats a liability as free. Keeping only the final output (C) loses the provenance that review depends on. Keeping prompts alone (D) retains the customer data in the input and discards the record of what was produced from it.
+
+</details>
+
+**43. Responsible Use, Data Protection, and Governance.** A Claude-assisted analysis contains a material error and is acted on. Leadership asks who is accountable. What is the correct answer in a well-governed process?
+
+- A. The tool, since the error originated in the model
+- B. The named person who reviewed and approved the output for use
+- C. The team that wrote the prompt
+- D. Nobody, because the process was followed
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Accountability attaches to the human decision to rely on the work, which is why review must be by a named person rather than a step. Blaming the tool (A) is not available to an organization that chose to use it. The prompt authors (C) built the instrument. "The process was followed" (D) describes a process that permits an unaccountable output, which is the finding rather than the defense.
+
+</details>
+
+**44. Task Definition and Prompting.** You need output in an unusual format and your careful description of it keeps producing near misses. What usually works better?
+
+- A. Describing the format in more detail
+- B. Showing a short, complete example of the output you want
+- C. Asking the model to confirm it understands the format first
+- D. Breaking the format description into numbered rules
+
+<details><summary>Answer and rationale</summary>
+
+**B.** An example settles in one glance the things prose keeps leaving ambiguous: spacing, ordering, how an empty field looks, how far a heading nests. More description (A) and more rules (D) add length to a specification the model is already interpreting slightly differently. Asking for confirmation (C) produces agreement rather than compliance.
+
+</details>
+
+**45. Task Definition and Prompting.** A prompt asks Claude to summarize a report and, in the same instruction, to identify commercial risks in it. The summaries are good and the risks are thin. What should you try?
+
+- A. Emphasize the risk instruction
+- B. Split it into two prompts, each with one job, and combine the results
+- C. Ask for the risks first and the summary second
+- D. Provide more context about the business
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Two tasks of different kinds in one request compete, and the one that is easier to satisfy tends to win. Separating them gives each the whole of the model's attention and makes each independently checkable. Emphasis (A) shifts the balance without removing the competition. Reordering (C) may help slightly and leaves the structure intact. More context (D) helps a model that lacks information, not one that is dividing effort.
+
+</details>
+
+**46. Task Definition and Prompting.** A prompt extracts five fields from supplier documents. When a document genuinely lacks a field, the output contains a plausible value. What belongs in the prompt?
+
+- A. A warning not to make things up
+- B. An explicit instruction for the missing case, naming what to output when a field is absent
+- C. A request to flag low confidence
+- D. A larger model
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The prompt as written asks for five fields and does not say what a missing one looks like, so the model supplies something that fits. Defining the absent case, and the exact token to use for it, makes "not present" a valid answer rather than a failure to comply. A warning (A) is general where the problem is specific. A confidence flag (C) adds a signal that still accompanies an invented value. A larger model (D) invents more convincingly.
+
+</details>
+
+**47. Capability, Model, and Context Selection.** You need an answer about one clause in a 300-page contract, and you have the file. What is the better approach?
+
+- A. Paste the whole contract into the prompt
+- B. Locate the relevant sections and provide those, with enough surrounding text to keep them meaningful
+- C. Summarize the contract first, then ask about the clause
+- D. Ask the question without the document
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A focused question is answered best by focused evidence: the relevant passages plus their context fit comfortably, cost little, and leave no room for the model to be distracted by 299 irrelevant pages. The whole document (A) works and spends heavily on every unrelated question. Summarizing first (C) answers from a summary that was never built to preserve this clause. Asking without it (D) invites a general answer about contracts of this kind.
+
+</details>
+
+**48. Capability, Model, and Context Selection.** Four colleagues each maintain their own version of the same instructions for a recurring task, and the outputs differ noticeably between them. What is the appropriate fix?
+
+- A. Ask everyone to use the best-performing version
+- B. Keep one shared, versioned set of instructions that the task always uses, and change it in one place
+- C. Train everyone on prompt writing
+- D. Have each person review the others' prompts
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Divergent outputs from the same nominal task are a configuration problem, and the fix is a single definition the work actually draws on, so an improvement reaches everyone and a regression is found once. Adopting the best version today (A) leaves four copies that drift again by next quarter. Training (C) raises the floor without unifying anything. Peer review (D) is four people maintaining four prompts more carefully.
+
+</details>
+
+**49. Capability, Model, and Context Selection.** A task asks Claude to work through a multi-step comparison before answering, and accuracy matters more than speed. Another asks it to reformat a list. What distinguishes how you should approach them?
+
+- A. Both should be given as much reasoning room as possible
+- B. The comparison benefits from room to reason; the reformatting does not, and giving it the same treatment buys nothing but time and cost
+- C. Both should be kept as short as possible
+- D. The reformatting should use the more capable model to avoid mistakes
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Deliberation pays where there are steps that can go wrong and intermediate conclusions to get right. A mechanical transformation has neither, so additional reasoning adds latency and expense without changing the answer. Treating both generously (A) or both minimally (C) applies one setting to two different problems. Reaching for more capability on the reformatting (D) is the same mistake in a different currency.
 
 </details>
 

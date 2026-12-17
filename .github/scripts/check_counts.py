@@ -47,8 +47,10 @@ SKIP_FILES = {"CHANGELOG.md"}
 #: of the certificates paragraph went on saying "twenty-eight courses" after
 #: the catalog reached twenty-nine: nothing was looking at the spelled form.
 _ONES = "one two three four five six seven eight nine".split()
-WORD_NUMS = {"twenty": 20, "thirty": 30, "forty": 40}
-for _tens, _base in (("twenty", 20), ("thirty", 30)):
+_TENS = (("twenty", 20), ("thirty", 30), ("forty", 40), ("fifty", 50),
+         ("sixty", 60), ("seventy", 70), ("eighty", 80), ("ninety", 90))
+WORD_NUMS = {_word: _base for _word, _base in _TENS}
+for _tens, _base in _TENS:
     for _i, _word in enumerate(_ONES, 1):
         WORD_NUMS[f"{_tens}-{_word}"] = _base + _i
 SPELLED = "|".join(sorted(WORD_NUMS, key=len, reverse=True))
@@ -132,6 +134,38 @@ def counts():
                           if "not yet taken" not in r[-1].lower())
 
 
+def per_page_problems():
+    """Each practice page's own count, against the questions it holds.
+
+    The patterns above compare every count they find to one repository-wide
+    total, which is right for the bank and wrong for a page that states its
+    own. So a page saying "Fifty-five original practice questions" while
+    holding fifty-seven matched nothing: the phrase it used was the bank's
+    phrase, and the spelled vocabulary stopped at forty in any case. Three
+    pages were understating themselves when this was written.
+    """
+    spelled = (r"(?:Twenty|Thirty|Forty|Fifty|Sixty|Seventy|Eighty|Ninety)"
+               r"(?:-(?:one|two|three|four|five|six|seven|eight|nine))?")
+    out = []
+    for path in sorted(ROOT.glob("*/practice-questions.md")):
+        text = path.read_text(encoding="utf-8")
+        held = len(re.findall(r"^\*\*(\d+)\.", text, re.M))
+        m = re.search(rf"\b({spelled}|\d+)\s+original\s+practice\s+questions",
+                      text)
+        if not m:
+            out.append(f"{path.relative_to(ROOT)}: states no count of its own")
+            continue
+        said = as_int(m.group(1))
+        if said != held:
+            out.append(f"{path.relative_to(ROOT)}: says {m.group(1)} "
+                       f"({said}), holds {held}")
+        numbers = [int(n) for n in re.findall(r"^\*\*(\d+)\.", text, re.M)]
+        if numbers != list(range(1, len(numbers) + 1)):
+            out.append(f"{path.relative_to(ROOT)}: question numbers are not "
+                       f"1 to {len(numbers)} in order")
+    return out
+
+
 def main():
     published, taken = counts()
     n_questions = question_total()
@@ -188,6 +222,15 @@ def main():
                     frag = " ".join(m.group(0).split())
                     problems.append((path.relative_to(ROOT), line_no, got,
                                      want[key], desc, frag))
+
+    page_problems = per_page_problems()
+    if page_problems:
+        print(f"\n  {len(page_problems)} practice-page count problem(s):")
+        for line in page_problems:
+            print(f"    {line}")
+        return 1
+    print(f"  {len(list(ROOT.glob('*/practice-questions.md')))} practice pages "
+          "state a count that matches what they hold")
 
     if problems:
         print(f"\n  {len(problems)} course-count problem(s):")

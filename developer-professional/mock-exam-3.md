@@ -2,7 +2,11 @@
 
 The third timed practice exam, with no questions shared with [mock exam 1](mock-exam-1.md) or [mock exam 2](mock-exam-2.md). Domains are hidden and the answers sit at the end. Original questions written against the public [blueprint](README.md#skills-measured); not items from the live exam, which is covered by a non-disclosure agreement.
 
-**How to take it.** 15 questions, 30 minutes, closed book. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+<!-- mock-conditions:start -->
+
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+
+<!-- mock-conditions:end -->
 
 ---
 
@@ -106,14 +110,12 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 - C. The number of steps in the workflow
 - D. Whether the model supports tool use
 
-**15.** Two agents in a fleet each open a pull request touching the same configuration file. Both pass CI independently. What is missing?
+**15.** A live integration begins failing and the handler treats every failure the same way, retrying each one. Some requests are being rejected on content grounds and some are hitting the rate limit. What should the handler do instead?
 
-- A. Branch protection
-- B. Fleet-level awareness: conflict detection across in-flight work, and a merge sequencing policy
-- C. A second reviewer
-- D. A longer CI timeout
-
----
+- A. Retry everything with a longer backoff
+- B. Distinguish the failure classes, so a rate limit backs off and retries while a safety refusal is surfaced rather than retried
+- C. Fail the request on any error and let the caller decide
+- D. Queue every failed request for manual review
 
 ## Answer key
 
@@ -133,7 +135,7 @@ The third timed practice exam, with no questions shared with [mock exam 1](mock-
 | 12 | B | Observability and Production Monitoring | An SLO covering only latency leaves quality unmeasured. The indicator set is incomplete, not the threshold |
 | 13 | B | Runtime Guardrails and Production Security | The risk from a tool-using agent is capability misuse driven by untrusted content, which is what a red-team exercise should target |
 | 14 | B | Advanced Agent Architecture and Orchestration | The blueprint frames this as a decision from production cost, reliability and quality data, not from step count or preference |
-| 15 | B | Agent Fleet Operations for Software Delivery | Independently green CI is exactly the fleet failure mode: correctness in isolation, conflict in aggregate |
+| 15 | B | Production Integration, Reliability, and Knowledge Grounding | Retrying a refusal cannot succeed and hides the cause; resilience starts from telling a rate limit apart from a refusal and from a context-window stop |
 
 ---
 

@@ -1,6 +1,6 @@
 # Practice questions: Developer – Foundations
 
-Thirty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Applications and Integration dominates. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Fifty-seven original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights, so Applications and Integration dominates. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 **1. Applications and Integration.** Your service sends the same 6,000-token system prompt and policy text on every request, followed by a short user message. Latency and cost are both climbing. Which change most directly improves both?
 
@@ -558,6 +558,188 @@ Thirty-five original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **C.** The question is where the content was lost, and the only thing that answers it is seeing both ends of the same request: if the raw response carried content and the application showed none, the fault is yours. Retrying (A) tells you it is intermittent, which you knew. Asking the model (B) invites a plausible story about a response it cannot inspect. Changing the model (D) is a change made before the diagnosis, which is the thing to avoid.
+
+</details>
+
+**44. Agents and Workflows.** Your agent emits a `tool_use` block naming a tool you removed in the last release. What should the loop do?
+
+- A. Ignore the block and continue
+- B. Return a `tool_result` marked as an error explaining that the tool is unavailable, and let the model choose another route
+- C. Raise an exception and end the turn
+- D. Re-send the request without the tool definitions
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The protocol expects a result for every tool use, and an error result is a legitimate one: it keeps the conversation well formed and gives the model the information it needs to try a different tool or report that it cannot proceed. Ignoring the block (A) leaves a tool use without a result, which the next request will reject. An exception (C) turns a recoverable condition into a failed request. Dropping the definitions (D) removes the tools the model still needs.
+
+</details>
+
+**45. Agents and Workflows.** An agent is asked an open-ended research question. It gathers useful material and then keeps going, calling tools long after the answer is adequate. What should the design add?
+
+- A. A lower tool-call limit
+- B. A definition of sufficiency the agent is asked to check against, plus a hard ceiling as a backstop
+- C. A faster model
+- D. Fewer tools
+
+<details><summary>Answer and rationale</summary>
+
+**B.** "When am I done" is a question the task has to answer, and an agent given no criterion will keep finding more to do because more is always available. Stating what a complete answer contains gives it a target, and the ceiling bounds the cost when the criterion is not met. A limit alone (A) truncates mid-thought without telling it what finished means. A faster model (C) over-researches sooner. Fewer tools (D) narrows capability rather than scope.
+
+</details>
+
+**46. Agents and Workflows.** Your agent needs three independent lookups before it can answer. Currently it calls them one per turn. What is the improvement?
+
+- A. Combine the three into one tool
+- B. Let the model request all three in a single turn, and return all three results together
+- C. Cache the lookups
+- D. Ask for the lookups in the system prompt
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Independent calls do not need to be serialized, and issuing them in one turn collapses three round trips into one, which is most of the latency. Merging the tools (A) couples three capabilities into an interface that is harder to describe and reuse. Caching (C) helps repeats, not first calls. A system prompt instruction (D) does not change how many turns the exchange takes.
+
+</details>
+
+**47. Prompt and Context Engineering.** A prompt supplies two worked examples and then the document to process. On long documents, the output drifts from the example format. What is worth changing?
+
+- A. Adding more examples
+- B. Keeping the examples and the format requirement close to the end of the prompt, after the long input, so they are not separated from the task by thousands of tokens
+- C. Shortening the examples
+- D. Repeating the whole prompt
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Instructions compete with everything between them and the point of use, and a long document is a lot of competition. Placing the examples and the requirement next to the request keeps them adjacent to the work. More examples (A) adds more material at the same distance. Shortening them (C) weakens the one thing that was defining the format. Repeating the prompt (D) doubles the cost to make a point about placement.
+
+</details>
+
+**48. Prompt and Context Engineering.** You need every response to begin as a JSON object, and occasionally the model opens with a sentence of preamble before it. What is the most direct control?
+
+- A. Instruct it more firmly not to add preamble
+- B. Prefill the start of the assistant's turn with the opening of the object, so the response continues from there
+- C. Strip any text before the first brace
+- D. Lower the temperature
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Prefilling places the model mid-structure, so there is no position from which preamble can be produced; the constraint is enforced by the shape of the turn rather than requested. A firmer instruction (A) reduces the frequency. Stripping text (C) repairs the symptom and will also happily strip a refusal or an error message. Temperature (D) affects variability, not whether preamble is allowed.
+
+</details>
+
+**49. Eval, Testing, and Debugging.** Each week your team fixes two or three real production failures and the regression suite stays the same size. What should happen to those cases?
+
+- A. Keep them in the incident record
+- B. Add each confirmed failure to the suite as a case, so the fix is proven and the regression cannot return unnoticed
+- C. Write a general test covering that class of input
+- D. Re-run the whole suite after each fix
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A suite that never grows is a suite that tests the problems you had when you wrote it, while the failures you actually observe are the best evidence of what this system gets wrong. Each one becomes a permanent check at almost no cost. The incident record (A) documents without testing. A general test (C) is worth writing and usually comes from having several concrete cases first. Re-running the suite (D) exercises the cases that already pass.
+
+</details>
+
+**50. Eval, Testing, and Debugging.** An answer is wrong. The trace shows the retrieved passages and the completion. How do you tell whether retrieval or generation failed?
+
+- A. Re-run the request and see whether it is wrong again
+- B. Read the retrieved passages: if they contain what was needed, the failure is in generation; if they do not, it is in retrieval
+- C. Check the latency of each stage
+- D. Ask the model which stage failed
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The trace already holds the evidence, and the question is simply whether the material needed to answer was present. That single reading separates two very different fixes: better retrieval, or better use of what was retrieved. Re-running (A) tells you whether it is reproducible. Latency (C) is unrelated to correctness. Asking the model (D) produces a guess about its own process.
+
+</details>
+
+**51. Tools and MCP.** A tool rejects an argument. Which error response is most useful to the agent?
+
+- A. `{"error": true}`
+- B. A message naming the field, what was wrong with the value, and what a valid value looks like
+- C. The backend's stack trace
+- D. An empty result
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The model's only route to recovery is the text it receives, so an error that identifies the field and describes the valid form lets the next attempt be correct. A bare flag (A) says only that something failed. A stack trace (C) spends context on internals and may leak them. An empty result (D) is indistinguishable from a successful query that matched nothing, which is a different situation entirely.
+
+</details>
+
+**52. Tools and MCP.** Your MCP server must expose a product catalog that agents read often and never change. What is the appropriate way to offer it?
+
+- A. A tool that returns the whole catalog
+- B. A resource, which the client can read and include as context, rather than an action the model must decide to invoke
+- C. A tool per product category
+- D. Inline the catalog in the system prompt
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Resources exist for content a client can fetch and supply as context; modeling read-only reference material that way keeps it out of the tool list the model has to choose from, which is where selection accuracy is spent. A catalog-returning tool (A) makes every read a decision and a large payload. A tool per category (C) multiplies the list. Inlining (D) pays for the whole catalog on every request.
+
+</details>
+
+**53. Claude Code.** Your team wants two things: the project's conventions always in effect, and a twelve-step review that engineers run before opening a pull request. Where does each belong?
+
+- A. Both in CLAUDE.md
+- B. Conventions in CLAUDE.md, which applies to every session; the review as a command that is invoked when that work is being done
+- C. Both as commands
+- D. Conventions in CLAUDE.md and the review in the system prompt
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The distinction is standing context against an invoked procedure. Conventions must hold whatever the task is, so they belong in the file that is always loaded; a review is performed at a particular moment, so it belongs where it can be called deliberately. Putting both in CLAUDE.md (A) spends context on a procedure that is usually irrelevant. Both as commands (C) leaves the conventions unapplied unless someone remembers.
+
+</details>
+
+**54. Claude Code.** A pipeline runs Claude Code unattended in CI. What must be settled for the run to be safe and to complete without a human?
+
+- A. A generous timeout
+- B. An explicit allowlist of the tools and commands it may use, so nothing waits on an approval that nobody is there to give and nothing unexpected runs
+- C. Verbose logging
+- D. A dedicated machine
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Unattended means two risks at once: a prompt for permission blocks forever, and anything permitted runs with no one watching. Deciding the permitted set in advance addresses both. A timeout (A) converts a block into a failure. Logging (C) records what happened. A dedicated machine (D) limits the blast radius without deciding what the run may do.
+
+</details>
+
+**55. Security and Safety.** An agent calls a tool that transfers funds between the user's own accounts. The model supplies the amount and the account identifiers. Where must the limits be enforced?
+
+- A. In the tool description, stating the permitted range
+- B. In the service behind the tool, which validates the amount, the ownership of both accounts and the caller's authority before acting
+- C. In the system prompt
+- D. In a confirmation step shown to the user
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Arguments produced by a model are untrusted input, and the only place a limit holds is the component that performs the action, checked against the authority of whoever the request is for. A description (A) and a system prompt (C) are instructions to the thing generating the arguments. A confirmation (D) is a valuable control and depends on the user reading it, so it supplements server-side validation rather than replacing it.
+
+</details>
+
+**56. Applications and Integration.** An integration logs four kinds of failure: an invalid parameter, a rate limit response, a transient server error, and one answer a reviewer disagreed with. The team is deciding which of them the client should retry by itself. Which condition warrants a retry with backoff rather than surfacing an error?
+
+- A. The request contained an invalid parameter, which the service will reject the same way on every attempt made.
+- B. The service returned a rate limit or a transient server error, which a later attempt can reasonably be expected to succeed on.
+- C. The model returned an answer the reviewer disagrees with, which a second attempt might well improve upon.
+- D. The response exceeded the length the caller expected, which suggests the model misread what was being asked of it.
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Rate limits and transient server errors are the recoverable class. An invalid parameter (A) will fail identically, and disagreement (C) or length (D) are not transport failures.
+
+</details>
+
+**57. Applications and Integration.** A response arrives well-formed but semantically wrong for the input. Where should investigation start?
+
+- A. The transport layer
+- B. The prompt and the exact context supplied for that input
+- C. The rate limit configuration
+- D. The output token limit
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A well-formed but wrong answer points at what the model was told, not how it was delivered. Transport (A), limits (C), and output caps (D) produce failures of delivery rather than of meaning.
 
 </details>
 

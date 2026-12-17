@@ -2,7 +2,11 @@
 
 A timed practice exam in the official style: scenario-framed, domains hidden, answers at the end. Unlike the [practice questions](practice-questions.md), this measures readiness rather than teaching. Original questions written against the public [blueprint](README.md#skills-measured) and the [six published scenarios](README.md#the-six-exam-scenarios); not items from the live exam, which is covered by a non-disclosure agreement.
 
-**How to take it.** 15 questions, 30 minutes, closed book: no notes, no documentation, no Claude. The real exam presents 4 scenarios drawn from the published 6; this mock samples across all of them. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+<!-- mock-conditions:start -->
+
+**How to take it.** 15 questions, 30 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 60 items in 120 minutes, which is 120 seconds an item. Its mix is the published blueprint's, domain for domain, so the time you spend here is spread as the real paper spreads it. The real exam presents 4 scenarios drawn from the published 6; this mock samples across all of them. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+
+<!-- mock-conditions:end -->
 
 ---
 
@@ -56,37 +60,37 @@ A team uses Claude Code across a monorepo for generation, refactoring, and revie
 - C. When the change is large or risky enough that a person should review the approach before any edits are made, so a wrong direction is caught early.
 - D. When the context window is nearly full, since planning summarizes the work and leaves more room for the edits themselves.
 
-**7.** A repeated multi-step review procedure should be available to the whole team as a single invocation. What is the right mechanism?
-
-- A. A shared document describing the steps
-- B. A longer CLAUDE.md
-- C. A saved chat transcript
-- D. A custom slash command or skill committed to the repository
-
 ## Scenario C: Multi-Agent Research System
 
 A coordinator delegates to search, analysis, synthesis, and report subagents that produce cited reports.
 
-**8.** Subagents return full source documents to the coordinator, which then exceeds its context limit. What is the correct design change?
+**7.** The coordinator currently runs search, analysis, synthesis, and report as one long prompt chain it drives itself. Reports are late and a failure anywhere restarts the whole chain. What is the appropriate architecture?
 
-- A. Have subagents return structured findings with citations while raw sources stay at the edge or in a scratchpad
-- B. Give the coordinator a larger model
-- C. Reduce the number of subagents to one
-- D. Truncate each document to its first page
+- A. A single agent with a larger context window
+- B. A coordinator that invokes each stage as a subagent, passing only what the next stage needs, so a stage can be retried without replaying the others
+- C. Four independent agents that each write to a shared document
+- D. A fixed script with no model in the loop
 
-**9.** Final reports attribute claims to the wrong sources even though each subagent is individually accurate. What is the likely cause?
+**8.** A research request arrives as one sentence covering three unrelated questions. The agent produces a single shallow answer. What should the design do before any searching begins?
 
-- A. The synthesis model is too small
-- B. The handoff format does not carry claim and source together, so provenance is lost between stages
-- C. The search subagent returns too many results
-- D. Reports are generated before analysis completes
+- A. Decompose the request into separately answerable tasks, then dispatch each
+- B. Increase the number of search results per query
+- C. Ask the model to be more thorough
+- D. Run the same request three times and merge the answers
 
-**10.** A subagent fails permanently on one source. What should the coordinator receive?
+**9.** A report takes forty minutes to produce and the process is restarted by a nightly deployment. Work completed before the restart is lost. What should the architecture provide?
 
-- A. Nothing, so the report proceeds
-- B. A silent retry loop until it succeeds
-- C. A propagated error with enough context to decide between retry, exclusion with a noted gap, or abort
-- D. A generic failure flag with no detail
+- A. A longer timeout on the deployment
+- B. Session state that is durable and resumable, so a restarted run continues from the last completed stage
+- C. A retry of the whole run
+- D. A warning to users not to submit requests at night
+
+**10.** The coordinator must stop a subagent that has begun calling an external tool outside the scope of the request. Where does that control belong?
+
+- A. In the subagent's system prompt
+- B. In a hook on tool invocation, which inspects the call and can block it before it runs
+- C. In a review of the final report
+- D. In the coordinator's instructions to the subagent
 
 ## Scenario D: Claude Code for Continuous Integration
 
@@ -124,14 +128,12 @@ Documents are parsed into validated records for downstream systems.
 - C. Enforce a JSON schema through tool use, validate on receipt, and on failure retry with the validation error given back to the model.
 - D. Generate with temperature set to zero and accept the result, since deterministic sampling removes the variation that produces bad records.
 
-**15.** Your team reports 97% accuracy measured only on records that passed validation. Why is that number misleading?
+**15.** The extraction tool currently accepts a free-text field for the contract record and the pipeline parses it afterwards. Parsing fails on perhaps one record in thirty. What is the better tool design?
 
-- A. Accuracy should be measured per field, not per record
-- B. 97% is too low to report
-- C. Validation and accuracy are unrelated
-- D. It excludes the failures, so it measures where the system already succeeded rather than the true rate across all documents
-
----
+- A. A tool whose input schema declares the record's fields and types, so the model's arguments are validated before the tool runs
+- B. A more detailed description telling the model what format to use
+- C. A second tool that repairs malformed records
+- D. A retry when parsing fails
 
 ## Answer key
 
@@ -143,15 +145,15 @@ Documents are parsed into validated records for downstream systems.
 | 4 | A | Tool Design & MCP Integration | Tool selection runs on descriptions, so differentiation is the fix for confusion between similar tools |
 | 5 | B | Claude Code Configuration & Workflows | Path-scoped rules load conditionally, which is exactly the stated requirement |
 | 6 | C | Claude Code Configuration & Workflows | Plan mode is a human review gate for approach, warranted by risk rather than universally |
-| 7 | D | Claude Code Configuration & Workflows | Repeatable team procedures belong in committed commands or skills, not prose |
-| 8 | A | Context Management & Reliability | Delegation exists to keep bulk at the edge and move distilled results |
-| 9 | B | Context Management & Reliability | Provenance survives handoffs only when the format carries claim and source together |
-| 10 | C | Context Management & Reliability | Errors must propagate with enough context for the coordinator to choose a recovery path |
+| 7 | B | Agentic Architecture & Orchestration | Coordinator and subagent separation is what makes a stage independently retryable and keeps each context scoped to its own job |
+| 8 | A | Agentic Architecture & Orchestration | Task decomposition is the step that turns one compound request into work that can be dispatched, checked and assembled |
+| 9 | B | Agentic Architecture & Orchestration | Resumption depends on state held outside the process, recorded per stage, so a restart costs one stage rather than the run |
+| 10 | B | Agentic Architecture & Orchestration | Interception at the point of the tool call is the only control that acts before the effect, and it holds whatever the subagent decided |
 | 11 | D | Claude Code Configuration & Workflows | CI requires non-interactive invocation with structured, schema-validated output |
 | 12 | A | Prompt Engineering & Structured Output | Precision comes from explicit criteria and examples that draw the signal boundary |
 | 13 | B | Prompt Engineering & Structured Output | Nullable fields record legitimate absence; required fields force fabrication or failure |
 | 14 | C | Prompt Engineering & Structured Output | Schema enforcement plus a validation-retry loop is the reliability pattern the guide describes |
-| 15 | D | Context Management & Reliability | Measuring only validated records is a biased sample; calibration needs coverage of all documents |
+| 15 | A | Tool Design & MCP Integration | A declared schema makes the shape a contract the call is checked against, instead of a convention the prose asks for and the parser discovers |
 
 ## Interpreting your score
 

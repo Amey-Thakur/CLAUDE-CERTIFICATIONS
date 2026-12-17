@@ -1,6 +1,6 @@
 # Practice questions: Architect – Professional
 
-Thirty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
+Fifty-three original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), in the official item style. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. Coverage follows the domain weights. For unlimited practice, use [Practice with Claude](../guide/practice.md).
 
 **1. Integration.** An internal agent for account managers can read CRM records, draft emails, update opportunities, and delete contacts. Account managers only ever read records and draft emails through it. Under least privilege, what is the right change?
 
@@ -454,6 +454,240 @@ Thirty-five original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **B.** A difference between codebases usually reflects a difference in the context available in each. Training (A) does not supply repository context, a larger model (C) cannot infer undocumented conventions, and a rewrite (D) is a disproportionate response to a diagnosis not yet made.
+
+</details>
+
+**36. Integration.** A document-analysis workload takes minutes per case and arrives in unpredictable bursts. It is currently exposed as a synchronous HTTP endpoint, and callers time out during bursts. What integration pattern suits it?
+
+- A. Raise the caller timeout and add retries
+- B. Accept the work, return a job identifier, and let callers collect the result when it is ready
+- C. Scale the service horizontally behind a load balancer
+- D. Cache results so repeat requests are fast
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Work measured in minutes does not belong behind a request a caller must hold open; accepting it, acknowledging it and letting the caller retrieve the outcome decouples the burst from the response. Longer timeouts (A) move the failure without removing it and tie up connections. Horizontal scaling (C) adds capacity for a shape of traffic that is still wrong for synchronous calls. Caching (D) helps only the repeats, and these cases are new.
+
+</details>
+
+**37. Integration.** Your internal gateway is the single point through which every team reaches the model. You must change its response contract. Six teams consume it, on their own release cycles. What belongs in the plan?
+
+- A. Announce a cutover date and change it then
+- B. Serve both contracts for a defined overlap, with the version explicit in the request, and retire the old one once consumers have moved
+- C. Change it and provide a compatibility shim in each consumer
+- D. Branch the gateway per consumer
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A shared boundary with independent consumers needs versioning and an overlap, because the teams cannot all move on your date. Making the version explicit lets each migrate when it can, and the overlap ends on evidence rather than hope. A cutover (A) breaks whoever is not ready. Shims in consumers (C) push your change into six codebases you do not own. Branching per consumer (D) multiplies the thing whose value is being single.
+
+</details>
+
+**38. Integration.** An agent exposes tools that act on records belonging to individual users. Today it uses one service account with broad rights, and authorization is enforced in the prompt. What should the architecture do instead?
+
+- A. Add a system prompt rule that the agent must only touch the current user's records
+- B. Carry the end user's identity into every tool call and authorize each action against that identity in the system of record
+- C. Give each team its own service account
+- D. Log every action with the user's name
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Authorization belongs where it can be enforced, which is the system that owns the record, evaluated against the identity of the person on whose behalf the agent is acting. Prompt rules (A) are instructions to a component that can be confused or injected. Per-team accounts (C) narrow the grant without making it per-user. Logging (D) gives you an account of actions a broad credential was permitted to take.
+
+</details>
+
+**39. Solution Design and Architecture.** A regulator requires that a decision be reproducible: given the same inputs, the organization must be able to show the same outcome and the reason for it. Part of the pipeline uses the model. Where does the boundary belong?
+
+- A. The model makes the decision, and the prompt and response are logged
+- B. The model produces structured findings; a deterministic rule set turns findings into the decision, and both are recorded
+- C. The model makes the decision and a second model reviews it
+- D. The model makes the decision at temperature zero
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Reproducibility is a property of the step that decides, so the decision should be made by logic that is inspectable and identical every time, with the model doing the work it is good at, which is extracting and characterizing. Logging a model decision (A) records what happened without making it reproducible. A reviewer (C) adds a second non-deterministic step. Temperature zero (D) reduces variability and is not a guarantee of identical output across versions and conditions.
+
+</details>
+
+**40. Solution Design and Architecture.** A design is sized on average load. At launch, a quarter of the day's volume arrives in one hour and the solution hits provider rate limits. What should have been part of the design?
+
+- A. A larger model
+- B. The peak-to-average ratio, with headroom, queueing for work that can wait, and defined behavior at the limit
+- C. More application servers
+- D. A retry policy with exponential backoff
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Capacity for this kind of system is a provider limit, not a server count, so the design input is the peak and what the system does when it reaches it: shed, queue, or degrade, chosen deliberately. A larger model (A) consumes more of the same limit. More servers (C) arrive at the ceiling faster. Backoff (D) is necessary and is a response to the limit, not a plan for it.
+
+</details>
+
+**41. Solution Design and Architecture.** The model version your solution is built on will eventually be retired. What makes that a routine event rather than an emergency?
+
+- A. Pinning the version so behavior never changes
+- B. An evaluation set the solution is held to, so a candidate version can be qualified and the switch made on evidence
+- C. Abstracting the provider behind an interface
+- D. Avoiding provider-specific features
+
+<details><summary>Answer and rationale</summary>
+
+**B.** What makes a migration safe is being able to say whether the new version meets the bar, and that requires a standing measurement of the bar. Pinning (A) is correct for stability and is what turns retirement into a deadline you cannot meet. An interface (C) and portable features (D) reduce switching cost between providers, which is a different risk from a version within one.
+
+</details>
+
+**42. Solution Design and Architecture.** A single deployment serves several customers whose data must not mix. What belongs in the design beyond separate database rows?
+
+- A. A system prompt stating which customer the session belongs to
+- B. Tenant identity propagated through retrieval, tool authorization and caching, so no path can serve one tenant's content to another
+- C. Encryption at rest per tenant
+- D. Separate log streams per tenant
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Leaks in these systems happen on the paths people forget: a retrieval filter that defaults to everything, a tool scoped to the service rather than the tenant, a cache keyed without the tenant. Carrying identity through all of them is what makes isolation hold. A prompt (A) is not an isolation boundary. Encryption at rest (C) protects stored data from a different threat. Separate logs (D) help investigation after the fact.
+
+</details>
+
+**43. Evaluation, Testing, and Optimization.** A sponsor wants the solution live in six weeks. Nobody has written down what "good enough" means. What should the architect do first?
+
+- A. Build to the requirement and measure afterwards
+- B. Agree the acceptance criteria and the measurement with the business before building, including what is unacceptable
+- C. Set an internal quality target and report against it
+- D. Start with a pilot and let users decide
+
+<details><summary>Answer and rationale</summary>
+
+**B.** A criterion agreed afterwards is negotiated against whatever the system happens to do, which is how a solution ships and is then declared a failure. Agreeing it first, in terms the business recognizes and including the failures it will not tolerate, makes the build a target rather than a proposal. Measuring afterwards (A) is the problem. An internal target (C) is the architect's opinion of success. A pilot (D) gathers reactions without a bar to hold them to.
+
+</details>
+
+**44. Evaluation, Testing, and Optimization.** You have a candidate change you believe is better and no appetite for exposing users to it. What gives you production evidence without production risk?
+
+- A. A longer offline evaluation
+- B. Running the candidate alongside the live system on real traffic, comparing outputs, and serving only the current one
+- C. Releasing to internal staff first
+- D. A canary release to one percent of users
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Running the candidate on the real distribution while nobody is served its output gives you the comparison on genuine inputs at zero user exposure, which is exactly the constraint. A longer offline run (A) stays on the cases you already chose. Internal staff (C) are not a representative sample. A canary (D) is a good next step and does expose a slice of users, which the question rules out.
+
+</details>
+
+**45. Evaluation, Testing, and Optimization.** The model drafts a recommendation that an analyst accepts, edits, or rejects. Component accuracy is 91%, and the business says the process has not improved. What should be measured?
+
+- A. Accuracy on a larger sample
+- B. The outcome of the combined process: how often the analyst's final answer is right and how long it took
+- C. Analyst satisfaction
+- D. The edit distance between the draft and the final text
+
+<details><summary>Answer and rationale</summary>
+
+**B.** The deliverable is the analyst's decision, not the draft, so the measurement that answers the business is end to end: quality of the final output and the time to reach it. A model can be accurate and still slow a process down, by producing drafts that are plausible enough to require careful checking. A bigger sample (A) measures the component more precisely. Satisfaction (C) and edit distance (D) are useful signals that do not state whether the process got better.
+
+</details>
+
+**46. Governance, Safety, and Risk Management.** A customer exercises a right to erasure. Their personal data appears in source documents, in a vector index built from them, and in cached model responses. What does compliance require of the design?
+
+- A. Deleting the source documents
+- B. A deletion path that reaches every derived copy, including the index and any caches, with a record that it completed
+- C. Excluding that customer from future indexing
+- D. Encrypting the index
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Erasure applies to the data wherever it has been copied, and retrieval architectures copy aggressively: embeddings, chunks, caches, exports. A design that cannot enumerate and clear derived copies cannot honor the request, and the record is what demonstrates it did. Deleting sources (A) leaves the index answering from the data. Future exclusion (C) addresses new copies. Encryption (D) is not deletion.
+
+</details>
+
+**47. Governance, Safety, and Risk Management.** An agent can issue refunds. The business wants it to handle routine cases without a queue forming. What control structure fits?
+
+- A. Human approval for every refund
+- B. Thresholds: act automatically below a defined value, require approval above it, and refuse beyond a hard ceiling
+- C. A daily report of refunds issued
+- D. Approval for the first refund of each session
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Tiering the control by the size of the consequence is what lets routine work flow while keeping a human on the decisions that matter, and a ceiling bounds the worst case regardless. Approving everything (A) recreates the queue. A report (C) is detection. Approving the first (D) authorizes a session rather than an amount.
+
+</details>
+
+**48. Governance, Safety, and Risk Management.** One of your agent's tools calls a third-party service that now processes customer data. What must the architecture account for?
+
+- A. The service's uptime
+- B. That the third party is a processor in your data path, requiring the same diligence, contractual terms and disclosure as any other, and a design that limits what reaches it
+- C. The latency the call adds
+- D. The cost per call
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Adding a tool can quietly add a data processor, and the obligations that attach to customer data do not stop at your boundary. The design question is what the tool actually needs to receive, and the governance question is whether the relationship is documented and disclosed. Uptime (A), latency (C) and cost (D) are real operational concerns and none of them is the compliance exposure.
+
+</details>
+
+**49. Governance, Safety, and Risk Management.** An automated decision affected two thousand customers incorrectly over three weeks before anyone noticed. What does the organization need in order to respond properly?
+
+- A. A fix and a post-mortem
+- B. The ability to identify exactly who was affected and how, so those decisions can be reviewed, corrected and communicated
+- C. A public statement
+- D. Disabling the automation
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Responding to a wrong automated decision means finding the decisions, and that depends on having recorded enough per decision to reconstruct and bound the population. Without it, the organization knows something went wrong and cannot say to whom. A fix and a post-mortem (A) address recurrence. A statement (C) needs the facts from B to be accurate. Disabling (D) stops the bleeding and repairs nothing already done.
+
+</details>
+
+**50. Claude Models, Prompting, and Context Engineering.** A pipeline has five steps of differing difficulty, and the team proposes the most capable model everywhere "to be safe". Cost is three times the budget. What is the architect's approach?
+
+- A. Use the cheapest model that passes the demo for every step
+- B. Set a quality floor per step, then choose for each step the least expensive option that clears it, measured on that step's own cases
+- C. Use the most capable model and negotiate the budget
+- D. Use a mid-tier model uniformly
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Difficulty varies by step, so the economical design varies by step, and the only defensible way to choose is against a stated floor on that step's real inputs. That also produces the evidence for the budget conversation. The cheapest that demos well (A) sets the bar at an anecdote. Most capable everywhere (C) is the position the measurement exists to test. A uniform mid-tier (D) replaces one assumption with another and will be wrong on both the hardest and the easiest steps.
+
+</details>
+
+**51. Claude Models, Prompting, and Context Engineering.** A request assembles a long system prompt, a variable number of retrieved passages, and a growing conversation history. On long conversations the retrieved passages are the first thing crowded out. What should the design do?
+
+- A. Reduce the system prompt
+- B. Budget the window explicitly, with a floor for retrieved evidence and a bounded, summarized history
+- C. Retrieve fewer passages always
+- D. Start a new conversation periodically
+
+<details><summary>Answer and rationale</summary>
+
+**B.** When three claimants share one window, the one without a reserved share loses, and here that is the evidence the answer is supposed to be grounded in. Allocating deliberately, with history compacted rather than accumulated, keeps grounding intact as the conversation grows. Shrinking the system prompt (A) buys room once. Retrieving less (C) degrades every request to protect the long ones. Resetting (D) discards context the user expects to be remembered.
+
+</details>
+
+**52. Claude Models, Prompting, and Context Engineering.** A step in your solution involves genuinely hard reasoning, and the team is considering giving the model more room to think. What determines whether that belongs in the design?
+
+- A. Whether the model supports it
+- B. Whether the accuracy it buys on this step's cases justifies the added latency and cost, measured against the step's requirement
+- C. Whether the step is the slowest in the pipeline
+- D. Whether stakeholders expect reasoning to be shown
+
+<details><summary>Answer and rationale</summary>
+
+**B.** More deliberation is a trade, not an upgrade: it earns accuracy and spends time and tokens, and whether that is worth it depends on this step's bar and its latency budget. Support (A) makes it possible rather than appropriate. Being the slowest step (C) argues against adding latency without saying what is gained. Stakeholder expectation (D) is a presentation question, not a design one.
+
+</details>
+
+**53. Claude Models, Prompting, and Context Engineering.** Downstream services parse the model's output. The team wants to improve the prompt, and every prompt change risks altering the shape of what comes back. What should the architecture establish?
+
+- A. A rule that prompts may only be changed at major releases
+- B. The output schema as a contract, validated on every response and covered by tests, so prompt changes are free to improve wording without breaking consumers
+- C. A parser tolerant of format variation
+- D. Notifying consumers before each prompt change
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Separating the contract from the prompt is what lets the prompt evolve: consumers depend on a validated schema, and a change that would break it fails before it ships rather than downstream. Restricting changes to major releases (A) slows improvement without making the shape safe. A tolerant parser (C) accepts malformed output and passes the ambiguity on. Notification (D) transfers the problem to six teams.
 
 </details>
 

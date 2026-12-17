@@ -10,12 +10,16 @@ Usage:
     python .github/scripts/build_question_bank.py --check   # verify, do not write
 """
 
+import collections
 import json
 import re
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(REPO_ROOT / ".github" / "scripts"))
+from build_images import CERTS            # noqa: E402
+from build_exam_resources import apportion, page_domains  # noqa: E402
 
 EXAMS = {
     "associate-foundations": "Claude Certified Associate - Foundations",
@@ -150,6 +154,24 @@ SUPERSEDED_DOMAINS = {
     },
 }
 
+def paper(slug):
+    """How many items the real paper carries, and how many of them are scored.
+
+    Parsed from the one fact table the images, the cards and the comparison
+    page are all built from, which verify_facts.py holds to the official
+    guides. The simulator deals this many items, so it is also the number the
+    bank has to be able to fill domain by domain.
+    """
+    cert = next((c for c in CERTS if c["slug"] == slug), None)
+    if cert is None:
+        raise SystemExit(f"{slug}: not in the exam fact table")
+    nums = [int(n) for n in re.findall(r"(\d+)", cert["items"])]
+    if not nums:
+        raise SystemExit(f'{slug}: no item count in {cert["items"]!r}')
+    return nums[0], (nums[1] if len(nums) > 1 else nums[0])
+
+
+
 def blueprint_domains(slug):
     """The domain names each exam publishes, read from its own study page.
 
@@ -174,7 +196,19 @@ def build():
             mock = folder / f"mock-exam-{index}.md"
             if mock.exists():
                 found += parse_mock(mock, slug, index)
-        bank["exams"][slug] = {"title": title, "count": len(found)}
+        items, scored = paper(slug)
+        weighted = page_domains(slug)
+        per_domain = collections.Counter(q["domain"] for q in found)
+        share = apportion(weighted, items)
+        bank["exams"][slug] = {
+            "title": title,
+            "count": len(found),
+            "items": items,
+            "scored": scored,
+            "domains": [{"name": name, "weight": weight,
+                         "onPaper": share[name], "inBank": per_domain.get(name, 0)}
+                        for name, weight in weighted],
+        }
         bank["questions"] += found
     return bank
 

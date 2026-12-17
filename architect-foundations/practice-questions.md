@@ -1,6 +1,6 @@
 # Practice questions: Architect – Foundations
 
-Thirty-five original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), framed inside the [six published scenarios](README.md#the-six-exam-scenarios) the way the real exam frames its items. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. For unlimited practice, use [Practice with Claude](../guide/practice.md) or the repository's built-in exam coach skill.
+Forty-nine original practice questions written for this repository against the public [exam blueprint](README.md#skills-measured), framed inside the [six published scenarios](README.md#the-six-exam-scenarios) the way the real exam frames its items. They are unofficial practice aids, not items from the live exam, which is covered by a non-disclosure agreement. For unlimited practice, use [Practice with Claude](../guide/practice.md) or the repository's built-in exam coach skill.
 
 **1. Customer Support Resolution Agent: Agentic Architecture & Orchestration.** Your support agent resolves most tickets but sometimes loops indefinitely, re-calling lookup_order on the same order. What is the correct structural fix?
 
@@ -558,6 +558,80 @@ Thirty-five original practice questions written for this repository against the 
 <details><summary>Answer and rationale</summary>
 
 **B.** The receiving human needs what was established and what is proposed, in named fields they can act on without reconstructing it, which is what stops the re-asking. A full transcript (A) and a trace link (D) both hand over the raw material and leave the reconstruction to be done again. A confidence score (C) describes the diagnosis without conveying it.
+
+</details>
+
+**44. Tool Design & MCP Integration.** A tool that creates an order may be retried by the agent after a timeout, and duplicate orders have appeared. What belongs in the tool's contract?
+
+- A. A longer timeout
+- B. An idempotency key supplied by the caller, so a retry with the same key returns the original result instead of creating a second order
+- C. A check that no similar order exists
+- D. Instructions telling the agent not to retry
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Retries are a property of agents and of networks, so a tool with side effects has to be safe to call twice. A key the caller provides lets the service recognize the repeat and return the first outcome. A longer timeout (A) reduces how often the retry happens. A similarity check (C) guesses at intent and will refuse legitimate duplicate orders. Forbidding retries (D) asks the agent to behave perfectly in exactly the conditions where it cannot tell what happened.
+
+</details>
+
+**45. Claude Code Configuration & Workflows.** A repeated multi-step review procedure should be available to the whole team as a single invocation. What is the right mechanism?
+
+- A. A shared document describing the steps
+- B. A longer CLAUDE.md
+- C. A saved chat transcript
+- D. A custom slash command or skill committed to the repository
+
+<details><summary>Answer and rationale</summary>
+
+**D.** Repeatable team procedures belong in committed commands or skills, not prose.
+
+</details>
+**46. Context Management & Reliability.** Subagents return full source documents to the coordinator, which then exceeds its context limit. What is the correct design change?
+
+- A. Have subagents return structured findings with citations while raw sources stay at the edge or in a scratchpad
+- B. Give the coordinator a larger model
+- C. Reduce the number of subagents to one
+- D. Truncate each document to its first page
+
+<details><summary>Answer and rationale</summary>
+
+**A.** Delegation exists to keep bulk at the edge and move distilled results.
+
+</details>
+**47. Context Management & Reliability.** Final reports attribute claims to the wrong sources even though each subagent is individually accurate. What is the likely cause?
+
+- A. The synthesis model is too small
+- B. The handoff format does not carry claim and source together, so provenance is lost between stages
+- C. The search subagent returns too many results
+- D. Reports are generated before analysis completes
+
+<details><summary>Answer and rationale</summary>
+
+**B.** Provenance survives handoffs only when the format carries claim and source together.
+
+</details>
+**48. Context Management & Reliability.** A subagent fails permanently on one source. What should the coordinator receive?
+
+- A. Nothing, so the report proceeds
+- B. A silent retry loop until it succeeds
+- C. A propagated error with enough context to decide between retry, exclusion with a noted gap, or abort
+- D. A generic failure flag with no detail
+
+<details><summary>Answer and rationale</summary>
+
+**C.** Errors must propagate with enough context for the coordinator to choose a recovery path.
+
+</details>
+**49. Context Management & Reliability.** Your team reports 97% accuracy measured only on records that passed validation. Why is that number misleading?
+
+- A. Accuracy should be measured per field, not per record
+- B. 97% is too low to report
+- C. Validation and accuracy are unrelated
+- D. It excludes the failures, so it measures where the system already succeeded rather than the true rate across all documents
+
+<details><summary>Answer and rationale</summary>
+
+**D.** Measuring only validated records is a biased sample; calibration needs coverage of all documents.
 
 </details>
 

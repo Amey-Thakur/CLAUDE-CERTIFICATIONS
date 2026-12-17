@@ -2,7 +2,11 @@
 
 A second timed practice exam in the official style, with no questions shared with [mock exam 1](mock-exam-1.md). Domains are hidden and the answers sit at the end. Original questions written against the public [blueprint](README.md#skills-measured); not items from the live exam, which is covered by a non-disclosure agreement.
 
-**How to take it.** 15 questions, 30 minutes, closed book. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+<!-- mock-conditions:start -->
+
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+
+<!-- mock-conditions:end -->
 
 ---
 
@@ -71,12 +75,12 @@ A second timed practice exam in the official style, with no questions shared wit
 - C. The rate limit
 - D. The reranker's score threshold only
 
-**10.** Your cost model shows that 80% of spend comes from one high-volume, low-complexity endpoint. What is the first lever?
+**10.** A long-running agent must survive a process restart and a model version change mid-task without redoing completed work. What does that require of its design?
 
-- A. Negotiate a discount
-- B. Route that endpoint to a smaller model and verify quality against an evaluation before and after
-- C. Reduce traffic to the endpoint
-- D. Increase the cache TTL
+- A. A larger context window so the whole task fits in one request
+- B. Durable execution: state and completed steps recorded outside the process, so a new process resumes from the last checkpoint
+- C. Pinning the model version indefinitely
+- D. Retrying the task from the start on any interruption
 
 **11.** A long-running agent must survive a deployment that restarts its process mid-task. What property makes that safe?
 
@@ -128,7 +132,7 @@ A second timed practice exam in the official style, with no questions shared wit
 | 7 | B | Runtime Guardrails and Production Security | Agent identity, least privilege, and audit logging of security-relevant actions are what make behavior provable after the fact |
 | 8 | B | Agent Fleet Operations for Software Delivery | Fan-out needs decomposition by ownership and isolation; merge strategy is part of the design, not an afterthought |
 | 9 | B | Production Integration, Reliability, and Knowledge Grounding | Correct retrieval with a lost qualifier is a chunking and grounding failure, diagnosed by stage rather than blamed on search |
-| 10 | B | Cost and Latency Optimization at Scale | Routing by complexity is the fleet-level lever, and it is only safe when quality is measured either side of the change |
+| 10 | B | Advanced Agent Architecture and Orchestration | Durability is checkpointed state outside the process; pinning a version defers the problem and restarting discards the work |
 | 11 | B | Advanced Agent Architecture and Orchestration | Durable execution means checkpointing and resumability. A retry restarts the whole task; a longer timeout does not survive a restart |
 | 12 | B | Evaluation Engineering and Quality Assurance | A small sample cannot resolve a small difference. Re-running until the number looks good is the failure mode to avoid |
 | 13 | B | Runtime Guardrails and Production Security | Private data, untrusted input and an egress path is the dangerous combination; breaking it structurally beats instructing against it |

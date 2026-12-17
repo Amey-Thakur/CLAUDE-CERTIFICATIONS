@@ -2,10 +2,14 @@
 
 The third and final timed practice exam, with fifteen more questions that appear nowhere else in this repository. Save it for the week you intend to book: taken cold, after the [first](mock-exam-1.md) and [second](mock-exam-2.md) mocks, it is the closest thing here to a readiness check. Original questions written against the public [blueprint](README.md#skills-measured); not items from the live exam, which is covered by a non-disclosure agreement.
 
-**How to take it.** 15 questions, 30 minutes, closed book: no notes, no documentation, no Claude. Several questions turn on cost and latency trade-offs, which carry real weight on this paper. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
-
 > [!TIP]
 > Stuck on a question afterwards? The [prompts for studying with Claude](../guide/prompts.md) include one for working through a question you got wrong, and one for drilling a whole domain.
+
+<!-- mock-conditions:start -->
+
+**How to take it.** 15 questions, 26 minutes, closed book: no notes, no documentation, no Claude. That budget is the real paper's own pace, 70 items in 120 minutes, which is 103 seconds an item. Its mix follows the published blueprint to within one item in each domain. Answer every question, since unanswered items score zero. Score yourself with the [key](#answer-key) and the [readiness table](#interpreting-your-score) afterwards.
+
+<!-- mock-conditions:end -->
 
 ---
 
@@ -39,12 +43,12 @@ The third and final timed practice exam, with fifteen more questions that appear
 - C. It reduces the token count, since requests can be combined with one another while they wait to be sent.
 - D. It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually.
 
-**5.** A response arrives well-formed but semantically wrong for the input. Where should investigation start?
+**5.** A release pipeline must run Claude Code non-interactively and fail the build on a policy violation it reports. Which operating mode and output arrangement fits?
 
-- A. The transport layer
-- B. The prompt and the exact context supplied for that input
-- C. The rate limit configuration
-- D. The output token limit
+- A. Interactive mode, with a reviewer reading the transcript
+- B. Headless invocation whose structured output the pipeline parses, with the exit status deciding the build
+- C. Plan mode, so the pipeline can approve the plan
+- D. A saved session the pipeline resumes each run
 
 **6.** A team selects a model whose context window is many times larger than its longest prompt, on the reasoning that headroom cannot hurt. The task itself is a short classification over a few hundred tokens, run at high volume. What is the practical consequence of that choice?
 
@@ -126,7 +130,7 @@ The third and final timed practice exam, with fifteen more questions that appear
 | 2 | A | Applications and Integration | Correlation exists for traceability, which is what debugging asynchronous or batched work depends on. It does not affect cost (B) or accuracy (C), and it is a design practice rather than a requirement (D) |
 | 3 | D | Applications and Integration | A tool-use stop is a handoff, and the loop continues once the result is returned. Retrying (A) repeats the request, returning partial text (B) discards the work, and the token limit (C) is unrelated |
 | 4 | B | Applications and Integration | A queue smooths demand against a rate-limited dependency. It does not change accuracy (A) or token counts (C), and retries remain necessary (D) |
-| 5 | B | Applications and Integration | A well-formed but wrong answer points at what the model was told, not how it was delivered. Transport (A), limits (C), and output caps (D) produce failures of delivery rather than of meaning |
+| 5 | B | Claude Code | Automation needs a non-interactive invocation and machine-readable output; a transcript a person reads is not a build gate |
 | 6 | D | Model Selection and Optimization | Unused capacity is paid for in cost and time. A larger window does not itself improve accuracy (A), reduce rate limiting (B), or make structure more reliable (C) |
 | 7 | A | Model Selection and Optimization | The decision is evidence-led against a defined bar. Budget (B), volume (C), and latency (D) create pressure to look, but they do not establish that quality holds |
 | 8 | C | Agents and Workflows | Durable state must be explicit, because context is finite and compaction is lossy. Relying on the window (A) fails at length, temperature (B) is unrelated, and restarting (D) loses the decision |

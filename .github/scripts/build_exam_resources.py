@@ -264,6 +264,119 @@ def splice(path, text, start, end, body, fallback_anchor):
     return f"{head}{start}\n\n{body}\n\n{end}{tail}"
 
 
+def apportion(weighted, total):
+    """Items per domain, by largest remainder, summing exactly to total.
+
+    The simulator used to shuffle the whole pool and take the first N, which
+    deals the pool's proportions rather than the blueprint's. Measured on the
+    bank as it then stood, Architect - Foundations gave its heaviest domain
+    anywhere from 10 to 22 items on a 60-item paper that publishes 27%, and
+    Developer - Foundations over-weighted one domain by five items. A paper
+    whose whole claim is that it matches the real one has to match its shape
+    as well as its length, and the per-domain score report is only study
+    guidance if the proportions are the ones the real report will use.
+    """
+    raw = [(name, total * weight / 100) for name, weight in weighted]
+    out = {name: int(value) for name, value in raw}
+    short = total - sum(out.values())
+    for name, _ in sorted(raw, key=lambda row: -(row[1] - int(row[1])))[:short]:
+        out[name] += 1
+    return out
+
+MOCK_START = "<!-- mock-conditions:start -->"
+MOCK_END = "<!-- mock-conditions:end -->"
+MOCK_ANCHOR = "\n---\n"
+
+# What each paper's own mock should say after the shared conditions. Kept here
+# rather than in the files so the generator owns the whole paragraph and a
+# stale sentence cannot survive a change to the exam.
+MOCK_TAIL = {
+    "associate-foundations":
+        "Answer every question, since unanswered items score zero. Flag "
+        "anything you are unsure of and return to it.",
+    "developer-foundations":
+        "Answer every question, since unanswered items score zero.",
+    "developer-professional":
+        "Answer every question, since unanswered items score zero.",
+    "architect-foundations":
+        "The real exam presents 4 scenarios drawn from the published 6; this "
+        "mock samples across all of them.",
+    "architect-professional":
+        "Answer every question, since unanswered items score zero.",
+}
+
+
+def mock_conditions(cert, drift, items_here):
+    """The conditions paragraph for one mock, in the real paper's own terms."""
+    nums = [int(n) for n in re.findall(r"(\d+)", cert["items"])]
+    paper, minutes = nums[0], 120
+    seconds = minutes * 60 / paper
+    budget = round(items_here * seconds / 60)
+
+    if drift == 0:
+        mix = ("Its mix is the published blueprint's, domain for domain, so "
+               "the time you spend here is spread as the real paper spreads "
+               "it.")
+    else:
+        mix = ("Its mix follows the published blueprint to within one item "
+               "in each domain.")
+
+    return (
+        f"**How to take it.** {items_here} questions, {budget} minutes, "
+        "closed book: no notes, no documentation, no Claude. That budget is "
+        f"the real paper's own pace, {paper} items in {minutes} minutes, "
+        f"which is {seconds:.0f} seconds an item. " + mix + " " +
+        MOCK_TAIL[cert["slug"]] + " Score yourself with the "
+        "[key](#answer-key) and the [readiness "
+        "table](#interpreting-your-score) afterwards."
+    )
+
+
+def mock_drift(slug, source, blueprint, questions):
+    """How far one mock's composition is from its apportioned share."""
+    here = [q for q in questions
+            if q["exam"] == slug and q["source"] == source]
+    have = {}
+    for q in here:
+        have[q["domain"]] = have.get(q["domain"], 0) + 1
+    share = apportion(blueprint, len(here))
+    # The worst single domain, not the sum. Differences cancel, so a sum is
+    # always even and "within one item" could never be stated as a sum of one.
+    return (max((abs(have.get(name, 0) - share[name])
+                 for name, _ in blueprint), default=0), len(here))
+
+
+def write_mock_conditions(cert, blueprint, questions):
+    """Replace the conditions paragraph in each of an exam's mock papers."""
+    touched = []
+    for n in (1, 2, 3):
+        path = ROOT / cert["slug"] / f"mock-exam-{n}.md"
+        if not path.exists():
+            raise SystemExit(f"{path.relative_to(ROOT)} does not exist")
+        text = original = path.read_text(encoding="utf-8")
+        drift, items_here = mock_drift(cert["slug"], f"mock-{n}",
+                                       blueprint, questions)
+        if drift > 1:
+            raise SystemExit(
+                f"{path.relative_to(ROOT)}: its composition is {drift} items "
+                "away from the published blueprint. A mock that over-weights "
+                "one domain and skips another trains the wrong paper; fix the "
+                "mix rather than describing it.")
+        body = mock_conditions(cert, drift, items_here)
+
+        # First time through there are no markers, and the paragraph the
+        # generator is taking over is still there in prose: take it out, so
+        # the page does not end up stating its conditions twice.
+        if MOCK_START not in text:
+            text = re.sub(r"^\*\*How to take it\.\*\*.*?\n\n", "",
+                          text, count=1, flags=re.S | re.M)
+        text = splice(path, text, MOCK_START, MOCK_END, body, MOCK_ANCHOR)
+        if text != original:
+            path.write_text(text, encoding="utf-8", newline="\n")
+            touched.append(str(path.relative_to(ROOT)))
+    return touched
+
+
 def japanese_blocks(rows):
     """The two generated regions of the Japanese page.
 
@@ -420,6 +533,8 @@ def by_domain_page(rows):
 def main():
     counts_by_exam = bank()
     changed, rows = [], []
+    questions = json.loads(
+        (ROOT / "question-bank.json").read_text(encoding="utf-8"))["questions"]
 
     for cert in CERTS:
         slug = cert["slug"]
@@ -464,6 +579,8 @@ def main():
                 f"{sum(w for _, w, _ in domains)}%, not 100%")
         check_notes_cover_blueprint(
             slug, [(n, w) for n, w, _ in domains], anchors)
+        changed += write_mock_conditions(
+            cert, [(n, w) for n, w, _ in domains], questions)
         rows.append((cert, domains, anchors, counts))
 
     page = by_domain_page(rows)

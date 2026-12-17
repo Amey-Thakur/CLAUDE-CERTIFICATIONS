@@ -87,6 +87,36 @@ def main():
     if not any_gap:
         print("    every domain is within "
               f"{REPORT_AT} questions of its published weight")
+
+    # The simulator deals a paper by the published share per domain, so a
+    # domain whose pool is shorter than its share cannot be dealt honestly:
+    # exam.js tops the paper up from the rest of the bank to keep the length
+    # right, which quietly reshapes it. That is a content gap to fill by
+    # writing questions, and it fails the build rather than being reported,
+    # because nothing downstream would show it.
+    bank = json.loads((ROOT / "question-bank.json").read_text(encoding="utf-8"))
+    short = []
+    for slug, meta in bank["exams"].items():
+        blueprint = meta.get("domains") or []
+        if not blueprint:
+            short.append(f"{slug}: the bank publishes no blueprint")
+            continue
+        dealt = sum(d["onPaper"] for d in blueprint)
+        if dealt != meta["items"]:
+            short.append(f"{slug}: the shares total {dealt}, "
+                         f"not the paper's {meta['items']} items")
+        for d in blueprint:
+            if d["inBank"] < d["onPaper"]:
+                short.append(
+                    f"{slug}: {d['name']} is {d['weight']}% of the paper, so "
+                    f"{d['onPaper']} items, and the bank holds {d['inBank']}")
+    if short:
+        print("\n  A paper cannot be dealt to the blueprint:")
+        for line in short:
+            print(f"    {line}")
+        return 1
+    print(f"\n  all {len(bank['exams'])} exams can deal a full paper "
+          "to their published blueprint")
     return 0
 
 

@@ -238,13 +238,13 @@ Every figure in this table is counted from [`question-bank.json`](https://github
 
 | Exam | Questions here | Sets up a situation | Real item format |
 | --- | :---: | :---: | --- |
-| [Associate – Foundations](../associate-foundations/practice-questions.md) | 83 | 83 of 83 (100%) | Scenario-based multiple-choice |
-| [Developer – Foundations](../developer-foundations/practice-questions.md) | 88 | 88 of 88 (100%) | Scenario-based multiple-choice |
-| [Developer – Professional](../developer-professional/practice-questions.md) | 70 | 70 of 70 (100%) | Multiple-choice and multiple-response |
-| [Architect – Foundations](../architect-foundations/practice-questions.md) | 88 | 88 of 88 (100%) | Multiple-choice and multiple-response |
-| [Architect – Professional](../architect-professional/practice-questions.md) | 80 | 80 of 80 (100%) | Scenario-based multiple-choice |
+| [Associate – Foundations](../associate-foundations/practice-questions.md) | 94 | 94 of 94 (100%) | Scenario-based multiple-choice |
+| [Developer – Foundations](../developer-foundations/practice-questions.md) | 102 | 102 of 102 (100%) | Scenario-based multiple-choice |
+| [Developer – Professional](../developer-professional/practice-questions.md) | 98 | 98 of 98 (100%) | Multiple-choice and multiple-response |
+| [Architect – Foundations](../architect-foundations/practice-questions.md) | 94 | 94 of 94 (100%) | Multiple-choice and multiple-response |
+| [Architect – Professional](../architect-professional/practice-questions.md) | 98 | 98 of 98 (100%) | Scenario-based multiple-choice |
 
-Across all five, 409 of 409 questions (100%) set up a situation before asking. The remainder are shorter recall and judgment items, which are useful for drilling a fact but are not what the paper looks like. Raising that share, and rebalancing the bank against the revised blueprints, is open work rather than something this page claims is done.
+Across all five, 486 of 486 questions (100%) set up a situation before asking. The remainder are shorter recall and judgment items, which are useful for drilling a fact but are not what the paper looks like. Raising that share, and rebalancing the bank against the revised blueprints, is open work rather than something this page claims is done.
 
 Two further differences worth knowing before you use any of it:
 
