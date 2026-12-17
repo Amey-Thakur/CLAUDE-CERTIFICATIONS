@@ -9,7 +9,9 @@
 Official exam guides, blueprints, policies, courses, and study notes,
 collected and organized so you can spend your time studying, not searching.
 
-[Website](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/) · [Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Downloads](#downloads) · [Credentials](#credentials-behind-this-guide) · [Discussions](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions)
+[Website](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/) · [Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Downloads](#downloads) · [Study with Claude Code](#study-with-claude-code) · [Credentials](#credentials-behind-this-guide) · [Discussions](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions)
+
+[日本語の案内](ja/README.md)
 
 **[Download the companion (PDF)](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")** · the whole guide in one printable file
 
@@ -107,8 +109,7 @@ Not sure which fits? Read [how the certifications connect](guide/learning-paths.
 
 - [Questions people actually ask](guide/questions.md): straight answers on difficulty, study time, cost, eligibility, retakes and whether it is worth doing
 
-Clone the repository and open Claude Code inside it, and the built-in
-[exam coach skill](.claude/skills/exam-coach/SKILL.md) quizzes you straight from the blueprints.
+- [Study by domain](guide/by-domain.md): every domain of every paper, its weight, how many questions here are written against it, and where its notes are
 
 ### 3. Book and sit
 
@@ -123,6 +124,35 @@ Clone the repository and open Claude Code inside it, and the built-in
 Every fact, domain weight, rule, and glossary term in this repository, as a deck of 183 cards. Turn them in the browser on the [flashcards page](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/flashcards.html), filtered by exam or by topic, or take [flashcards.tsv](flashcards.tsv) and import the whole deck into Anki, Quizlet, or RemNote.
 
 <a href=".github/assets/flashcard-front.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-front.png" alt="A flashcard asking which domain carries the most weight on the Developer Foundations exam" width="49%"></a> <a href=".github/assets/flashcard-back.png" title="View this flashcard at full size"><img src=".github/assets/flashcard-back.png" alt="The same flashcard turned over, showing applications and integration at 33 percent of the paper" width="49%"></a>
+
+---
+
+## Study with Claude Code
+
+Clone the repository, open Claude Code inside it, and this becomes an exam coach
+rather than a reading list. The [exam coach skill](.claude/skills/exam-coach/SKILL.md)
+and six commands read the blueprints, the question bank and your own results
+directly, so nothing has to be pasted in.
+
+| Command | Arguments | What it does |
+| --- | --- | --- |
+| `/cert:prep-plan` | exam, hours per week, target date | Builds a study plan shaped by the blueprint weights and the time you actually have |
+| `/cert:diagnostic` | exam | A short blueprint-weighted set that finds your weakest domains before you spend study time |
+| `/cert:drill` | exam, domain | Drills one domain with escalating questions and the rationale after each |
+| `/cert:mock` | exam, question count (15 by default) | A timed paper scored the way the real report is, by domain |
+| `/cert:score-check` | exam, your scores by domain | Reads a result back against the weights and gives a decision: book, study, or retake |
+| `/cert:weekly-plan` | exam, week, hours available | Turns the plan into one week of sessions you can sit down and do |
+
+```bash
+git clone https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS.git
+cd CLAUDE-CERTIFICATIONS
+claude
+```
+
+Then `/cert:prep-plan associate-foundations`. Without Claude Code, every one of
+these has a browser equivalent: [the practice engine](guide/quiz.md),
+[the simulator](guide/exam-simulator.md), [study by domain](guide/by-domain.md)
+and [the progress tracker](guide/tracker.md).
 
 ---
 

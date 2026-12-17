@@ -1,0 +1,13 @@
+# Security contact for the Claude Certifications study guide.
+# https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/
+# This is a documentation repository. The things worth reporting are a
+# mirrored PDF that appears tampered with, a link that redirects
+# somewhere malicious, and the one maintenance script that fetches those
+# PDFs. Report privately through the advisory form below, not a public
+# issue.
+
+Contact: https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/security/advisories/new
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/.well-known/security.txt
+Policy: https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main/.github/SECURITY.md

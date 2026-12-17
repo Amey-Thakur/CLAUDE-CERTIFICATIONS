@@ -34,6 +34,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 COURSES = ROOT / "guide" / "courses.md"
 SKIP_DIRS = {"_site", "site-src", ".git", "node_modules"}
+#: Figures inside a dated changelog entry are claims about what shipped
+#: at that time, not about what is true now, so holding them to the
+#: current catalog would make them false. v1.3.0 really did ship notes on
+#: all 21 official courses, because 21 was the whole catalog in July
+#: 2026. Every present-tense page is still checked; the changelog says
+#: in its own opening that its figures are as of each release.
+SKIP_FILES = {"CHANGELOG.md"}
 
 #: Counts in this repository's prose are written as words as often as digits,
 #: and every pattern below once matched digits only. That is how three copies
@@ -146,7 +153,8 @@ def main():
                   ROOT / ".github/pages/descriptions.json",
                   ROOT / "codemeta.json"])
     for path in targets:
-        if any(part in SKIP_DIRS for part in path.parts) or not path.exists():
+        if (any(part in SKIP_DIRS for part in path.parts)
+                or path.name in SKIP_FILES or not path.exists()):
             continue
         text = path.read_text(encoding="utf-8")
 

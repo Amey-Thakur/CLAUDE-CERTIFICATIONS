@@ -239,6 +239,56 @@ from evaluation-design bias, because the mitigation differs completely: fix the
 data, fix the prompt, or fix the measurement. Mitigating the wrong source leaves
 the disparity in place and hides it.
 
+## Claude models, prompting, and context engineering (13%)
+
+Six objectives.
+
+**Model tier selection.** Every binding constraint has to hold at once, and the
+objective asks for the reason each rejected tier fails, not only for the winner.
+Latency, cost, and quality are graded together: a tier that clears the quality
+bar and breaches the stated latency ceiling is wrong, and so is the cheapest
+tier that misses quality. Read the workload profile for which constraint is
+binding before comparing tiers at all.
+
+**System prompt diagnosis and revision.** The fault to find is
+underspecification, so the remedy is a constraint rather than a longer prompt.
+Both halves are graded. The revision must constrain scope, format, and behavior
+**without over-constraining legitimate variation**, and an answer that pins the
+output so tightly that valid cases are refused fails the second half. That
+second half is the trap these items are built around.
+
+**Prompting technique selection.** Match the technique to the observed failure
+pattern at the lowest token cost that actually fixes it. The candidate set is
+zero-shot, few-shot, prompted reasoning against native thinking, and structured
+output. The third pair is separated deliberately: asking for step-by-step
+reasoning in the prompt is not the same as allocating thinking, and selecting
+the more expensive of the two for a task that does not need it is marked wrong
+even when its output would be correct.
+
+**Context composition and token economics.** Analyze composition and caching
+behavior against a stated token budget and call volume. The test is where
+consumption can be reduced **without losing task-relevant information**, so a
+reduction that drops something the task depends on is not a saving. Volume
+decides the answer as often as composition does: a change worth almost nothing
+per call can be the only sufficient one across the stated call pattern.
+
+**Cache breakpoints and reusable packaging.** One rule does most of the work
+here, and it is the same rule the Developer papers test: stable content must
+precede dynamic content, or the cache cannot be reused. Place breakpoints so the
+invariant prefix is shared across the call pattern, and package the repeated
+part as a module or a Skill. A prompt that interleaves one variable field early
+invalidates everything after it, which is precisely the arrangement these items
+present.
+
+**Reasoning effort and context lifecycle.** For a long-running agent workload,
+allocate reasoning effort and choose among context editing, the memory tool, and
+compaction to sustain performance across the stated session length under stated
+latency and accuracy requirements. The three are not interchangeable: editing
+removes what is no longer needed, the memory tool moves state out of the window,
+and compaction summarizes what remains. Compaction is lossy by design, so
+anything that must survive it is persisted deliberately rather than recalled.
+Session length, and what has to outlive it, decide which strategy applies.
+
 ## Developer productivity and operational enablement (8%)
 
 Three objectives, and more concrete than the rest of the paper.

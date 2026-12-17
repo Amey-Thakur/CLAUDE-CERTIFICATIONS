@@ -16,6 +16,17 @@ SITE = Path(__file__).resolve().parent.parent.parent / "_site"
 BASE = "https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS"
 IMAGE = f"{BASE}/assets/social-preview.png"
 
+# The language pair. The Japanese page is written separately rather than
+# translated, so these are alternates of each other and not two renderings of
+# one source. x-default points at English, which is where an unmatched locale
+# should land given that the study material itself is English.
+JA = "ja/index.html"
+ALTERNATES = (
+    f'<link rel="alternate" hreflang="en" href="{BASE}/">\n'
+    f'<link rel="alternate" hreflang="ja" href="{BASE}/{JA}">\n'
+    f'<link rel="alternate" hreflang="x-default" href="{BASE}/">\n'
+)
+
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
 AUTHOR = {"@type": "Person", "name": "Amey Thakur", "url": "https://github.com/Amey-Thakur"}
@@ -273,7 +284,8 @@ def structured_data(relative, url, title, description, text):
         nodes.append({
             "@type": "TechArticle", "@id": f"{url}#article", "url": url,
             "headline": title, "description": description,
-            "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en",
+            "author": AUTHOR, "publisher": PUBLISHER,
+            "inLanguage": "ja" if relative == JA else "en",
             "isAccessibleForFree": True,
             "isPartOf": {"@id": f"{BASE}/#website"},
         })
@@ -333,9 +345,35 @@ IMAGE_ALT = ("Claude Certifications: a study guide for all five Anthropic "
 DESC_RE = re.compile(r'<meta name="description" content="(.*?)"', re.S)
 
 
+def well_known():
+    """Copy .well-known/ into the built site, after MkDocs has run.
+
+    MkDocs skips dot-directories inside docs_dir, so staging this in site-src
+    silently produced nothing: the file was committed, the build was green, and
+    the URL 404ed. Copying it here, after the build, is also where it belongs:
+    this script already exists to make the built site answer crawlers
+    correctly, and a security contact at a fixed path is the same kind of file.
+    """
+    src = Path(__file__).resolve().parent / "site-root" / ".well-known"
+    if not src.is_dir():
+        raise SystemExit(f"{src} is missing; security.txt is served from there")
+    dest = SITE / ".well-known"
+    dest.mkdir(exist_ok=True)
+    copied = 0
+    for item in sorted(src.iterdir()):
+        if item.is_file():
+            (dest / item.name).write_bytes(item.read_bytes())
+            copied += 1
+    if not copied:
+        raise SystemExit(f"{src} holds no files to serve")
+    print(f"  .well-known: {copied} file(s) copied into the built site")
+
+
 def main() -> int:
     if not SITE.exists():
         raise SystemExit("_site not found. Run mkdocs build first.")
+
+    well_known()
 
     patched = 0
     for page in SITE.rglob("*.html"):
@@ -354,11 +392,12 @@ def main() -> int:
         # Every page but the home page is an article. og:type was
         # "website" on all 63, including the 57 carrying TechArticle.
         og_type = "website" if relative == "index.html" else "article"
+        locale = "ja_JP" if relative == JA else "en_US"
 
         tags = (
             f'<meta property="og:type" content="{og_type}">\n'
             f'<meta property="og:site_name" content="Claude Certifications">\n'
-            f'<meta property="og:locale" content="en_US">\n'
+            f'<meta property="og:locale" content="{locale}">\n'
             f'<meta property="og:title" content="{title}">\n'
             f'<meta property="og:description" content="{description}">\n'
             f'<meta property="og:image" content="{IMAGE}">\n'
@@ -372,6 +411,8 @@ def main() -> int:
             f'<meta name="twitter:image" content="{IMAGE}">\n'
             f'<meta name="twitter:image:alt" content="{IMAGE_ALT}">\n'
         )
+        if relative in ("index.html", JA):
+            tags += ALTERNATES
         if relative == "404.html":
             # Unlinked and out of the sitemap, but nothing said so to a
             # crawler that found it, and it had no canonical of its own.

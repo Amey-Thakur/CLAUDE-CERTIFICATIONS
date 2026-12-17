@@ -103,10 +103,12 @@ nav:
       - Overview: guide/README.md
       - Is it worth it: guide/is-it-worth-it.md
       - How it compares: guide/compared.md
+      - The five exams compared: guide/exam-comparison.md
       - Learning paths and courses: guide/learning-paths.md
       - Anthropic courses: guide/courses.md
       - Course notes: guide/course-notes.md
       - Study strategy: guide/study-strategy.md
+      - Study by domain: guide/by-domain.md
       - Official resources: guide/resources.md
       - Official videos: guide/videos.md
       - Progress tracker: guide/tracker.md
@@ -126,4 +128,6 @@ nav:
       - Share this: guide/share.md
       - Maintenance guide: guide/maintenance.md
   - Passed: passed.md
+  - Changelog: changelog.md
+  - 日本語: ja/README.md
   - Certificates: certificates/README.md

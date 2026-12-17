@@ -7,7 +7,7 @@ set -euo pipefail
 rm -rf site-src
 mkdir -p site-src/assets site-src/stylesheets site-src/javascripts
 
-cp -r associate-foundations developer-foundations developer-professional architect-foundations architect-professional guide certificates archive site-src/
+cp -r associate-foundations developer-foundations developer-professional architect-foundations architect-professional guide certificates archive ja site-src/
 cp -r .github/assets/logos site-src/assets/logos
 cp question-bank.json site-src/assets/question-bank.json
 cp .github/pages/dropdown.js site-src/javascripts/dropdown.js
@@ -23,6 +23,10 @@ cp claude-certifications-companion.pdf site-src/assets/
 mkdir -p site-src/downloads
 cp downloads/*.epub site-src/downloads/
 cp PASSED.md site-src/passed.md
+cp CHANGELOG.md site-src/changelog.md
+# Same as PASSED.md: a root-level file's footer points at README.md,
+# which on the site is index.md. Confined to this one file.
+sed -i 's|(README.md)|(index.md)|g' site-src/changelog.md
 # PASSED.md sits at the repository root, so its footer points at README.md,
 # which on the site is index.md. The rewrite is confined to this one file:
 # every exam page also links "README.md" and means its own folder's guide,
@@ -152,13 +156,18 @@ printf 'User-agent: *\nAllow: /\nSitemap: https://amey-thakur.github.io/CLAUDE-C
 # Links that leave the site are pointed at the repository on GitHub;
 # repository-root links are pointed at the site's home page.
 BLOB="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/main"
+# Every dot here is escaped. Unescaped, "." is any character in a sed basic
+# regular expression, so "(../README.md)" also matched "(ja/README.md)" and
+# rewrote the link to the Japanese edition into "(../index.md)". That stayed
+# invisible until a two-character directory existed to be hit by it.
 find site-src -name '*.md' -exec sed -i \
-  -e "s|(../.github/CONTRIBUTING.md#discussions)|(${BLOB}/.github/CONTRIBUTING.md#discussions)|g" \
-  -e "s|(../README.md)|(../index.md)|g" \
-  -e "s|(../README.md#|(../index.md#|g" \
-  -e "s|(../../README.md)|(../../index.md)|g" \
-  -e "s|(../../README.md#|(../../index.md#|g" \
-  -e "s|(../.github/assets/|(../assets/|g" \
-  -e "s|(../flashcards.tsv)|(../assets/flashcards.tsv)|g" \
+  -e "s|(\.\./\.github/CONTRIBUTING\.md#discussions)|(${BLOB}/.github/CONTRIBUTING.md#discussions)|g" \
+  -e "s|(\.\./README\.md)|(../index.md)|g" \
+  -e "s|(\.\./CHANGELOG\.md)|(../changelog.md)|g" \
+  -e "s|(\.\./README\.md#|(../index.md#|g" \
+  -e "s|(\.\./\.\./README\.md)|(../../index.md)|g" \
+  -e "s|(\.\./\.\./README\.md#|(../../index.md#|g" \
+  -e "s|(\.\./\.github/assets/|(../assets/|g" \
+  -e "s|(\.\./flashcards\.tsv)|(../assets/flashcards.tsv)|g" \
   -e 's|href="\([^"]*\)\.md"|href="\1.html"|g' \
   {} +

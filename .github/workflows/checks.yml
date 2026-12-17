@@ -71,8 +71,13 @@ jobs:
           python .github/scripts/build_question_bank.py
           python .github/scripts/build_tracker.py
           python .github/scripts/build_flashcards.py
+          python .github/scripts/build_exam_resources.py
           git diff --exit-code -- question-bank.json flashcards.tsv \
-            guide/flashcards.md .github/assets/tracker.json .github/assets/flashcards.json
+            guide/flashcards.md .github/assets/tracker.json .github/assets/flashcards.json \
+            guide/by-domain.md ja/README.md \
+            associate-foundations/README.md developer-foundations/README.md \
+            developer-professional/README.md architect-foundations/README.md \
+            architect-professional/README.md
       # The same badges are shown in three galleries. They are written from one
       # list rather than kept in step by hand, which is what let a badge be
       # added to two of the three and missed in the other.

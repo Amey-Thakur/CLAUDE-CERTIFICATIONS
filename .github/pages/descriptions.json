@@ -25,6 +25,7 @@
   "associate-foundations/notes.md": "Study notes for the Claude Associate Foundations exam, re-prepared against the revised blueprint in force from 7 December 2026: six domains ordered by weight, with the output-evaluation, delegation and configuration-degradation material the revision added.",
   "associate-foundations/practice-questions.md": "Thirty-five original practice questions for the Claude Certified Associate Foundations exam, with answers and rationales.",
   "certificates/README.md": "Twenty-two verified Anthropic Academy course completion certificates earned by Amey Thakur, with previews and verification links.",
+  "changelog.md": "Every release of the Claude Certifications study guide, newest first, with what changed in each. Exam guide revisions, question bank additions, and the checks added to catch each class of error.",
   "developer-foundations/README.md": "Claude Certified Developer Foundations exam guide: CCDV-F blueprint with per-skill weights, cost, format, and how to prepare.",
   "developer-foundations/cheat-sheet.md": "One-page Claude Certified Developer Foundations cheat sheet: exam facts, domain weights, the rules that decide questions, and exam-day traps.",
   "developer-foundations/mock-exam-1.md": "Free timed mock exam for Claude Certified Developer – Foundations: 15 original questions, 30 minutes, answer key and domain breakdown. Start here.",
@@ -40,6 +41,7 @@
   "developer-professional/notes.md": "Study notes for the Claude Certified Developer Professional exam: reliability, observability, evaluation engineering, guardrails, and agent fleet operations.",
   "developer-professional/practice-questions.md": "Twenty-five original practice questions for the Claude Certified Developer Professional exam, with answers and rationales.",
   "guide/README.md": "The Claude certification program guide: learning paths, study strategy, official resources, registration, policies, and FAQ.",
+  "guide/by-domain.md": "Every domain of all five Anthropic Claude certification exams with its published blueprint weight, how many of this repository's 409 practice questions are written against it, and a direct link to its study notes. Turns a mock exam score report into a reading list.",
   "guide/compared.md": "The Claude certification program measured against AWS, Azure, Google Cloud and NVIDIA AI certifications: cost, length, difficulty, and who each is for.",
   "guide/confusions.md": "Nine pairs candidates mix up on the Claude exams: agent or workflow, scaled score or percentage, certification or course certificate, and six more.",
   "guide/course-notes.md": "Per-course notes on the 28 Anthropic Claude courses the maintainer has taken: what each is worth, what to watch for, and the order to take them.",
@@ -65,5 +67,7 @@
   "guide/study-strategy.md": "A study method for Claude certification exams: blueprint checklists, per-exam emphasis, a three-week plan, and exam-day tactics.",
   "guide/tracker.md": "Track your Claude certification study by blueprint domain, weighted by how much of the exam each domain carries.",
   "guide/videos.md": "Every official Anthropic video behind the Claude certifications, arranged by exam and domain, with what each one is worth.",
-  "index.md": "Free study guides, official exam guide PDFs, blueprints, costs, and preparation resources for all five Anthropic Claude certification exams."
+  "index.md": "Free study guides, official exam guide PDFs, blueprints, costs, and preparation resources for all five Anthropic Claude certification exams.",
+  "ja/README.md": "Claude認定資格（CCAO-F、CCDV-F、CCDV-P、CCAR-F、CCAR-P）の日本語ガイド。5科目の問題数、受験料、合格点、有効期間と、日本語版の公式試験ガイドへのリンク。",
+  "passed.md": "People who have passed an Anthropic Claude certification exam and what they did to prepare, in their own words. No exam content, by rule."
 }

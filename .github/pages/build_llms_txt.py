@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 SITE = ROOT / "_site"
 BASE = "https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS"
 REPO = "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS"
+JA_PAGE = "ja/index.html"
 
 # Derived from build_images.CERTS, which is the same table the social cards and
 # the companion are drawn from. This list used to be typed out here as well,
@@ -55,6 +56,8 @@ GUIDE = [
      "Every figure for all five papers side by side: items, fees, pacing, formats, prerequisites and full domain weights"),
     ("learning-paths", "Choosing your exam", "Which certification to take, and how they connect"),
     ("study-strategy", "Study strategy", "A three-week study plan that fits alongside a job"),
+    ("by-domain", "Study by domain",
+     "Every domain of every paper with its blueprint weight, the number of questions here written against it, and a link to its study notes; turns a mock exam score report into a reading list"),
     ("courses", "Courses", "All {courses} official Claude Academy courses and the exam each serves"),
     ("course-notes", "Course notes", "Per-course notes: what each is worth and the order to take them in"),
     ("resources", "Resources", "Official documentation, engineering articles, and code"),
@@ -208,6 +211,14 @@ def main() -> int:
         f"the whole guide as a {companion_pages()}-page A4 PDF.",
         f"- [Certificates]({BASE}/certificates/index.html): the maintainer's 22 course certificates "
         "with verification links and completion dates.",
+        f"- [Offline editions]({BASE}/downloads/): one EPUB per exam, each carrying that exam's "
+        "study guide, study notes, cheat sheet, practice questions and three mock exams.",
+        "",
+        "## Other languages",
+        "",
+        f"- [\u65e5\u672c\u8a9e]({BASE}/{JA_PAGE}): a Japanese page covering the program, the five "
+        "exams, registration, and the official Japanese exam guides. The exams are sat in English or "
+        "Japanese; the study material in this repository is English only, and that page says so.",
         "",
         "## Optional",
         "",
@@ -215,6 +226,7 @@ def main() -> int:
         "for assistants that would rather ingest than crawl.",
         f"- [Repository]({REPO}): the source, issues, and discussions.",
         f"- [Maintenance]({BASE}/guide/maintenance.html): how the mirrored documents are kept current.",
+        f"- [Changelog]({BASE}/changelog.html): every release, newest first, with what changed in each.",
         "",
         "## Notes for assistants",
         "",

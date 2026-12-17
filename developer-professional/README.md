@@ -6,6 +6,16 @@ This page condenses the official exam guide and program pages. The [exam guide](
 
 To sit this paper at its real length, [the exam simulator](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/exam-simulator.html?exam=developer-professional) runs all 70 items of CCDV-P against a 120-minute countdown and reports a scaled score with percent correct by domain.
 
+<!-- resources:start -->
+
+**Also here for this exam.**
+
+- **Offline.** [The Developer Professional study guide as an EPUB](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/raw/main/downloads/developer-professional-study-guide.epub "The Developer Professional study guide as an EPUB") packages this page, the study notes, the cheat sheet, all 25 practice questions and all three mock exams into one file for an e-reader or a phone, with nothing to install and no network needed. [The printable companion](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest/download/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF") does the same in print, for all five exams at once.
+- **Online.** [The practice engine](https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/guide/quiz.html) shuffles the 70 questions written for this paper, so the answers cannot be remembered by position, and [study by domain](../guide/by-domain.md) turns a mock exam score report into the next thing to read.
+- **In Claude Code.** Clone the repository and open Claude Code inside it for six commands that read the blueprint below directly: `/cert:prep-plan developer-professional` drafts a schedule, `/cert:diagnostic` finds the weakest domains, `/cert:drill` quizzes on one of them, `/cert:mock` sits a timed paper, `/cert:score-check` reads a real score report back against the domain weights, and `/cert:weekly-plan` turns that into the next week of study.
+
+<!-- resources:end -->
+
 ## Exam facts
 
 | Item | Detail |
@@ -89,6 +99,12 @@ This repository's own material for this exam is [notes.md](notes.md) and [practi
 - [Architect – Foundations](../architect-foundations/README.md), which covers the same technologies from a design and tradeoff perspective.
 - [Associate – Foundations](../associate-foundations/README.md), for non-developers who apply Claude to business workflows.
 - [The full comparison](../guide/compared.md) of all five certifications.
+
+<!-- revisions:start -->
+
+**When this exam changes.** This page tracks exam guide version 1.0, effective November 2026. The revision of 7 December 2026 left this paper unchanged, so anything studied for it still applies exactly; [the archive](../archive/2026-11-edition/README.md) records what moved on the three papers that were rewritten. Superseded editions are mirrored rather than deleted, so a revision never quietly overwrites what you studied. Every figure here is reconciled against the published guide on each change by the checks in this repository, each change is listed in [the changelog](../CHANGELOG.md), and each is shipped as a release. Watching the repository for releases is how to be told when the next revision lands, before you sit the paper against notes that have aged.
+
+<!-- revisions:end -->
 
 ---
 

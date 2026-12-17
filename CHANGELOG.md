@@ -1,0 +1,135 @@
+# Changelog
+
+Every release of this repository, newest first. Each entry is what shipped
+with that release in its own words; the full notes, and the companion PDF
+and offline editions attached to the recent ones, are behind each version
+number.
+
+Figures inside an entry are as of that release. v1.3.0 shipping notes on
+all 21 official courses was true in July 2026, when 21 was the whole
+catalog; there are 29 now. Current figures live on the pages themselves,
+which are checked against the official sources on every push.
+
+Versions are dated by their release, not by the exam revisions they cover.
+The exams themselves changed on 7 December 2026, which is recorded in
+[program changes](guide/program-changes.md) and, for the three papers that
+were rewritten, in [the archive](archive/2026-11-edition/README.md).
+
+To be told when a new one lands, watch this repository for releases. An
+exam guide can be reissued without notice, and that is the only
+notification here that reaches you before you sit the paper.
+
+## [v1.20.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.20.0) - 2026-12-12
+
+Offline editions, a page the maintainer does not write, and two guards that close a defect class.
+
+## [v1.19.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.19.0) - 2026-12-10
+
+This release is the result of auditing the repository for the mistakes its guards were not built to find. Three of the four things below were sitting in published content and passing every check.
+
+## [v1.18.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.18.0) - 2026-12-09
+
+Two days after the December revision shipped, several things in this repository still described the exams it replaced. None of them were caught by a check, because the checks that would have caught them did not exist. This release fixes what was wrong and then builds the guards, which is the part that matters more.
+
+## [v1.17.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.17.0) - 2026-12-09
+
+The 7 December revision changed what the exams test. This release is the preparation rebuilt around that: study notes re-derived from the revised objectives rather than patched, the superseded edition kept and compared instead of deleted, and a new page that states every figure for all five papers in one place without a single one of them being typed by hand.
+
+## [v1.16.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.16.0) - 2026-12-08
+
+On 7 December 2026 Anthropic replaced three of the five Claude certification exams. This release is the cutover: the revised papers are the exams this repository describes, and the papers they replaced are kept as a dated record rather than quietly deleted.
+
+## [v1.15.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.15.0) - 2026-11-30
+
+Three of the five exams are rewritten on 7 December 2026, and this repository was describing all five from exam guides that had been superseded twice. Both halves of that are fixed here. The rest of the release is an audit: five independent passes over the facts, the website, the counts, the guards and the scripts, and the repairs they justified.
+
+## [v1.14.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.14.0) - 2026-11-29
+
+v1.13.0 finished the fifth certification. This release is about what a candidate does with it: a full-length exam simulator that runs under real conditions, a page answering the questions people actually search for, and a sweep that found four places still describing a four-exam program, one of them on the website's own front page.
+
+## [v1.13.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.13.0) - 2026-11-29
+
+The fifth certification arrived in v1.12.0 with a study guide, notes, a cheat sheet, and a first practice set. This release finishes it: Developer Professional now carries the same complete preparation package as the other four, and the pass that made it so also corrected several claims that had quietly stopped being true.
+
+## [v1.12.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.12.0) - 2026-11-29
+
+Anthropic published a fifth certification, **Claude Certified Developer – Professional (CCDV-P)**, and this release adds it to every part of the guide. The attached companion is rebuilt and now runs to 35 pages.
+
+## [v1.11.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.11.0) - 2026-11-16
+
+Payment and scheduling moved to Pearson on 12 November 2026, and several facts in this guide changed with it. The printable companion attached here is rebuilt from the corrected sources; the copy in the previous release predates all of it.
+
+## [v1.10.2](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.10.2) - 2026-09-03
+
+Three more Claude Academy badges, a badge count that is no longer the same number as the courses that hold one, and every mirrored document re-read from Anthropic today.
+
+## [v1.10.1](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.10.1) - 2026-09-01
+
+A wrong number on the companion's cover, a completion claim that undersold the work, and the facts behind the retake and renewal terms read off Anthropic's own pages rather than left unchecked.
+
+## [v1.10.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.10.0) - 2026-08-31
+
+A twenty-first Claude Academy badge, and the galleries rebuilt so a twenty-second cannot be missed.
+
+## [v1.9.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.9.0) - 2026-08-30
+
+Diagrams for the concepts that are hard to hold in prose, and a page for the distinctions these exams actually test.
+
+## [v1.8.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.8.0) - 2026-08-29
+
+Structured data for the credentials and the question bank, the full text for assistants, and three pages the program had no honest answer for.
+
+## [v1.7.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.7.0) - 2026-08-29
+
+The academy moved, the catalog grew, and every practice question was re-checked.
+
+## [v1.6.1](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.6.1) - 2026-08-27
+
+Fixes the badge count in the places v1.6.0 missed, and adds a check so it cannot be missed again.
+
+## [v1.6.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.6.0) - 2026-08-27
+
+The twentieth Claude Academy completion badge, and a verification pass behind it.
+
+## [v1.5.1](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.5.1) - 2026-08-26
+
+Verification pass against the official Anthropic sources, and the dates that follow from it.
+
+## [v1.5.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.5.0) - 2026-08-25
+
+The certificates page is rebuilt, the exam codes now appear everywhere a reader or a search engine would look for them, and the terms that bind a candidate are written out rather than left inside a PDF.
+
+## [v1.4.1](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.4.1) - 2026-08-25
+
+A correction release. Everything here was found by re-checking the repository against Anthropic's published sources, and two of the findings are mistakes v1.4.0 introduced.
+
+## [v1.4.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.4.0) - 2026-08-25
+
+This release adds the evidence behind the guide, and removes two things the last one stated without a source.
+
+## [v1.3.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.3.0) - 2026-07-28
+
+This release adds no new study material. Everything from v1.2.0 is still here: 320 practice questions, three mock exams per certification, 110 flashcards, the 33 page companion, and notes on all 21 official courses. What changed is that several things which looked correct were not, and the repository now proves them on every push rather than relying on care.
+
+## [v1.2.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.2.0) - 2026-07-28
+
+Everything needed to prepare for all four Anthropic Claude certifications, in one place. This release adds the practice material, the website, and the printable booklet to what was previously a documentation repository.
+
+## [v1.1.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.1.0) - 2026-07-27
+
+- Documentation website at <https://amey-thakur.github.io/CLAUDE-CERTIFICATIONS/>, built with MkDocs Material and deployed from CI on every push
+- Twenty-first certificate, AI Fluency for pK-12 Educators, with preview and verification link
+- Certificate gallery with previews and Skilljar verification links for all courses
+- Decision, troubleshooting, retake, and support-routing diagrams across the README and guide pages, with a readable palette in light and dark themes
+- Citation metadata: CITATION.cff and codemeta.json
+- Anthropic and Claude logo artwork from Wikimedia Commons, with attribution
+- Root reorganized: community files, assets, scripts, and tool configuration moved under .github, leaving certification folders, the guide, and certificates at the top level
+- All commits signed and following a uniform message convention; the dated record of changes now lives in these release notes
+
+## [v1.0.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.0.0) - 2026-07-27
+
+Initial release.
+
+---
+
+Facts last verified against the official sources on 2026-12-16. [Repository index](README.md)

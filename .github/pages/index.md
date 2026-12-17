@@ -6,7 +6,7 @@
 
 **One place to prepare for every Anthropic Claude certification.** Official exam guides, blueprints, policies, courses, and study notes, collected and organized so you can spend your time studying, not searching.
 
-[Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Practice engine](guide/quiz.md) · [Exam simulator](guide/exam-simulator.md) · [Certificates](certificates/README.md) · [Repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
+[Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Practice engine](guide/quiz.md) · [Exam simulator](guide/exam-simulator.md) · [Study by domain](guide/by-domain.md) · [Certificates](certificates/README.md) · [日本語](ja/README.md) · [Repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
 
 **[Download the companion (PDF)](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")** · the whole guide in one printable file
 

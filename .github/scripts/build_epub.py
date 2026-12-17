@@ -212,6 +212,13 @@ def render(slug):
         # The repo's own navigation footer is a row of sibling links that
         # means nothing in a book whose contents page already lists them.
         md = re.sub(r"\n---\n\nFacts last verified[^\n]*\n?", "\n", md)
+        # The resources block exists to tell a web reader that an offline
+        # edition exists. Inside the offline edition it opens the first
+        # chapter by offering the reader the book they are already holding.
+        # The revisions block stays: a reader studying from a downloaded copy
+        # is exactly the one who needs telling that a guide can be reissued.
+        md = re.sub(r"<!-- resources:start -->.*?<!-- resources:end -->\n?",
+                    "", md, flags=re.S)
         md, held = protect_images(md)
         md = restore_images(absolutize(md, slug), held)
         md = demermaid(md)

@@ -24,6 +24,7 @@ commit red for a state that resolved itself minutes later. Metadata behind the
 newest tag is the drift this exists to catch, and still fails.
 """
 
+import datetime
 import json
 import re
 import subprocess
@@ -55,6 +56,73 @@ def newest_tag():
     if not versions:
         return None
     return ".".join(str(p) for p in max(versions))
+
+
+def changelog_problems(cff_v):
+    """CHANGELOG.md must open on the version the metadata claims.
+
+    A changelog is the one place a returning reader looks to see whether a
+    repository is still maintained, so a stale top entry is worse than no
+    changelog at all: it reports the project as last touched at whatever
+    version was current when somebody last remembered to write in it.
+    """
+    path = ROOT / "CHANGELOG.md"
+    if not path.exists():
+        return ["CHANGELOG.md does not exist"]
+    entries = re.findall(r"^## \[v(\d+\.\d+\.\d+)\]\([^)]+\) - (\d{4}-\d{2}-\d{2})$",
+                         path.read_text(encoding="utf-8"), re.M)
+    if not entries:
+        return ["CHANGELOG.md has no '## [vX.Y.Z](...) - YYYY-MM-DD' entries"]
+    problems = []
+    versions = [v for v, _ in entries]
+    if versions[0] != cff_v:
+        problems.append(
+            f"CHANGELOG.md opens on v{versions[0]} but the metadata says "
+            f"{cff_v}. The newest entry is the one a reader sees first")
+    if len(set(versions)) != len(versions):
+        dupes = sorted({v for v in versions if versions.count(v) > 1})
+        problems.append("CHANGELOG.md lists " + ", ".join(dupes) + " twice")
+    ordered = sorted(entries, key=lambda e: as_version(e[0]), reverse=True)
+    if entries != ordered:
+        problems.append("CHANGELOG.md is not in descending version order")
+    dates = [d for _, d in entries]
+    if dates != sorted(dates, reverse=True):
+        problems.append("CHANGELOG.md entry dates do not descend with versions")
+    return problems
+
+
+def security_txt_problems():
+    """security.txt must exist, and must not have expired.
+
+    RFC 9116 makes Expires mandatory precisely because a stale security
+    contact is worse than none: a finder reads it, trusts it, and reports
+    into a channel nobody is watching. An expiry only helps if something
+    checks it, so this does, against the date the check runs.
+    """
+    path = ROOT / ".github" / "pages" / "site-root" / ".well-known" / "security.txt"
+    if not path.exists():
+        return [f"{path.relative_to(ROOT).as_posix()} does not exist"]
+    text = path.read_text(encoding="utf-8")
+    problems = []
+    if not re.search(r"^Contact: \S+", text, re.M):
+        problems.append("security.txt has no Contact field")
+    m = re.search(r"^Expires: (\S+)", text, re.M)
+    if not m:
+        return problems + ["security.txt has no Expires field, which RFC 9116 requires"]
+    try:
+        expires = datetime.datetime.strptime(m.group(1)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return problems + [f"security.txt Expires is not an ISO date: {m.group(1)!r}"]
+    today = datetime.date.today()
+    if expires <= today:
+        problems.append(
+            f"security.txt expired on {expires}. Reissue it with a date "
+            f"inside a year of today, or take the file down")
+    elif (expires - today).days < 30:
+        problems.append(
+            f"security.txt expires on {expires}, in {(expires - today).days} "
+            f"days. Reissue it before it lapses")
+    return problems
 
 
 def main():
@@ -132,12 +200,16 @@ def main():
             f"newest tag is v{tag} but the metadata says {cff_v}, which is "
             f"older. Bump both files to the release they should describe")
 
+    problems += changelog_problems(cff_v)
+    problems += security_txt_problems()
+
     for p in problems:
         print(f"  FAIL  {p}")
     if problems:
         print(f"\n  {len(problems)} problem(s).")
         return 1
-    print(f"  version {cff_v}, dated {cff_d}, consistent across both files")
+    print(f"  version {cff_v}, dated {cff_d}, consistent across both files "
+          f"and the changelog")
     return 0
 
 
