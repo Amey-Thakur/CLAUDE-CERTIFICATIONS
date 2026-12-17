@@ -32,9 +32,27 @@ jobs:
         run: python .github/pages/finalize.py
       - name: Write llms.txt
         run: python .github/pages/build_llms_txt.py
-      - uses: actions/upload-pages-artifact@v5
+      # Built by hand instead of actions/upload-pages-artifact, whose tar runs
+      # with --exclude=.[^/]* and so drops every dot-prefixed entry. That threw
+      # away .well-known/security.txt silently: the build log said the file had
+      # been copied, the workflow was green, and the URL answered 404. The tar
+      # below is the same one that action builds, without that exclusion, and
+      # deploy-pages reads it from an artifact named github-pages exactly as
+      # before.
+      - name: Package the site, dot-directories included
+        run: |
+          tar --dereference --hard-dereference \
+            --directory _site \
+            -cf "$RUNNER_TEMP/artifact.tar" \
+            --exclude=.git \
+            --exclude=.github \
+            .
+      - uses: actions/upload-artifact@v4
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build
