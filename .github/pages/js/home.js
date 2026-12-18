@@ -36,7 +36,11 @@
     var more = el("a", null, "Take a full practice exam");
     more.href = "guide/quiz.html";
     foot.appendChild(more);
-    foot.appendChild(document.createTextNode("  ·  390 questions across the five certifications"));
+    // Counted from the bank this card just drew its question from. It
+    // was written as a literal 390, and the bank reached 510 without
+    // the sentence noticing.
+    foot.appendChild(document.createTextNode("  ·  " + bank.questions.length +
+      " questions across the five certifications"));
     card.appendChild(foot);
     mount.appendChild(card);
   }).catch(function () {

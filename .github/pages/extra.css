@@ -1453,3 +1453,93 @@ body.exam-locked .exam__option { -webkit-user-drag: none; }
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Tables
+
+   Most of this site is tables: blueprints, fees, domain weights, comparisons.
+   They were rendering at the theme's default density, which is fine for a
+   three-row table and hard going for a twenty-row one. Wider rows, a hairline
+   between them and a highlight under the cursor make a long table something
+   you can read across without losing the line.
+   --------------------------------------------------------------------------- */
+
+.md-typeset table:not([class]) {
+  border-radius: var(--cc-r-card);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset table:not([class]) td {
+  padding: 0.65rem 0.9rem;
+  vertical-align: top;
+}
+
+/* Reading across a wide row is the thing people actually do here. */
+.md-typeset table:not([class]) tbody tr {
+  transition: background var(--cc-dur) var(--cc-ease);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background: var(--md-code-bg-color);
+}
+
+/* The 60-second block is a two-column table with no header row. Its left
+   column is a label, so it should read as one. */
+.md-typeset table:not([class]) td:first-child strong {
+  color: var(--md-default-fg-color);
+}
+
+/* ---------------------------------------------------------------------------
+   Rhythm and focus
+   --------------------------------------------------------------------------- */
+
+/* Sections need air between them on a page this long. The theme's default
+   leaves a heading sitting almost on top of the paragraph above it. */
+.md-typeset h2 {
+  margin-top: 2.4em;
+  padding-top: 0.2em;
+}
+
+.md-typeset h2 + p,
+.md-typeset h2 + table,
+.md-typeset h2 + .cta-grid {
+  margin-top: 0.9em;
+}
+
+/* Jumping to an anchor from the contents should look like travel, not a cut.
+   Switched off below for anyone who has asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Every interactive thing on the site gets the same visible keyboard focus.
+   Without this, tabbing through a page of links and buttons is guesswork. */
+.md-typeset a:focus-visible,
+.md-nav__link:focus-visible,
+.md-typeset .cta:focus-visible,
+.md-typeset summary:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+  border-radius: var(--cc-r-chip);
+}
+
+/* A label-and-value table has no column headings, and markdown has no way to
+   write a table without a header row. The empty row rendered as a grey band
+   above the first label with nothing in it. */
+.md-typeset table:not([class]) thead:has(th:empty):not(:has(th:not(:empty))) {
+  display: none;
+}

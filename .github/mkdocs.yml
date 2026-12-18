@@ -33,6 +33,12 @@ theme:
     - navigation.top
     - navigation.footer
     - search.suggest
+    # The address bar follows the section you are reading, so a link copied
+    # from a long page lands where the reader actually was.
+    - navigation.tracking
+    # A search result opens with the term highlighted on the page, instead of
+    # dropping the reader at the top of a 900-line study guide to find it.
+    - search.highlight
     - content.code.copy
     - content.tooltips
     - toc.follow

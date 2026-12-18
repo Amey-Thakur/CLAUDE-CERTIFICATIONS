@@ -166,6 +166,38 @@ def per_page_problems():
     return out
 
 
+def script_literal_problems():
+    """No browser script may state a bank count as a literal.
+
+    The taster on the site home read "390 questions across the five
+    certifications" from a string in home.js. The bank passed 390 some time
+    ago and reached 510, and nothing anywhere compared the two, because every
+    count check in this repository reads markdown. The scripts are served the
+    bank as JSON and can count it themselves, so a literal here is always a
+    number waiting to go stale.
+    """
+    problems = []
+    for path in sorted((ROOT / ".github" / "pages").rglob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        # Comments explain the real exams' structure in prose and say things
+        # like "70 items of which 60 are scored", which is a fact about the
+        # paper and not a count of anything here. Blank them, keeping the
+        # newlines so reported line numbers still point at the right line.
+        text = re.sub(r"/\*.*?\*/",
+                      lambda m: re.sub(r"[^\n]", " ", m.group(0)), text,
+                      flags=re.S)
+        for n, line in enumerate(text.split("\n"), 1):
+            if line.lstrip().startswith("//"):
+                continue
+            hit = re.search(r"\b\d{2,}\s+(?:questions|items|exams|domains)\b",
+                            line)
+            if hit:
+                problems.append(
+                    f"{path.relative_to(ROOT).as_posix()}:{n}: "
+                    f"{hit.group(0)!r} is a literal; count the bank instead")
+    return problems
+
+
 def summary_problems():
     """The 60-second block must agree with the pages it summarizes.
 
@@ -309,6 +341,14 @@ def main():
                     frag = " ".join(m.group(0).split())
                     problems.append((path.relative_to(ROOT), line_no, got,
                                      want[key], desc, frag))
+
+    literals = script_literal_problems()
+    if literals:
+        print(f"\n  {len(literals)} hard-coded count(s) in browser scripts:")
+        for line in literals:
+            print(f"    {line}")
+        return 1
+    print("  no browser script states a bank count as a literal")
 
     summary = summary_problems()
     if summary:
