@@ -68,6 +68,10 @@ jobs:
         run: python .github/scripts/check_spelling.py
       - name: Regenerate the derived files and fail if they drift
         run: |
+          # build_ja.py reads the mirrored Japanese exam guides, so this step
+          # needs the PDF library a later step in this job already installs.
+          # Installing it here keeps the regenerate step self-contained.
+          pip install --quiet pymupdf
           python .github/scripts/build_question_bank.py
           python .github/scripts/build_tracker.py
           python .github/scripts/build_flashcards.py
