@@ -35,6 +35,20 @@ Built and maintained by [Amey Thakur](https://github.com/Amey-Thakur) after comp
 
 ---
 
+## The 60-second version
+
+| | |
+| --- | --- |
+| **What this is** | Every Anthropic Claude certification in one place: the official blueprints, 510 original practice questions, 15 mock exams, a timed simulator, and the program's rules. Free, and not an official Anthropic site. |
+| **How many exams** | Five. Associate is a single Foundations paper. Developer and Architect each have a Foundations and a Professional paper. |
+| **Which one to take** | Pick the track that matches your work, then the level that matches your experience. [The comparison table](guide/exam-comparison.md) puts all five side by side. Architect - Foundations is the outlier: every question is framed by one of six published production scenarios, four of which are drawn at random for your paper. |
+| **What it costs** | $99 to $175, depending on the exam. |
+| **How long** | 120 minutes, on every exam. Four of the five are 70 items of which 60 are scored and 10 are unscored; Architect - Foundations is 60 items. |
+| **To pass** | 720 on a scaled range of 100 to 1,000. The same on all five. |
+| **Afterwards** | The credential lasts 12 months, and renewing is a free open-book assessment. |
+
+**Start in one minute:** open [the practice engine](guide/quiz.md), pick an exam, and answer fifteen questions. The score report names the domains to read first.
+
 ## The certifications
 
 Each certification has its own folder containing the study guide, the official exam guide PDF, the maintainer's study notes, and original practice questions.

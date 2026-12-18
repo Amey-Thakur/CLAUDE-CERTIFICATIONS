@@ -5,6 +5,29 @@
   --md-primary-fg-color--light: #d97757;
   --md-primary-fg-color--dark: #9c4a2f;
   --md-accent-fg-color: #d97757;
+
+  /* One source for the shape and motion of everything you can click. These
+     were written as a literal 4px in twenty-eight places, which is why a
+     button, a select and a progress bar all ended up the same shape: nothing
+     said which radius meant "this is pressable" and which meant "this is a
+     bar". */
+  --cc-r-chip: 6px;
+  --cc-r-control: 8px;
+  --cc-r-card: 12px;
+  --cc-r-pill: 999px;
+
+  /* Short enough to feel like a response rather than an animation. */
+  --cc-dur: 150ms;
+  --cc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --cc-shadow: 0 1px 2px rgba(31, 30, 27, 0.06);
+  --cc-shadow-hover: 0 4px 12px rgba(31, 30, 27, 0.13);
+  --cc-shadow-press: 0 1px 1px rgba(31, 30, 27, 0.10);
+}
+
+[data-md-color-scheme="slate"] {
+  --cc-shadow: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --cc-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.42);
+  --cc-shadow-press: 0 1px 1px rgba(0, 0, 0, 0.36);
 }
 
 [data-md-color-scheme="default"] {
@@ -37,7 +60,7 @@
 /* Practice engine. Colors come from the theme so both schemes work. */
 .quiz__card {
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 6px;
+  border-radius: var(--cc-r-card);
   padding: 1.4rem;
   margin: 1.4rem 0 2rem;
 }
@@ -63,7 +86,8 @@
   margin-bottom: 1.15rem;
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
+  transition: border-color var(--cc-dur) var(--cc-ease);
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
   font-size: 0.78rem;
@@ -89,7 +113,9 @@
   width: 100%;
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
+  transition: border-color var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease);
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
   font-family: inherit;
@@ -101,6 +127,7 @@
 .pick__button:hover,
 .pick__button[aria-expanded="true"] {
   border-color: var(--md-primary-fg-color);
+  box-shadow: var(--cc-shadow);
 }
 
 .pick__button:focus-visible {
@@ -143,7 +170,8 @@
 
 .pick__option {
   padding: 0.5rem 0.6rem;
-  border-radius: 3px;
+  border-radius: var(--cc-r-chip);
+  transition: background var(--cc-dur) var(--cc-ease);
   font-size: 0.78rem;
   line-height: 1.4;
   color: var(--md-default-fg-color);
@@ -168,14 +196,20 @@
 
 .quiz__button {
   margin: 1.2rem 0.5rem 0 0;
-  padding: 0.55rem 1.2rem;
+  padding: 0.6rem 1.3rem;
   border: 1px solid var(--md-primary-fg-color);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
   background: transparent;
   color: var(--md-primary-fg-color);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: var(--cc-shadow);
+  transition: background var(--cc-dur) var(--cc-ease),
+              border-color var(--cc-dur) var(--cc-ease),
+              color var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease),
+              transform var(--cc-dur) var(--cc-ease);
 }
 
 .quiz__button--primary {
@@ -187,6 +221,20 @@
   background: var(--md-accent-fg-color);
   border-color: var(--md-accent-fg-color);
   color: #ffffff;
+  box-shadow: var(--cc-shadow-hover);
+  transform: translateY(-1px);
+}
+
+/* The press. Without it a click has no acknowledgement at all, and the button
+   reads as text that happens to have a border. */
+.quiz__button:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: var(--cc-shadow-press);
+}
+
+.quiz__button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
 }
 
 .quiz__meta {
@@ -226,13 +274,30 @@
 .quiz__option {
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
+  transition: border-color var(--cc-dur) var(--cc-ease),
+              background var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease),
+              transform var(--cc-dur) var(--cc-ease);
+
   background: transparent;
   color: var(--md-default-fg-color);
   font-size: 0.78rem;
   line-height: 1.5;
   text-align: left;
   cursor: pointer;
+}
+
+.quiz__option:hover,
+.exam__option:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--cc-shadow);
+}
+
+.quiz__option:active,
+.exam__option:active {
+  transform: translateY(0) scale(0.995);
+  box-shadow: none;
 }
 
 .quiz__option:hover {
@@ -851,7 +916,7 @@
    warns, an item navigator, and a score report in the shape of the real one. */
 .exam__card {
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 6px;
+  border-radius: var(--cc-r-card);
   padding: 1.4rem;
   margin: 1.4rem 0 2rem;
 }
@@ -892,7 +957,8 @@
   max-width: 34rem;
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
+  transition: border-color var(--cc-dur) var(--cc-ease);
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
   font-size: 0.78rem;
@@ -934,14 +1000,28 @@
   margin: 1.2rem 0.5rem 0 0;
   padding: 0.55rem 1.2rem;
   border: 1px solid var(--md-primary-fg-color);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
   background: transparent;
   color: var(--md-primary-fg-color);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: var(--cc-shadow);
+  transition: background var(--cc-dur) var(--cc-ease),
+              border-color var(--cc-dur) var(--cc-ease),
+              color var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease),
+              transform var(--cc-dur) var(--cc-ease);
 }
 .exam__button--primary { background: var(--md-primary-fg-color); color: #ffffff; }
+.exam__button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+  box-shadow: var(--cc-shadow-press);
+}
+.exam__button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
 .exam__button:hover:not(:disabled) {
   background: var(--md-accent-fg-color);
   border-color: var(--md-accent-fg-color);
@@ -992,7 +1072,12 @@
 .exam__option {
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 4px;
+  border-radius: var(--cc-r-control);
+  transition: border-color var(--cc-dur) var(--cc-ease),
+              background var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease),
+              transform var(--cc-dur) var(--cc-ease);
+
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
   font-size: 0.78rem;
@@ -1211,4 +1296,160 @@ body.exam-locked .exam__option { -webkit-user-drag: none; }
 @media print {
   /* A sitting is not a document to be printed out of. */
   body.exam-locked .exam { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Call-to-action row
+
+   The site's main navigation was a line of links separated by middots. Every
+   one of them is a destination somebody might want first, and as plain text
+   they read as a sentence that happens to be blue, so nothing invited a click
+   and nothing said which was the important one. These are the same links with
+   a target big enough to hit on a phone, an icon that says what they lead to,
+   and a hover and press that confirm the click landed.
+   --------------------------------------------------------------------------- */
+
+/* A grid, not a wrapping row. Nine links flowed as flex came out four, four
+   and a lonely one, with every button a different width because every label
+   is a different length: the eye got a ragged block instead of a menu. Three
+   equal columns give nine equal cells, the icons line up in three straight
+   lines down the page, and the rows group by what the links are for: do,
+   read, then everything else. */
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.5rem 0 1.75rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0.9rem;
+}
+
+.md-typeset .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: var(--cc-r-control);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: var(--cc-shadow);
+  transition: border-color var(--cc-dur) var(--cc-ease),
+              color var(--cc-dur) var(--cc-ease),
+              background var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease),
+              transform var(--cc-dur) var(--cc-ease);
+}
+
+.md-typeset .cta:hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+  box-shadow: var(--cc-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.md-typeset .cta:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: var(--cc-shadow-press);
+}
+
+.md-typeset .cta:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+/* One primary action per page. The companion is the thing most readers
+   actually want to leave with, so it is the only filled button here. */
+.md-typeset .cta--primary {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color);
+  color: #ffffff;
+}
+
+.md-typeset .cta--primary:hover {
+  border-color: var(--md-accent-fg-color);
+  background: var(--md-accent-fg-color);
+  color: #ffffff;
+}
+
+/* Inherits the text color, so an icon never drifts from its label.
+
+   The selector carries the element name deliberately. The theme sets
+   `.md-typeset svg { height: auto }`, which outranks a lone class, and an
+   inline <svg> with no viewBox of its own then falls back to the SVG default
+   of 150px tall: the buttons came out the height of a playing card. */
+.md-typeset svg.cta__icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* The size of a download, stated before the click rather than after it. */
+.cta__meta {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* Three columns need room. Below that the grid steps down rather than
+   letting the labels wrap inside a cell, which is what makes a button row
+   look accidental. */
+@media screen and (max-width: 59.9375em) {
+  .cta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 29.9375em) {
+  .cta-grid { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  .cta-row { gap: 0.45rem; }
+  .md-typeset .cta--primary { width: 100%; }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+
+   Everything above moves by one pixel or less and lasts 150ms, which is below
+   the threshold where motion reads as animation. For a reader who has asked
+   their system for less of it, even that is unwelcome, so all of it stops:
+   the color and border feedback stays, because that is information, not
+   decoration.
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .cta,
+  .quiz__button,
+  .exam__button,
+  .quiz__option,
+  .exam__option,
+  .pick__button,
+  .pick__option,
+  .quiz__select,
+  .exam__select {
+    transition: none;
+  }
+
+  .md-typeset .cta:hover,
+  .md-typeset .cta:active,
+  .quiz__button:hover,
+  .quiz__button:active,
+  .exam__button:active:not(:disabled),
+  .quiz__option:hover,
+  .exam__option:hover,
+  .quiz__option:active,
+  .exam__option:active {
+    transform: none;
+  }
 }

@@ -6,9 +6,36 @@
 
 **One place to prepare for every Anthropic Claude certification.** Official exam guides, blueprints, policies, courses, and study notes, collected and organized so you can spend your time studying, not searching.
 
-[Certifications](#the-certifications) · [Start here](#start-here) · [Program guide](guide/README.md) · [Practice engine](guide/quiz.md) · [Exam simulator](guide/exam-simulator.md) · [Study by domain](guide/by-domain.md) · [Certificates](certificates/README.md) · [日本語](ja/README.md) · [Repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS)
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14V9"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+</svg>
 
-**[Download the companion (PDF)](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF")** · the whole guide in one printable file
+<div class="cta-grid">
+  <a class="cta" href="#start-here" title="Pick an exam, study it, and book it"><svg class="cta__icon" aria-hidden="true"><use href="#i-start"/></svg><span>Start here</span></a>
+  <a class="cta" href="guide/quiz.md" title="A shuffled, scored practice exam drawn from 510 questions"><svg class="cta__icon" aria-hidden="true"><use href="#i-target"/></svg><span>Practice engine</span></a>
+  <a class="cta" href="guide/exam-simulator.md" title="A full paper at its real length, on the clock"><svg class="cta__icon" aria-hidden="true"><use href="#i-timer"/></svg><span>Exam simulator</span></a>
+  <a class="cta" href="#the-certifications" title="The five Claude certifications, side by side"><svg class="cta__icon" aria-hidden="true"><use href="#i-award"/></svg><span>Certifications</span></a>
+  <a class="cta" href="guide/README.md" title="Policies, registration, costs and renewal"><svg class="cta__icon" aria-hidden="true"><use href="#i-book"/></svg><span>Program guide</span></a>
+  <a class="cta" href="guide/by-domain.md" title="Every domain, its weight, and what to read next"><svg class="cta__icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Study by domain</span></a>
+  <a class="cta" href="certificates/README.md" title="The maintainer's completed Claude Academy courses"><svg class="cta__icon" aria-hidden="true"><use href="#i-check"/></svg><span>Certificates</span></a>
+  <a class="cta" href="ja/README.md" title="この資格プログラムの日本語版"><svg class="cta__icon" aria-hidden="true"><use href="#i-globe"/></svg><span>日本語</span></a>
+  <a class="cta" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS" title="The source of this site, on GitHub"><svg class="cta__icon" aria-hidden="true"><use href="#i-code"/></svg><span>Repository</span></a>
+</div>
+
+<div class="cta-row">
+  <a class="cta cta--primary" href="assets/claude-certifications-companion.pdf" title="Every page of this guide in one printable PDF"><svg class="cta__icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download the companion</span><span class="cta__meta">PDF, 37 pages, 2.5 MB</span></a>
+</div>
+
+The whole guide in one printable file, with nothing to install.
 
 This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS), built and maintained by [Amey Thakur](https://github.com/Amey-Thakur) after completing the program's curriculum. It is a community resource, not an official Anthropic site: the official program lives on [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/), and exams are delivered by [Pearson VUE](https://www.pearsonvue.com/us/en/anthropic.html).
 
@@ -24,6 +51,20 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 [![Status of the automated checks on the main branch](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml/badge.svg "Open the automated check runs")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/actions/workflows/checks.yml)
 [![Latest release version](https://img.shields.io/github/v/release/Amey-Thakur/CLAUDE-CERTIFICATIONS?label=release&color=c15f3c "Open the latest release")](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/latest)
 [![Curated by Amey Thakur](https://img.shields.io/badge/curated%20by-Amey%20Thakur-0969DA "Amey Thakur's GitHub profile")](https://github.com/Amey-Thakur)
+
+## The 60-second version
+
+| | |
+| --- | --- |
+| **What this is** | Every Anthropic Claude certification in one place: the official blueprints, 510 original practice questions, 15 mock exams, a timed simulator, and the program's rules. Free, and not an official Anthropic site. |
+| **How many exams** | Five. Associate is a single Foundations paper. Developer and Architect each have a Foundations and a Professional paper. |
+| **Which one to take** | Pick the track that matches your work, then the level that matches your experience. [The comparison table](guide/exam-comparison.md) puts all five side by side. Architect - Foundations is the outlier: every question is framed by one of six published production scenarios, four of which are drawn at random for your paper. |
+| **What it costs** | $99 to $175, depending on the exam. |
+| **How long** | 120 minutes, on every exam. Four of the five are 70 items of which 60 are scored and 10 are unscored; Architect - Foundations is 60 items. |
+| **To pass** | 720 on a scaled range of 100 to 1,000. The same on all five. |
+| **Afterwards** | The credential lasts 12 months, and renewing is a free open-book assessment. |
+
+**Start in one minute:** open [the practice engine](guide/quiz.md), pick an exam, and answer fifteen questions. The score report names the domains to read first.
 
 ## Try one question
 

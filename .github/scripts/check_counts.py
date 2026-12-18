@@ -166,6 +166,93 @@ def per_page_problems():
     return out
 
 
+def summary_problems():
+    """The 60-second block must agree with the pages it summarizes.
+
+    A summary is where an exam fact is most likely to go wrong and least
+    likely to be noticed: it is read first, it is read by people who do not
+    yet know enough to spot an error, and it is the one place in the
+    repository that states a figure without the table that produced it. The
+    first draft of this block said four of the five exams pass at 720 and
+    Architect - Foundations passes on scenarios instead, which confuses that
+    exam's structure with its pass mark, and that every one of its 60 items is
+    scored, which no official guide states.
+
+    So the block is checked against the per-exam pages rather than trusted:
+    the pass line, the time limit, the fee range, and the number of exams.
+    """
+    problems = []
+    pages = sorted(ROOT.glob("*/README.md"))
+    pages = [p for p in pages
+             if (p.parent / "exam-guide.pdf").exists()]
+    if len(pages) != 5:
+        return [f"expected 5 exam pages beside an exam-guide.pdf, found "
+                f"{len(pages)}"]
+
+    def row(page, label):
+        m = re.search(rf"^\| {label} \| ([^|]+)\|", page, re.M)
+        return m.group(1).strip() if m else None
+
+    passes, times, fees = set(), set(), []
+    for path in pages:
+        page = path.read_text(encoding="utf-8")
+        passes.add(row(page, "Passing score"))
+        times.add((row(page, "Time limit") or "").split(",")[0].strip())
+        # The pages write "125 USD", not "$125", so a dollar-sign pattern
+        # matched nothing and this arm checked nothing at all while reporting
+        # success. One page also carries "Increased from 99 USD on June 30,
+        # 2026", so only the first amount on the row is this exam's fee.
+        fee = row(page, "Exam fee") or row(page, "Fee") or ""
+        found = re.search(r"(\d+)\s*USD", fee)
+        if found:
+            fees.append(int(found.group(1)))
+    if len(fees) != len(pages):
+        problems.append(f"read a fee from {len(fees)} of {len(pages)} exam "
+                        f"pages; the Fee row has changed shape")
+
+    for name in (".github/pages/index.md", "README.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        start = text.find("## The 60-second version")
+        if start < 0:
+            problems.append(f"{name}: the 60-second version is gone")
+            continue
+        block = text[start:text.find("\n## ", start + 10)]
+
+        if len(passes) == 1 and passes != {None}:
+            only = passes.pop()
+            passes.add(only)
+            number = re.search(r"(\d{3})", only)
+            if number and number.group(1) not in block:
+                problems.append(
+                    f"{name}: every exam page says the pass mark is {only!r}, "
+                    f"and the 60-second block does not say {number.group(1)}")
+        elif len(passes) > 1:
+            if "the same on all five" in block.lower():
+                problems.append(
+                    f"{name}: the block says the pass mark is the same on all "
+                    f"five, but the pages give {sorted(filter(None, passes))}")
+
+        if len(times) == 1 and times != {None}:
+            only = times.pop()
+            times.add(only)
+            if only and only not in block:
+                problems.append(
+                    f"{name}: every exam page says {only!r} and the block "
+                    f"does not")
+
+        if fees:
+            lo, hi = min(fees), max(fees)
+            if f"${lo} to ${hi}" not in block:
+                problems.append(
+                    f"{name}: fees run ${lo} to ${hi} and the block does not "
+                    f"say so")
+
+        if f"{len(pages)}".isdigit() and "Five." not in block:
+            problems.append(f"{name}: the block no longer says how many exams "
+                            f"there are")
+    return problems
+
+
 def main():
     published, taken = counts()
     n_questions = question_total()
@@ -222,6 +309,14 @@ def main():
                     frag = " ".join(m.group(0).split())
                     problems.append((path.relative_to(ROOT), line_no, got,
                                      want[key], desc, frag))
+
+    summary = summary_problems()
+    if summary:
+        print(f"\n  {len(summary)} 60-second-block problem(s):")
+        for line in summary:
+            print(f"    {line}")
+        return 1
+    print("  the 60-second block agrees with all five exam pages")
 
     page_problems = per_page_problems()
     if page_problems:
