@@ -39,6 +39,34 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 
 Thirty-six pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, cheat sheet, and the full method, in one file that works offline. Everything embedded, so it works offline and can be passed on as a single file.
 
+## Downloads
+
+Everything here reads on this site and on GitHub, both of which want a screen and
+a connection. These are for the train, the waiting room, and the hour before the
+exam.
+
+Each book carries that exam's study guide, study notes, cheat sheet, practice
+questions and all three mock exams, in that order, with a contents page your
+reader can navigate. EPUB opens on a phone, a Kindle, a Kobo, Apple Books, and
+Google Play Books.
+
+| Exam | Offline edition |
+| --- | --- |
+| Associate – Foundations, CCAO-F | [EPUB](downloads/associate-foundations-study-guide.epub "The Associate Foundations study guide, notes, cheat sheet, practice questions and three mock exams as one EPUB") |
+| Developer – Foundations, CCDV-F | [EPUB](downloads/developer-foundations-study-guide.epub "The Developer Foundations study guide, notes, cheat sheet, practice questions and three mock exams as one EPUB") |
+| Developer – Professional, CCDV-P | [EPUB](downloads/developer-professional-study-guide.epub "The Developer Professional study guide, notes, cheat sheet, practice questions and three mock exams as one EPUB") |
+| Architect – Foundations, CCAR-F | [EPUB](downloads/architect-foundations-study-guide.epub "The Architect Foundations study guide, notes, cheat sheet, practice questions and three mock exams as one EPUB") |
+| Architect – Professional, CCAR-P | [EPUB](downloads/architect-professional-study-guide.epub "The Architect Professional study guide, notes, cheat sheet, practice questions and three mock exams as one EPUB") |
+
+Want all five exams in one file instead? The
+[printable companion](assets/claude-certifications-companion.pdf "The whole repository as one printable PDF")
+is the whole repository as a single PDF, set for paper rather than for a screen.
+
+The books are built from the same markdown as these pages, and continuous
+integration rebuilds all five on every change and fails if the published files
+are not what the current sources produce. A guide cannot be corrected without its
+book being corrected with it.
+
 ## The certifications
 
 | Certification | Exam code | Questions | Fee | Study guide | Notes | Exam guide | Practice | Mock | Cheat sheet |

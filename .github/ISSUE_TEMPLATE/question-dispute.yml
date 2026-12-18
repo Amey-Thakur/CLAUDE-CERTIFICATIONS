@@ -1,0 +1,48 @@
+name: A practice question looks wrong
+description: Dispute the keyed answer or the rationale on one of the practice questions
+title: "Question: "
+labels: [question-bank]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every practice question here is original to this repository and keyed
+        with a rationale, which means every one of them is the maintainer's
+        reasoning rather than Anthropic's. If a keyed answer is wrong, the
+        rationale does not follow, or two options are both defensible, this is
+        the place to say so. Disputes are the most useful thing anyone can
+        report here.
+
+        Please do not paste content from a real exam. This repository
+        reproduces none of it, and an issue that does would have to be deleted
+        rather than answered.
+  - type: input
+    id: location
+    attributes:
+      label: Which question
+      description: The page and the question number
+      placeholder: developer-professional/mock-exam-2.md, question 7
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What looks wrong
+      options:
+        - The keyed answer is wrong
+        - The rationale does not support the keyed answer
+        - More than one option is defensible
+        - The question is outside the published blueprint
+        - The question repeats another question
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Why
+      description: >
+        What the answer should be, and what makes the keyed one wrong. If an
+        official exam guide or Anthropic documentation page settles it, link
+        that: this repository's own reasoning loses to a published source.
+    validations:
+      required: true

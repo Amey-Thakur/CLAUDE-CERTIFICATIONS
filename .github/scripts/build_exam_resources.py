@@ -29,6 +29,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -169,6 +170,45 @@ def guide_version(slug, text):
     return m.group(1), m.group(2)
 
 
+def ask_claude_link(cert):
+    """A claude.ai link that arrives with this exam's blueprint already typed.
+
+    Anyone preparing for a Claude certification is by definition a Claude user,
+    and the first thing most of them do is ask Claude to quiz them. Asked cold,
+    Claude has no idea what this exam covers or how it is weighted, so the
+    questions come out evenly spread over topics the paper does not weight
+    evenly. This hands it the published blueprint, so a reader gets a session
+    shaped like the real paper without typing any of it.
+
+    The q parameter prefills the composer and waits: nothing is sent until the
+    reader presses send, and they can edit the prompt first. Anthropic's help
+    center documents it, requires it URL-encoded, and caps the text near 14,000
+    characters, which is far above anything built here.
+    """
+    # The names in CERTS are this repository's short display forms, fit for a
+    # table column. Anthropic's are longer, and the prompt says Anthropic
+    # publishes them, so it must quote the published ones: question-bank.json
+    # carries those, and CI holds them to the guides name by name.
+    blueprint = json.loads(
+        (ROOT / "question-bank.json").read_text(encoding="utf-8"))
+    domains = blueprint["exams"][cert["slug"]]["domains"]
+    weights = "\n".join(f"- {d['name']}: {d['weight']}%" for d in domains)
+    items = re.findall(r"(\d+)", cert["items"])[0]
+    prompt = (
+        f"I am preparing for the Claude Certified "
+        f"{cert['role'].title()} - {cert['level']} exam "
+        f"({cert['code']}). Anthropic publishes this blueprint for it:\n\n"
+        f"{weights}\n\n"
+        f"The paper is {items} items in {PAPER_MINUTES} minutes. Please quiz "
+        f"me one question at a time, drawing each domain in proportion to its "
+        f"weight above, and after each answer tell me which domain it came "
+        f"from and why the right answer is right. Use your own knowledge of "
+        f"Claude and the Anthropic documentation, and do not invent exam "
+        f"content: neither of us has seen the real paper."
+    )
+    return f"https://claude.ai/new?q={quote(prompt)}"
+
+
 def resources_block(cert, counts):
     """What this exam has that its opening paragraphs do not already name.
 
@@ -209,6 +249,13 @@ def resources_block(cert, counts):
         f'`/cert:mock` sits a timed paper, `/cert:score-check` reads a real '
         f'score report back against the domain weights, and '
         f'`/cert:weekly-plan` turns that into the next week of study.',
+        f'- **In Claude, right now.** '
+        f'[Ask Claude to quiz you on this blueprint]({ask_claude_link(cert)} '
+        f'"Opens claude.ai with this exam\'s domains and weights already in '
+        f'the message box") opens a conversation with the domains and weights '
+        f'below already typed, so the questions you get are spread the way the '
+        f'real paper is. Nothing is sent until you press send, and you can '
+        f'edit the prompt first.',
     ])
 
 
@@ -306,10 +353,14 @@ MOCK_TAIL = {
 }
 
 
+# Every published exam guide states the same 120 minutes.
+PAPER_MINUTES = 120
+
+
 def mock_conditions(cert, items_here):
     """The conditions paragraph for one mock, in the real paper's own terms."""
     nums = [int(n) for n in re.findall(r"(\d+)", cert["items"])]
-    paper, minutes = nums[0], 120
+    paper, minutes = nums[0], PAPER_MINUTES
     seconds = minutes * 60 / paper
     budget = round(items_here * seconds / 60)
 

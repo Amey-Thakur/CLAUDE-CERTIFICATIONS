@@ -245,5 +245,5 @@ Facts I wanted cold rather than reasoned out:
 - Independent confirmation means a second source, not a second generation.
 
 If a line above does not feel obvious, that is the next thing to study, and the
-[official course](README.md#the-official-learning-path) that covers it is linked
+[official course](README.md#preparing) that covers it is linked
 from the study guide.

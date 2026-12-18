@@ -38,6 +38,7 @@ flowchart LR
 | [Glossary](glossary.md) | The program's terms, defined once |
 | [Program changes](program-changes.md) | A dated record of what Anthropic has changed, and who it affects |
 | [Official sources](official-sources.md) | Provenance of every mirrored PDF |
+| [What is verified, and how](verification.md) | Every fact this repository checks, the document it is checked against, and how to repeat the checks yourself |
 | [Prompts for Claude](prompts.md) | Copyable prompts that turn Claude into a tutor: diagnostics, drills, plans, and score analysis |
 | [Official videos](videos.md) | Anthropic's own videos, arranged by exam, including the complete AI Fluency course |
 | [Flashcards](flashcards.md) | Every fact, weight, and rule as a deck for Anki, Quizlet, or RemNote |

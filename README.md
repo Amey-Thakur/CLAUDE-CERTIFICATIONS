@@ -203,11 +203,23 @@ corrected with it.
 
 ---
 
+## What is where
+
+| Folder | Contents |
+| --- | --- |
+| [associate-foundations](associate-foundations/) · [developer-foundations](developer-foundations/) · [developer-professional](developer-professional/) · [architect-foundations](architect-foundations/) · [architect-professional](architect-professional/) | One folder per certification: study guide, official exam guide PDF, study notes, practice questions |
+| [guide](guide/) | Program-wide pages: learning paths, study strategy, official resources, practice, the exam simulator, registration, policies, both FAQ pages, and glossary, plus the official policy PDFs and their [provenance](guide/official-sources.md) |
+| [certificates](certificates/) | The maintainer's 22 Claude Academy course certificates, with previews and verification links |
+| [downloads](downloads/) | The five offline EPUB editions, one per exam, rebuilt and checked on every change |
+| [.github](.github/) | Repository housekeeping: CI, templates, logo assets, and the [script](.github/scripts/update_resources.py) that keeps mirrored PDFs current |
+
+---
+
 ## Credentials behind this guide
 
 **All 29 Claude Academy courses and tutorials** behind the certification program, completed and independently verifiable. Not every one issues something to show: **22** carry a Skilljar verification record with a completion date, and **27** were issued a digital completion badge on [Claude Academy](https://academy.claude.com), Anthropic's own domain, **28** badges in all because one course issued twice.
 
-This is here so you can check the material rather than trust it. Every claim in this repository traces to an official source; these show the curriculum behind it was worked through rather than summarized from the outside. Every badge below links to its own verification page.
+This is here so you can check the material rather than trust it. [What is verified, and how](guide/verification.md) lists every fact this repository checks, the official document it is checked against, and the commands that repeat those checks on your own machine. Every claim in this repository traces to an official source; these show the curriculum behind it was worked through rather than summarized from the outside. Every badge below links to its own verification page.
 
 > [!NOTE]
 > **Two badges, one course.** AI Fluency for Creative Work was issued a completion badge on 22 August 2026 and again on 27 August 2026. Both verify on Anthropic's own domain, so both are shown: twenty-eight badges across twenty-seven courses.
@@ -368,18 +380,6 @@ This is here so you can check the material rather than trust it. Every claim in 
 
 > [!NOTE]
 > **A course certificate is not a certification credential, and this section claims only the first.** The 22 courses above are free, self-paced, and open to anyone on the public [Claude Academy](https://academy.claude.com/). The five certifications are separate: each requires a proctored Pearson exam, a passing score of 720 on a scaled range of 100 to 1,000, and Claude Partner Network membership to register, and each is issued as a Credly badge that is valid for 12 months. The two are verified on different systems and should never be presented as the same thing.
-
----
-
-## What is where
-
-| Folder | Contents |
-| --- | --- |
-| [associate-foundations](associate-foundations/) · [developer-foundations](developer-foundations/) · [developer-professional](developer-professional/) · [architect-foundations](architect-foundations/) · [architect-professional](architect-professional/) | One folder per certification: study guide, official exam guide PDF, study notes, practice questions |
-| [guide](guide/) | Program-wide pages: learning paths, study strategy, official resources, practice, the exam simulator, registration, policies, both FAQ pages, and glossary, plus the official policy PDFs and their [provenance](guide/official-sources.md) |
-| [certificates](certificates/) | The maintainer's 22 Claude Academy course certificates, with previews and verification links |
-| [downloads](downloads/) | The five offline EPUB editions, one per exam, rebuilt and checked on every change |
-| [.github](.github/) | Repository housekeeping: CI, templates, logo assets, and the [script](.github/scripts/update_resources.py) that keeps mirrored PDFs current |
 
 ---
 

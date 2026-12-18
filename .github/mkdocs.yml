@@ -57,6 +57,20 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+# MkDocs logs a link to a missing anchor at info level, which means a dead
+# cross-reference ships with a green build: four of them did, three pointing at
+# an anchor the exam guides never had, one at a section the site home did not
+# have. lychee cannot see these, because the file linked to exists and only the
+# fragment is wrong. MkDocs will not accept `error` for an anchor, so the
+# severity is raised to a warning and strict mode makes any warning fatal.
+strict: true
+
+validation:
+  links:
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: info
+
 nav:
   - Home: index.md
   - Associate - Foundations:
@@ -124,9 +138,15 @@ nav:
       - Glossary: guide/glossary.md
       - Program changes: guide/program-changes.md
       - Official sources: guide/official-sources.md
+      - What is verified, and how: guide/verification.md
       - Flashcards: guide/flashcards.md
       - Share this: guide/share.md
       - Maintenance guide: guide/maintenance.md
+  - Archive, until 6 December 2026:
+      - What the revision changed: archive/2026-11-edition/README.md
+      - Study notes, Associate - Foundations: archive/2026-11-edition/associate-foundations-notes.md
+      - Study notes, Developer - Foundations: archive/2026-11-edition/developer-foundations-notes.md
+      - Study notes, Architect - Professional: archive/2026-11-edition/architect-professional-notes.md
   - Passed: passed.md
   - Changelog: changelog.md
   - 日本語: ja/README.md

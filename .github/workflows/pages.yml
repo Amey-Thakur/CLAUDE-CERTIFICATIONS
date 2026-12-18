@@ -32,6 +32,12 @@ jobs:
         run: python .github/pages/finalize.py
       - name: Write llms.txt
         run: python .github/pages/build_llms_txt.py
+      # Checks what is actually served, which no other check reads. The link
+      # checker reads the markdown, where a relative link to a .md file
+      # resolves on the filesystem whatever the site does with it; MkDocs only
+      # knows the pages in its own nav. This reads the built HTML.
+      - name: Every internal link in the built site resolves
+        run: python .github/pages/check_site_links.py
       # Built by hand instead of actions/upload-pages-artifact, whose tar runs
       # with --exclude=.[^/]* and so drops every dot-prefixed entry. That threw
       # away .well-known/security.txt silently: the build log said the file had

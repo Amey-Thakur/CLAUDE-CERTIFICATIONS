@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      # Six facts are published on Anthropic's certification pages rather than
+      # Some facts are published on Anthropic's certification pages rather than
       # in any mirrored PDF, and lychee can only say those pages answer 200.
       # This confirms each quoted sentence is still on them.
       #
