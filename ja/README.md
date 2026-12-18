@@ -4,19 +4,19 @@
 
 Anthropicの Claude 認定資格は、2026年10月から英語と日本語の両方で受験できます。公式試験ガイドも5科目すべてに日本語版が公開されています。このページは、日本語で受験する方に向けて、制度の要点と公式資料の所在をまとめたものです。
 
-> **このページの位置づけ。** 本リポジトリの学習教材（学習ノート、チートシート、練習問題409問、模擬試験、フラッシュカード、オフライン版の書籍）は英語のみです。日本語で用意しているのはこのページだけで、内容は制度の概要と公式資料への案内に限っています。正本は Anthropic が公開する公式試験ガイドです。記述に食い違いがある場合は公式ガイドに従ってください。本リポジトリは Anthropic の公式資料ではなく、同社の承認を受けたものでもありません。
+> **このページの位置づけ。** 日本語で用意しているのは、このページと5科目の試験ページです。試験ページの出題範囲は、Anthropicが公開する日本語版公式試験ガイドに印刷された名称と比率をそのまま用いており、翻訳ではありません。一方、本リポジトリの学習教材（学習ノート、チートシート、練習問題510問、模擬試験15回、フラッシュカード、オフライン版の書籍）は英語のみです。正本は Anthropic が公開する公式試験ガイドです。記述に食い違いがある場合は公式ガイドに従ってください。本リポジトリは Anthropic の公式資料ではなく、同社の承認を受けたものでもありません。
 
 ## 5つの試験
 
 <!-- ja-exams:start -->
 
-| 試験 | コード | 問題数 | 受験料 | 対象 |
-| --- | --- | --- | --- | --- |
-| [Associate – Foundations](../associate-foundations/README.md) | CCAO-F | 70問（うち採点対象60問） | $99 | Claudeを業務で使う非エンジニア職 |
-| [Developer – Foundations](../developer-foundations/README.md) | CCDV-F | 70問（うち採点対象60問） | $125 | Claudeプラットフォーム上で開発するエンジニア |
-| [Developer – Professional](../developer-professional/README.md) | CCDV-P | 70問（うち採点対象60問） | $175 | 本番環境でClaudeを運用するエンジニア |
-| [Architect – Foundations](../architect-foundations/README.md) | CCAR-F | 60問（すべて採点対象） | $125 | 実装方針を判断する実務者 |
-| [Architect – Professional](../architect-professional/README.md) | CCAR-P | 70問（うち採点対象60問） | $175 | 全社規模の本番システムを設計・統括するアーキテクト |
+| 試験 | コード | 問題数 | 受験料 | 対象 | 英語版 |
+| --- | --- | --- | --- | --- | --- |
+| [Associate – Foundations](associate-foundations.md) | CCAO-F | 70問（うち採点対象60問） | $99 | Claudeを業務で使う非エンジニア職 | [English](../associate-foundations/README.md) |
+| [Developer – Foundations](developer-foundations.md) | CCDV-F | 70問（うち採点対象60問） | $125 | Claudeプラットフォーム上で開発するエンジニア | [English](../developer-foundations/README.md) |
+| [Developer – Professional](developer-professional.md) | CCDV-P | 70問（うち採点対象60問） | $175 | 本番環境でClaudeを運用するエンジニア | [English](../developer-professional/README.md) |
+| [Architect – Foundations](architect-foundations.md) | CCAR-F | 60問（すべて採点対象） | $125 | 実装方針を判断する実務者 | [English](../architect-foundations/README.md) |
+| [Architect – Professional](architect-professional.md) | CCAR-P | 70問（うち採点対象60問） | $175 | 全社規模の本番システムを設計・統括するアーキテクト | [English](../architect-professional/README.md) |
 
 <!-- ja-exams:end -->
 

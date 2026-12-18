@@ -73,9 +73,13 @@ jobs:
           python .github/scripts/build_flashcards.py
           python .github/scripts/build_exam_resources.py
           python .github/scripts/build_verification.py
+          python .github/scripts/build_ja.py
           git diff --exit-code -- question-bank.json flashcards.tsv \
             guide/flashcards.md .github/assets/tracker.json .github/assets/flashcards.json \
             guide/by-domain.md guide/verification.md ja/README.md \
+            ja/associate-foundations.md ja/developer-foundations.md \
+            ja/developer-professional.md ja/architect-foundations.md \
+            ja/architect-professional.md \
             associate-foundations/README.md developer-foundations/README.md \
             developer-professional/README.md architect-foundations/README.md \
             architect-professional/README.md \

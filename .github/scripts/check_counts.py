@@ -28,8 +28,29 @@ Add a phrasing to PATTERNS when you write a new way of saying it.
     python .github/scripts/check_counts.py
 """
 
+import json
 import re
+import sys
 from pathlib import Path
+
+
+def readable_console():
+    """Let this script print Japanese on a Windows console.
+
+    The runner is UTF-8 and prints the Japanese findings fine. A Windows
+    terminal defaults to cp1252, where the first Japanese character raises
+    UnicodeEncodeError, so the check crashed instead of reporting what it
+    had found.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
+
+
+readable_console()
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 COURSES = ROOT / "guide" / "courses.md"
@@ -192,6 +213,33 @@ def spelled_number(word):
         if tens in TENS and unit in UNITS[1:10]:
             return TENS[tens] + UNITS.index(unit)
     return None
+
+
+def japanese_problems():
+    """Figures on the Japanese pages must match the same sources.
+
+    Every count check here reads English prose, so the Japanese page sat at
+    "練習問題409問" while the bank passed 500, and contradicted itself three
+    screens later with the right number. A reader sitting the exam in
+    Japanese is reading the same repository and deserves the same arithmetic.
+    """
+    bank = json.loads((ROOT / "question-bank.json").read_text(encoding="utf-8"))
+    total = len(bank["questions"])
+    mocks = len(list(ROOT.glob("*/mock-exam-*.md")))
+    expected = {"練習問題": (total, "問"), "模擬試験": (mocks, "回")}
+
+    problems = []
+    for path in sorted((ROOT / "ja").glob("*.md")):
+        rel = path.relative_to(ROOT).as_posix()
+        for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"),
+                                 1):
+            for label, (want, unit) in expected.items():
+                for found in re.finditer(rf"{label}(\d+){unit}", line):
+                    if int(found.group(1)) != want:
+                        problems.append(
+                            f"{rel}:{n}: says {found.group(0)}, "
+                            f"there are {want}")
+    return problems
 
 
 def button_icon_problems():
@@ -476,6 +524,15 @@ def main():
                     frag = " ".join(m.group(0).split())
                     problems.append((path.relative_to(ROOT), line_no, got,
                                      want[key], desc, frag))
+
+    japanese = japanese_problems()
+    if japanese:
+        print(f"\n  {len(japanese)} figure(s) on the Japanese pages that do "
+              f"not match:")
+        for line in japanese:
+            print(f"    {line}")
+        return 1
+    print("  the Japanese pages agree with the bank and the mock exams")
 
     icons = button_icon_problems()
     if icons:

@@ -156,5 +156,11 @@ nav:
       - Study notes, Architect - Professional: archive/2026-11-edition/architect-professional-notes.md
   - Passed: passed.md
   - Changelog: changelog.md
-  - 日本語: ja/README.md
+  - 日本語:
+      - Claude認定資格: ja/README.md
+      - Associate – Foundations: ja/associate-foundations.md
+      - Developer – Foundations: ja/developer-foundations.md
+      - Developer – Professional: ja/developer-professional.md
+      - Architect – Foundations: ja/architect-foundations.md
+      - Architect – Professional: ja/architect-professional.md
   - Certificates: certificates/README.md

@@ -47,6 +47,27 @@ RESOURCES = {
     "architect-professional/exam-guide.pdf": CDN.format(
         doc="1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
     ),
+    # The Japanese editions of the same five guides. Both languages are
+    # offered at the exam, Anthropic publishes a guide for each, and the
+    # Japanese pages in ja/ are built from these rather than from a
+    # translation of the English, so the domain names on them are the ones
+    # Anthropic prints. Three carry the 7 December revision and two do not,
+    # which is the same split as the English side.
+    "associate-foundations/exam-guide-ja.pdf": CDN.format(
+        doc="1794946680/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf",
+    ),
+    "developer-foundations/exam-guide-ja.pdf": CDN.format(
+        doc="1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf",
+    ),
+    "architect-professional/exam-guide-ja.pdf": CDN.format(
+        doc="1794946484/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7_Japanese.pdf",
+    ),
+    "developer-professional/exam-guide-ja.pdf": CDN.format(
+        doc="1794947417/Claude_Certified_Developer-Professional_Exam_Guide_Japanese.pdf",
+    ),
+    "architect-foundations/exam-guide-ja.pdf": CDN.format(
+        doc="1794946295/Claude_Certified_Architect_-_Foundations_Exam_Guide_Japanese.pdf",
+    ),
     # Not revised: their current guides are the guides for every date.
     "architect-foundations/exam-guide.pdf": CDN.format(
         doc="1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",

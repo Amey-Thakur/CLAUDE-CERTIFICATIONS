@@ -249,6 +249,14 @@ def resources_block(cert, counts):
         f'`/cert:mock` sits a timed paper, `/cert:score-check` reads a real '
         f'score report back against the domain weights, and '
         f'`/cert:weekly-plan` turns that into the next week of study.',
+        f'- **日本語で受験する場合.** '
+        f'[{cert["code"]} の日本語ページ](../ja/{slug}.md '
+        f'"This exam in Japanese, built from Anthropic\'s Japanese exam '
+        f'guide") carries this blueprint in the words Anthropic prints in '
+        f'the Japanese edition of the guide, and that guide itself is '
+        f'mirrored beside this page as '
+        f'[exam-guide-ja.pdf](exam-guide-ja.pdf "The official Japanese exam '
+        f'guide in force, as a PDF"). The exam is sat in either language.',
         f'- **In Claude, right now.** '
         f'[Ask Claude to quiz you on this blueprint]({ask_claude_link(cert)} '
         f'"Opens claude.ai with this exam\'s domains and weights already in '
@@ -439,8 +447,8 @@ def japanese_blocks(rows):
         "architect-foundations": "Architect – Foundations",
         "architect-professional": "Architect – Professional",
     }
-    table = ["| 試験 | コード | 問題数 | 受験料 | 対象 |",
-             "| --- | --- | --- | --- | --- |"]
+    table = ["| 試験 | コード | 問題数 | 受験料 | 対象 | 英語版 |",
+             "| --- | --- | --- | --- | --- | --- |"]
     for cert, _, _, _ in rows:
         slug = cert["slug"]
         items = cert["items"]
@@ -451,8 +459,9 @@ def japanese_blocks(rows):
         else:
             count = f'{re.findall(r"[0-9]+", items)[0]}問（すべて採点対象）'
         table.append(
-            f'| [{labels[slug]}](../{slug}/README.md) | {cert["code"]} | '
-            f'{count} | {cert["fee"]} | {JA_AUDIENCE[slug]} |')
+            f'| [{labels[slug]}]({slug}.md) | {cert["code"]} | '
+            f'{count} | {cert["fee"]} | {JA_AUDIENCE[slug]} | '
+            f'[English](../{slug}/README.md) |')
     exams = "\n".join(table)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")

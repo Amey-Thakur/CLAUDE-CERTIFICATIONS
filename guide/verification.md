@@ -27,17 +27,22 @@ The pages these are read from:
 
 ## Official documents, mirrored and compared byte for byte
 
-11 official PDFs are mirrored here so a reader is not reliant on a link staying up. Every one is re-downloaded and compared against the copy in this repository. A document that changes upstream fails the check, and the mirror is refreshed rather than left to go quietly stale.
+16 official PDFs are mirrored here so a reader is not reliant on a link staying up. Every one is re-downloaded and compared against the copy in this repository. A document that changes upstream fails the check, and the mirror is refreshed rather than left to go quietly stale.
 
 | Mirrored here | Source |
 | --- | --- |
+| [architect-foundations/exam-guide-ja.pdf](../architect-foundations/exam-guide-ja.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946295/Claude_Certified_Architect_-_Foundations_Exam_Guide_Japanese.pdf) |
 | [architect-foundations/exam-guide.pdf](../architect-foundations/exam-guide.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
 | [architect-professional/exam-guide-2026-11.pdf](../architect-professional/exam-guide-2026-11.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) |
+| [architect-professional/exam-guide-ja.pdf](../architect-professional/exam-guide-ja.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946484/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7_Japanese.pdf) |
 | [architect-professional/exam-guide.pdf](../architect-professional/exam-guide.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
 | [associate-foundations/exam-guide-2026-11.pdf](../associate-foundations/exam-guide-2026-11.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) |
+| [associate-foundations/exam-guide-ja.pdf](../associate-foundations/exam-guide-ja.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946680/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf) |
 | [associate-foundations/exam-guide.pdf](../associate-foundations/exam-guide.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | [developer-foundations/exam-guide-2026-11.pdf](../developer-foundations/exam-guide-2026-11.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) |
+| [developer-foundations/exam-guide-ja.pdf](../developer-foundations/exam-guide-ja.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf) |
 | [developer-foundations/exam-guide.pdf](../developer-foundations/exam-guide.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [developer-professional/exam-guide-ja.pdf](../developer-professional/exam-guide-ja.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947417/Claude_Certified_Developer-Professional_Exam_Guide_Japanese.pdf) |
 | [developer-professional/exam-guide.pdf](../developer-professional/exam-guide.pdf) | [Anthropic Partner Academy](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
 | [guide/anthropic-certification-exam-policy.pdf](anthropic-certification-exam-policy.pdf) | [Anthropic Partner Academy](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870704%2FAnthropic+Certification+Exam+Policy.pdf) |
 | [guide/certification-terms-and-conditions.pdf](certification-terms-and-conditions.pdf) | [Anthropic Partner Academy](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870634%2FCertification+Terms+and+Conditions.pdf) |
