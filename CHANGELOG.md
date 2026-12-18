@@ -19,6 +19,43 @@ To be told when a new one lands, watch this repository for releases. An
 exam guide can be reissued without notice, and that is the only
 notification here that reaches you before you sit the paper.
 
+## [v1.23.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.23.0) - 2026-12-17
+
+The exams are sat in English or Japanese, and from this release the blueprints
+are here in both. Each paper now has a Japanese page carrying its domains and
+weights in the words Anthropic prints in the Japanese edition of its guide, and
+those guides are mirrored in the repository beside the English ones.
+
+- A Japanese page for all five exams, reached from the site's 日本語 section or
+  from a link on each English exam page. Every one carries that paper's facts,
+  its blueprint domain by domain, and its official Japanese guide as a PDF.
+  The two languages stay on separate pages with a switcher on each, so nothing
+  arrives half translated.
+- The domain names are lifted from the Japanese guides rather than translated,
+  so the words on the page are the words on the paper. The build reads both
+  editions together and stops if a Japanese blueprint and its English
+  counterpart cease to agree, or if a guide's own exam code does not match the
+  exam it is filed under.
+- Sixteen official documents are now mirrored here and compared against
+  Anthropic's copies on every push, up from eleven, the five Japanese exam
+  guides being the difference.
+- [What is verified, and how](guide/verification.md) lists every fact this
+  repository checks, the official document behind it, and the commands to
+  repeat any of it yourself. The page is generated from the checks, so it
+  cannot claim one that does not run. Twenty-two run on every push.
+- [The 60-second version](README.md) answers at the top of the README what
+  most readers arrive asking: what this is, how many exams there are, which one
+  to take, what it costs, how long it runs, and what passing takes.
+- A practice question that looks wrong now has somewhere to go. A dispute form
+  asks which question, what looks wrong, and the official source that settles
+  it, so a correction arrives with its evidence.
+- Typing an exam code anywhere on the site opens that exam: `ccaof`, `ccdvf`,
+  `ccdvp`, `ccarf` or `ccarp`.
+- The site itself reads better. Every button carries an icon and answers to
+  hover and press, the navigation groups the archive and the Japanese pages,
+  search results open with the term highlighted, and a link copied from a long
+  page lands at the section you were reading rather than the top.
+
 ## [v1.22.0](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/releases/tag/v1.22.0) - 2026-12-16
 
 Every practice paper here is now dealt to its exam's published blueprint exactly,
