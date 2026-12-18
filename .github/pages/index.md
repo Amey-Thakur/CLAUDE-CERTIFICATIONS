@@ -21,13 +21,13 @@
 
 <div class="cta-grid">
   <a class="cta" href="#start-here" title="Pick an exam, study it, and book it"><svg class="cta__icon" aria-hidden="true"><use href="#i-start"/></svg><span>Start here</span></a>
-  <a class="cta" href="guide/quiz.md" title="A shuffled, scored practice exam drawn from 510 questions"><svg class="cta__icon" aria-hidden="true"><use href="#i-target"/></svg><span>Practice engine</span></a>
-  <a class="cta" href="guide/exam-simulator.md" title="A full paper at its real length, on the clock"><svg class="cta__icon" aria-hidden="true"><use href="#i-timer"/></svg><span>Exam simulator</span></a>
+  <a class="cta" href="guide/quiz.html" title="A shuffled, scored practice exam drawn from 510 questions"><svg class="cta__icon" aria-hidden="true"><use href="#i-target"/></svg><span>Practice engine</span></a>
+  <a class="cta" href="guide/exam-simulator.html" title="A full paper at its real length, on the clock"><svg class="cta__icon" aria-hidden="true"><use href="#i-timer"/></svg><span>Exam simulator</span></a>
   <a class="cta" href="#the-certifications" title="The five Claude certifications, side by side"><svg class="cta__icon" aria-hidden="true"><use href="#i-award"/></svg><span>Certifications</span></a>
-  <a class="cta" href="guide/README.md" title="Policies, registration, costs and renewal"><svg class="cta__icon" aria-hidden="true"><use href="#i-book"/></svg><span>Program guide</span></a>
-  <a class="cta" href="guide/by-domain.md" title="Every domain, its weight, and what to read next"><svg class="cta__icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Study by domain</span></a>
-  <a class="cta" href="certificates/README.md" title="The maintainer's completed Claude Academy courses"><svg class="cta__icon" aria-hidden="true"><use href="#i-check"/></svg><span>Certificates</span></a>
-  <a class="cta" href="ja/README.md" title="この資格プログラムの日本語版"><svg class="cta__icon" aria-hidden="true"><use href="#i-globe"/></svg><span>日本語</span></a>
+  <a class="cta" href="guide/index.html" title="Policies, registration, costs and renewal"><svg class="cta__icon" aria-hidden="true"><use href="#i-book"/></svg><span>Program guide</span></a>
+  <a class="cta" href="guide/by-domain.html" title="Every domain, its weight, and what to read next"><svg class="cta__icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Study by domain</span></a>
+  <a class="cta" href="certificates/index.html" title="The maintainer's completed Claude Academy courses"><svg class="cta__icon" aria-hidden="true"><use href="#i-check"/></svg><span>Certificates</span></a>
+  <a class="cta" href="ja/index.html" title="この資格プログラムの日本語版"><svg class="cta__icon" aria-hidden="true"><use href="#i-globe"/></svg><span>日本語</span></a>
   <a class="cta" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS" title="The source of this site, on GitHub"><svg class="cta__icon" aria-hidden="true"><use href="#i-code"/></svg><span>Repository</span></a>
 </div>
 
