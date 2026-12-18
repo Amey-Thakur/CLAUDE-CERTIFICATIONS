@@ -1,4 +1,17 @@
 (function () {
+
+  /* icon.js supplies the helper that puts an icon in a button. If it has not
+     loaded, or the host has no SVG support at all, this falls back to the
+     plain button the page used before, so a missing icon costs an icon and
+     not the widget. The Node test harness stubs the DOM and takes this path.
+     */
+  function ccButton(el, className, label) {
+    if (typeof window !== "undefined" && window.ccButton &&
+        typeof document.createElementNS === "function") {
+      return window.ccButton(el, className, label);
+    }
+    return el("button", className, label);
+  }
   var mount = document.getElementById("tracker");
   if (!mount) return;
   var KEY = "cc-progress-v1";
@@ -87,7 +100,7 @@
       card.appendChild(row);
     });
 
-    var reset = el("button", "quiz__button", "Reset this exam");
+    var reset = ccButton(el, "quiz__button", "Reset this exam");
     reset.type = "button";
     reset.addEventListener("click", function () {
       if (confirm("Clear your saved progress for this certification?")) {

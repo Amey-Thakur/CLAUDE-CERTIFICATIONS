@@ -118,9 +118,17 @@ attach() {
 <script src="%s"></script>
 ' "$2" >> "site-src/$1"
 }
+# icon.js defines the helper the widget scripts use to put an icon in a
+# button, so it is attached first on every page that builds buttons. It
+# cannot go in extra_javascript: the theme loads that after the page body,
+# which is after these scripts have already run.
+attach guide/tracker.md    ../javascripts/icon.js
 attach guide/tracker.md    ../javascripts/tracker.js
+attach guide/quiz.md       ../javascripts/icon.js
 attach guide/quiz.md       ../javascripts/quiz.js
+attach guide/exam-simulator.md ../javascripts/icon.js
 attach guide/exam-simulator.md ../javascripts/exam.js
+attach guide/flashcards.md ../javascripts/icon.js
 attach guide/flashcards.md ../javascripts/flashcards.js
 attach index.md            javascripts/home.js
 

@@ -166,6 +166,141 @@ def per_page_problems():
     return out
 
 
+UNITS = ("zero one two three four five six seven eight nine ten eleven "
+         "twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+         "nineteen").split()
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+        "seventy": 70, "eighty": 80, "ninety": 90}
+
+
+def spelled_number(word):
+    """A written-out number from one to ninety-nine, or None if it is a word.
+
+    The first version of this check carried a list of three number words and
+    reported success for every other one. Breaking a page from "thirty-seven"
+    to "thirty-five" left the build green, because thirty-five was simply not
+    in the list. A guard with a vocabulary has a hole in it the moment the
+    number moves, so this reads the word instead of recognizing it.
+    """
+    word = word.lower()
+    if word in UNITS:
+        return UNITS.index(word)
+    if word in TENS:
+        return TENS[word]
+    if "-" in word:
+        tens, _, unit = word.partition("-")
+        if tens in TENS and unit in UNITS[1:10]:
+            return TENS[tens] + UNITS.index(unit)
+    return None
+
+
+def button_icon_problems():
+    """Every run-time button label must have an icon mapped to it.
+
+    The buttons are built from their visible label, which keeps a label and
+    its icon together, but says nothing when a script grows a new label. An
+    unmapped label simply renders without an icon, which looks like an
+    oversight and is invisible to every other check here.
+    """
+    pages = ROOT / ".github" / "pages"
+    icons = (pages / "js" / "icon.js").read_text(encoding="utf-8")
+    block = re.search(r"var ICONS = \{(.*?)\n  \};", icons, re.S)
+    if not block:
+        return ["icon.js: the ICONS table could not be read"]
+    known = set(re.findall(r'"([^"]+)":\s*"[^"]+"', block.group(1)))
+
+    problems = []
+    for path in sorted((pages / "js").glob("*.js")):
+        if path.name == "icon.js":
+            continue
+        text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"),
+                      flags=re.S)
+        # Skips the fallback shim's own `function ccButton(el, ...)` line,
+        # and stops at a brace so a match can never run on into a function
+        # body: reading one picked up the "undefined" and "function" inside
+        # the shim's typeof checks and reported them as button labels.
+        for found in re.finditer(
+                r'(?<!function )ccButton\(\s*el\s*,([^;{}]*?)\);',
+                text, re.S):
+            args = found.group(1)
+            for label in re.findall(r'"([^"]{2,60})"', args):
+                if "__button" in label or "quiz__" in label:
+                    continue        # that argument is the class list
+                if label.lower() not in known:
+                    problems.append(
+                        f"{path.name}: button {label!r} has no icon in "
+                        f"icon.js")
+    return problems
+
+
+def companion_problems():
+    """What the pages say about the companion PDF must match the file.
+
+    The home page offered it twice, as "PDF, 37 pages" in one place and
+    "Thirty-six pages" in another, with the file itself at 37. Nothing
+    compared either claim to the PDF, so the wrong one could have stood for
+    as long as anyone cared to read it.
+    """
+    pdf = ROOT / "claude-certifications-companion.pdf"
+    if not pdf.exists():
+        return ["claude-certifications-companion.pdf is missing"]
+    try:
+        import pymupdf
+    except ImportError:
+        return []          # the runner has no PDF reader; CI checks elsewhere
+    with pymupdf.open(pdf) as doc:
+        pages = doc.page_count
+    problems = []
+    # Scoped to the sentence, not the file. A file-wide search read "At 39
+    # pages it is the longest of the five" on the Architect - Foundations
+    # page, which is Anthropic's exam guide and nothing to do with this PDF.
+    # The changelog is left alone outright: its entries record what was true
+    # when each version shipped, and correcting them would be a lie about
+    # the past.
+    for path in sorted(ROOT.rglob("*.md")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith(("_site/", "site-src/", "archive/")):
+            continue
+        if rel == "CHANGELOG.md":
+            continue
+        for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"),
+                                 1):
+            if "companion" not in line.lower():
+                continue
+            for found in re.finditer(r"\b(\d{1,3}) pages\b", line):
+                if int(found.group(1)) != pages:
+                    problems.append(f"{rel}:{n}: says {found.group(0)!r}, "
+                                    f"the companion has {pages}")
+            for found in re.finditer(r"\b([a-z]+(?:-[a-z]+)?) pages\b",
+                                      line, re.I):
+                spoken = spelled_number(found.group(1))
+                if spoken is not None and spoken != pages:
+                    problems.append(f"{rel}:{n}: says {found.group(0)!r}, "
+                                    f"the companion has {pages}")
+
+    # The mirrored exam guides change when Anthropic revises them. The
+    # Architect - Foundations page said "At 39 pages it is the longest of the
+    # five" while the mirrored PDF had grown to 42, because the December
+    # revision replaced the file and left the sentence behind.
+    for guide in sorted(ROOT.glob("*/exam-guide.pdf")):
+        slug = guide.parent.name
+        with pymupdf.open(guide) as doc:
+            length = doc.page_count
+        page = guide.parent / "README.md"
+        if not page.exists():
+            continue
+        for n, line in enumerate(page.read_text(encoding="utf-8").split("\n"),
+                                 1):
+            if "exam guide" not in line.lower():
+                continue
+            for found in re.finditer(r"\b(\d{1,3}) pages\b", line):
+                if int(found.group(1)) != length:
+                    problems.append(
+                        f"{slug}/README.md:{n}: says {found.group(0)!r}, "
+                        f"its exam-guide.pdf has {length}")
+    return problems
+
+
 def script_literal_problems():
     """No browser script may state a bank count as a literal.
 
@@ -341,6 +476,23 @@ def main():
                     frag = " ".join(m.group(0).split())
                     problems.append((path.relative_to(ROOT), line_no, got,
                                      want[key], desc, frag))
+
+    icons = button_icon_problems()
+    if icons:
+        print(f"\n  {len(icons)} button(s) with no icon:")
+        for line in icons:
+            print(f"    {line}")
+        return 1
+    print("  every run-time button label has an icon")
+
+    companion = companion_problems()
+    if companion:
+        print(f"\n  {len(companion)} companion claim(s) that do not match "
+              f"the PDF:")
+        for line in companion:
+            print(f"    {line}")
+        return 1
+    print("  every stated companion page count matches the PDF")
 
     literals = script_literal_problems()
     if literals:

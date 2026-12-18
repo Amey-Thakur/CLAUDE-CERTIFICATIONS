@@ -186,6 +186,20 @@ def blueprint_domains(slug):
                           page.read_text(encoding="utf-8"), re.M))
 
 
+def exam_code(slug):
+    """The published exam code, read from the exam's own page.
+
+    The code is what a candidate books under and the only short handle
+    Anthropic gives these papers, so it belongs in the bank the browser is
+    served rather than in a table written out a second time in JavaScript.
+    """
+    page = (REPO_ROOT / slug / "README.md").read_text(encoding="utf-8")
+    found = re.search(r"^\| Exam code \| ([A-Z0-9-]+) \|", page, re.M)
+    if not found:
+        raise SystemExit(f"{slug}: no 'Exam code' row on its page")
+    return found.group(1)
+
+
 def build():
     bank = {"exams": {}, "questions": []}
     for slug, title in EXAMS.items():
@@ -202,6 +216,7 @@ def build():
         share = apportion(weighted, items)
         bank["exams"][slug] = {
             "title": title,
+            "code": exam_code(slug),
             "count": len(found),
             "items": items,
             "scored": scored,

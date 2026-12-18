@@ -39,6 +39,19 @@
  * This is not an Anthropic product and not a Pearson VUE delivery.
  */
 (function () {
+
+  /* icon.js supplies the helper that puts an icon in a button. If it has not
+     loaded, or the host has no SVG support at all, this falls back to the
+     plain button the page used before, so a missing icon costs an icon and
+     not the widget. The Node test harness stubs the DOM and takes this path.
+     */
+  function ccButton(el, className, label) {
+    if (typeof window !== "undefined" && window.ccButton &&
+        typeof document.createElementNS === "function") {
+      return window.ccButton(el, className, label);
+    }
+    return el("button", className, label);
+  }
   var mount = document.getElementById("exam-app");
   if (!mount) return;
 
@@ -494,12 +507,12 @@
       box.appendChild(el("p", "exam__gate-text",
         "The paper is hidden because the window left full screen. This has been " +
         "recorded and appears on your score report. The clock has not stopped."));
-      var back = el("button", "exam__button exam__button--primary", "Return to the exam");
+      var back = ccButton(el, "exam__button exam__button--primary", "Return to the exam");
       back.type = "button";
       back.addEventListener("click", function () { goFullscreen().then(paintGate); });
       box.appendChild(back);
     }
-    var quit = el("button", "exam__button", "Abandon this sitting");
+    var quit = ccButton(el, "exam__button", "Abandon this sitting");
     quit.type = "button";
     quit.addEventListener("click", function () {
       if (window.confirm("Abandon the sitting? It will be scored as it stands.")) submit("abandoned");
@@ -536,7 +549,7 @@
       clock(left) + " remains of " + e.minutes + " minutes. Time spent away from " +
       "this page is gone; resuming does not return any of it."));
 
-    var go = el("button", "exam__button exam__button--primary", "Resume the sitting");
+    var go = ccButton(el, "exam__button exam__button--primary", "Resume the sitting");
     go.type = "button";
     go.addEventListener("click", function () {
       S = rebuild(saved);
@@ -551,7 +564,7 @@
     });
     card.appendChild(go);
 
-    var drop = el("button", "exam__button", "Discard it and start again");
+    var drop = ccButton(el, "exam__button", "Discard it and start again");
     drop.type = "button";
     drop.addEventListener("click", function () {
       if (window.confirm("Discard the open sitting? Its answers are lost and nothing is scored.")) {
@@ -706,7 +719,7 @@
         "the lens is not covered, dark, or pointed at a still empty room."));
     }
 
-    var go = el("button", "exam__button exam__button--primary", "Check in");
+    var go = ccButton(el, "exam__button exam__button--primary", "Check in");
     go.type = "button";
     go.disabled = true;
     boxes.forEach(function (b) {
@@ -918,14 +931,14 @@
     card.appendChild(ack);
 
     var nav = el("div", "exam__nav");
-    var accept = el("button", "exam__button exam__button--primary", "I accept. Start the exam");
+    var accept = ccButton(el, "exam__button exam__button--primary", "I accept. Start the exam");
     accept.disabled = true;
     ackBox.addEventListener("change", function () { accept.disabled = !ackBox.checked; });
     accept.type = "button";
     accept.addEventListener("click", beginSitting);
     nav.appendChild(accept);
 
-    var decline = el("button", "exam__button", "Decline and leave");
+    var decline = ccButton(el, "exam__button", "Decline and leave");
     decline.type = "button";
     decline.addEventListener("click", function () {
       if (window.confirm("Decline the agreement? The sitting ends and nothing is scored.")) {
@@ -1027,25 +1040,26 @@
 
     var nav = el("div", "exam__nav");
 
-    var flag = el("button", "exam__button exam__button--flag", item.flagged ? "Unflag" : "Flag for review");
+    var flag = ccButton(el, "exam__button exam__button--flag",
+      item.flagged ? "Unflag" : "Flag for review");
     flag.type = "button";
     if (item.flagged) flag.classList.add("is-on");
     flag.addEventListener("click", function () { item.flagged = !item.flagged; save(); renderItem(); });
     nav.appendChild(flag);
 
-    var back = el("button", "exam__button", "Previous");
+    var back = ccButton(el, "exam__button", "Previous");
     back.type = "button";
     back.disabled = S.index === 0;
     back.addEventListener("click", function () { S.index--; save(); renderItem(); });
     nav.appendChild(back);
 
-    var next = el("button", "exam__button exam__button--primary", "Next");
+    var next = ccButton(el, "exam__button exam__button--primary", "Next");
     next.type = "button";
     next.disabled = S.index === S.items.length - 1;
     next.addEventListener("click", function () { S.index++; save(); renderItem(); });
     nav.appendChild(next);
 
-    var rev = el("button", "exam__button", "Review all");
+    var rev = ccButton(el, "exam__button", "Review all");
     rev.type = "button";
     rev.addEventListener("click", function () { S.phase = "review"; save(); renderReview(); });
     nav.appendChild(rev);
@@ -1096,12 +1110,12 @@
     card.appendChild(grid);
 
     var nav = el("div", "exam__nav");
-    var back = el("button", "exam__button", "Back to the paper");
+    var back = ccButton(el, "exam__button", "Back to the paper");
     back.type = "button";
     back.addEventListener("click", function () { S.phase = "sitting"; save(); renderItem(); });
     nav.appendChild(back);
 
-    var done = el("button", "exam__button exam__button--primary", "Submit the exam");
+    var done = ccButton(el, "exam__button exam__button--primary", "Submit the exam");
     done.type = "button";
     done.addEventListener("click", function () {
       var left = S.items.length - answeredCount();
@@ -1468,21 +1482,21 @@
 
     var tools = el("div", "exam__nav");
 
-    var dlFull = el("button", "exam__button exam__button--primary", "Download the score report");
+    var dlFull = ccButton(el, "exam__button exam__button--primary", "Download the score report");
     dlFull.type = "button";
     dlFull.addEventListener("click", function () {
       download(reportCard(data), "claude-practice-report-" + slug + ".png");
     });
     tools.appendChild(dlFull);
 
-    var dlCard = el("button", "exam__button", "Download a card to share");
+    var dlCard = ccButton(el, "exam__button", "Download a card to share");
     dlCard.type = "button";
     dlCard.addEventListener("click", function () {
       download(socialCard(data), "claude-practice-card-" + slug + ".png");
     });
     tools.appendChild(dlCard);
 
-    var copy = el("button", "exam__button", "Copy the post text");
+    var copy = ccButton(el, "exam__button", "Copy the post text");
     copy.type = "button";
     copy.addEventListener("click", function () {
       var text = "Practice result on the " + S.exam.name + " (" + S.exam.code +
@@ -1503,7 +1517,7 @@
     tools.appendChild(copy);
     card.appendChild(tools);
 
-    var again = el("button", "exam__button exam__button--primary", "Sit another exam");
+    var again = ccButton(el, "exam__button exam__button--primary", "Sit another exam");
     again.type = "button";
     again.addEventListener("click", function () { S = null; renderSetup(); });
     card.appendChild(again);

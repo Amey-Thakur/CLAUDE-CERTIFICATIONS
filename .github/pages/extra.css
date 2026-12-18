@@ -1543,3 +1543,95 @@ body.exam-locked .exam__option { -webkit-user-drag: none; }
 .md-typeset table:not([class]) thead:has(th:empty):not(:has(th:not(:empty))) {
   display: none;
 }
+
+/* The mark at the top of the home page links to the repository. It gave no
+   sign of being a link, so it leans very slightly toward the cursor and
+   settles back. Small enough to read as deliberate rather than decorative. */
+.md-typeset p[align="center"] > a > img[src$="claude-symbol.svg"] {
+  transition: transform 400ms var(--cc-ease);
+  will-change: transform;
+}
+
+.md-typeset p[align="center"] > a:hover > img[src$="claude-symbol.svg"] {
+  transform: rotate(-9deg) scale(1.06);
+}
+
+.md-typeset p[align="center"] > a:active > img[src$="claude-symbol.svg"] {
+  transform: rotate(-9deg) scale(1.01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset p[align="center"] > a > img[src$="claude-symbol.svg"],
+  .md-typeset p[align="center"] > a:hover > img[src$="claude-symbol.svg"],
+  .md-typeset p[align="center"] > a:active > img[src$="claude-symbol.svg"] {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* The theme's own button class, brought into the same shape and motion as
+   everything else here. Nothing in the site's markdown uses it today, but it
+   is what a `{ .md-button }` in a future page produces, and a square, inert
+   button next to the rounded ones is exactly how the set drifts apart. */
+.md-typeset .md-button {
+  border-radius: var(--cc-r-control);
+  box-shadow: var(--cc-shadow);
+  transition: transform var(--cc-dur) var(--cc-ease),
+              box-shadow var(--cc-dur) var(--cc-ease),
+              background-color var(--cc-dur) var(--cc-ease),
+              border-color var(--cc-dur) var(--cc-ease),
+              color var(--cc-dur) var(--cc-ease);
+}
+
+.md-typeset .md-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--cc-shadow-hover);
+}
+
+.md-typeset .md-button:active {
+  transform: translateY(0);
+  box-shadow: var(--cc-shadow-press);
+}
+
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .md-button,
+  .md-typeset .md-button:hover,
+  .md-typeset .md-button:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Icons in the buttons the practice engine, the simulator, the tracker and
+   the flashcards build at run time. Same size and stroke as the icons on the
+   static pages, so a button reads the same wherever it appears.
+
+   The selector carries .md-typeset twice over, because the theme's own
+   `.md-typeset svg { height: auto }` is more specific than a single class
+   and otherwise lets the icon fall back to the SVG default of 300x150. */
+.md-typeset button svg.btn__icon,
+.md-typeset svg.btn__icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
+  margin-right: 0.5em;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The buttons were text-only, so they were not flex containers. */
+.md-typeset .quiz__button,
+.md-typeset .exam__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -2,6 +2,7 @@
  "exams": {
   "associate-foundations": {
    "title": "Claude Certified Associate - Foundations",
+   "code": "CCAO-F",
    "count": 100,
    "items": 70,
    "scored": 60,
@@ -46,6 +47,7 @@
   },
   "developer-foundations": {
    "title": "Claude Certified Developer - Foundations",
+   "code": "CCDV-F",
    "count": 108,
    "items": 70,
    "scored": 60,
@@ -102,6 +104,7 @@
   },
   "developer-professional": {
    "title": "Claude Certified Developer - Professional",
+   "code": "CCDV-P",
    "count": 104,
    "items": 70,
    "scored": 60,
@@ -158,6 +161,7 @@
   },
   "architect-foundations": {
    "title": "Claude Certified Architect - Foundations",
+   "code": "CCAR-F",
    "count": 95,
    "items": 60,
    "scored": 60,
@@ -196,6 +200,7 @@
   },
   "architect-professional": {
    "title": "Claude Certified Architect - Professional",
+   "code": "CCAR-P",
    "count": 103,
    "items": 70,
    "scored": 60,

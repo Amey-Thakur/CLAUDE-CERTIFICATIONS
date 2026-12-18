@@ -1,4 +1,17 @@
 (function () {
+
+  /* icon.js supplies the helper that puts an icon in a button. If it has not
+     loaded, or the host has no SVG support at all, this falls back to the
+     plain button the page used before, so a missing icon costs an icon and
+     not the widget. The Node test harness stubs the DOM and takes this path.
+     */
+  function ccButton(el, className, label) {
+    if (typeof window !== "undefined" && window.ccButton &&
+        typeof document.createElementNS === "function") {
+      return window.ccButton(el, className, label);
+    }
+    return el("button", className, label);
+  }
   var mount = document.getElementById("quiz-app");
   if (!mount) return;
   var BANK = null, state = null;
@@ -57,7 +70,7 @@
       count.appendChild(o);
     });
 
-    var go = el("button", "quiz__button quiz__button--primary", "Start");
+    var go = ccButton(el, "quiz__button quiz__button--primary", "Start");
     go.type = "button";
     go.addEventListener("click", function () { start(exam.value, parseInt(count.value, 10)); });
 
@@ -98,13 +111,14 @@
 
     var nav = el("div", "quiz__nav");
     if (state.index > 0) {
-      var back = el("button", "quiz__button", "Back");
+      var back = ccButton(el, "quiz__button", "Back");
       back.type = "button";
       back.addEventListener("click", function () { state.index--; render(); });
       nav.appendChild(back);
     }
     var isLast = state.index === state.questions.length - 1;
-    var next = el("button", "quiz__button quiz__button--primary", isLast ? "Finish" : "Next");
+    var next = ccButton(el, "quiz__button quiz__button--primary",
+      isLast ? "Finish" : "Next");
     next.type = "button";
     next.addEventListener("click", function () {
       if (isLast) { results(); } else { state.index++; render(); }
@@ -169,7 +183,7 @@
       card.appendChild(block);
     });
 
-    var again = el("button", "quiz__button quiz__button--primary", "New exam");
+    var again = ccButton(el, "quiz__button quiz__button--primary", "New exam");
     again.type = "button";
     again.addEventListener("click", renderStart);
     card.appendChild(again);

@@ -6,19 +6,6 @@
 
 **One place to prepare for every Anthropic Claude certification.** Official exam guides, blueprints, policies, courses, and study notes, collected and organized so you can spend your time studying, not searching.
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
-  <symbol id="i-start" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
-  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14V9"/><circle cx="12" cy="14" r="8"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
-</svg>
-
 <div class="cta-grid">
   <a class="cta" href="#start-here" title="Pick an exam, study it, and book it"><svg class="cta__icon" aria-hidden="true"><use href="#i-start"/></svg><span>Start here</span></a>
   <a class="cta" href="guide/quiz.html" title="A shuffled, scored practice exam drawn from 510 questions"><svg class="cta__icon" aria-hidden="true"><use href="#i-target"/></svg><span>Practice engine</span></a>
@@ -76,9 +63,11 @@ This site is the readable version of the [CLAUDE-CERTIFICATIONS repository](http
 
 ## The whole guide as one file
 
-[:material-download: Download the companion (PDF)](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF"){ .md-button .md-button--primary }
+<div class="cta-row">
+  <a class="cta cta--primary" href="assets/claude-certifications-companion.pdf" title="Every page of this guide in one printable PDF"><svg class="cta__icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download the companion</span><span class="cta__meta">PDF, 37 pages, 2.5 MB</span></a>
+</div>
 
-Thirty-six pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, cheat sheet, and the full method, in one file that works offline. Everything embedded, so it works offline and can be passed on as a single file.
+Thirty-seven pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, every cheat sheet and the full method, with the fonts and images embedded, so it reads offline and travels as a single file.
 
 ## Downloads
 
@@ -133,7 +122,7 @@ Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a te
 > [!TIP]
 > Every course in the program is free on the public [Claude Academy](https://academy.claude.com/), no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
 >
-> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF"), thirty-six pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
+> Prefer one file? The whole guide is a printable companion: [claude-certifications-companion.pdf](assets/claude-certifications-companion.pdf "The printable companion for this repository, as a PDF"), thirty-seven pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
 
 ## Start here
 

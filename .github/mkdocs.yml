@@ -49,6 +49,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/shortcuts.js
   - javascripts/dropdown.js
 
 markdown_extensions:

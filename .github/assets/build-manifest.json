@@ -81,11 +81,11 @@
     "certificates/teaching-ai-fluency.pdf": "a71b70345e7cd436",
     "flashcards.tsv": "c34705eb4ca0ee05",
     "guide/glossary.md": "95795fd65967fc2d",
-    "question-bank.json": "c0ffb6d96728b7de"
+    "question-bank.json": "b7efce9ab91e8bdc"
   },
   "epub": {
     ".github/scripts/build_epub.py": "27a1cb801bab9749",
-    "architect-foundations/README.md": "5f17de9c14287930",
+    "architect-foundations/README.md": "5c057a8db6b4cf73",
     "architect-foundations/cheat-sheet.md": "48aaf944e6900a4b",
     "architect-foundations/exam-guide.pdf": "d4b17b38f6e82efb",
     "architect-foundations/mock-exam-1.md": "28c5a64161728e12",
