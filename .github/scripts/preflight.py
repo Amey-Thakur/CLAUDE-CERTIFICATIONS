@@ -207,7 +207,27 @@ def shell_step(run):
     return argvs, "; ".join(sorted(notes))
 
 
+def readable_console():
+    """Let this script print what a failing step printed.
+
+    A failing step's output is quoted verbatim below, and that output can
+    contain anything the repository holds: the Japanese page's text, an
+    en dash, a box-drawing character from a diff. On Windows the console
+    encoding is cp1252, so printing any of it raises UnicodeEncodeError
+    from inside the failure report, and the traceback replaces the
+    diagnosis the report existed to give. The same class of bug once took
+    out check_metadata.py's output. Reporting a failure must not be able
+    to fail.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main():
+    readable_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--job", help="only this job")
     ap.add_argument("--list", action="store_true", help="show, do not run")

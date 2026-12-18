@@ -152,4 +152,4 @@ This scale is a study aid, not a predictor. The real exam reports a scaled score
 
 ---
 
-Facts last verified against the official sources on 2026-12-16. [Study guide](README.md) · [Notes](notes.md) · [Mock exam 1](mock-exam-1.md) · [Mock exam 2](mock-exam-2.md) · [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-17. [Study guide](README.md) · [Notes](notes.md) · [Mock exam 1](mock-exam-1.md) · [Mock exam 2](mock-exam-2.md) · [Repository index](../README.md)

@@ -332,4 +332,4 @@ verification page.
 
 ---
 
-Facts last verified against the official sources on 2026-12-16. [Repository index](../README.md)
+Facts last verified against the official sources on 2026-12-17. [Repository index](../README.md)

@@ -91,6 +91,6 @@ Associate – Foundations、Developer – Foundations、Architect – Profession
 
 ---
 
-公式資料との最終照合日: 2026-12-16。[English version of this repository](../README.md)
+公式資料との最終照合日: 2026-12-17。[English version of this repository](../README.md)
 
 <!-- ja-verified:end -->
